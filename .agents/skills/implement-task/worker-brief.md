@@ -28,8 +28,7 @@ skill from where you stopped, with everything you had in context.
 ## A denied command
 
 When the harness denies a command the skill needs, end your turn with a `touchpoint` report. Give the exact
-command on its own line, ready to paste, and say what it is for. The developer runs it with `!` and replies
-with the output. Continue the skill from that output.
+command on its own line, ready to paste, and say what it is for.
 
 ## Your own sub-agents
 
