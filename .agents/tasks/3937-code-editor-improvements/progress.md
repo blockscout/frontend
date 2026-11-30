@@ -3,7 +3,7 @@
 - [x] 01 → `tickets/01-unified-editor-layout/`
 - [x] 02 → `tickets/02-resizable-side-bar/`
 - [x] 03 → `tickets/03-scrollable-tab-row/`
-- [ ] 04 → `tickets/04-solidity-symbol-scanner/`
+- [x] 04 → `tickets/04-solidity-symbol-scanner/`
 - [ ] 05 → `tickets/05-outline-section/`
 - [ ] 06 → `tickets/06-outline-resize-and-persistence/`
 - [ ] 07 → `tickets/07-full-page-mode/`

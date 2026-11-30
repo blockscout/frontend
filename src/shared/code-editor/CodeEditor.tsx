@@ -29,6 +29,7 @@ import { defGeas, configGeas } from './utils/defGeas';
 import { defScilla, configScilla } from './utils/defScilla';
 import { findImportedFileIndex } from './utils/find-imported-file-index';
 import { getImportLinkPath } from './utils/get-import-link-path';
+import { registerSoliditySymbolProvider } from './utils/register-solidity-symbol-provider';
 import { splitFilesByModelKey } from './utils/split-files-by-model-key';
 import * as themes from './utils/themes';
 import useThemeColors from './utils/useThemeColors';
@@ -146,6 +147,8 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
     });
 
     if (language === 'solidity') {
+      registerSoliditySymbolProvider(monaco);
+
       const displayPathByKey = new Map(data.map((file) => [ file.key, file.display_path ]));
 
       loadedModels.concat(newModels)
