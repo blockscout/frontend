@@ -142,8 +142,9 @@ All elements that hold placeholder API data should display skeletons while the a
 For plain text nodes or layout boxes, use the `Skeleton` component as a wrapper.
 
 A toolkit component that takes its own loading prop renders its own skeleton. Pass the `loading` prop; do not wrap the
-component in a `Skeleton`. On `Button` and `IconButton` it is `loadingSkeleton`, because their `loading` is the busy 
-spinner of a pending action.
+component in a `Skeleton`. On `Button` and `IconButton` it is `loadingSkeleton`, because their `loading` is the busy
+spinner of a pending action. `Avatar` has no skeleton of its own: its `loading` is the image's `lazy` / `eager`
+attribute, so its placeholder is a `Skeleton` wrapper.
 
 ```tsx
 // BAD
