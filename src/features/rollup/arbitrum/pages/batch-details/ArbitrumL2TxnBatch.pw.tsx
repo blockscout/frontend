@@ -40,6 +40,7 @@ test('with celestia DA', async({ render, mockApiResponse }) => {
 
 test.describe('mobile', () => {
   test.use({ viewport: devices['iPhone 13 Pro'].viewport });
+
   test('base view', async({ render, mockApiResponse }) => {
     await mockApiResponse('core:arbitrum_l2_txn_batch', batchData, { pathParams: { number: batchNumber } });
     const component = await render(<ArbitrumL2TxnBatch/>, { hooksConfig });

@@ -13,6 +13,7 @@ const TOKEN_HASH = tokenInfoMock.tokenInfoERC721a.address_hash;
 
 test.describe('no url', () => {
   test.use({ viewport: { width: 250, height: 250 } });
+
   test('preview +@dark-mode', async({ render }) => {
     const data = toTokenInstanceModel({
       id: TOKEN_ID,
