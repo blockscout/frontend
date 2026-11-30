@@ -61,7 +61,7 @@ const EXPECTED: Expected = {
   component: 'src/slices/block/pages/index/BlocksTableItem.tsx',
   stale: false,
   cells: {
-    '1:10': { component: 'BlockEntity', props: { noIcon: true }, shape: 'number', color: { text: 'link.primary' } },
+    '1:10': { component: 'BlockEntity', props: { noIcon: true }, status: 'ambiguous', shape: 'number', color: { text: 'link.primary' } },
     '1:11': { component: 'BlockEntity', props: { noIcon: true }, icon: 'copy', color: { icon: 'icon.secondary' } },
     '1:21': { component: 'AddressFromTo', props: {}, shape: 'truncated-hash', composite: 'from-to' },
     '1:22': { component: 'AddressFromTo', props: {}, icon: 'arrows/east', composite: 'from-to' },
@@ -157,7 +157,7 @@ describe('calibrateEntry', () => {
     const result = calibrateEntry({ ...entry, expected: { ...EXPECTED, cells } }, SPRITES, map);
     if (result.kind !== 'checked') throw new Error('unreachable');
     expect(result.cells.flatMap((cell) => cell.checks)).toEqual([
-      { signal: 'shape', expected: 'amount, recognized', actual: 'number, recognized', hit: false },
+      { signal: 'shape', expected: 'amount, recognized', actual: 'number, ambiguous', hit: false },
       { signal: 'color', expected: 'text text.secondary', actual: 'text badge.bright.blue.fg, link.primary', hit: false },
       { signal: 'icon', expected: 'copy_check, recognized', actual: 'copy, recognized', hit: false },
       { signal: 'shape', expected: 'any, ambiguous', actual: 'truncated-hash, recognized', hit: false },
@@ -206,7 +206,7 @@ describe('renderCalibration', () => {
       'Calibration: 3 entries, 2 checked, 1 stale',
       '  blocks (light): 5 cells, 10 checks, 0 misses',
       '  miss (light): 1 cells, 1 checks, 1 misses',
-      '    MISS 1:10 BlockEntity shape: expected amount, recognized; got number, recognized',
+      '    MISS 1:10 BlockEntity shape: expected amount, recognized; got number, ambiguous',
       '  gone: stale, skipped (the node is gone from Figma; --refresh gone when it is back)',
       '',
       'signal     hits  misses',

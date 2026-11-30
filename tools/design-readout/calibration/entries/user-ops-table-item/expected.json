@@ -81,6 +81,7 @@
         "textStyle": "sm",
         "noIcon": true
       },
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "link.primary"

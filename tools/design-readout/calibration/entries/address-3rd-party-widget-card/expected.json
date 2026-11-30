@@ -10,6 +10,7 @@
         "textStyle": "heading.xl",
         "color": "text.primary"
       },
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "text.primary"

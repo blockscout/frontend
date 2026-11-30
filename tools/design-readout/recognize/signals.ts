@@ -8,11 +8,11 @@ import type { BoundingBox } from '../fetch/figma';
 import { colorKey, lookupTokens } from './colormap';
 import type { ColorMap, ColorMode, ColorRole } from './colormap';
 
-export type Entity = 'address' | 'transaction' | 'method' | 'block' | 'batch' | 'epoch' | 'nft' | 'timestamp' | 'ticker' | 'amount';
+export type Entity = 'address' | 'transaction' | 'method' | 'block' | 'batch' | 'epoch' | 'nft' | 'timestamp' | 'ticker' | 'amount' | 'fiat' | 'count';
 
 export type TextShapeSignal =
   'address' | 'transaction-hash' | 'method-id' | 'truncated-hash' | 'number' | 'amount' | 'nft-id' | 'relative-timestamp' | 'absolute-timestamp' |
-  'ticker';
+  'ticker' | 'fiat';
 
 export interface TextShapeRule {
   readonly signal: TextShapeSignal;
@@ -42,7 +42,8 @@ export const TEXT_SHAPE_RULES: ReadonlyArray<TextShapeRule> = [
   { signal: 'method-id', entities: [ 'method' ], pattern: /^0x[0-9a-f]{8}$/i, example: '0xa9059cbb' },
   { signal: 'truncated-hash', entities: [ 'address', 'transaction' ], pattern: /^0x[0-9a-f]{2,}…(?:[0-9a-f]{2,})?$/i, example: '0x05a3…f2d1' },
   { signal: 'nft-id', entities: [ 'nft' ], pattern: /^#\d+(?:…\d+)?$/, example: '#1234' },
-  { signal: 'number', entities: [ 'block', 'batch', 'epoch' ], pattern: /^(?:\d{1,3}(?:,\d{3})+|\d+)$/, example: '1248139' },
+  { signal: 'fiat', entities: [ 'fiat' ], pattern: /^\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/, example: '$0.56' },
+  { signal: 'number', entities: [ 'block', 'batch', 'epoch', 'count' ], pattern: /^(?:\d{1,3}(?:,\d{3})+|\d+)$/, example: '1248139' },
   { signal: 'amount', entities: [ 'amount' ], pattern: /^(?:\d{1,3}(?:,\d{3})+|\d+)\.\d+$/, example: '0.5612' },
   {
     signal: 'relative-timestamp',
@@ -342,11 +343,21 @@ export function applyComposites(leaves: ReadonlyArray<Leaf>, recognitions: Reado
   return recognitions.map((recognition) => byId.get(recognition.id) as Recognition);
 }
 
+// A bare number is a block height, a page, a gas count alike. Only the ticker beside it settles it,
+// and the composite rules take recognized leaves only, so the downgrade runs after them.
+function leaveLoneNumbersAmbiguous(recognitions: ReadonlyArray<Recognition>): ReadonlyArray<Recognition> {
+  return recognitions.map((recognition) => {
+    const isLoneNumber = recognition.decision?.signal === 'number' && recognition.composite === null;
+    return isLoneNumber ? { ...recognition, status: 'ambiguous' } : recognition;
+  });
+}
+
 // One recognition per leaf, in leaf order: text-shape rules first, icon names second, every fill
-// resolved to its tokens in the run's mode, and the composite rules last over what is recognized.
+// resolved to its tokens in the run's mode, the composite rules over what is recognized, and last
+// the numbers no composite took left ambiguous.
 export function recognize(leaves: ReadonlyArray<Leaf>, spriteNames: ReadonlyArray<string>, map: ColorMap, mode: ColorMode): ReadonlyArray<Recognition> {
   const context: RecognitionContext = { leaves, spriteNames, map, mode };
-  return applyComposites(leaves, leaves.map((leaf) => recognizeLeaf(leaf, context)));
+  return leaveLoneNumbersAmbiguous(applyComposites(leaves, leaves.map((leaf) => recognizeLeaf(leaf, context))));
 }
 
 function describeBox(bbox: BoundingBox | null): string {
@@ -359,6 +370,8 @@ function describeUnmapped(tokens: ReadonlyArray<ColorTokens>): string {
   return `no token serves ${ unmapped.map((entry) => `${ entry.role } ${ entry.color }`).join(', ') }`;
 }
 
+const WHAT_WOULD_SETTLE: Partial<Record<Decision['signal'], string>> = { 'truncated-hash': 'icon', number: 'ticker' };
+
 export function describeWhy(leaf: Leaf, recognition: Pick<Recognition, 'decision' | 'status' | 'tokens'>): string {
   const { decision } = recognition;
   if (decision === null) {
@@ -367,7 +380,8 @@ export function describeWhy(leaf: Leaf, recognition: Pick<Recognition, 'decision
   }
   if (decision.signal === 'icon') return `icon "${ decision.icon }"`;
   if (decision.signal === 'color') return 'every fill is a theme token';
-  return `${ decision.signal }: ${ decision.entities.join(' or ') }${ recognition.status === 'ambiguous' ? ', no icon beside it' : '' }`;
+  const unsettled = recognition.status === 'ambiguous' ? `, no ${ WHAT_WOULD_SETTLE[decision.signal] } beside it` : '';
+  return `${ decision.signal }: ${ decision.entities.join(' or ') }${ unsettled }`;
 }
 
 export function describeTokens(tokens: ReadonlyArray<ColorTokens>): string {

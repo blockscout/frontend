@@ -10,6 +10,7 @@
         "noIcon": true,
         "fontWeight": 600
       },
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "link.primary"
@@ -31,6 +32,7 @@
       "props": {
         "display": "inline-block"
       },
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "text.primary"
@@ -56,6 +58,7 @@
     "I28972:117729;29855:20172": {
       "component": "Link",
       "props": {},
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "link.primary"
@@ -66,6 +69,7 @@
       "props": {
         "display": "inline-block"
       },
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "text.primary"

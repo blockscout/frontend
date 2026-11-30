@@ -135,6 +135,27 @@ Do not override the default spacing of **internal parts** of compound components
 
 This rule applies to all components from `src/toolkit/chakra/`.
 
+## Loading state
+
+All elements that hold placeholder API data should display skeletons while the actual data is loading.
+
+For plain text nodes or layout boxes, use the `Skeleton` component as a wrapper.
+
+A toolkit component that takes its own loading prop renders its own skeleton. Pass the `loading` prop; do not wrap the
+component in a `Skeleton`. On `Button` and `IconButton` it is `loadingSkeleton`, because their `loading` is the busy 
+spinner of a pending action.
+
+```tsx
+// BAD
+<Skeleton loading={ isLoading }>
+  <Alert status="warning">Custom RPC</Alert>
+</Skeleton>
+
+// GOOD
+<Alert status="warning" loading={ isLoading }>Custom RPC</Alert>
+<IconButton loadingSkeleton={ isLoading }>...</IconButton>
+```
+
 ## Duplicated style props
 
 Before adding a style prop, check whether the same property is already set by an inherited style or a parent component. Flag and remove redundant re-declarations.

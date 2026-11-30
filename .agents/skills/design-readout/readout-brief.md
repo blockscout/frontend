@@ -57,7 +57,7 @@ recognized node whose decision names more than one entity.
 
 ### Context override
 
-The tool's text shapes say what a value *can* be (`block or batch or epoch`, `address or
+The tool's text shapes say what a value *can* be (`block or batch or epoch or count`, `address or
 transaction`); the task decides which. The ticket text and the API response type pick the entity and
 its variant:
 
