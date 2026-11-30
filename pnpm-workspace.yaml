@@ -87,3 +87,6 @@ minimumReleaseAgeExclude:
 
 patchedDependencies:
   '@lifi/widget-light@4.3.2': patches/@lifi__widget-light@4.3.2.patch
+  # The splitter Chakra 3.36 pins rewrites its global cursor stylesheet on every pointer move of a drag, and
+  # each rewrite restyles the whole page. 1.47.0 skips the identical write; drop the patch once Chakra brings it.
+  '@zag-js/splitter@1.41.2': patches/@zag-js__splitter@1.41.2.patch

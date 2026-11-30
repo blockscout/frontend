@@ -15,7 +15,7 @@ to every contract and later visit. Covers requirements 16–17.
 
 How to verify: `pnpm dev:preset eth`, open the Contract tab of a verified Solidity contract
 
-- [ ] The file list and the Outline section are a vertical split built with the toolkit `Splitter` of T02
+- [ ] The file list and the Outline section are a vertical split built with Chakra's `Splitter`, as in T02
 - [ ] Dragging the edge changes the section height; neither region can be dragged to nothing
 - [ ] The height and the collapsed state are saved and restored through the same persistence as the side
       bar width

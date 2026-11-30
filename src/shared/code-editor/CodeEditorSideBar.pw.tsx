@@ -9,7 +9,7 @@ import * as codeEditorMock from './mocks';
 
 test('list view +@dark-mode', async({ render, page }) => {
   await render(
-    <Flex h="300px">
+    <Flex h="300px" w="300px">
       <CodeEditorSideBar
         monaco={ undefined }
         editor={ undefined }
@@ -27,7 +27,7 @@ test('list view +@dark-mode', async({ render, page }) => {
 
 test('tree view', async({ render, page }) => {
   await render(
-    <Flex h="300px">
+    <Flex h="300px" w="300px">
       <CodeEditorSideBar
         monaco={ undefined }
         editor={ undefined }

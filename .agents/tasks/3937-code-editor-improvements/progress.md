@@ -1,7 +1,7 @@
 # Progress — Code editor: resizable side bar, outline, scrollable tabs, full-page mode and a style refresh
 
 - [x] 01 → `tickets/01-unified-editor-layout/`
-- [ ] 02 → `tickets/02-resizable-side-bar/`
+- [x] 02 → `tickets/02-resizable-side-bar/`
 - [ ] 03 → `tickets/03-scrollable-tab-row/`
 - [ ] 04 → `tickets/04-solidity-symbol-scanner/`
 - [ ] 05 → `tickets/05-outline-section/`

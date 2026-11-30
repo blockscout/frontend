@@ -137,9 +137,9 @@ Pane borders use the `border.divider` token. Pane radius is the `base` radius to
 
 - **The single-file branch of the editor is removed.** One layout serves every contract. This replaces
   requirement 12 of the task 3904 spec ("a single source file has no side bar and no switcher").
-- **Both splits use Chakra's `Splitter`**, added to the toolkit as a wrapper next to the other Chakra
-  wrappers. `react-resizable-panels`, named in the issue, is not added: the Chakra component covers the
-  horizontal and the vertical split with no new dependency.
+- **Both splits use Chakra's `Splitter`**, imported from `@chakra-ui/react` as it is: the toolkit gets no
+  wrapper, since nothing in the component is changed. `react-resizable-panels`, named in the issue, is
+  not added: the Chakra component covers the horizontal and the vertical split with no new dependency.
 - **The layout stops computing the editor width in JavaScript from a side bar constant.** The splitter
   owns the pane sizes and the editor follows its container.
 - **The splitter works in percentages, the bounds are in pixels.** The 200px minimum is converted against

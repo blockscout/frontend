@@ -25,7 +25,7 @@ interface Props {
   mainFile?: string;
 }
 
-export const CONTAINER_WIDTH = 300;
+const DRAWER_WIDTH = 300;
 
 const CodeEditorSideBar = ({ onFileSelect, data, isTreePossible, monaco, editor, selectedFile, mainFile }: Props) => {
 
@@ -106,19 +106,18 @@ const CodeEditorSideBar = ({ onFileSelect, data, isTreePossible, monaco, editor,
       <Box
         role="complementary"
         aria-label="Side bar"
-        w={ `${ CONTAINER_WIDTH }px` }
-        flexShrink={ 0 }
+        w={{ base: `${ DRAWER_WIDTH }px`, lg: '100%' }}
         bgColor={ themeColors['sideBar.background'] }
         fontSize="13px"
         overflowY="scroll"
         onScroll={ handleScrollThrottled.current }
         position={{ base: 'absolute', lg: 'relative' }}
-        right={{ base: isDrawerOpen ? '0' : `-${ CONTAINER_WIDTH }px`, lg: '0' }}
+        right={{ base: isDrawerOpen ? '0' : `-${ DRAWER_WIDTH }px`, lg: '0' }}
         top={{ base: 0, lg: undefined }}
         h="100%"
         pb="22px"
         boxShadow={{ base: isDrawerOpen ? 'md' : 'none', lg: 'none' }}
-        zIndex={{ base: '2', lg: undefined }}
+        zIndex={{ base: '2', lg: '0' }}
         transitionProperty="right"
         transitionDuration="normal"
         transitionTimingFunction="ease-in-out"
@@ -173,7 +172,7 @@ const CodeEditorSideBar = ({ onFileSelect, data, isTreePossible, monaco, editor,
         p="4px"
         position="absolute"
         display={{ base: 'block', lg: 'none' }}
-        right={ isDrawerOpen ? `${ CONTAINER_WIDTH - 1 }px` : '0' }
+        right={ isDrawerOpen ? `${ DRAWER_WIDTH - 1 }px` : '0' }
         top="calc(50% - 12px)"
         backgroundColor={ themeColors['sideBar.background'] }
         borderTopLeftRadius="4px"

@@ -16,17 +16,17 @@ changes: the side bar is the fixed-width drawer. Covers requirements 3–6.
 
 How to verify: `pnpm dev:preset eth`, open the Contract tab of a verified multi-file contract
 
-- [ ] The toolkit has a `Splitter` wrapper next to the other Chakra wrappers, exported from the package
-- [ ] `CodeEditor` no longer computes the editor width from a side bar constant; the editor follows its
+- [x] The split uses Chakra's `Splitter` imported from `@chakra-ui/react`; the toolkit gets no wrapper
+- [x] `CodeEditor` no longer computes the editor width from a side bar constant; the editor follows its
       container
-- [ ] The side bar width cannot go below 200px or above half of the editor width, at any container width
-- [ ] The width is saved on resize end and restored on the next mount; a browser with storage disabled
+- [x] The side bar width cannot go below 200px or above half of the editor width, at any container width
+- [x] The width is saved on resize end and restored on the next mount; a browser with storage disabled
       still resizes within the session
-- [ ] Below `lg` there is no drag handle and the drawer keeps its current width
-- [ ] Unit tests cover the pixel-to-percentage conversion of the bounds and the persistence read/write
-- [ ] `(human)` Dragging feels smooth: the editor re-lays out during the drag, with no horizontal clipping
+- [x] Below `lg` there is no drag handle and the drawer keeps its current width
+- [x] Unit tests cover the pixel-to-percentage conversion of the bounds and the persistence read/write
+- [x] `(human)` Dragging feels smooth: the editor re-lays out during the drag, with no horizontal clipping
       and no blank area, in both color modes
-- [ ] `(human)` The width survives a reload and applies to another contract
+- [x] `(human)` The width survives a reload and applies to another contract
 
 ## Details
 
@@ -35,11 +35,10 @@ How to verify: `pnpm dev:preset eth`, open the Contract tab of a verified multi-
 - `column-storage` in `src/shared/lists/columns/` is the precedent for a storage read/write that survives a
   browser with storage disabled.
 - The drag handle is unstyled here beyond being usable; T08 turns it into the 4px gap between the cards.
-- Read `src/toolkit/CONTEXT.md` before adding the wrapper.
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Add the `Splitter` wrapper to the toolkit
-- [ ] 2 `[agent]` Put the code pane and the side bar into a horizontal split on desktop, with the bounds
-- [ ] 3 `[agent]` Persist the side bar width
-- [ ] 4 `[agent]` Unit tests for the bounds conversion and the persistence
+- [x] 1 `[agent]` Use Chakra's `Splitter` directly, with no toolkit wrapper
+- [x] 2 `[agent]` Put the code pane and the side bar into a horizontal split on desktop, with the bounds
+- [x] 3 `[agent]` Persist the side bar width
+- [x] 4 `[agent]` Unit tests for the bounds conversion and the persistence
