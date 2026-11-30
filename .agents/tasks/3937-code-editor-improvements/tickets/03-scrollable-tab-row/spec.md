@@ -16,10 +16,10 @@ Explorer, the Search results or an import link, scrolls its tab into view. Cover
 How to verify: `pnpm dev:preset eth`, open the Contract tab of a verified multi-file contract and open
 more files than fit in the row
 
-- [ ] `CodeEditorTabs` never wraps; overflow scrolls horizontally
-- [ ] The active tab is scrolled into view whenever the active file changes or a tab is added
-- [ ] The editor container height does not change with the number of open tabs
-- [ ] `(human)` The row scrolls with a trackpad and by touch, shows no scrollbar that shifts the layout, and
+- [x] `CodeEditorTabs` never wraps; overflow scrolls horizontally
+- [x] The active tab is scrolled into view whenever the active file changes or a tab is added
+- [x] The editor container height does not change with the number of open tabs
+- [x] `(human)` The row scrolls with a trackpad and by touch, shows no scrollbar that shifts the layout, and
       the active tab is fully visible after selecting a file from the Explorer
 
 ## Details
@@ -29,5 +29,5 @@ more files than fit in the row
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Make the tab row a single horizontally scrollable row
-- [ ] 2 `[agent]` Scroll the active tab into view on selection and on open
+- [x] 1 `[agent]` Make the tab row a single horizontally scrollable row
+- [x] 2 `[agent]` Scroll the active tab into view on selection and on open

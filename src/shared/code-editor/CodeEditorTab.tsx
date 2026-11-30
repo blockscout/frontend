@@ -39,6 +39,8 @@ const CodeEditorTab = ({ isActive, isMainFile, fileKey, path, hasRawPaths, onCli
 
   return (
     <Flex
+      data-file-key={ fileKey }
+      flexShrink={ 0 }
       pl="10px"
       pr="4px"
       fontSize="13px"
