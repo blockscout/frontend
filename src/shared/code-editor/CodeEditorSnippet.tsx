@@ -7,7 +7,7 @@ import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
-import CodeEditor from './CodeEditor';
+import CodeEditor, { EDITOR_HEIGHT } from './CodeEditor';
 
 interface Props {
   data: string;
@@ -34,7 +34,9 @@ const CodeEditorSnippet = ({ data, copyData, language, title, className, rightSl
           <CopyToClipboard text={ copyData ?? data } isLoading={ isLoading }/>
         </Flex>
       ) }
-      { isLoading ? <Skeleton loading height="500px" w="100%"/> : <CodeEditor data={ editorData } isTreePossible language={ language }/> }
+      { isLoading ?
+        <Skeleton loading height={ `${ EDITOR_HEIGHT }px` } w="100%"/> :
+        <CodeEditor data={ editorData } hasFileNavigation={ false } isTreePossible language={ language }/> }
     </Box>
   );
 };

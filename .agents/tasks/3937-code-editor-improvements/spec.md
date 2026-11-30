@@ -36,7 +36,9 @@ Terms used below:
 ### Unified layout
 
 1. A contract with a single source file gets the same layout as a multi-file one: a tab row with one tab,
-   breadcrumbs and the side bar. The Explorer lists the one file. This holds for every language.
+   breadcrumbs and the side bar. The Explorer lists the one file. This holds for every language. The
+   compiler settings and ABI views are not source files and keep the bare editor, with no tab row,
+   breadcrumbs or side bar.
 2. The editor has one height for every contract, equal to the height of the loading skeleton.
 
 ### Resizable side bar

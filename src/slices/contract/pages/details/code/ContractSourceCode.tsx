@@ -10,7 +10,7 @@ import { formatLanguageName } from 'src/slices/contract/utils/language';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import CodeEditor from 'src/shared/code-editor/CodeEditor';
+import CodeEditor, { EDITOR_WITH_FILE_NAVIGATION_HEIGHT } from 'src/shared/code-editor/CodeEditor';
 import { route } from 'src/shared/router/routes';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
@@ -84,7 +84,7 @@ export const ContractSourceCode = ({ data, isLoading, sourceAddress }: Props) =>
 
   const content = (() => {
     if (isLoading) {
-      return <Skeleton loading h="557px" w="100%"/>;
+      return <Skeleton loading h={ `${ EDITOR_WITH_FILE_NAVIGATION_HEIGHT }px` } w="100%"/>;
     }
 
     if (!editorData) {
@@ -95,6 +95,7 @@ export const ContractSourceCode = ({ data, isLoading, sourceAddress }: Props) =>
       <CodeEditor
         key={ sourceAddress }
         data={ editorData.files }
+        hasFileNavigation
         isTreePossible={ editorData.isTreePossible }
         remappings={ remappings }
         libraries={ data?.external_libraries ?? undefined }

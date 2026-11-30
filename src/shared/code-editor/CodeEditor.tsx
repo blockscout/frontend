@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { SystemStyleObject } from '@chakra-ui/react';
-import { Box, Flex, useToken, Center } from '@chakra-ui/react';
+import { Box, Flex, Center } from '@chakra-ui/react';
 import type { EditorProps } from '@monaco-editor/react';
 import MonacoEditor, { loader as monacoLoader } from '@monaco-editor/react';
 import type * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
@@ -51,12 +51,17 @@ const EDITOR_OPTIONS: EditorProps['options'] = {
 
 const TABS_HEIGHT = 35;
 const BREADCRUMBS_HEIGHT = 22;
-const EDITOR_HEIGHT = 500;
+export const EDITOR_HEIGHT = 500;
+export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = EDITOR_HEIGHT + TABS_HEIGHT + BREADCRUMBS_HEIGHT;
+
+const EDITOR_RADIUS = { borderRadius: 'md' } as const;
+const EDITOR_RADIUS_WITH_FILE_NAVIGATION = { borderBottomLeftRadius: 'md' } as const;
 
 const EMPTY_FILES: Array<File> = [];
 
 interface Props {
   data: Array<File>;
+  hasFileNavigation: boolean;
   isTreePossible: boolean;
   remappings?: Array<string>;
   libraries?: Array<SmartContractExternalLibrary>;
@@ -65,7 +70,7 @@ interface Props {
   contractName?: string;
 }
 
-const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mainFile, contractName }: Props) => {
+const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libraries, language, mainFile, contractName }: Props) => {
   const [ instance, setInstance ] = React.useState<Monaco | undefined>();
   const [ editor, setEditor ] = React.useState<monaco.editor.IStandaloneCodeEditor | undefined>();
   const [ index, setIndex ] = React.useState(0);
@@ -76,12 +81,13 @@ const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mai
   const [ containerRect, containerNodeRef ] = useClientRect<HTMLDivElement>();
 
   const { colorMode } = useColorMode();
-  const [ borderRadius ] = useToken('radii', 'md');
   const isMobile = useIsMobile();
   const themeColors = useThemeColors();
   const rollbar = useRollbar();
 
-  const editorWidth = containerRect ? containerRect.width - (isMobile ? 0 : SIDE_BAR_WIDTH) : 0;
+  const sideBarWidth = hasFileNavigation && !isMobile ? SIDE_BAR_WIDTH : 0;
+  const editorWidth = containerRect ? containerRect.width - sideBarWidth : 0;
+  const editorRadius = hasFileNavigation ? EDITOR_RADIUS_WITH_FILE_NAVIGATION : EDITOR_RADIUS;
 
   const editorLanguage = (() => {
     switch (language) {
@@ -253,12 +259,7 @@ const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mai
       width: `${ editorWidth }px`,
       height: '100%',
     },
-    '& .monaco-editor': {
-      'border-bottom-left-radius': borderRadius,
-    },
-    '& .monaco-editor .overflow-guard': {
-      'border-bottom-left-radius': borderRadius,
-    },
+    '& .monaco-editor, & .monaco-editor .overflow-guard': editorRadius,
     '& .monaco-editor .core-guide': {
       zIndex: 1,
     },
@@ -292,7 +293,7 @@ const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mai
       backgroundSize: '12px',
       cursor: 'pointer',
     },
-  }), [ editorWidth, themeColors, borderRadius ]);
+  }), [ editorWidth, themeColors, editorRadius ]);
 
   const renderErrorScreen = React.useCallback(() => {
     return <Center bgColor={ themeColors['editor.background'] } w="100%" h="100%" borderRadius="md">Oops! Something went wrong!</Center>;
@@ -305,39 +306,11 @@ const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mai
     rollbar?.error('Code editor failed to render', { cause: error.cause, stack: error.stack });
   }, [ rollbar ]);
 
-  if (data.length === 1) {
-    const css = {
-      ...containerCss,
-      '& .monaco-editor': {
-        'border-radius': borderRadius,
-      },
-      '& .monaco-editor .overflow-guard': {
-        'border-radius': borderRadius,
-      },
-    };
-
-    return (
-      <Box height={ `${ EDITOR_HEIGHT }px` } width="100%" css={ css } ref={ containerNodeRef }>
-        <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
-          <MonacoEditor
-            className="editor-container"
-            language={ editorLanguage }
-            path={ data[index].key }
-            defaultValue={ data[index].source_code }
-            options={ EDITOR_OPTIONS }
-            onMount={ handleEditorDidMount }
-            loading={ <CodeEditorLoading borderRadius="md"/> }
-          />
-        </ErrorBoundary>
-      </Box>
-    );
-  }
-
   return (
     <Flex
       className={ isMetaPressed ? 'meta-pressed' : undefined }
       width="100%"
-      height={ `${ EDITOR_HEIGHT + TABS_HEIGHT + BREADCRUMBS_HEIGHT }px` }
+      height={ `${ hasFileNavigation ? EDITOR_WITH_FILE_NAVIGATION_HEIGHT : EDITOR_HEIGHT }px` }
       position="relative"
       ref={ containerNodeRef }
       css={ containerCss }
@@ -349,15 +322,19 @@ const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mai
     >
       <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
         <Box flexGrow={ 1 }>
-          <CodeEditorTabs
-            tabs={ openFiles }
-            activeTab={ data[index].key }
-            mainFile={ mainFile }
-            hasRawPaths={ !isTreePossible }
-            onTabSelect={ handleTabSelect }
-            onTabClose={ handleTabClose }
-          />
-          <CodeEditorBreadcrumbs path={ data[index].display_path } hasRawPaths={ !isTreePossible }/>
+          { hasFileNavigation && (
+            <>
+              <CodeEditorTabs
+                tabs={ openFiles }
+                activeTab={ data[index].key }
+                mainFile={ mainFile }
+                hasRawPaths={ !isTreePossible }
+                onTabSelect={ handleTabSelect }
+                onTabClose={ handleTabClose }
+              />
+              <CodeEditorBreadcrumbs path={ data[index].display_path } hasRawPaths={ !isTreePossible }/>
+            </>
+          ) }
           <MonacoEditor
             className="editor-container"
             height={ `${ EDITOR_HEIGHT }px` }
@@ -366,18 +343,20 @@ const CodeEditor = ({ data, isTreePossible, remappings, libraries, language, mai
             defaultValue={ data[index].source_code }
             options={ EDITOR_OPTIONS }
             onMount={ handleEditorDidMount }
-            loading={ <CodeEditorLoading borderBottomLeftRadius="md"/> }
+            loading={ <CodeEditorLoading { ...editorRadius }/> }
           />
         </Box>
-        <CodeEditorSideBar
-          data={ data }
-          isTreePossible={ isTreePossible }
-          onFileSelect={ handleSelectFile }
-          monaco={ instance }
-          editor={ editor }
-          selectedFile={ data[index].key }
-          mainFile={ mainFile }
-        />
+        { hasFileNavigation && (
+          <CodeEditorSideBar
+            data={ data }
+            isTreePossible={ isTreePossible }
+            onFileSelect={ handleSelectFile }
+            monaco={ instance }
+            editor={ editor }
+            selectedFile={ data[index].key }
+            mainFile={ mainFile }
+          />
+        ) }
       </ErrorBoundary>
     </Flex>
   );
