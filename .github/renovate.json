@@ -44,10 +44,8 @@
       "enabled": false
     },
     {
-      "description": "A beta of a types package is pinned by hand (the publish-beta-types skill), and its builds are named by a commit hash, not ordered. Leaving it for a stable release is a major.",
-      "matchPackageNames": ["@blockscout/**"],
-      "matchCurrentVersion": "/-beta\\./",
-      "matchUpdateTypes": ["patch", "minor"],
+      "description": "The API types packages move by hand, with the feature that needs the new version: a release can add a field to a response, and then every stub and mock of it has to gain the field before the type check passes.",
+      "matchPackageNames": ["@blockscout/*-types"],
       "enabled": false
     },
     {
