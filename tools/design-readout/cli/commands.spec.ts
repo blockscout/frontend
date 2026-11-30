@@ -59,7 +59,8 @@ describe('recordCorrection', () => {
     expect(gap.appended).toBe(true);
     expect(gap.line).toBe([
       '- 2026-10-07 | KEY | 22842:178386 | context | readout | ',
-      'recognized: 22842:178386 text "1248139" — Inter 700 14/20; text #63B3ED — number: block or batch or epoch | BlockEntity noIcon',
+      'ambiguous: 22842:178386 text "1248139" — Inter 700 14/20; text #63B3ED — ',
+      'number: block or batch or epoch or count, no ticker beside it | BlockEntity noIcon',
     ].join(''));
     expect(fs.readFileSync(gapLogPath(tmp), 'utf8')).toBe(`${ GAP_LOG_HEADER }\n${ gap.line }\n`);
   });
@@ -199,15 +200,20 @@ describe('readoutOf', () => {
     expect(extraction.leaves.map((leaf) => leaf.id)).toEqual([ '22842:178386', '22842:178400', '22842:178403', '22842:178408', '22842:178412' ]);
   });
 
-  it('recognizes one leaf per extracted leaf in the detected dark mode: the block number and the timestamp hit, the gas values do not', () => {
+  it('recognizes one leaf per extracted leaf in the detected dark mode: the timestamp and the gas prices hit, the bare block number stays ambiguous', () => {
     const { extraction, recognitions } = readoutOf(entry, undefined, sprites);
     expect(extraction.colorMode.mode).toBe('dark');
     expect(recognitions.map(({ id, status, decision, composite }) => ({ id, status, decision, composite }))).toEqual([
-      { id: '22842:178386', status: 'recognized', decision: { signal: 'number', value: '1248139', entities: [ 'block', 'batch', 'epoch' ] }, composite: null },
+      {
+        id: '22842:178386',
+        status: 'ambiguous',
+        decision: { signal: 'number', value: '1248139', entities: [ 'block', 'batch', 'epoch', 'count' ] },
+        composite: null,
+      },
       { id: '22842:178400', status: 'recognized', decision: { signal: 'relative-timestamp', value: '10s ago', entities: [ 'timestamp' ] }, composite: null },
-      { id: '22842:178403', status: 'unrecognized', decision: null, composite: null },
-      { id: '22842:178408', status: 'unrecognized', decision: null, composite: null },
-      { id: '22842:178412', status: 'unrecognized', decision: null, composite: null },
+      { id: '22842:178403', status: 'recognized', decision: { signal: 'fiat', value: '$0.56', entities: [ 'fiat' ] }, composite: null },
+      { id: '22842:178408', status: 'recognized', decision: { signal: 'fiat', value: '$0.36', entities: [ 'fiat' ] }, composite: null },
+      { id: '22842:178412', status: 'recognized', decision: { signal: 'fiat', value: '$0.56', entities: [ 'fiat' ] }, composite: null },
     ]);
     expect(recognitions.map((recognition) => recognition.tokens)).toEqual([
       [ { role: 'text', color: '#63B3ED', tokens: [ 'link.primary' ] } ],
