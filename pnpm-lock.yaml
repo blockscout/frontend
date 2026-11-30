@@ -239,8 +239,8 @@ importers:
         specifier: 8.1.2
         version: 8.1.2(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(@types/react@19.3.0)(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2)(utf-8-validate@5.0.10))(supports-color@10.2.2)(utf-8-validate@5.0.10)
       '@internationalized/date':
-        specifier: 3.12.4
-        version: 3.12.4
+        specifier: 3.12.2
+        version: 3.12.2
       '@lifi/widget-light':
         specifier: 4.3.2
         version: 4.3.2(patch_hash=8ee9f6665560f5ce16422afed5a38522d274ad98ca518fe83619f682b53ed378)(@wagmi/core@2.22.1(@tanstack/query-core@5.55.4)(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(react@19.3.1)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.41.2(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)))(@wallet-standard/base@1.1.1)(react@19.3.1)(viem@2.41.2(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7))(wagmi@2.19.5(@tanstack/query-core@5.55.4)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(@types/react@19.3.0)(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2)(utf-8-validate@5.0.10))(react@19.3.1)(supports-color@10.2.2)(utf-8-validate@5.0.10)(viem@2.41.2(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7))(zod@4.6.7))
