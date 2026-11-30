@@ -63,10 +63,15 @@
       "description": [
         "The wallet stack stays out of the weekly pull request, patches included: patches/@lifi__widget-light@4.3.2.patch and the peerDependencyRules of pnpm-workspace.yaml are written against exact wagmi and viem versions.",
         "wagmi, viem, Reown AppKit and WalletConnect move together in one pull request: AppKit pins exact versions of its own packages and of WalletConnect, and takes wagmi and viem as peers.",
-        "@lifi/widget-light gets a pull request of its own: each of its bumps means redoing its patch, which would hold the rest back."
+        "@lifi/widget-light gets a pull request of its own (below): each of its bumps means redoing its patch, which would hold the rest back."
       ],
       "matchPackageNames": ["wagmi", "viem", "@wagmi/**", "@reown/**", "@walletconnect/**"],
       "groupName": "wallet stack"
+    },
+    {
+      "description": "An @lifi/widget-light pull request is opened only when someone asks for it on the Dependency Dashboard, once they are ready to redo the patch: until the patch and the peerDependencyRules name the new version, pnpm refuses to update the lock file.",
+      "matchPackageNames": ["@lifi/widget-light"],
+      "dependencyDashboardApproval": true
     }
   ]
 }
