@@ -65,4 +65,27 @@ describe('getSearchCategories', () => {
   it('lists the enabled fungible additional types, leaving confidential ones to their own group', async() => {
     expect(await getFungibleTokensTitle(ENVS_MAP.additionalTokenTypes)).toBe('Tokens (ERC-20, ERC-8056)');
   });
+
+  async function getCategoryTitle(id: Category, envs: Array<[ string, string ]> | undefined): Promise<string | undefined> {
+    return withEnvs(envs, async() => {
+      const { getSearchCategories } = await import('./search-categories');
+      return getSearchCategories().find((category) => category.id === id)?.title;
+    });
+  }
+
+  it('has no names category when neither a name service nor multichain is enabled', async() => {
+    expect(await getCategoryTitle('domain', [ [ 'NEXT_PUBLIC_NAME_SERVICE_API_HOST', '' ], [ 'NEXT_PUBLIC_MULTICHAIN_ENABLED', 'false' ] ])).toBeUndefined();
+  });
+
+  it('has the names category when ENS is enabled', async() => {
+    expect(await getCategoryTitle('domain', ENVS_MAP.nameService)).toBe('Names');
+  });
+
+  it('has the names category on multichain, with no name service of its own', async() => {
+    expect(await getCategoryTitle('domain', [ ...ENVS_MAP.multichain, [ 'NEXT_PUBLIC_NAME_SERVICE_API_HOST', '' ] ])).toBe('Names');
+  });
+
+  it('titles the apps category after the marketplace entity name', async() => {
+    expect(await getCategoryTitle('app', [ [ 'NEXT_PUBLIC_MARKETPLACE_ENABLED', 'true' ] ])).toBe('Dapps');
+  });
 });
