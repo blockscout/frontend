@@ -26,7 +26,7 @@ export interface TagCheck {
 }
 
 export function parseCheckTagArgs(args: ReadonlyArray<string>): string {
-  const { rest } = parseArgs(args, new Map(), {}, { kind: 'reject', usage: USAGE });
+  const { rest } = parseArgs<object>(args, new Map(), {}, { kind: 'reject', usage: USAGE });
   if (rest.length !== 1) {
     throw new Error(USAGE);
   }

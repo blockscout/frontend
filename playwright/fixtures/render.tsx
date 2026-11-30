@@ -22,7 +22,7 @@ type Mount = <HooksConfig extends AppHooksConfig>(component: React.JSX.Element, 
 export type RenderFixture = (
   component: React.JSX.Element,
   options?: MountOptions<AppHooksConfig>,
-  props?: Omit<TestAppProps, 'children'>
+  props?: Omit<TestAppProps, 'children'>,
 ) => Promise<MountResult>;
 
 const fixture: TestFixture<RenderFixture, { mount: Mount }> = async({ mount }, use) => {

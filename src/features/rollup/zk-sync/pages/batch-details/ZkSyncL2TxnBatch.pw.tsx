@@ -27,6 +27,7 @@ test('base view', async({ render }) => {
 
 test.describe('mobile', () => {
   test.use({ viewport: devices['iPhone 13 Pro'].viewport });
+
   test('base view', async({ render }) => {
     const component = await render(<ZkSyncL2TxnBatch/>, { hooksConfig });
     await expect(component).toHaveScreenshot();
