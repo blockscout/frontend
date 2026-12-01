@@ -6,6 +6,8 @@ import config from 'src/config';
 import { EventTypes } from 'src/shared/analytics/events';
 import type { AnalyticsProvider, TrackOptions } from 'src/shared/analytics/provider';
 
+import { POSTHOG_DEFAULT_API_HOST } from './consts';
+
 let sdk: PostHog | undefined;
 
 function getCaptureOptions({ timestamp, sendImmediately }: TrackOptions): CaptureOptions | undefined {
@@ -28,7 +30,7 @@ export const posthogProvider: AnalyticsProvider = {
 
     const posthog = (await import('posthog-js')).default;
     const posthogConfig: Partial<PostHogConfig> = {
-      api_host: 'https://eu.i.posthog.com',
+      api_host: POSTHOG_DEFAULT_API_HOST,
       autocapture: false,
       capture_pageview: false,
       capture_pageleave: false,
