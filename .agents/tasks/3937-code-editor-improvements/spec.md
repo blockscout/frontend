@@ -73,7 +73,8 @@ Terms used below:
 
 ### Scrollable tabs
 
-19. The tab row is always a single row. When tabs do not fit, the row scrolls horizontally.
+19. The tab row is always a single row. When tabs do not fit, the row scrolls horizontally. The breadcrumbs
+    also stay on one line and scroll horizontally, with the file name in view.
 20. Selecting or opening a file scrolls its tab into view.
 
 ### Full-page mode
@@ -84,7 +85,8 @@ Terms used below:
 22. Entering and leaving full-page mode keeps the editor state: open tabs, the active file, the scroll
     position and cursor, the side bar tab, the search query and results, the outline state.
 23. In full-page mode the page behind does not scroll. The toggle shows the "exit" icon, and Escape leaves
-    the mode unless Monaco's find widget is open, in which case Escape closes the widget as usual.
+    the mode unless Monaco acts on it — closing the find widget or the Go to Symbol list, or clearing a
+    text selection — in which case Monaco's action runs and the mode stays.
 24. In full-page mode the side bar keeps its width and stays resizable; the Outline section behaves the
     same.
 25. The toggle is absent on mobile.

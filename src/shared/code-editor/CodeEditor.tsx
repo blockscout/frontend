@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { SystemStyleObject } from '@chakra-ui/react';
+import type { FlexProps, SystemStyleObject } from '@chakra-ui/react';
 import { Box, Flex, Center } from '@chakra-ui/react';
 import type { EditorProps } from '@monaco-editor/react';
 import MonacoEditor, { loader as monacoLoader } from '@monaco-editor/react';
@@ -32,6 +32,7 @@ import { getImportLinkPath } from './utils/get-import-link-path';
 import { registerSoliditySymbolProvider } from './utils/register-solidity-symbol-provider';
 import { splitFilesByModelKey } from './utils/split-files-by-model-key';
 import * as themes from './utils/themes';
+import { useFullPageMode } from './utils/useFullPageMode';
 import useThemeColors from './utils/useThemeColors';
 
 // Loader defaults to a jsdelivr monaco-editor version bundled in @monaco-editor/loader, not the app dependency.
@@ -52,11 +53,20 @@ const EDITOR_OPTIONS: EditorProps['options'] = {
 
 const TABS_HEIGHT = 35;
 const BREADCRUMBS_HEIGHT = 22;
+const FILE_NAVIGATION_HEIGHT = TABS_HEIGHT + BREADCRUMBS_HEIGHT;
 export const EDITOR_HEIGHT = 500;
-export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = EDITOR_HEIGHT + TABS_HEIGHT + BREADCRUMBS_HEIGHT;
+export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = EDITOR_HEIGHT + FILE_NAVIGATION_HEIGHT;
 
 const EDITOR_RADIUS = { borderRadius: 'md' } as const;
 const EDITOR_RADIUS_WITH_FILE_NAVIGATION = { borderBottomLeftRadius: 'md' } as const;
+
+const FULL_PAGE_LAYOUT: FlexProps = {
+  position: 'fixed',
+  inset: 0,
+  zIndex: 'modal',
+  bgColor: 'global.body.bg',
+  borderRadius: 'none',
+};
 
 const EMPTY_FILES: Array<File> = [];
 
@@ -83,6 +93,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
   const isMobile = useIsMobile();
   const themeColors = useThemeColors();
   const rollbar = useRollbar();
+  const { isFullPage, toggleFullPage } = useFullPageMode(hasFileNavigation && !isMobile);
 
   const editorRadius = hasFileNavigation ? EDITOR_RADIUS_WITH_FILE_NAVIGATION : EDITOR_RADIUS;
 
@@ -306,7 +317,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
   }, [ rollbar ]);
 
   const codePane = (
-    <Box flexGrow={ 1 }>
+    <Box flexGrow={ 1 } h="100%">
       { hasFileNavigation && (
         <>
           <CodeEditorTabs
@@ -322,7 +333,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
       ) }
       <MonacoEditor
         className="editor-container"
-        height={ `${ EDITOR_HEIGHT }px` }
+        height={ hasFileNavigation ? `calc(100% - ${ FILE_NAVIGATION_HEIGHT }px)` : '100%' }
         language={ editorLanguage }
         path={ data[index].key }
         defaultValue={ data[index].source_code }
@@ -334,38 +345,44 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
   );
 
   return (
-    <Flex
-      className={ isMetaPressed ? 'meta-pressed' : undefined }
-      width="100%"
-      height={ `${ hasFileNavigation ? EDITOR_WITH_FILE_NAVIGATION_HEIGHT : EDITOR_HEIGHT }px` }
-      position="relative"
-      css={ containerCss }
-      overflow={{ base: 'hidden', lg: 'visible' }}
-      borderRadius="md"
-      onClick={ handleClick }
-      onKeyDown={ handleKeyDown }
-      onKeyUp={ handleKeyUp }
-    >
-      <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
-        { hasFileNavigation ? (
-          <CodeEditorSplitLayout
-            codePane={ codePane }
-            sideBar={ (
-              <CodeEditorSideBar
-                data={ data }
-                isTreePossible={ isTreePossible }
-                hasOutline={ language === 'solidity' }
-                onFileSelect={ handleSelectFile }
-                monaco={ instance }
-                editor={ editor }
-                selectedFile={ data[index].key }
-                mainFile={ mainFile }
-              />
-            ) }
-          />
-        ) : codePane }
-      </ErrorBoundary>
-    </Flex>
+    // Holds the editor's place in full-page mode: without it the page gets shorter and the browser clamps its scroll position
+    <Box height={ `${ hasFileNavigation ? EDITOR_WITH_FILE_NAVIGATION_HEIGHT : EDITOR_HEIGHT }px` }>
+      <Flex
+        className={ isMetaPressed ? 'meta-pressed' : undefined }
+        width="100%"
+        height="100%"
+        position="relative"
+        css={ containerCss }
+        overflow={{ base: 'hidden', lg: 'visible' }}
+        borderRadius="md"
+        { ...(isFullPage ? FULL_PAGE_LAYOUT : undefined) }
+        onClick={ handleClick }
+        onKeyDown={ handleKeyDown }
+        onKeyUp={ handleKeyUp }
+      >
+        <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
+          { hasFileNavigation ? (
+            <CodeEditorSplitLayout
+              codePane={ codePane }
+              sideBar={ (
+                <CodeEditorSideBar
+                  data={ data }
+                  isTreePossible={ isTreePossible }
+                  hasOutline={ language === 'solidity' }
+                  onFileSelect={ handleSelectFile }
+                  monaco={ instance }
+                  editor={ editor }
+                  selectedFile={ data[index].key }
+                  mainFile={ mainFile }
+                  isFullPage={ isFullPage }
+                  onFullPageToggle={ isMobile ? undefined : toggleFullPage }
+                />
+              ) }
+            />
+          ) : codePane }
+        </ErrorBoundary>
+      </Flex>
+    </Box>
   );
 };
 

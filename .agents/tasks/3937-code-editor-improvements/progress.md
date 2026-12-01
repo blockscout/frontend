@@ -6,5 +6,5 @@
 - [x] 04 → `tickets/04-solidity-symbol-scanner/`
 - [x] 05 → `tickets/05-outline-section/`
 - [x] 06 → `tickets/06-outline-resize-and-persistence/`
-- [ ] 07 → `tickets/07-full-page-mode/`
+- [x] 07 → `tickets/07-full-page-mode/`
 - [ ] 08 → `tickets/08-style-refresh/`

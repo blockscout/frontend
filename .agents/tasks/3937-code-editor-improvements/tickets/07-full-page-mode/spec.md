@@ -17,20 +17,20 @@ keeps its width and stays resizable. The toggle is absent on mobile. Covers requ
 
 How to verify: `pnpm dev:preset eth`, open the Contract tab of a verified multi-file contract
 
-- [ ] The toggle is the rightmost icon of the side bar header row, after the active tab's own action
+- [x] The toggle is the rightmost icon of the side bar header row, after the active tab's own action
       buttons, on both tabs; it is built like `CodeEditorActionButton` with the codicons `screen-full` and
       `screen-normal`, their glyphs set explicitly
-- [ ] The editor is not remounted on enter or leave: the container switches to fixed positioning over the
+- [x] The editor is not remounted on enter or leave: the container switches to fixed positioning over the
       viewport
-- [ ] In full-page mode the page behind does not scroll, and the scroll lock is released on leave and on
+- [x] In full-page mode the page behind does not scroll, and the scroll lock is released on leave and on
       unmount
-- [ ] Escape leaves the mode; with Monaco's find widget open it closes the widget and the mode stays
-- [ ] The side bar split of T02 works in full-page mode with the same persisted width
-- [ ] Below `lg` the toggle is not rendered
-- [ ] `(human)` The full-page view covers the whole viewport, above the page header and any sticky element,
+- [x] Escape leaves the mode; with Monaco's find widget open it closes the widget and the mode stays
+- [x] The side bar split of T02 works in full-page mode with the same persisted width
+- [x] Below `lg` the toggle is not rendered
+- [x] `(human)` The full-page view covers the whole viewport, above the page header and any sticky element,
       in both color modes. If an ancestor keeps it from covering, stop: the parent spec's dialog fallback
       applies and needs the developer's go-ahead
-- [ ] `(human)` Entering and leaving keeps open tabs, the active file, scroll position and cursor, the side
+- [x] `(human)` Entering and leaving keeps open tabs, the active file, scroll position and cursor, the side
       bar tab, the search query and results
 
 ## Details
@@ -44,6 +44,6 @@ How to verify: `pnpm dev:preset eth`, open the Contract tab of a verified multi-
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Add the full-page toggle to the side bar header row
-- [ ] 2 `[agent]` Switch the editor container to a fixed full-viewport view, with the page scroll lock
-- [ ] 3 `[agent]` Handle Escape, yielding to Monaco's find widget
+- [x] 1 `[agent]` Add the full-page toggle to the side bar header row
+- [x] 2 `[agent]` Switch the editor container to a fixed full-viewport view, with the page scroll lock
+- [x] 3 `[agent]` Handle Escape, yielding to Monaco's find widget

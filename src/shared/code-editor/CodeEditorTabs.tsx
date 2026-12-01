@@ -9,12 +9,6 @@ import CodeEditorTab from './CodeEditorTab';
 import { scrollIntoRowView } from './utils/scroll-into-row-view';
 import useThemeColors from './utils/useThemeColors';
 
-const HIDDEN_WEBKIT_SCROLLBAR = {
-  '&::-webkit-scrollbar': {
-    display: 'none',
-  },
-};
-
 interface Props {
   tabs: Array<File>;
   activeTab: string;
@@ -48,8 +42,7 @@ const CodeEditorTabs = ({ tabs, activeTab, mainFile, hasRawPaths, onTabSelect, o
       borderTopLeftRadius="md"
       overflowX="auto"
       overscrollBehaviorX="contain"
-      scrollbarWidth="none"
-      css={ HIDDEN_WEBKIT_SCROLLBAR }
+      scrollbar="hidden"
       bgColor={ themeColors['sideBar.background'] }
     >
       { tabs.map((tab) => (

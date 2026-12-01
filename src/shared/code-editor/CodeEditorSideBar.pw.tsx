@@ -19,6 +19,8 @@ test('list view +@dark-mode', async({ render, page }) => {
         onFileSelect={ noop }
         selectedFile={ codeEditorMock.twinFileWithConflict.key }
         mainFile={ codeEditorMock.mainFileWithConflict.key }
+        isFullPage={ false }
+        onFullPageToggle={ undefined }
       />
     </Flex>,
   );
@@ -38,6 +40,8 @@ test('tree view', async({ render, page }) => {
         onFileSelect={ noop }
         selectedFile={ codeEditorMock.selectedFileWithoutConflict.key }
         mainFile={ codeEditorMock.mainFileWithoutConflict.key }
+        isFullPage={ false }
+        onFullPageToggle={ undefined }
       />
     </Flex>,
   );

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box } from '@chakra-ui/react';
+import { Box, Flex } from '@chakra-ui/react';
 import { throttle } from 'es-toolkit';
 import type * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 import React from 'react';
@@ -12,6 +12,7 @@ import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'src/toolkit/chakra
 import { shift, cmd } from 'src/toolkit/utils/htmlEntities';
 
 import CodeEditorFileExplorer from './CodeEditorFileExplorer';
+import CodeEditorFullPageButton from './CodeEditorFullPageButton';
 import CodeEditorSearch from './CodeEditorSearch';
 import type { SoliditySymbol } from './utils/scan-solidity-symbols';
 import { SIDE_BAR_LABEL_STYLE } from './utils/side-bar-label-style';
@@ -26,13 +27,26 @@ interface Props {
   onFileSelect: (index: number, lineNumber?: number) => void;
   selectedFile: string;
   mainFile?: string;
+  isFullPage: boolean;
+  onFullPageToggle: (() => void) | undefined;
 }
 
 const DRAWER_WIDTH = 300;
 
 const NOT_SCROLLED_TABS: Record<string, boolean> = {};
 
-const CodeEditorSideBar = ({ onFileSelect, data, isTreePossible, hasOutline, monaco, editor, selectedFile, mainFile }: Props) => {
+const CodeEditorSideBar = ({
+  onFileSelect,
+  data,
+  isTreePossible,
+  hasOutline,
+  monaco,
+  editor,
+  selectedFile,
+  mainFile,
+  isFullPage,
+  onFullPageToggle,
+}: Props) => {
 
   const [ scrolledTabs, setScrolledTabs ] = React.useState(NOT_SCROLLED_TABS);
   const [ isDrawerOpen, setIsDrawerOpen ] = React.useState(false);
@@ -165,7 +179,10 @@ const CodeEditorSideBar = ({ onFileSelect, data, isTreePossible, hasOutline, mon
           >
             <TabsTrigger value="explorer" { ...tabProps } title={ `File explorer (${ shift + cmd }E)` }>Explorer</TabsTrigger>
             <TabsTrigger value="search" { ...tabProps } title={ `Search in files (${ shift + cmd }F)` }>Search</TabsTrigger>
-            { actionBarRenderer?.() }
+            <Flex ml="auto" alignSelf="center" columnGap="2px">
+              { actionBarRenderer?.() }
+              { onFullPageToggle && <CodeEditorFullPageButton isFullPage={ isFullPage } onClick={ onFullPageToggle }/> }
+            </Flex>
           </TabsList>
           <TabsContent value="explorer" p={ 0 } flexGrow={ 1 } minH={ 0 }>
             <CodeEditorFileExplorer

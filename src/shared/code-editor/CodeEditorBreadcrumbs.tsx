@@ -15,13 +15,35 @@ const CodeEditorBreadcrumbs = ({ path, hasRawPaths }: Props) => {
   const chunks = getBreadcrumbChunks(path, hasRawPaths);
   const themeColors = useThemeColors();
 
+  const rowRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const row = rowRef.current;
+    if (!row) {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => {
+      row.scrollLeft = row.scrollWidth;
+    });
+    // The chunks too: their text widens when the web font loads, while the row keeps its size
+    [ row, ...Array.from(row.children) ].forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, [ path ]);
+
   return (
     <Flex
+      ref={ rowRef }
+      contain="inline-size"
+      overflowX="auto"
+      overscrollBehaviorX="contain"
+      scrollbar="hidden"
+      whiteSpace="nowrap"
       color={ themeColors['breadcrumbs.foreground'] }
       bgColor={ themeColors['editor.background'] }
       pl="16px"
       pr="8px"
-      flexWrap="wrap"
       fontSize="13px"
       lineHeight="22px"
       alignItems="center"
