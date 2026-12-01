@@ -18,6 +18,7 @@ interface ResizableSideBar extends Required<Pick<Splitter.RootProps, 'panels' | 
 
 export function useResizableSideBar(): ResizableSideBar {
   const [ width, setWidth ] = React.useState(readSideBarWidth);
+  const widthRef = React.useRef(width);
   const [ containerWidth, setContainerWidth ] = React.useState(0);
 
   const rootRef = React.useCallback((node: HTMLDivElement) => {
@@ -49,12 +50,16 @@ export function useResizableSideBar(): ResizableSideBar {
   }, [ width, containerWidth ]);
 
   const onResize = React.useCallback(({ size: [ , sideBarSize ] }: Splitter.ResizeDetails) => {
-    setWidth(getSideBarWidth(sideBarSize, containerWidth));
+    const nextWidth = getSideBarWidth(sideBarSize, containerWidth);
+    widthRef.current = nextWidth;
+    setWidth(nextWidth);
   }, [ containerWidth ]);
 
-  const onResizeEnd = React.useCallback(({ size: [ , sideBarSize ] }: Splitter.ResizeEndDetails) => {
-    writeSideBarWidth(getSideBarWidth(sideBarSize, containerWidth));
-  }, [ containerWidth ]);
+  // Not the event's size: on a click with no drag, or an arrow key at a bound, the splitter reports the size of
+  // the previous drag, a percentage of a container width that may have changed since.
+  const onResizeEnd = React.useCallback(() => {
+    writeSideBarWidth(widthRef.current);
+  }, []);
 
   return React.useMemo(() => ({
     rootRef,

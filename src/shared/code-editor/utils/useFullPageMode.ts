@@ -7,14 +7,17 @@ interface FullPageMode {
   readonly toggleFullPage: () => void;
 }
 
-// While `isAvailable` is false the mode is off, and a request to enter it waits until it turns true again.
+// The mode is off while `isAvailable` is false, and only a toggle made while it is true enters the mode.
 // In the mode the document does not scroll, and an Escape that reaches the document leaves the mode.
 export function useFullPageMode(isAvailable: boolean): FullPageMode {
-  const [ isRequested, setIsRequested ] = React.useState(false);
-  const isFullPage = isAvailable && isRequested;
+  const [ isFullPage, setIsFullPage ] = React.useState(false);
+
+  if (isFullPage && !isAvailable) {
+    setIsFullPage(false);
+  }
 
   const toggleFullPage = React.useCallback(() => {
-    setIsRequested((prev) => !prev);
+    setIsFullPage((prev) => !prev);
   }, []);
 
   React.useEffect(() => {
@@ -32,6 +35,7 @@ export function useFullPageMode(isAvailable: boolean): FullPageMode {
   }, [ isFullPage ]);
 
   React.useEffect(() => {
+    // Stryker disable next-line ConditionalExpression: outside the mode an Escape sets the state it already has; the guard scopes the listener to the mode
     if (!isFullPage) {
       return;
     }
@@ -41,7 +45,7 @@ export function useFullPageMode(isAvailable: boolean): FullPageMode {
     // prevents the default of every Escape.
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsRequested(false);
+        setIsFullPage(false);
       }
     };
 

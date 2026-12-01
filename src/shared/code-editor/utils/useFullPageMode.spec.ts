@@ -97,7 +97,7 @@ describe('useFullPageMode', () => {
     expect(result.current.isFullPage).toBe(false);
   });
 
-  it('is off while unavailable and enters the requested mode once available again', () => {
+  it('leaves the mode when unavailable and stays out of it once available again', () => {
     const { result, rerender } = renderHook(({ isAvailable }) => useFullPageMode(isAvailable), { initialProps: { isAvailable: true } });
     act(() => result.current.toggleFullPage());
 
@@ -106,17 +106,28 @@ describe('useFullPageMode', () => {
     expect(document.documentElement.style.overflow).toBe('');
 
     rerender({ isAvailable: true });
-    expect(result.current.isFullPage).toBe(true);
+    expect(result.current.isFullPage).toBe(false);
+    expect(document.documentElement.style.overflow).toBe('');
   });
 
-  it('keeps a pending request through an Escape pressed while unavailable', () => {
+  it('enters the mode on the first toggle after a return to availability', () => {
     const { result, rerender } = renderHook(({ isAvailable }) => useFullPageMode(isAvailable), { initialProps: { isAvailable: true } });
     act(() => result.current.toggleFullPage());
     rerender({ isAvailable: false });
-
-    pressEscape(document.body);
     rerender({ isAvailable: true });
 
+    act(() => result.current.toggleFullPage());
+
     expect(result.current.isFullPage).toBe(true);
+  });
+
+  it('does not enter the mode on a toggle while unavailable', () => {
+    const { result, rerender } = renderHook(({ isAvailable }) => useFullPageMode(isAvailable), { initialProps: { isAvailable: false } });
+
+    act(() => result.current.toggleFullPage());
+    expect(result.current.isFullPage).toBe(false);
+
+    rerender({ isAvailable: true });
+    expect(result.current.isFullPage).toBe(false);
   });
 });
