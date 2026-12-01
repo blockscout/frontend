@@ -60,8 +60,17 @@ function createFakeEditor(modelKey: string, position: SourcePosition): FakeEdito
   };
 }
 
-function renderOutline(source: string, editor?: monaco.editor.IStandaloneCodeEditor, onSymbolSelect = noop) {
-  return render(<CodeEditorOutline fileKey={ FILE_KEY } source={ source } editor={ editor } onSymbolSelect={ onSymbolSelect }/>);
+function renderOutline(source: string, editor?: monaco.editor.IStandaloneCodeEditor, onSymbolSelect = noop, isExpanded = true) {
+  return render(
+    <CodeEditorOutline
+      fileKey={ FILE_KEY }
+      source={ source }
+      editor={ editor }
+      isExpanded={ isExpanded }
+      onExpandedToggle={ noop }
+      onSymbolSelect={ onSymbolSelect }
+    />,
+  );
 }
 
 const getHighlightedEntry = () => document.querySelector('[aria-current]')?.getAttribute('title');
@@ -97,19 +106,12 @@ it('collapses every top-level entry with the collapse-all button, and a chevron 
   expect(screen.queryByTitle('max')).toBeNull();
 });
 
-it('collapses the whole section by its header and expands it back', () => {
-  renderOutline(SOURCE);
-  const header = screen.getByRole('button', { name: /Outline/ });
+it('shows only its header while collapsed', () => {
+  renderOutline(SOURCE, undefined, noop, false);
 
-  fireEvent.click(header);
-
-  expect(header.getAttribute('aria-expanded')).toBe('false');
+  expect(screen.getByRole('button', { name: /Outline/ }).getAttribute('aria-expanded')).toBe('false');
   expect(screen.queryByTitle('Pool')).toBeNull();
   expect(screen.queryByLabelText('Collapse all')).toBeNull();
-
-  fireEvent.click(header);
-
-  expect(screen.getByTitle('Pool')).toBeTruthy();
 });
 
 it('reports the selected entry, and toggling a chevron selects nothing', () => {

@@ -7,6 +7,7 @@ import React from 'react';
 import type { File } from './types';
 
 import CodeEditorCollapseButton from './CodeEditorCollapseButton';
+import CodeEditorExplorerSplitLayout from './CodeEditorExplorerSplitLayout';
 import CodeEditorFileList from './CodeEditorFileList';
 import CodeEditorFileTree from './CodeEditorFileTree';
 import CodeEditorOutline from './CodeEditorOutline';
@@ -15,6 +16,7 @@ import CodeEditorViewSwitcher from './CodeEditorViewSwitcher';
 import { centerInScrollParent } from './utils/center-in-scroll-parent';
 import { composeFileList } from './utils/compose-file-list';
 import composeFileTree from './utils/composeFileTree';
+import { readOutlineExpanded, writeOutlineExpanded } from './utils/layout-storage';
 import type { SoliditySymbol } from './utils/scan-solidity-symbols';
 
 interface Props {
@@ -47,6 +49,7 @@ const CodeEditorFileExplorer = ({
   const [ preferredView, setPreferredView ] = React.useState<FileExplorerView>('tree');
   const [ treeKey, setTreeKey ] = React.useState(0);
   const [ isTreeCollapsed, setIsTreeCollapsed ] = React.useState(false);
+  const [ isOutlineExpanded, setIsOutlineExpanded ] = React.useState(readOutlineExpanded);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   const view = isTreePossible ? preferredView : 'list';
@@ -78,6 +81,11 @@ const CodeEditorFileExplorer = ({
     );
   }, [ handleCollapseButtonClick, handleViewSwitcherClick, isTreePossible, view ]);
 
+  const handleOutlineExpandedToggle = React.useCallback(() => {
+    setIsOutlineExpanded(!isOutlineExpanded);
+    writeOutlineExpanded(!isOutlineExpanded);
+  }, [ isOutlineExpanded ]);
+
   const handleFileClick = React.useCallback((event: React.MouseEvent) => {
     const fileKey = (event.currentTarget as HTMLDivElement).getAttribute('data-file-key');
     const fileIndex = data.findIndex((item) => item.key === fileKey);
@@ -108,37 +116,48 @@ const CodeEditorFileExplorer = ({
     return data.find((item) => item.key === selectedFile)?.source_code ?? '';
   }, [ data, selectedFile ]);
 
+  const files = (
+    <Box ref={ containerRef } h="100%" overflowY="scroll" pb="22px" onScroll={ onFilesScroll }>
+      { tree && (
+        <CodeEditorFileTree
+          key={ treeKey }
+          tree={ tree }
+          onItemClick={ handleFileClick }
+          isCollapsed={ isTreeCollapsed }
+          selectedFile={ selectedFile }
+          mainFile={ mainFile }
+        />
+      ) }
+      { list && (
+        <CodeEditorFileList
+          items={ list }
+          onItemClick={ handleFileClick }
+          selectedFile={ selectedFile }
+          mainFile={ mainFile }
+        />
+      ) }
+    </Box>
+  );
+
+  if (!hasOutline) {
+    return files;
+  }
+
   return (
-    <Flex flexDirection="column" h="100%">
-      <Box ref={ containerRef } flexGrow={ 1 } minH={ 0 } overflowY="scroll" pb="22px" onScroll={ onFilesScroll }>
-        { tree && (
-          <CodeEditorFileTree
-            key={ treeKey }
-            tree={ tree }
-            onItemClick={ handleFileClick }
-            isCollapsed={ isTreeCollapsed }
-            selectedFile={ selectedFile }
-            mainFile={ mainFile }
-          />
-        ) }
-        { list && (
-          <CodeEditorFileList
-            items={ list }
-            onItemClick={ handleFileClick }
-            selectedFile={ selectedFile }
-            mainFile={ mainFile }
-          />
-        ) }
-      </Box>
-      { hasOutline && (
+    <CodeEditorExplorerSplitLayout
+      files={ files }
+      outline={ (
         <CodeEditorOutline
           fileKey={ selectedFile }
           source={ selectedSource }
           editor={ editor }
+          isExpanded={ isOutlineExpanded }
+          onExpandedToggle={ handleOutlineExpandedToggle }
           onSymbolSelect={ onSymbolSelect }
         />
       ) }
-    </Flex>
+      isOutlineExpanded={ isOutlineExpanded }
+    />
   );
 };
 

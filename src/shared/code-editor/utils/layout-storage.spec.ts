@@ -3,14 +3,31 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { readSideBarWidth, writeSideBarWidth } from './layout-storage';
+import {
+  readOutlineExpanded,
+  readOutlineSize,
+  readSideBarWidth,
+  writeOutlineExpanded,
+  writeOutlineSize,
+  writeSideBarWidth,
+} from './layout-storage';
 
 const KEY = 'code_editor_side_bar_width';
+const OUTLINE_SIZE_KEY = 'code_editor_outline_size';
+const OUTLINE_EXPANDED_KEY = 'code_editor_outline_expanded';
+
+function refuseStorageWrites() {
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('quota', 'QuotaExceededError');
+  });
+}
 
 afterEach(() => {
   vi.restoreAllMocks();
   // a write that storage accepts drops the session copy kept for a refused one
   writeSideBarWidth(1);
+  writeOutlineSize(1);
+  writeOutlineExpanded(true);
   window.localStorage.clear();
 });
 
@@ -33,9 +50,7 @@ describe('side bar width storage', () => {
   });
 
   it('keeps the width for the session when storage refuses the write', () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new DOMException('quota', 'QuotaExceededError');
-    });
+    refuseStorageWrites();
 
     writeSideBarWidth(420);
 
@@ -61,5 +76,70 @@ describe('side bar width storage', () => {
     window.localStorage.setItem(KEY, '380');
 
     expect(readSideBarWidth()).toBe(380);
+  });
+});
+
+describe('outline size storage', () => {
+  it('reads the default share of the side bar when nothing is stored', () => {
+    expect(readOutlineSize()).toBe(40);
+  });
+
+  it('reads back a written size, rounded to a tenth of a percent', () => {
+    writeOutlineSize(33.333);
+
+    expect(readOutlineSize()).toBe(33.3);
+    expect(window.localStorage.getItem(OUTLINE_SIZE_KEY)).toBe('33.3');
+  });
+
+  it.each([ 'tall', '0', '-10', '100', 'Infinity' ])('reads the default size over a stored value of %s', (value) => {
+    window.localStorage.setItem(OUTLINE_SIZE_KEY, value);
+
+    expect(readOutlineSize()).toBe(40);
+  });
+
+  it('keeps the size for the session when storage refuses the write', () => {
+    refuseStorageWrites();
+
+    writeOutlineSize(25);
+
+    expect(readOutlineSize()).toBe(25);
+  });
+});
+
+describe('outline collapsed state storage', () => {
+  it('reads the section as expanded when nothing is stored', () => {
+    expect(readOutlineExpanded()).toBe(true);
+  });
+
+  it('reads back a collapsed section, and an expanded one after it', () => {
+    writeOutlineExpanded(false);
+
+    expect(readOutlineExpanded()).toBe(false);
+
+    writeOutlineExpanded(true);
+
+    expect(readOutlineExpanded()).toBe(true);
+  });
+
+  it('reads the section as expanded over a stored value it does not know', () => {
+    window.localStorage.setItem(OUTLINE_EXPANDED_KEY, 'no');
+
+    expect(readOutlineExpanded()).toBe(true);
+  });
+
+  it('keeps the collapsed state for the session when storage refuses the write', () => {
+    refuseStorageWrites();
+
+    writeOutlineExpanded(false);
+
+    expect(readOutlineExpanded()).toBe(false);
+  });
+
+  it('reads the section as expanded when storage access throws', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+
+    expect(readOutlineExpanded()).toBe(true);
   });
 });

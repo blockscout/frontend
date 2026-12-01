@@ -17,13 +17,14 @@ interface Props {
   readonly fileKey: string;
   readonly source: string;
   readonly editor: monaco.editor.IStandaloneCodeEditor | undefined;
+  readonly isExpanded: boolean;
+  readonly onExpandedToggle: () => void;
   readonly onSymbolSelect: (symbol: SoliditySymbol) => void;
 }
 
 const NO_COLLAPSED_SYMBOLS: ReadonlySet<SoliditySymbol> = new Set();
 
-const CodeEditorOutline = ({ fileKey, source, editor, onSymbolSelect }: Props) => {
-  const [ isExpanded, setIsExpanded ] = React.useState(true);
+const CodeEditorOutline = ({ fileKey, source, editor, isExpanded, onExpandedToggle, onSymbolSelect }: Props) => {
   const [ collapsedSymbols, setCollapsedSymbols ] = React.useState(NO_COLLAPSED_SYMBOLS);
   const listRef = React.useRef<HTMLDivElement>(null);
 
@@ -41,10 +42,6 @@ const CodeEditorOutline = ({ fileKey, source, editor, onSymbolSelect }: Props) =
   }, [ collapsedSymbols, cursorPosition, fileKey, symbols ]);
 
   const hasExpandedSymbols = collapsibleSymbols.some((symbol) => !collapsedSymbols.has(symbol));
-
-  const handleHeaderClick = React.useCallback(() => {
-    setIsExpanded((prev) => !prev);
-  }, []);
 
   const handleCollapseAllClick = React.useCallback(() => {
     setCollapsedSymbols(new Set(collapsibleSymbols));
@@ -74,9 +71,7 @@ const CodeEditorOutline = ({ fileKey, source, editor, onSymbolSelect }: Props) =
       className="monaco-workbench monaco-component"
       display="flex"
       flexDirection="column"
-      flexBasis={ isExpanded ? '40%' : 'auto' }
-      flexShrink={ 0 }
-      minH={ 0 }
+      h="100%"
     >
       <Flex h="22px" flexShrink={ 0 } alignItems="center" pr="8px" borderTopWidth="1px" borderColor="border.divider">
         <chakra.button
@@ -87,7 +82,7 @@ const CodeEditorOutline = ({ fileKey, source, editor, onSymbolSelect }: Props) =
           minW={ 0 }
           cursor="pointer"
           aria-expanded={ isExpanded }
-          onClick={ handleHeaderClick }
+          onClick={ onExpandedToggle }
         >
           <Box
             className="codicon codicon-tree-item-expanded"
