@@ -6,9 +6,9 @@ import React from 'react';
 import * as tokenMock from 'src/slices/token/mocks/info';
 
 import { MultichainContext } from 'src/features/multichain/context';
-import * as clusterChains from 'src/features/multichain/mocks/chains';
 
 import type { EntityChain } from 'src/shared/entities/resolve-entity-link';
+import * as clusterChains from 'src/shared/external-chains/mocks';
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from 'vitest/lib';

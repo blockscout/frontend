@@ -3,7 +3,7 @@
 import { Box, Flex, useCheckboxGroup, Fieldset } from '@chakra-ui/react';
 import React from 'react';
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import type { NftTokenType, TokenType } from 'src/slices/token/types/api';
 import { getTokenTypes } from 'src/slices/token/utils/token-types';
 

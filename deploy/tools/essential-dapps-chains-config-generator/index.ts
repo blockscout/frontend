@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import * as viemChains from 'viem/chains';
 
-import type { EssentialDappsConfig, EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import currentChainConfig from 'src/config';
 import type appConfig from 'src/config';

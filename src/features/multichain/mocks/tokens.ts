@@ -2,7 +2,7 @@ import type { AddressTokenItem } from 'src/features/multichain/types/client';
 
 import { erc7984Token } from 'src/features/fhe-operations/mocks/token';
 
-import { chainA, chainB, chainC } from './chains';
+import { chainA, chainB, chainC } from 'src/shared/external-chains/mocks';
 
 export const tokenAA: AddressTokenItem = {
   token: {

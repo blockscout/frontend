@@ -3,19 +3,19 @@
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
 import type { TxInterpretationResponse } from 'src/features/tx-interpretation/common/types/api';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import { SocketProvider } from 'src/api/socket/context';
 
 import * as txMock from 'src/slices/tx/mocks/details';
 
 import { MultichainContext } from 'src/features/multichain/context';
-import { chainA } from 'src/features/multichain/mocks/chains';
 import * as interpretationMock from 'src/features/tx-interpretation/blockscout/mocks';
 
 import { EventTypes } from 'src/shared/analytics';
 import * as analyticsQueue from 'src/shared/analytics/queue';
+import { chainA } from 'src/shared/external-chains/mocks';
 
 import { SECOND } from 'src/toolkit/utils/consts';
 import { nbsp } from 'src/toolkit/utils/htmlEntities';

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { hash as addressHash } from 'src/slices/address/mocks/address-param';
 
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import type { TestFnArgs } from 'playwright/lib';
 import { test, expect } from 'playwright/lib';

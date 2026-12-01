@@ -3,7 +3,7 @@
 import React from 'react';
 
 import type { AllowanceType } from '../types';
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';

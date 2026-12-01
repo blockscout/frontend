@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 // @vitest-environment jsdom
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
-
-import { chainA } from 'src/features/multichain/mocks/chains';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import { chainA } from 'src/shared/external-chains/mocks';
 
 import { describe, expect, it, vi } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';

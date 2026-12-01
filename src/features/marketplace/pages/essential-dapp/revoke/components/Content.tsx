@@ -3,7 +3,7 @@
 import { Flex, Text, Separator } from '@chakra-ui/react';
 import React, { useCallback, useMemo } from 'react';
 
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 import type { PaginationParams } from 'src/shared/pagination/types';
 
 import TokenLogoPlaceholder from 'src/slices/token/components/icon/TokenIconPlaceholder';

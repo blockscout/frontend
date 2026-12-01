@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 
-import { chainA, chainB, chainC } from 'src/features/multichain/mocks/chains';
-
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import { chainA, chainB, chainC } from 'src/shared/external-chains/mocks';
 
 import { describe, it, expect, vi } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';

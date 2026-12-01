@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import * as clusterChains from 'src/features/multichain/mocks/chains';
-
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import * as clusterChains from 'src/shared/external-chains/mocks';
 
 import { describe, expect, it, vi } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';

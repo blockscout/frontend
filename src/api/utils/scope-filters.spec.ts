@@ -2,10 +2,8 @@ import type { ApiResource } from '../resources/types';
 import type { ApiName } from '../types';
 import type { ExternalChainExtended } from 'src/shared/external-chains/types';
 
-// eslint-disable-next-line boundaries/element-types -- the spec needs a real multichain fixture; the api → features ban targets runtime code
-import { chainA } from 'src/features/multichain/mocks/chains';
-
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import { chainA } from 'src/shared/external-chains/mocks';
 
 import { describe, expect, test } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';

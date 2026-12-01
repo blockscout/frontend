@@ -5,7 +5,7 @@ import type BigNumber from 'bignumber.js';
 import { clamp } from 'es-toolkit';
 import React from 'react';
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import { formatPercentage } from 'src/slices/token/pages/address/portfolio/utils';
 

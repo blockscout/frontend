@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import type { AddressFromToFilter } from 'src/slices/address/types/api';
 import { AddressFromToFilterValues } from 'src/slices/address/types/api';
 import type { TokenType } from 'src/slices/token/types/api';

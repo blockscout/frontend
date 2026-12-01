@@ -3,7 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 import { describe, it, expect, vi } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';

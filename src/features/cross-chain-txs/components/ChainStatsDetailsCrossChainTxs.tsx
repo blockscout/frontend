@@ -4,7 +4,7 @@ import { Flex, HStack, VStack, chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import type { ChainStatsChart, StatsIntervalIds } from 'src/features/chain-stats/types/client';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import type { SankeyChartData } from 'src/toolkit/components/charts/sankey/types';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';

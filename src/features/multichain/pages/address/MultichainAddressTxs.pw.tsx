@@ -7,7 +7,8 @@ import * as txMock from 'src/slices/tx/mocks/list';
 
 import * as csvExportMock from 'src/features/csv-export/mocks';
 import * as addressMock from 'src/features/multichain/mocks/address';
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
+
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';

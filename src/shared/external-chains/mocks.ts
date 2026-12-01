@@ -1,4 +1,4 @@
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 export const chainA = {
   slug: 'op-mainnet',

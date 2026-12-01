@@ -4,8 +4,8 @@ import { Box, HStack, Stat } from '@chakra-ui/react';
 import React from 'react';
 
 import type * as multichain from '@blockscout/multichain-aggregator-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
 import { WALLETS_INFO } from 'src/features/web3-wallet/types/wallets';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import useAddChainClick from 'src/features/web3-wallet/hooks/useAddChainClick';
 import useProvider from 'src/features/web3-wallet/hooks/useProvider';

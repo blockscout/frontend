@@ -1,7 +1,7 @@
 import type { GetBridgedTokensResponse, StatsBridgedTokenRow } from '@blockscout/interchain-indexer-types';
 import { TokenInfo_TokenType } from '@blockscout/interchain-indexer-types';
 
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 export const bridgedTokenErc20 = {
   stats_asset_id: '1',

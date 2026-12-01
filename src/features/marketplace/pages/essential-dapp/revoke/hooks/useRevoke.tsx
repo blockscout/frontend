@@ -7,7 +7,7 @@ import { waitForTransactionReceipt } from 'viem/actions';
 import { useAccount, useWriteContract, useSwitchChain, usePublicClient } from 'wagmi';
 
 import type { AllowanceType } from '../types';
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 

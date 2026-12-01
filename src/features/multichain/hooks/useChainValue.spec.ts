@@ -2,9 +2,8 @@
 
 import { animateScroll } from 'react-scroll';
 
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
-
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 import type { MockInstance } from 'vitest';
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';

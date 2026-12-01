@@ -6,7 +6,7 @@ import { animateScroll } from 'react-scroll';
 import * as addressParamMock from 'src/slices/address/mocks/address-param';
 import { TX_ITEM } from 'src/slices/tx/stubs/tx';
 
-import { chainA } from 'src/features/multichain/mocks/chains';
+import { chainA } from 'src/shared/external-chains/mocks';
 
 import type { MockInstance } from 'vitest';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';

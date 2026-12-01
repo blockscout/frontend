@@ -5,9 +5,8 @@ import React from 'react';
 
 import * as addressParamMock from 'src/slices/address/mocks/address-param';
 
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
-
 import { CLUSTER_CONFIG_SCRIPT_URL } from 'src/shared/external-chains/cluster-config';
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 import { SECOND } from 'src/toolkit/utils/consts';
 

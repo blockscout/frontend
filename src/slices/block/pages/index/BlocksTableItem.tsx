@@ -5,7 +5,7 @@ import BigNumber from 'bignumber.js';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import BlockPendingUpdateHint from 'src/slices/block/components/BlockPendingUpdateHint';

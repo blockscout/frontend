@@ -3,11 +3,11 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import type { MultichainConfig } from 'src/features/multichain/types/client';
+import type { ClusterConfig } from 'src/shared/external-chains/types';
 
 import { CLUSTER_CONFIG_SCRIPT_URL, clusterConfig } from './cluster-config';
 
-const loadClusterConfig = (): Promise<MultichainConfig> => {
+const loadClusterConfig = (): Promise<ClusterConfig> => {
   return new Promise((resolve, reject) => {
     const script = window.document.createElement('script');
 
@@ -28,7 +28,7 @@ const loadClusterConfig = (): Promise<MultichainConfig> => {
 // For a view that renders where the document did not load the cluster config: it loads the config script
 // once, after which `clusterConfig()` returns the value everywhere. Render nothing that reads
 // `clusterConfig()` until the query has succeeded.
-export function useClusterConfigQuery(): UseQueryResult<MultichainConfig> {
+export function useClusterConfigQuery(): UseQueryResult<ClusterConfig> {
   return useQuery({
     queryKey: [ 'cluster-config' ],
     queryFn: loadClusterConfig,

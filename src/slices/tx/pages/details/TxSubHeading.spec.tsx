@@ -6,10 +6,10 @@ import type { TxQuery } from 'src/slices/tx/hooks/useTxQuery';
 import * as txMock from 'src/slices/tx/mocks/details';
 
 import { MultichainContext } from 'src/features/multichain/context';
-import { chainA } from 'src/features/multichain/mocks/chains';
 
 import { EventTypes } from 'src/shared/analytics';
 import * as analyticsQueue from 'src/shared/analytics/queue';
+import { chainA } from 'src/shared/external-chains/mocks';
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from 'vitest/lib';

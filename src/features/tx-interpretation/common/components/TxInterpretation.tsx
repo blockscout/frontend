@@ -5,8 +5,8 @@ import { Box, chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
 import type { TxInterpretationSummary } from 'src/features/tx-interpretation/common/types/api';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 

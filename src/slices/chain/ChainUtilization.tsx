@@ -4,7 +4,7 @@ import { chakra, HStack, Text } from '@chakra-ui/react';
 import { upperFirst } from 'es-toolkit';
 import React from 'react';
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import getChainUtilizationParams from 'src/slices/chain/get-chain-utilization-params';
 import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
