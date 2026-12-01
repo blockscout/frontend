@@ -13300,7 +13300,7 @@ snapshots:
       '@zag-js/select': 1.41.2
       '@zag-js/signature-pad': 1.41.2
       '@zag-js/slider': 1.41.2
-      '@zag-js/splitter': 1.41.2
+      '@zag-js/splitter': 1.41.2(patch_hash=fe52d55bee7588ee889376ecd95888d31bedf8e56d0084ea0a0276a633ec70fc)
       '@zag-js/steps': 1.41.2
       '@zag-js/switch': 1.41.2
       '@zag-js/tabs': 1.41.2
