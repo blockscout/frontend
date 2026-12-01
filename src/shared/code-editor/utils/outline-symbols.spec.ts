@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { findVisibleSymbolAtPosition, groupMembersByKind } from './outline-symbols';
 import { scanSoliditySymbols } from './scan-solidity-symbols';
 
-const lines = (...items: Array<string>) => items.join('\n');
+const lines = (...items: Array<string>): string => items.join('\n');
 
 const NONE_COLLAPSED = new Set<never>();
 

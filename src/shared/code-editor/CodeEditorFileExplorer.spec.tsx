@@ -6,11 +6,12 @@ import React from 'react';
 
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from 'vitest/lib';
+import type { RenderResult } from 'vitest/lib';
 
 import CodeEditorFileExplorer from './CodeEditorFileExplorer';
 import * as codeEditorMock from './mocks';
 
-function renderExplorer() {
+function renderExplorer(): RenderResult {
   return render(
     <CodeEditorFileExplorer
       data={ codeEditorMock.filesWithoutConflict }
@@ -28,7 +29,7 @@ function renderExplorer() {
   );
 }
 
-const getOutlineHeader = () => screen.getByRole('button', { name: /Outline/ });
+const getOutlineHeader = (): HTMLElement => screen.getByRole('button', { name: /Outline/ });
 
 afterEach(() => {
   cleanup();

@@ -62,6 +62,9 @@ const KEYWORD_KINDS = new Map<string, SoliditySymbolKind>([
 
 const CONTAINER_KINDS = new Set<SoliditySymbolKind>([ 'contract', 'interface', 'library' ]);
 const BODILESS_KEYWORDS = new Set([ 'import', 'using' ]);
+const FUNCTION_TYPE_KEYWORDS = new Set([
+  'external', 'internal', 'public', 'private', 'payable', 'view', 'pure', 'constant', 'immutable', 'override', 'virtual', 'returns',
+]);
 
 export function scanSoliditySymbols(source: string): Array<SoliditySymbol> {
   const context: ScanContext = { tokens: tokenize(source), lineStarts: getLineStarts(source) };
@@ -220,13 +223,26 @@ function classifyMemberFunction(tokens: ReadonlyArray<Token>, head: number, end:
   const nameIndex = head + 1;
 
   if (!isIdentifierAt(tokens, nameIndex, end)) {
-    return { kind: 'function', name: 'fallback', nameIndex: head };
+    return classifyFunctionTypeVariable(tokens, head, end) ?? { kind: 'function', name: 'fallback', nameIndex: head };
   }
 
   const name = tokens[nameIndex].text;
   const isLegacyConstructor = container.kind === 'contract' && name === container.name;
 
   return { kind: isLegacyConstructor ? 'constructor' : 'function', name, nameIndex };
+}
+
+function classifyFunctionTypeVariable(tokens: ReadonlyArray<Token>, head: number, end: number): Declaration | undefined {
+  if (tokens[end].text !== ';') {
+    return undefined;
+  }
+
+  const nameIndex = findVariableNameIndex(tokens, head + 1, end);
+  if (nameIndex === undefined || FUNCTION_TYPE_KEYWORDS.has(tokens[nameIndex].text)) {
+    return undefined;
+  }
+
+  return { kind: 'stateVariable', name: tokens[nameIndex].text, nameIndex };
 }
 
 function findVariableNameIndex(tokens: ReadonlyArray<Token>, head: number, end: number): number | undefined {

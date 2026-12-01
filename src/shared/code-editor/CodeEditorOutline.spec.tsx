@@ -7,6 +7,7 @@ import React from 'react';
 
 import { afterEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from 'vitest/lib';
+import type { RenderResult } from 'vitest/lib';
 
 import CodeEditorOutline from './CodeEditorOutline';
 import type { SourcePosition } from './utils/outline-symbols';
@@ -60,7 +61,7 @@ function createFakeEditor(modelKey: string, position: SourcePosition): FakeEdito
   };
 }
 
-function renderOutline(source: string, editor?: monaco.editor.IStandaloneCodeEditor, onSymbolSelect = noop, isExpanded = true) {
+function renderOutline(source: string, editor?: monaco.editor.IStandaloneCodeEditor, onSymbolSelect = noop, isExpanded = true): RenderResult {
   return render(
     <CodeEditorOutline
       fileKey={ FILE_KEY }
@@ -73,7 +74,7 @@ function renderOutline(source: string, editor?: monaco.editor.IStandaloneCodeEdi
   );
 }
 
-const getHighlightedEntry = () => document.querySelector('[aria-current]')?.getAttribute('title');
+const getHighlightedEntry = (): string | null | undefined => document.querySelector('[aria-current]')?.getAttribute('title');
 
 afterEach(cleanup);
 

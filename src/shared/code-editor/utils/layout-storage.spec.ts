@@ -16,7 +16,7 @@ const KEY = 'code_editor_side_bar_width';
 const OUTLINE_SIZE_KEY = 'code_editor_outline_size';
 const OUTLINE_EXPANDED_KEY = 'code_editor_outline_expanded';
 
-function refuseStorageWrites() {
+function refuseStorageWrites(): void {
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new DOMException('quota', 'QuotaExceededError');
   });

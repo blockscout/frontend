@@ -58,8 +58,9 @@ Terms used below:
    changes.
 9. Top-level entries are contracts, interfaces and libraries, plus declarations made at file level. Inside
    a contract, interface or library the members are grouped by kind, each group with a heading. Kinds
-   cover at least: constructor, function, modifier, event, error, struct, enum, state variable. Entries
-   follow source order.
+   cover at least: constructor, function, modifier, event, error, struct, enum, state variable. The groups
+   follow the order of layout of the Solidity style guide. Top-level entries, and the entries within a
+   group, follow source order.
 10. Every entry has an icon for its kind.
 11. Selecting an entry reveals the declaration in the editor and places the cursor on it.
 12. The entry that contains the editor cursor is highlighted, and the highlight follows the cursor.

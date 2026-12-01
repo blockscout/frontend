@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 
 import { scanSoliditySymbols } from './scan-solidity-symbols';
 
-const lines = (...items: Array<string>) => items.join('\n');
+const lines = (...items: Array<string>): string => items.join('\n');
 
 it('lists several contracts of one file in source order, with their ranges and name ranges', () => {
   const source = lines(
@@ -208,6 +208,39 @@ it('reads a pre-0.5 constructor named after its contract and an unnamed fallback
       name: 'Token',
       children: [
         { name: 'Token', kind: 'constructor' },
+        { name: 'fallback', kind: 'function' },
+      ],
+    },
+  ]);
+});
+
+it('reads a function-type state variable by its name, and a bodiless unnamed function as the fallback', () => {
+  const source = lines(
+    'contract Router {',
+    '  function (uint256) external returns (uint256) public callback;',
+    '  function (uint256) internal pure returns (uint256) transform = double;',
+    '}',
+    '',
+    'interface ILegacy {',
+    '  function () external payable;',
+    '}',
+  );
+
+  expect(scanSoliditySymbols(source)).toMatchObject([
+    {
+      name: 'Router',
+      children: [
+        {
+          name: 'callback',
+          kind: 'stateVariable',
+          nameRange: { startLineNumber: 2, startColumn: 56, endLineNumber: 2, endColumn: 64 },
+        },
+        { name: 'transform', kind: 'stateVariable' },
+      ],
+    },
+    {
+      name: 'ILegacy',
+      children: [
         { name: 'fallback', kind: 'function' },
       ],
     },
