@@ -69,6 +69,11 @@
       "groupName": "wallet stack"
     },
     {
+      "description": "Reown AppKit stays below 1.8.0: the 1.8 line ships the Reown Community License in place of Apache-2.0, and we do not take a dependency on those terms. The license field of package.json is no marker: 1.8.2 still says Apache-2.0. Drop the rule once AppKit is replaced (blockscout/frontend#3966).",
+      "matchPackageNames": ["@reown/**"],
+      "allowedVersions": "<1.8.0"
+    },
+    {
       "description": "An @lifi/widget-light pull request is opened only when someone asks for it on the Dependency Dashboard, once they are ready to redo the patch: until the patch and the peerDependencyRules name the new version, pnpm refuses to update the lock file.",
       "matchPackageNames": ["@lifi/widget-light"],
       "dependencyDashboardApproval": true
