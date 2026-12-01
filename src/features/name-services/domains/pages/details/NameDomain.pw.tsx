@@ -37,6 +37,10 @@ test('history tab', async({ render, mockTextAd, mockApiResponse, mockAssetRespon
       ensDomainEventsMock.ensDomainEventA,
       ensDomainEventsMock.ensDomainEventB,
     ],
+    next_page_params: {
+      page_token: `42_${ ensDomainEventsMock.ensDomainEventB.transaction_hash }`,
+      page_size: 50,
+    },
   }, {
     pathParams: { name: ensDomainMock.ensDomainA.name },
     queryParams: { protocol_id: 'ens' },

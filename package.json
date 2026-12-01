@@ -54,7 +54,7 @@
   "dependencies": {
     "@blockscout/admin-rs-types": "1.5.1",
     "@blockscout/api-types": "0.0.1-beta.e1f332f",
-    "@blockscout/bens-types": "1.7.1",
+    "@blockscout/bens-types": "0.0.1-beta.8733012",
     "@blockscout/contracts-info-types": "1.5.3",
     "@blockscout/interchain-indexer-types": "1.11.0",
     "@blockscout/multichain-aggregator-types": "2.1.8",
