@@ -20,12 +20,14 @@ const sdk = new NodeSDK({
   serviceName: 'blockscout_frontend',
   spanProcessors: [ new SimpleSpanProcessor(traceExporter) ],
   traceExporter,
-  metricReader: new PeriodicExportingMetricReader({
-    exporter:
-      process.env.NODE_ENV === 'production' ?
-        new OTLPMetricExporter() :
-        new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter:
+        process.env.NODE_ENV === 'production' ?
+          new OTLPMetricExporter() :
+          new ConsoleMetricExporter(),
+    }),
+  ],
   instrumentations: [
     getNodeAutoInstrumentations({
       '@opentelemetry/instrumentation-http': {

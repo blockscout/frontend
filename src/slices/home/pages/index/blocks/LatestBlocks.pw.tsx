@@ -68,6 +68,7 @@ test('with long block height', async({ render, mockApiResponse }) => {
 
 test.describe('socket', () => {
   test.describe.configure({ mode: 'serial' });
+
   test('new item', async({ render, mockApiResponse, createSocket }) => {
     await mockApiResponse('core:stats', statsMock.base);
     await mockApiResponse('core:homepage_blocks', blockMock.baseListResponse.items);

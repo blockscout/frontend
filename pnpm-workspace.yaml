@@ -22,7 +22,7 @@ peerDependencyRules:
   allowedVersions:
     '@lifi/widget-light@4.3.2>wagmi': '2.19.5'
     '@lifi/widget-light@4.3.2>@wagmi/core': '2.22.1'
-    '@lifi/widget-light@4.3.2>viem': '2.41.2'
+    '@lifi/widget-light@4.3.2>viem': '2.58.6'
 
 overrides:
   '@wagmi/connectors': "6.2.0"
