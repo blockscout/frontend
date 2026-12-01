@@ -24,7 +24,9 @@ const CodeEditorExplorerSplitLayout = ({ files, outline, isOutlineExpanded }: Pr
         aria-label="Resize outline"
         disabled={ !isOutlineExpanded }
         zIndex="1"
-      />
+      >
+        { null }
+      </Splitter.ResizeTrigger>
       <Splitter.Panel id={ OUTLINE_PANEL_ID }>
         { outline }
       </Splitter.Panel>

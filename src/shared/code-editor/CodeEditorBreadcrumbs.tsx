@@ -44,8 +44,8 @@ const CodeEditorBreadcrumbs = ({ path, hasRawPaths }: Props) => {
       bgColor={ themeColors['editor.background'] }
       pl="16px"
       pr="8px"
-      fontSize="13px"
-      lineHeight="22px"
+      fontSize="11px"
+      lineHeight="20px"
       alignItems="center"
     >
       { chunks.map((chunk, index) => {

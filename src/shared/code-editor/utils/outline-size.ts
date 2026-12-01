@@ -3,9 +3,10 @@
 import { clamp } from 'es-toolkit';
 
 export const OUTLINE_DEFAULT_SIZE = 40;
-const OUTLINE_HEADER_HEIGHT = 22;
-// Three 22px rows: the outline header with two entries under it, or three rows of the file list
-const REGION_MIN_HEIGHT = 66;
+export const OUTLINE_HEADER_HEIGHT = 28;
+const ROW_HEIGHT = 22;
+// The outline header with two entries under it; the file list gets the same minimum
+const REGION_MIN_HEIGHT = OUTLINE_HEADER_HEIGHT + 2 * ROW_HEIGHT;
 
 export interface OutlineBounds {
   readonly minSize: number;

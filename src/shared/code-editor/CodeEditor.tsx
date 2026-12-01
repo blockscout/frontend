@@ -30,6 +30,7 @@ import { defScilla, configScilla } from './utils/defScilla';
 import { findImportedFileIndex } from './utils/find-imported-file-index';
 import { getImportLinkPath } from './utils/get-import-link-path';
 import { registerSoliditySymbolProvider } from './utils/register-solidity-symbol-provider';
+import { PANE_GAP } from './utils/side-bar-size';
 import { splitFilesByModelKey } from './utils/split-files-by-model-key';
 import * as themes from './utils/themes';
 import { useFullPageMode } from './utils/useFullPageMode';
@@ -52,18 +53,16 @@ const EDITOR_OPTIONS: EditorProps['options'] = {
 };
 
 const TABS_HEIGHT = 35;
-const BREADCRUMBS_HEIGHT = 22;
+const BREADCRUMBS_HEIGHT = 20;
 const FILE_NAVIGATION_HEIGHT = TABS_HEIGHT + BREADCRUMBS_HEIGHT;
 export const EDITOR_HEIGHT = 500;
-export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = EDITOR_HEIGHT + FILE_NAVIGATION_HEIGHT;
-
-const EDITOR_RADIUS = { borderRadius: 'md' } as const;
-const EDITOR_RADIUS_WITH_FILE_NAVIGATION = { borderBottomLeftRadius: 'md' } as const;
+export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = 600;
 
 const FULL_PAGE_LAYOUT: FlexProps = {
   position: 'fixed',
   inset: 0,
   zIndex: 'modal',
+  p: `${ PANE_GAP }px`,
   bgColor: 'global.body.bg',
   borderRadius: 'none',
 };
@@ -94,8 +93,6 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
   const themeColors = useThemeColors();
   const rollbar = useRollbar();
   const { isFullPage, toggleFullPage } = useFullPageMode(hasFileNavigation && !isMobile);
-
-  const editorRadius = hasFileNavigation ? EDITOR_RADIUS_WITH_FILE_NAVIGATION : EDITOR_RADIUS;
 
   const editorLanguage = (() => {
     switch (language) {
@@ -269,7 +266,6 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
       width: '100%',
       height: '100%',
     },
-    '& .monaco-editor, & .monaco-editor .overflow-guard': editorRadius,
     '& .monaco-editor .core-guide': {
       zIndex: 1,
     },
@@ -303,10 +299,10 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
       backgroundSize: '12px',
       cursor: 'pointer',
     },
-  }), [ themeColors, editorRadius ]);
+  }), [ themeColors ]);
 
   const renderErrorScreen = React.useCallback(() => {
-    return <Center bgColor={ themeColors['editor.background'] } w="100%" h="100%" borderRadius="md">Oops! Something went wrong!</Center>;
+    return <Center bgColor={ themeColors['editor.background'] } w="100%" h="100%" borderRadius="base">Oops! Something went wrong!</Center>;
   }, [ themeColors ]);
 
   // Reported with the error as plain data, not the Error instance: passing the instance makes Rollbar
@@ -317,7 +313,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
   }, [ rollbar ]);
 
   const codePane = (
-    <Box flexGrow={ 1 } h="100%">
+    <Box flexGrow={ 1 } h="100%" borderRadius="base" overflow="hidden">
       { hasFileNavigation && (
         <>
           <CodeEditorTabs
@@ -339,7 +335,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
         defaultValue={ data[index].source_code }
         options={ EDITOR_OPTIONS }
         onMount={ handleEditorDidMount }
-        loading={ <CodeEditorLoading { ...editorRadius }/> }
+        loading={ <CodeEditorLoading/> }
       />
     </Box>
   );
@@ -354,7 +350,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
         position="relative"
         css={ containerCss }
         overflow={{ base: 'hidden', lg: 'visible' }}
-        borderRadius="md"
+        borderRadius="base"
         { ...(isFullPage ? FULL_PAGE_LAYOUT : undefined) }
         onClick={ handleClick }
         onKeyDown={ handleKeyDown }

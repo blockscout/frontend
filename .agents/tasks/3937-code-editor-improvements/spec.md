@@ -22,7 +22,7 @@ is cramped:
 
 The task adds a resizable side bar, an outline of the open file, a single scrollable tab row and a
 full-page mode. It also refreshes the editor's look to follow the current VS Code styling: panes as
-separate bordered cards, rounded active tab, regular-case side bar labels.
+separate rounded cards, rounded active tab, regular-case side bar labels.
 
 ## Functional requirements
 
@@ -93,14 +93,14 @@ Terms used below:
 
 ### Style refresh
 
-26. On desktop the code pane and the side bar are two separate cards: each has a thin border and four
-    rounded corners, with a 4px gap between them through which the page background shows. The gap is the
-    drag handle of requirement 3.
+26. On desktop the code pane and the side bar are two separate cards: each has four rounded corners and no
+    border, with a 4px gap between them through which the page background shows. The gap is the drag
+    handle of requirement 3.
 27. The active tab has rounded top corners and reads as one surface with the editor below it. Inactive
     tabs have no background of their own and no separators between them. No accent line marks the active
     tab.
 28. The side bar labels "Explorer", "Search" and "Outline" are written in regular casing, not capitals.
-29. In full-page mode the cards keep their borders, radii and gap, with an outer padding equal to the gap.
+29. In full-page mode the cards keep their radii and gap, with an outer padding equal to the gap.
 30. On mobile the code pane is a single full-width card, and the drawer overlays it as today.
 31. The loading skeleton and the error screen follow the new corner radius.
 32. Colors of the editor, tabs and side bar backgrounds stay as they are in both color modes.
@@ -133,7 +133,7 @@ No mockups. The reference is the current VS Code look; the existing editor theme
   from the active Monaco theme. Nothing is drawn for this task.
 - **Loading and error states** (`CodeEditorLoading`, the error screen of `CodeEditor`): the new radius.
 
-Pane borders use the `border.divider` token. Pane radius is the `base` radius token.
+Panes have no border. Pane radius is the `base` radius token.
 
 ## Implementation decisions
 
@@ -167,8 +167,7 @@ Pane borders use the `border.divider` token. Pane radius is the `base` radius to
   lifted above it and the view state restored on remount.
 - **Full-page icons need their glyph set explicitly**, as the existing workbench icons do: Monaco's font
   holds the glyphs but its stylesheet has no class for them. No CSP change is needed.
-- **The style refresh changes geometry only.** The Monaco theme definitions keep their colors; the border
-  color comes from the design system token, not from a new theme key.
+- **The style refresh changes geometry only.** The Monaco theme definitions keep their colors.
 - **Visual tests of the side bar are regenerated**, and cover the Outline section and the new tab row.
 
 ## Out of scope

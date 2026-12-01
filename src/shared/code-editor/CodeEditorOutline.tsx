@@ -6,6 +6,7 @@ import React from 'react';
 
 import CodeEditorCollapseButton from './CodeEditorCollapseButton';
 import CodeEditorOutlineTree from './CodeEditorOutlineTree';
+import { OUTLINE_HEADER_HEIGHT } from './utils/outline-size';
 import { findVisibleSymbolAtPosition } from './utils/outline-symbols';
 import type { SoliditySymbol } from './utils/scan-solidity-symbols';
 import { scanSoliditySymbols } from './utils/scan-solidity-symbols';
@@ -73,7 +74,7 @@ const CodeEditorOutline = ({ fileKey, source, editor, isExpanded, onExpandedTogg
       flexDirection="column"
       h="100%"
     >
-      <Flex h="22px" flexShrink={ 0 } alignItems="center" pr="8px" borderTopWidth="1px" borderColor="border.divider">
+      <Flex h={ `${ OUTLINE_HEADER_HEIGHT }px` } flexShrink={ 0 } alignItems="center" pr="8px" borderTopWidth="1px" borderColor="border.divider">
         <chakra.button
           display="flex"
           alignItems="center"

@@ -3,6 +3,7 @@
 import { clamp } from 'es-toolkit';
 
 export const SIDE_BAR_DEFAULT_WIDTH = 300;
+export const PANE_GAP = 4;
 const SIDE_BAR_MIN_WIDTH = 200;
 const SIDE_BAR_MAX_SIZE = 50;
 

@@ -39,7 +39,8 @@ const CodeEditorTabs = ({ tabs, activeTab, mainFile, hasRawPaths, onTabSelect, o
     <Flex
       ref={ rowRef }
       contain="inline-size"
-      borderTopLeftRadius="md"
+      pt="4px"
+      px="4px"
       overflowX="auto"
       overscrollBehaviorX="contain"
       scrollbar="hidden"

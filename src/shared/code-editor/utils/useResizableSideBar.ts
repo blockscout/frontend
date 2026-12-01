@@ -4,7 +4,7 @@ import type { Splitter } from '@chakra-ui/react';
 import React from 'react';
 
 import { readSideBarWidth, writeSideBarWidth } from './layout-storage';
-import { getSideBarBounds, getSideBarSize, getSideBarWidth } from './side-bar-size';
+import { PANE_GAP, getSideBarBounds, getSideBarSize, getSideBarWidth } from './side-bar-size';
 
 export const CODE_PANE_ID = 'code-pane';
 export const SIDE_BAR_ID = 'side-bar';
@@ -21,7 +21,8 @@ export function useResizableSideBar(): ResizableSideBar {
   const [ containerWidth, setContainerWidth ] = React.useState(0);
 
   const rootRef = React.useCallback((node: HTMLDivElement) => {
-    const measure = () => setContainerWidth(node.getBoundingClientRect().width);
+    // The panel sizes are percentages of the width the panels share, which leaves out the gap between them
+    const measure = () => setContainerWidth(Math.max(node.getBoundingClientRect().width - PANE_GAP, 0));
     measure();
 
     const observer = new ResizeObserver(measure);

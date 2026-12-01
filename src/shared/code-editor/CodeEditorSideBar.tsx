@@ -153,8 +153,8 @@ const CodeEditorSideBar = ({
         transitionProperty="right"
         transitionDuration="normal"
         transitionTimingFunction="ease-in-out"
-        borderTopRightRadius="md"
-        borderBottomRightRadius="md"
+        borderRadius={{ lg: 'base' }}
+        overflow="hidden"
       >
         <TabsRoot
           unmountOnExit={ false }
@@ -175,10 +175,13 @@ const CodeEditorSideBar = ({
             h="35px"
             alignItems="center"
             boxShadow={ isStuck ? 'md' : 'none' }
-            borderTopRightRadius="md"
           >
-            <TabsTrigger value="explorer" { ...tabProps } title={ `File explorer (${ shift + cmd }E)` }>Explorer</TabsTrigger>
-            <TabsTrigger value="search" { ...tabProps } title={ `Search in files (${ shift + cmd }F)` }>Search</TabsTrigger>
+            <TabsTrigger value="explorer" { ...tabProps } title={ `File explorer (${ shift + cmd }E)` }>
+              Explorer
+            </TabsTrigger>
+            <TabsTrigger value="search" { ...tabProps } title={ `Search in files (${ shift + cmd }F)` }>
+              Search
+            </TabsTrigger>
             <Flex ml="auto" alignSelf="center" columnGap="2px">
               { actionBarRenderer?.() }
               { onFullPageToggle && <CodeEditorFullPageButton isFullPage={ isFullPage } onClick={ onFullPageToggle }/> }
