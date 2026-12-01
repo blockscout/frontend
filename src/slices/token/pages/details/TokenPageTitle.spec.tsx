@@ -7,7 +7,7 @@ import React from 'react';
 import type { schemas } from '@blockscout/api-types';
 import type * as contractsInfo from '@blockscout/contracts-info-types';
 import type { AddressMetadataInfo, AddressMetadataTagApi } from 'src/features/address-metadata/types/api';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import type { ResourceError } from 'src/api/resources';
 

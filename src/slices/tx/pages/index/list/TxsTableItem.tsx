@@ -4,8 +4,8 @@ import { Flex, VStack } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
 import type { NovesDescribeTxsResponse } from 'src/features/tx-interpretation/noves/types/api';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import AddressFromTo from 'src/slices/address/components/from-to/AddressFromTo';
 import BlockPendingUpdateHint from 'src/slices/block/components/BlockPendingUpdateHint';

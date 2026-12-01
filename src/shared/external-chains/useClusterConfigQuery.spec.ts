@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 // @vitest-environment jsdom
 
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, renderHook, waitFor, wrapper } from 'vitest/lib';

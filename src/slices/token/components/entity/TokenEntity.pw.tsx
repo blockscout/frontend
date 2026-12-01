@@ -5,7 +5,7 @@ import React from 'react';
 import TokenEntity, { Icon } from 'src/slices/token/components/entity/TokenEntity';
 import * as tokenMock from 'src/slices/token/mocks/info';
 
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { stableHover } from 'playwright/helpers/stableHover';

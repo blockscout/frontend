@@ -3,7 +3,7 @@
 import { castArray } from 'es-toolkit/compat';
 
 import type { AdvancedFilterAge, AdvancedFilterParams } from '../types/api';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import { getTokenTypes } from 'src/slices/token/utils/token-types';
 
 import dayjs from 'src/shared/date-and-time/dayjs';

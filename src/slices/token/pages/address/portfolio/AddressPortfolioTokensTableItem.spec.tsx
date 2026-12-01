@@ -5,10 +5,10 @@ import React from 'react';
 
 import type { AddressFungibleTokensItem } from 'src/slices/token/pages/address/types';
 
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
 import { tokenAA, tokenBA } from 'src/features/multichain/mocks/tokens';
 
 import config from 'src/config';
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 import { TableBody, TableRoot } from 'src/toolkit/chakra/table';
 

@@ -5,7 +5,7 @@ import type * as viemActions from 'viem/actions';
 import type * as wagmi from 'wagmi';
 
 import type { AllowanceType } from '../types';
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import { toaster } from 'src/toolkit/chakra/toaster';
 

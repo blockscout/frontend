@@ -4,7 +4,7 @@ import { Flex } from '@chakra-ui/react';
 import { useCallback, useState } from 'react';
 
 import type { AllowanceType } from '../types';
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import TokenEntity from 'src/slices/token/components/entity/TokenEntity';

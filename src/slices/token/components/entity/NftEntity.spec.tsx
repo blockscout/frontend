@@ -6,7 +6,8 @@ import React from 'react';
 import * as tokenInstanceMock from 'src/slices/token/mocks/instance';
 
 import { MultichainContext } from 'src/features/multichain/context';
-import * as clusterChains from 'src/features/multichain/mocks/chains';
+
+import * as clusterChains from 'src/shared/external-chains/mocks';
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from 'vitest/lib';

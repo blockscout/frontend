@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { Chain } from 'viem';
+
+import type config from 'src/config';
 
 // minimal set of fields for external chains
 export interface ExternalChain {
@@ -14,6 +15,26 @@ export interface ExternalChain {
     address?: string;
     token?: string;
   };
+}
+
+export interface ClusterChainConfig extends ExternalChain {
+  slug: string;
+  app_config: typeof config;
+}
+
+export interface ClusterConfig {
+  chains: Array<ClusterChainConfig>;
+}
+
+export interface EssentialDappsChainConfig extends ExternalChain {
+  app_config?: Pick<typeof config, 'app' | 'chain'> & {
+    apis: Pick<typeof config['apis'], 'core'>;
+  };
+  contracts?: Chain['contracts'];
+}
+
+export interface EssentialDappsChainsConfig {
+  chains: Array<EssentialDappsChainConfig>;
 }
 
 export type ExternalChainExtended = ClusterChainConfig | EssentialDappsChainConfig;

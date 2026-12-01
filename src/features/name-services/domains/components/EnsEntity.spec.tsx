@@ -4,8 +4,9 @@
 import React from 'react';
 
 import { MultichainContext } from 'src/features/multichain/context';
-import * as clusterChains from 'src/features/multichain/mocks/chains';
 import * as domainMock from 'src/features/name-services/domains/mocks/domain';
+
+import * as clusterChains from 'src/shared/external-chains/mocks';
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from 'vitest/lib';

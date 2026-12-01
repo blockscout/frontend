@@ -4,7 +4,7 @@ import { Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import { getTokenTypeName } from 'src/slices/token/utils/token-types';
 
 import NftEntity from 'src/slices/token/components/entity/NftEntity';

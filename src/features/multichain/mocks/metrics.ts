@@ -1,6 +1,6 @@
 import type * as multichain from '@blockscout/multichain-aggregator-types';
 
-import { chainA, chainB, chainC } from './chains';
+import { chainA, chainB, chainC } from 'src/shared/external-chains/mocks';
 
 export const chainMetrics: multichain.ListChainMetricsResponse = {
   items: [

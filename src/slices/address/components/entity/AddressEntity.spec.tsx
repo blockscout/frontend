@@ -8,10 +8,9 @@ import type { AddressFormat } from 'src/slices/address/types/config';
 import * as addressParamMock from 'src/slices/address/mocks/address-param';
 import * as implementationsMock from 'src/slices/address/mocks/implementations';
 
-import * as clusterChains from 'src/features/multichain/mocks/chains';
-
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
 import type { EntityChain } from 'src/shared/entities/resolve-entity-link';
+import * as clusterChains from 'src/shared/external-chains/mocks';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from 'vitest/lib';

@@ -1,6 +1,6 @@
 import type { GetMessagePathsResponse } from '@blockscout/interchain-indexer-types';
 
-import { chainA, chainB, chainC, chainD } from 'src/features/multichain/mocks/chains';
+import { chainA, chainB, chainC, chainD } from 'src/shared/external-chains/mocks';
 
 export const incomingMessagesPaths: GetMessagePathsResponse = {
   items: [

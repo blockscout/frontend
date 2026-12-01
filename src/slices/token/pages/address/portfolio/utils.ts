@@ -3,7 +3,7 @@
 import BigNumber from 'bignumber.js';
 import { groupBy } from 'es-toolkit';
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import type { AddressFungibleTokensItem } from 'src/slices/token/pages/address/types';
 import { isFungibleTokenType } from 'src/slices/token/utils/token-types';
 

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
-import type { ExternalChain } from 'src/shared/external-chains/types';
+import type { ClusterChainConfig, ExternalChain } from 'src/shared/external-chains/types';
 
 import multichainConfig from 'src/features/multichain/chains-config';
 

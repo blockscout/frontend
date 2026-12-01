@@ -1,9 +1,10 @@
 import React from 'react';
 
 import * as addressMock from 'src/features/multichain/mocks/address';
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
 import * as portfolioMock from 'src/features/multichain/mocks/portfolio';
 import * as tokensMock from 'src/features/multichain/mocks/tokens';
+
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';

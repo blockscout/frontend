@@ -4,9 +4,9 @@
 import mixpanel from 'mixpanel-browser';
 
 import type { TokenTransferSurface } from '../types/client';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
-import { chainA } from 'src/features/multichain/mocks/chains';
+import { chainA } from 'src/shared/external-chains/mocks';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, renderHook } from 'vitest/lib';

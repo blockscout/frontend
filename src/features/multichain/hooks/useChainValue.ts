@@ -3,7 +3,7 @@
 import { omit } from 'es-toolkit';
 import React from 'react';
 
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import multichainConfig from 'src/features/multichain/chains-config';
 import getChainValueFromQuery from 'src/features/multichain/utils/get-chain-value-from-query';

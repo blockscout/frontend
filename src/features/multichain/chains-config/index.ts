@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { MultichainConfig } from 'src/features/multichain/types/client';
+import type { ClusterConfig } from 'src/shared/external-chains/types';
 
 import config from 'src/config';
 import { clusterConfig } from 'src/shared/external-chains/cluster-config';
 
-const multichainConfig: () => MultichainConfig | undefined = () => {
+const multichainConfig: () => ClusterConfig | undefined = () => {
   if (!config.features.multichain.isEnabled) {
     return;
   }

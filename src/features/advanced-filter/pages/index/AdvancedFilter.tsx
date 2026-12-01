@@ -5,7 +5,7 @@ import React from 'react';
 
 import type { AdvancedFilterParams } from '../../types/api';
 import { ADVANCED_FILTER_ADDRESS_RELATION, ADVANCED_FILTER_AGES } from '../../types/api';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 import type { PaginationFilters } from 'src/api/resources';

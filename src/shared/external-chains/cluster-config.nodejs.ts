@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { MultichainConfig } from 'src/features/multichain/types/client';
+import type { ClusterConfig } from 'src/shared/external-chains/types';
 
-let value: MultichainConfig | undefined = undefined;
+let value: ClusterConfig | undefined = undefined;
 
 function readFileConfig() {
   // eslint-disable-next-line no-restricted-properties
@@ -18,7 +18,7 @@ function readFileConfig() {
 
     const config = readFileSync(configPath, 'utf8');
 
-    value = JSON.parse(config) as MultichainConfig;
+    value = JSON.parse(config) as ClusterConfig;
     return value;
   } catch (error) {
     return;
@@ -27,7 +27,7 @@ function readFileConfig() {
 
 export async function load() {
   if (!value) {
-    return new Promise<MultichainConfig | undefined>((resolve) => {
+    return new Promise<ClusterConfig | undefined>((resolve) => {
       const value = readFileConfig();
       resolve(value);
     });

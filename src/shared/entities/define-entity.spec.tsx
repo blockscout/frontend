@@ -6,9 +6,9 @@ import React from 'react';
 import TxEntity, * as TxEntityParts from 'src/slices/tx/components/entity/TxEntity';
 
 import { MultichainContext } from 'src/features/multichain/context';
-import * as clusterChains from 'src/features/multichain/mocks/chains';
 
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import * as clusterChains from 'src/shared/external-chains/mocks';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from 'vitest/lib';

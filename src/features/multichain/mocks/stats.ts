@@ -3,7 +3,7 @@ import type * as stats from '@blockscout/stats-types';
 
 import { averageGasPrice } from 'src/features/chain-stats/mocks/line';
 
-import { chainA, chainB, chainC } from './chains';
+import { chainA, chainB, chainC } from 'src/shared/external-chains/mocks';
 
 export const mainPageStats: stats.MainPageMultichainStats = {
   total_multichain_txns: {

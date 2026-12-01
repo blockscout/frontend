@@ -4,7 +4,7 @@ import { capitalize } from 'es-toolkit';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import * as SocketNewItemsNotice from 'src/api/socket/SocketNewItemsNotice';
 

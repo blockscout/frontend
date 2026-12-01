@@ -1,6 +1,6 @@
 import type { TestFixture, Page } from '@playwright/test';
 
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 export type MockEssentialDappsChainsConfigFixture = () => Promise<void>;
 
