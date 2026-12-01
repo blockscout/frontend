@@ -2,7 +2,8 @@ import type { Page } from '@playwright/test';
 import { test as base, expect } from '@playwright/test';
 
 import { isAllowedPageError } from './allowlist';
-import { isPostHogCaptureUrl } from './posthog';
+import { fetchAppEnvs } from './instance';
+import { getPostHogCaptureUrl, isPostHogCaptureUrl } from './posthog';
 
 const watchPageFailures = (page: Page, appOrigin: string): Array<string> => {
   const failures: Array<string> = [];
@@ -31,7 +32,16 @@ const watchPageFailures = (page: Page, appOrigin: string): Array<string> => {
   return failures;
 };
 
-export const test = base.extend<{ failureRules: void; postHogCaptureStub: void }>({
+export const test = base.extend<{ failureRules: void; postHogCaptureStub: void }, { postHogCaptureUrl: string }>({
+  // the instance config can move PostHog to another host, so the URL is read from the running app, once per worker
+  postHogCaptureUrl: [ async({ playwright }, use, workerInfo) => {
+    const request = await playwright.request.newContext({ baseURL: workerInfo.project.use.baseURL });
+    const envs = await fetchAppEnvs(request);
+    await request.dispose();
+
+    await use(getPostHogCaptureUrl(envs));
+  }, { scope: 'worker' } ],
+
   failureRules: [ async({ page, baseURL }, use) => {
     if (!baseURL) {
       throw new Error('The smoke config sets no baseURL');
@@ -44,8 +54,8 @@ export const test = base.extend<{ failureRules: void; postHogCaptureStub: void }
 
   // the smoke server lets PostHog send events from this automated browser (playwright.config.ts); answered here, none of
   // them reaches the PostHog project, and a PostHog outage does not fail a run
-  postHogCaptureStub: [ async({ page }, use) => {
-    await page.route(isPostHogCaptureUrl, (route) => route.fulfill({ status: 200 }));
+  postHogCaptureStub: [ async({ page, postHogCaptureUrl }, use) => {
+    await page.route(isPostHogCaptureUrl(postHogCaptureUrl), (route) => route.fulfill({ status: 200 }));
     await use();
   }, { auto: true } ],
 });

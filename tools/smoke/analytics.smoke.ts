@@ -17,13 +17,15 @@ test('the analytics initialization request is sent', async({ page, request }) =>
 });
 
 // the capture requests never reach PostHog: the fixture answers them
-test('the PostHog page view event is sent', async({ page, request }) => {
+test('the PostHog page view event is sent', async({ page, request, postHogCaptureUrl }) => {
+  const isCaptureUrl = isPostHogCaptureUrl(postHogCaptureUrl);
+
   const envs = await fetchAppEnvs(request);
   expect(envs.NEXT_PUBLIC_POSTHOG_API_KEY, 'the preset turns PostHog on').toBeTruthy();
 
   const sentEvents: Array<PostHogEvent> = [];
   page.on('request', (captureRequest) => {
-    if (isPostHogCaptureUrl(new URL(captureRequest.url()))) {
+    if (isCaptureUrl(new URL(captureRequest.url()))) {
       sentEvents.push(...readPostHogEvents(captureRequest));
     }
   });
@@ -32,6 +34,6 @@ test('the PostHog page view event is sent', async({ page, request }) => {
 
   await expect.poll(
     () => sentEvents.find(({ event }) => event === '$pageview')?.properties,
-    'a $pageview event sent to the PostHog capture endpoint',
+    `a $pageview event sent to ${ postHogCaptureUrl }`,
   ).toMatchObject({ 'Page type': 'Homepage' });
 });

@@ -112,6 +112,7 @@ const ANALYTICS_VENDOR_ALLOWED_FILES = [
   'src/services/posthog/**',
   'src/config/**',
   'src/server/csp/**',
+  'tools/smoke/posthog.ts',
   '**/*.spec.{ts,tsx}',
 ];
 

@@ -4,7 +4,7 @@ import type { schemas } from '@blockscout/api-types';
 
 type LatestTransaction = Pick<schemas['Transaction'], 'hash' | 'from'>;
 
-type AppEnvs = Record<string, string | undefined>;
+export type AppEnvs = Record<string, string | undefined>;
 
 const readJson = async<TBody>(request: APIRequestContext, url: string): Promise<TBody> => {
   const response = await request.get(url);
