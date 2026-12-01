@@ -185,8 +185,8 @@ importers:
         specifier: 0.0.1-beta.e1f332f
         version: 0.0.1-beta.e1f332f
       '@blockscout/bens-types':
-        specifier: 1.7.1
-        version: 1.7.1
+        specifier: 0.0.1-beta.8733012
+        version: 0.0.1-beta.8733012
       '@blockscout/contracts-info-types':
         specifier: 1.5.3
         version: 1.5.3
@@ -1700,8 +1700,8 @@ packages:
   '@blockscout/api-types@0.0.1-beta.e1f332f':
     resolution: {integrity: sha512-PXmfc3JpAtHJ9eq7Leu7eo3MvEWHnMs7PFCSjbnwnN5NjO5du89gmSpqIcCeYA6QsKxrQmhzRsFfX81K7xmpig==}
 
-  '@blockscout/bens-types@1.7.1':
-    resolution: {integrity: sha512-MNIvYbj1I2vcU2rb6otlRnVMIpFG2B1WDqC7HicNrt10DbM5yPZNfBcsNM+Mhk/965Aeg529Fd+BkV9zhINqjA==}
+  '@blockscout/bens-types@0.0.1-beta.8733012':
+    resolution: {integrity: sha512-K3qYzVA1QaNqfWO6fRkTGB2L2rSP8c/10um/WV/Tg0GviSN+2FDTxUAh6MrRG5x1+VbFFD1O+BJz7T9EGo0KbA==}
 
   '@blockscout/contracts-info-types@1.5.3':
     resolution: {integrity: sha512-J+n4C+H9418r2xcIJLPEpK6WJnhJVRGZVaRzpUpXmcxBkIqzsKqfxBMddaDt5uQX8OnQJyZY3fSkfoGAAfBQaw==}
@@ -14365,7 +14365,7 @@ snapshots:
 
   '@blockscout/api-types@0.0.1-beta.e1f332f': {}
 
-  '@blockscout/bens-types@1.7.1': {}
+  '@blockscout/bens-types@0.0.1-beta.8733012': {}
 
   '@blockscout/contracts-info-types@1.5.3': {}
 
