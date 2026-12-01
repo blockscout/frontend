@@ -4,24 +4,9 @@ import type * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 
 import type { Monaco } from '../types';
 
-import type { SoliditySymbol, SoliditySymbolKind } from './scan-solidity-symbols';
+import type { SoliditySymbol } from './scan-solidity-symbols';
 import { scanSoliditySymbols } from './scan-solidity-symbols';
-
-const SYMBOL_KINDS: Record<SoliditySymbolKind, keyof typeof monaco.languages.SymbolKind> = {
-  contract: 'Class',
-  'interface': 'Interface',
-  library: 'Namespace',
-  constructor: 'Constructor',
-  'function': 'Method',
-  modifier: 'Operator',
-  event: 'Event',
-  error: 'Null',
-  struct: 'Struct',
-  'enum': 'Enum',
-  stateVariable: 'Field',
-  fileLevelFunction: 'Function',
-  fileLevelConstant: 'Constant',
-};
+import { SYMBOL_KINDS } from './solidity-symbol-kinds';
 
 const instancesWithProvider = new WeakSet<Monaco>();
 

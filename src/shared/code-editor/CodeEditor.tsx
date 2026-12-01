@@ -354,6 +354,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
               <CodeEditorSideBar
                 data={ data }
                 isTreePossible={ isTreePossible }
+                hasOutline={ language === 'solidity' }
                 onFileSelect={ handleSelectFile }
                 monaco={ instance }
                 editor={ editor }

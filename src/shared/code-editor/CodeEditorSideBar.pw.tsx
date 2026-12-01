@@ -15,6 +15,7 @@ test('list view +@dark-mode', async({ render, page }) => {
         editor={ undefined }
         data={ codeEditorMock.filesWithConflict }
         isTreePossible={ false }
+        hasOutline={ false }
         onFileSelect={ noop }
         selectedFile={ codeEditorMock.twinFileWithConflict.key }
         mainFile={ codeEditorMock.mainFileWithConflict.key }
@@ -33,6 +34,7 @@ test('tree view', async({ render, page }) => {
         editor={ undefined }
         data={ codeEditorMock.filesWithoutConflict }
         isTreePossible
+        hasOutline={ false }
         onFileSelect={ noop }
         selectedFile={ codeEditorMock.selectedFileWithoutConflict.key }
         mainFile={ codeEditorMock.mainFileWithoutConflict.key }

@@ -205,7 +205,7 @@ const CodeEditorSearch = ({ monaco, data, hasRawPaths, onFileSelect, isInputStuc
       <InputGroup
         px="8px"
         position="sticky"
-        top="35px"
+        top="0"
         left="0"
         zIndex="2"
         bgColor={ themeColors['sideBar.background'] }
