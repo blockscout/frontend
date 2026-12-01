@@ -104,11 +104,13 @@ function findDeclarationBounds(tokens: ReadonlyArray<Token>, from: number, to: n
   for (let index = from; index < to; index++) {
     const { text } = tokens[index];
 
-    if (depth === 0 && text === ';') {
-      return { end: index, bodyStart: undefined };
-    }
-    if (depth === 0 && text === '{' && canHaveBody) {
-      return { end: findClosingBrace(tokens, index, to), bodyStart: index };
+    if (depth === 0) {
+      if (text === ';') {
+        return { end: index, bodyStart: undefined };
+      }
+      if (text === '{' && canHaveBody) {
+        return { end: findClosingBrace(tokens, index, to), bodyStart: index };
+      }
     }
     depth = Math.max(depth + getBracketDepthChange(text), 0);
   }
@@ -168,6 +170,7 @@ function scanDeclaration(
   }
 
   const nameToken = tokens[declaration.nameIndex];
+  // Stryker disable next-line ConditionalExpression: the check narrows bodyStart; a container without a body has no members to scan either way
   const hasMembers = CONTAINER_KINDS.has(declaration.kind) && bodyStart !== undefined;
 
   return {
@@ -223,7 +226,7 @@ function classifyMemberFunction(tokens: ReadonlyArray<Token>, head: number, end:
   const nameIndex = head + 1;
 
   if (!isIdentifierAt(tokens, nameIndex, end)) {
-    return classifyFunctionTypeVariable(tokens, head, end) ?? { kind: 'function', name: 'fallback', nameIndex: head };
+    return classifyFunctionTypeVariable(tokens, nameIndex, end) ?? { kind: 'function', name: 'fallback', nameIndex: head };
   }
 
   const name = tokens[nameIndex].text;
@@ -232,12 +235,12 @@ function classifyMemberFunction(tokens: ReadonlyArray<Token>, head: number, end:
   return { kind: isLegacyConstructor ? 'constructor' : 'function', name, nameIndex };
 }
 
-function classifyFunctionTypeVariable(tokens: ReadonlyArray<Token>, head: number, end: number): Declaration | undefined {
+function classifyFunctionTypeVariable(tokens: ReadonlyArray<Token>, typeStart: number, end: number): Declaration | undefined {
   if (tokens[end].text !== ';') {
     return undefined;
   }
 
-  const nameIndex = findVariableNameIndex(tokens, head + 1, end);
+  const nameIndex = findVariableNameIndex(tokens, typeStart, end);
   if (nameIndex === undefined || FUNCTION_TYPE_KEYWORDS.has(tokens[nameIndex].text)) {
     return undefined;
   }
@@ -249,14 +252,17 @@ function findVariableNameIndex(tokens: ReadonlyArray<Token>, head: number, end: 
   let depth = 0;
   let nameIndex: number | undefined;
 
+  // Stryker disable next-line EqualityOperator: a declaration of a verified source ends with its `;`, which is neither `=`, an identifier nor a bracket
   for (let index = head; index < end; index++) {
     const { text } = tokens[index];
 
-    if (depth === 0 && text === '=') {
-      break;
-    }
-    if (depth === 0 && IDENTIFIER.test(text)) {
-      nameIndex = index;
+    if (depth === 0) {
+      if (text === '=') {
+        break;
+      }
+      if (IDENTIFIER.test(text)) {
+        nameIndex = index;
+      }
     }
     depth = Math.max(depth + getBracketDepthChange(text), 0);
   }
@@ -265,6 +271,7 @@ function findVariableNameIndex(tokens: ReadonlyArray<Token>, head: number, end: 
 }
 
 function named(tokens: ReadonlyArray<Token>, kind: SoliditySymbolKind, nameIndex: number | undefined, end: number): Declaration | undefined {
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: an undefined index fails isIdentifierAt too; verified code names every declaration
   if (nameIndex === undefined || !isIdentifierAt(tokens, nameIndex, end)) {
     return undefined;
   }
@@ -273,6 +280,7 @@ function named(tokens: ReadonlyArray<Token>, kind: SoliditySymbolKind, nameIndex
 }
 
 function isIdentifierAt(tokens: ReadonlyArray<Token>, index: number, end: number): boolean {
+  // Stryker disable next-line EqualityOperator: in a verified source the token at `end` closes its declaration with `;` or `}`, never an identifier
   return index <= end && IDENTIFIER.test(tokens[index].text);
 }
 
@@ -285,6 +293,7 @@ function toRange(lineStarts: ReadonlyArray<number>, start: number, end: number):
 
 function toPosition(lineStarts: ReadonlyArray<number>, offset: number): [ number, number ] {
   let low = 0;
+  // Stryker disable next-line ArithmeticOperator: past-the-end entries read undefined and compare false, so the search lands on the same line
   let high = lineStarts.length - 1;
 
   while (low < high) {

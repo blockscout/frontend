@@ -8,7 +8,11 @@ export function scrollIntoListView(element: HTMLElement, list: HTMLElement): voi
 
   if (overflowTop > 0) {
     list.scrollTop -= overflowTop;
-  } else if (overflowBottom > 0) {
+    return;
+  }
+
+  // Stryker disable next-line EqualityOperator: at a zero bottom overflow the branch scrolls by 0
+  if (overflowBottom > 0) {
     list.scrollTop += overflowBottom;
   }
 }

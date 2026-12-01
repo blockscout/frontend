@@ -60,6 +60,13 @@ it('keeps the outline collapsed on the next mount', () => {
   expect(getOutlineHeader().getAttribute('aria-expanded')).toBe('false');
 });
 
+it('outlines the selected file', () => {
+  renderExplorer();
+
+  expect(screen.getByTitle('Tick')).toBeTruthy();
+  expect(screen.queryByTitle('Pool')).toBeNull();
+});
+
 it('opens the outline expanded when nothing is saved', () => {
   renderExplorer();
 

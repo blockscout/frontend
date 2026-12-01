@@ -76,7 +76,10 @@ function renderOutline(source: string, editor?: monaco.editor.IStandaloneCodeEdi
 
 const getHighlightedEntry = (): string | null | undefined => document.querySelector('[aria-current]')?.getAttribute('title');
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 it('lists the members under a heading for their kind', () => {
   renderOutline(SOURCE);
@@ -105,6 +108,12 @@ it('collapses every top-level entry with the collapse-all button, and a chevron 
 
   expect(screen.getByTitle('deposit')).toBeTruthy();
   expect(screen.queryByTitle('max')).toBeNull();
+});
+
+it('disables the collapse-all button when no top-level entry has members', () => {
+  renderOutline('uint256 constant LIMIT = 1;\n\nfunction clamp() pure {}');
+
+  expect(screen.getByLabelText('Collapse all').getAttribute('aria-disabled')).toBe('true');
 });
 
 it('shows only its header while collapsed', () => {
@@ -143,6 +152,18 @@ it('highlights the entry that contains the editor cursor and follows the cursor'
 
   moveCursor(FILE_KEY, { lineNumber: 1, column: 1 });
   expect(getHighlightedEntry()).toBeUndefined();
+});
+
+it('scrolls the outline until the highlighted entry is in view', () => {
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function(this: Element) {
+    return this.hasAttribute('aria-current') ? new DOMRect(0, 300, 200, 22) : new DOMRect(0, 0, 200, 100);
+  });
+  const { editor } = createFakeEditor(FILE_KEY, { lineNumber: 12, column: 5 });
+
+  renderOutline(SOURCE, editor);
+
+  expect(getHighlightedEntry()).toBe('max');
+  expect(screen.getByRole('region', { name: 'Outline' }).lastElementChild?.scrollTop).toBe(222);
 });
 
 it('highlights nothing while the editor shows another file', () => {

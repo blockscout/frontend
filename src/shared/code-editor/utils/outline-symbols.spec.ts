@@ -92,6 +92,10 @@ describe('findVisibleSymbolAtPosition', () => {
     expect(findVisibleSymbolAtPosition(symbols, { lineNumber: 8, column: 5 }, NONE_COLLAPSED)).toBe(contract);
   });
 
+  it('counts a position on the first line of a declaration but before its start as outside it', () => {
+    expect(findVisibleSymbolAtPosition(symbols, { lineNumber: 6, column: 2 }, NONE_COLLAPSED)).toBe(contract);
+  });
+
   it('stops at a collapsed container, whose members are hidden', () => {
     expect(findVisibleSymbolAtPosition(symbols, { lineNumber: 7, column: 5 }, new Set([ contract ]))).toBe(contract);
   });

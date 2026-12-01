@@ -214,15 +214,20 @@ it('reads a pre-0.5 constructor named after its contract and an unnamed fallback
   ]);
 });
 
-it('reads a function-type state variable by its name, and a bodiless unnamed function as the fallback', () => {
+it('reads a function-type state variable by its name, and an unnamed function as the fallback', () => {
   const source = lines(
     'contract Router {',
     '  function (uint256) external returns (uint256) public callback;',
     '  function (uint256) internal pure returns (uint256) transform = double;',
+    '  function () external payable { received += 1; }',
     '}',
     '',
     'interface ILegacy {',
     '  function () external payable;',
+    '}',
+    '',
+    'contract Abstract {',
+    '  function ();',
     '}',
   );
 
@@ -236,6 +241,7 @@ it('reads a function-type state variable by its name, and a bodiless unnamed fun
           nameRange: { startLineNumber: 2, startColumn: 56, endLineNumber: 2, endColumn: 64 },
         },
         { name: 'transform', kind: 'stateVariable' },
+        { name: 'fallback', kind: 'function' },
       ],
     },
     {
@@ -244,7 +250,51 @@ it('reads a function-type state variable by its name, and a bodiless unnamed fun
         { name: 'fallback', kind: 'function' },
       ],
     },
+    {
+      name: 'Abstract',
+      children: [
+        { name: 'fallback', kind: 'function' },
+      ],
+    },
   ]);
+});
+
+it('reads a function named after its library or interface as a function, not a constructor', () => {
+  const source = lines(
+    'library Math {',
+    '  function Math() internal pure {}',
+    '}',
+    '',
+    'interface Vault {',
+    '  function Vault() external;',
+    '}',
+  );
+
+  expect(scanSoliditySymbols(source)).toMatchObject([
+    { name: 'Math', children: [ { name: 'Math', kind: 'function' } ] },
+    { name: 'Vault', children: [ { name: 'Vault', kind: 'function' } ] },
+  ]);
+});
+
+it('ends a state variable initialised with a struct literal at its semicolon', () => {
+  const [ contract ] = scanSoliditySymbols(lines(
+    'contract Grid {',
+    '  Point public origin = Point({ x: 0, y: 0 });',
+    '}',
+  ));
+
+  expect(contract.children).toMatchObject([
+    { name: 'origin', range: { startLineNumber: 2, startColumn: 3, endLineNumber: 2, endColumn: 47 } },
+  ]);
+});
+
+it.each([
+  [ 'after a declaration keyword', 'contract A {}\ncontract' ],
+  [ 'after abstract', 'contract A {}\nabstract' ],
+  [ 'inside a contract body', 'contract A {\n  function f() public {}' ],
+  [ 'before a semicolon', 'contract A {}\nuint256 constant LIMIT = 1' ],
+])('reads a file cut off %s without failing', (_, source) => {
+  expect(scanSoliditySymbols(source)[0]).toMatchObject({ name: 'A', kind: 'contract' });
 });
 
 it('ignores declaration-like text in comments and strings', () => {

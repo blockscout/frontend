@@ -59,6 +59,17 @@ describe('useFullPageMode', () => {
     expect(document.documentElement.style.overflow).toBe('');
   });
 
+  it('stays in the mode on a key other than Escape', () => {
+    const { result } = renderHook(() => useFullPageMode(true));
+    act(() => result.current.toggleFullPage());
+
+    act(() => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    });
+
+    expect(result.current.isFullPage).toBe(true);
+  });
+
   it('stays in the mode when another handler stops the Escape on its way to the document', () => {
     const widget = document.createElement('div');
     widget.addEventListener('keydown', (event) => event.stopPropagation());
@@ -95,6 +106,17 @@ describe('useFullPageMode', () => {
     expect(document.documentElement.style.overflow).toBe('');
 
     rerender({ isAvailable: true });
+    expect(result.current.isFullPage).toBe(true);
+  });
+
+  it('keeps a pending request through an Escape pressed while unavailable', () => {
+    const { result, rerender } = renderHook(({ isAvailable }) => useFullPageMode(isAvailable), { initialProps: { isAvailable: true } });
+    act(() => result.current.toggleFullPage());
+    rerender({ isAvailable: false });
+
+    pressEscape(document.body);
+    rerender({ isAvailable: true });
+
     expect(result.current.isFullPage).toBe(true);
   });
 });

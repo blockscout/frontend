@@ -5,8 +5,6 @@ import { clamp } from 'es-toolkit';
 export const OUTLINE_DEFAULT_SIZE = 40;
 export const OUTLINE_HEADER_HEIGHT = 28;
 const ROW_HEIGHT = 22;
-// The outline header with two entries under it; the file list gets the same minimum
-const REGION_MIN_HEIGHT = OUTLINE_HEADER_HEIGHT + 2 * ROW_HEIGHT;
 
 export interface OutlineBounds {
   readonly minSize: number;
@@ -19,7 +17,9 @@ export function getOutlineBounds(containerHeight: number, isExpanded: boolean): 
     return { minSize: headerSize, maxSize: headerSize };
   }
 
-  const regionMinSize = Math.min(toPercentage(REGION_MIN_HEIGHT, containerHeight), 50);
+  // The outline header with two entries under it; the file list gets the same minimum
+  const regionMinHeight = OUTLINE_HEADER_HEIGHT + 2 * ROW_HEIGHT;
+  const regionMinSize = Math.min(toPercentage(regionMinHeight, containerHeight), 50);
   return { minSize: regionMinSize, maxSize: 100 - regionMinSize };
 }
 
