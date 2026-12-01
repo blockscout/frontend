@@ -4,10 +4,11 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import * as arbitrum from 'src/features/rollup/arbitrum/utils/batch-verification';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import VerificationSteps from 'src/shared/lifecycle/steps/VerificationSteps';
 
@@ -17,7 +18,9 @@ interface Props {
 }
 
 const TxDetailsArbitrumStatus = ({ data, isLoading }: Props) => {
-  if (!data.arbitrum?.status || config.slices.tx.hiddenFields?.L1_status) {
+  const chainConfig = useChainConfig();
+
+  if (!data.arbitrum?.status || chainConfig.slices.tx.hiddenFields?.L1_status) {
     return null;
   }
 

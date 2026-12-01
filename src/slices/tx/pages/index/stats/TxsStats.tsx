@@ -6,11 +6,11 @@ import React from 'react';
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
 import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { TXS_STATS, TXS_STATS_MICROSERVICE } from 'src/slices/tx/stubs/tx';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import StatsContainer from 'src/shared/stats/StatsContainer';
 import StatsWidget from 'src/shared/stats/StatsWidget';
 
@@ -21,7 +21,7 @@ interface Props extends BoxProps {}
 const TxsStats = (props: Props) => {
   const multichainContext = useMultichainContext();
 
-  const chainConfig = multichainContext?.chain.app_config || config;
+  const chainConfig = useChainConfig();
   const isStatsFeatureEnabled = chainConfig.features.stats.isEnabled;
   const rollupFeature = chainConfig.features.rollup;
 

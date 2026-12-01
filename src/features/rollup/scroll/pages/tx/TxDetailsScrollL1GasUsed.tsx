@@ -5,9 +5,10 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -18,7 +19,9 @@ interface Props {
 }
 
 const TxDetailsScrollL1GasUsed = ({ data, isLoading }: Props) => {
-  if (data.scroll?.l1_gas_used === undefined || config.slices.tx.hiddenFields?.L1_gas_used) {
+  const chainConfig = useChainConfig();
+
+  if (data.scroll?.l1_gas_used === undefined || chainConfig.slices.tx.hiddenFields?.L1_gas_used) {
     return null;
   }
 

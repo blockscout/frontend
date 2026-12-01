@@ -8,6 +8,7 @@ import React from 'react';
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import type { BlockQuery } from 'src/slices/block/hooks/useBlockQuery';
 import getBlockReward from 'src/slices/block/utils/get-block-reward';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
 import GasUsed from 'src/slices/gas/components/GasUsed';
@@ -58,6 +59,7 @@ const BlockDetails = ({ query }: Props) => {
   const router = useRouter();
   const heightOrHash = getQueryParamString(router.query.height_or_hash);
   const multichainContext = useMultichainContext();
+  const chainConfig = useChainConfig();
 
   const { data, isPlaceholderData } = query;
 
@@ -203,7 +205,7 @@ const BlockDetails = ({ query }: Props) => {
       <BlockDetailsZkSyncStatus data={ data } isLoading={ isPlaceholderData }/>
       <BlockDetailsArbitrumStatus data={ data } isLoading={ isPlaceholderData }/>
 
-      { !config.slices.block.hiddenFields?.miner && (
+      { !chainConfig.slices.block.hiddenFields?.miner && (
         <>
           <DetailedInfo.ItemLabel
             hint="A block producer who successfully included the block onto the blockchain"
@@ -309,7 +311,7 @@ const BlockDetails = ({ query }: Props) => {
         </>
       ) }
 
-      { !config.slices.block.hiddenFields?.burnt_fees && !burntFees.isEqualTo(ZERO) && (
+      { !chainConfig.slices.block.hiddenFields?.burnt_fees && !burntFees.isEqualTo(ZERO) && (
         <>
           <DetailedInfo.ItemLabel
             hint={
@@ -429,7 +431,7 @@ const BlockDetails = ({ query }: Props) => {
 
         <BlockDetailsArbitrumSendInfo data={ data } isLoading={ isPlaceholderData }/>
 
-        { !config.slices.block.hiddenFields?.nonce && (
+        { !chainConfig.slices.block.hiddenFields?.nonce && (
           <>
             <DetailedInfo.ItemLabel
               hint="Block nonce is a value used during mining to demonstrate proof of work for a block"

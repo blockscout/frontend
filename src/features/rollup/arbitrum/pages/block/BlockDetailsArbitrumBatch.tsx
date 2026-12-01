@@ -5,18 +5,15 @@ import React from 'react';
 import type { schemas } from '@blockscout/api-types';
 
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import BatchEntityL2 from 'src/features/rollup/common/components/BatchEntityL2';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 import { parentChain } from 'src/features/rollup/common/utils/parent-chain-entity';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
-
-const rollupFeature = config.features.rollup;
-const isArbitrum = rollupFeature.isEnabled && rollupFeature.type === 'arbitrum';
 
 interface Props {
   data: Pick<schemas['BlockResponse'], 'arbitrum'>;
@@ -24,6 +21,10 @@ interface Props {
 }
 
 const BlockDetailsArbitrumBatch = ({ data, isLoading }: Props) => {
+  const chainConfig = useChainConfig();
+  const rollupFeature = chainConfig.features.rollup;
+  const isArbitrum = rollupFeature.isEnabled && rollupFeature.type === 'arbitrum';
+
   if (!isArbitrum || !data.arbitrum) {
     return null;
   }
@@ -44,7 +45,7 @@ const BlockDetailsArbitrumBatch = ({ data, isLoading }: Props) => {
         </>
       ) }
 
-      { !config.slices.block.hiddenFields?.batch && (
+      { !chainConfig.slices.block.hiddenFields?.batch && (
         <>
           <DetailedInfo.ItemLabel
             hint="Batch number"

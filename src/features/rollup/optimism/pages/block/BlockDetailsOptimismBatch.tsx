@@ -4,16 +4,14 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import BatchEntityL2 from 'src/features/rollup/common/components/BatchEntityL2';
 import OptimisticL2TxnBatchDA from 'src/features/rollup/optimism/components/TxnBatchDA';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
-
-const rollupFeature = config.features.rollup;
-const isOptimistic = rollupFeature.isEnabled && rollupFeature.type === 'optimistic';
 
 interface Props {
   data: Pick<schemas['BlockResponse'], 'optimism'>;
@@ -21,7 +19,11 @@ interface Props {
 }
 
 const BlockDetailsOptimismBatch = ({ data, isLoading }: Props) => {
-  if (!isOptimistic || !data.optimism || config.slices.block.hiddenFields?.batch) {
+  const chainConfig = useChainConfig();
+  const rollupFeature = chainConfig.features.rollup;
+  const isOptimistic = rollupFeature.isEnabled && rollupFeature.type === 'optimistic';
+
+  if (!isOptimistic || !data.optimism || chainConfig.slices.block.hiddenFields?.batch) {
     return null;
   }
 

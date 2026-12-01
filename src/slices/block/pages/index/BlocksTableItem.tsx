@@ -11,9 +11,9 @@ import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import BlockPendingUpdateHint from 'src/slices/block/components/BlockPendingUpdateHint';
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 import getBlockTotalReward from 'src/slices/block/utils/get-block-total-reward';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import GasUsed from 'src/slices/gas/components/GasUsed';
 
-import config from 'src/config';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import ChainIcon from 'src/shared/external-chains/ChainIcon';
 import { route } from 'src/shared/router/routes';
@@ -35,9 +35,9 @@ interface Props {
   chainData?: ClusterChainConfig;
 }
 
-const isRollup = config.features.rollup.isEnabled;
-
 const BlocksTableItem = ({ data, isLoading, enableTimeIncrement, animation, chainData }: Props) => {
+  const chainConfig = useChainConfig();
+  const isRollup = chainConfig.features.rollup.isEnabled;
   const totalReward = getBlockTotalReward(data);
   const burntFees = BigNumber(data.burnt_fees || 0);
   const txFees = BigNumber(data.transaction_fees || 0);
@@ -83,7 +83,7 @@ const BlocksTableItem = ({ data, isLoading, enableTimeIncrement, animation, chai
           { data.size?.toLocaleString() || 'N/A' }
         </Skeleton>
       </TableCell>
-      { !config.slices.block.hiddenFields?.miner && (
+      { !chainConfig.slices.block.hiddenFields?.miner && (
         <TableCell >
           <AddressEntity
             address={ data.miner }
@@ -115,12 +115,12 @@ const BlocksTableItem = ({ data, isLoading, enableTimeIncrement, animation, chai
           />
         </Flex>
       </TableCell>
-      { !isRollup && !config.slices.block.hiddenFields?.total_reward && (
+      { !isRollup && !chainConfig.slices.block.hiddenFields?.total_reward && (
         <TableCell >
           <SimpleValue value={ totalReward } loading={ isLoading }/>
         </TableCell>
       ) }
-      { !isRollup && !config.slices.block.hiddenFields?.burnt_fees && (
+      { !isRollup && !chainConfig.slices.block.hiddenFields?.burnt_fees && (
         <TableCell >
           <NativeCoinValue
             amount={ data.burnt_fees }
@@ -134,7 +134,7 @@ const BlocksTableItem = ({ data, isLoading, enableTimeIncrement, animation, chai
           </Tooltip>
         </TableCell>
       ) }
-      { !isRollup && !config.slices.block.hiddenFields?.base_fee && data.base_fee_per_gas && (
+      { !isRollup && !chainConfig.slices.block.hiddenFields?.base_fee && data.base_fee_per_gas && (
         <TableCell isNumeric>
           <NativeCoinValue
             amount={ data.base_fee_per_gas }

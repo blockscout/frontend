@@ -3,9 +3,10 @@
 import { Separator } from '@chakra-ui/react';
 import React from 'react';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import { route } from 'src/shared/router/routes';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -22,7 +23,7 @@ const AddressEntityWithTokenFilter = ({ tokenHash, tokenSymbol, ...props }: Prop
 
   const multiChainContext = useMultichainContext();
 
-  const chainConfig = (multiChainContext?.chain.app_config ?? config);
+  const chainConfig = useChainConfig();
 
   if (!chainConfig.features.advancedFilter.isEnabled) {
     return <AddressEntity.default { ...props }/>;

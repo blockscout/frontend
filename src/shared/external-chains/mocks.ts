@@ -32,6 +32,8 @@ export const chainA = {
     },
     slices: {
       address: {},
+      block: {},
+      tx: {},
       token: {
         standard: 'ERC',
         additionalTypes: [ ],
@@ -44,6 +46,9 @@ export const chainA = {
       },
       advancedFilter: {
         isEnabled: true,
+      },
+      txInterpretation: {
+        isEnabled: false,
       },
       web3Wallet: {
         isEnabled: true,

@@ -4,7 +4,8 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import GasPriceValue from 'src/shared/values/entity/GasPriceValue';
 import TokenValue from 'src/shared/values/entity/TokenValue';
@@ -16,7 +17,9 @@ interface Props {
 }
 
 const TxDetailsGasPrice = ({ gasPrice, gasToken, isLoading }: Props) => {
-  if (config.slices.tx.hiddenFields?.gas_price || !gasPrice) {
+  const chainConfig = useChainConfig();
+
+  if (chainConfig.slices.tx.hiddenFields?.gas_price || !gasPrice) {
     return null;
   }
 

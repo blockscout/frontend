@@ -5,20 +5,22 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
 import TxDetailsWithdrawalStatusOptimistic from './TxDetailsWithdrawalStatusOptimistic';
-
-const rollupFeature = config.features.rollup;
-const isOptimistic = rollupFeature.isEnabled && rollupFeature.type === 'optimistic';
 
 interface Props {
   data: Pick<schemas['TransactionResponse'], 'op_withdrawals' | 'hash' | 'from'>;
 }
 
 const TxDetailsOptimismWithdrawals = ({ data }: Props) => {
-  if (!isOptimistic || !data.op_withdrawals?.length || config.slices.tx.hiddenFields?.L1_status) {
+  const chainConfig = useChainConfig();
+  const rollupFeature = chainConfig.features.rollup;
+  const isOptimistic = rollupFeature.isEnabled && rollupFeature.type === 'optimistic';
+
+  if (!isOptimistic || !data.op_withdrawals?.length || chainConfig.slices.tx.hiddenFields?.L1_status) {
     return null;
   }
 

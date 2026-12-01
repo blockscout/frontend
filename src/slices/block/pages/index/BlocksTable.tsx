@@ -10,10 +10,10 @@ import * as SocketNewItemsNotice from 'src/api/socket/SocketNewItemsNotice';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 import BlocksTableItem from 'src/slices/block/pages/index/BlocksTableItem';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
 
-import config from 'src/config';
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import useInitialList from 'src/shared/lists/useInitialList';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
@@ -37,10 +37,10 @@ const GAS_COL_WEIGHT = 33;
 const REWARD_COL_WEIGHT = 22;
 const FEES_COL_WEIGHT = 22;
 
-const isRollup = config.features.rollup.isEnabled;
-
 const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum, showSocketErrorAlert, chainData, resetKey }: Props) => {
   const currencyUnits = useCurrencyUnits();
+  const chainConfig = useChainConfig();
+  const isRollup = chainConfig.features.rollup.isEnabled;
   const initialList = useInitialList({
     data: data ?? [],
     idFn: (item) => item.height,
@@ -49,10 +49,10 @@ const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
 
   const widthBase =
-    (!config.slices.block.hiddenFields?.miner ? VALIDATOR_COL_WEIGHT : 0) +
+    (!chainConfig.slices.block.hiddenFields?.miner ? VALIDATOR_COL_WEIGHT : 0) +
     GAS_COL_WEIGHT +
-    (!isRollup && !config.slices.block.hiddenFields?.total_reward ? REWARD_COL_WEIGHT : 0) +
-    (!isRollup && !config.slices.block.hiddenFields?.burnt_fees ? FEES_COL_WEIGHT : 0);
+    (!isRollup && !chainConfig.slices.block.hiddenFields?.total_reward ? REWARD_COL_WEIGHT : 0) +
+    (!isRollup && !chainConfig.slices.block.hiddenFields?.burnt_fees ? FEES_COL_WEIGHT : 0);
 
   return (
     <AddressHighlightProvider>
@@ -65,18 +65,18 @@ const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum
               <TimeFormatToggle/>
             </TableColumnHeader>
             <TableColumnHeader width="120px">Size, bytes</TableColumnHeader>
-            { !config.slices.block.hiddenFields?.miner && (
+            { !chainConfig.slices.block.hiddenFields?.miner && (
               <TableColumnHeader width={ `${ VALIDATOR_COL_WEIGHT / widthBase * 100 }%` } minW="160px">
                 { capitalize(getChainValidatorTitle()) }
               </TableColumnHeader>
             ) }
             <TableColumnHeader width="64px" isNumeric>Txn</TableColumnHeader>
             <TableColumnHeader width={ `${ GAS_COL_WEIGHT / widthBase * 100 }%` }>Gas used</TableColumnHeader>
-            { !isRollup && !config.slices.block.hiddenFields?.total_reward &&
+            { !isRollup && !chainConfig.slices.block.hiddenFields?.total_reward &&
               <TableColumnHeader width={ `${ REWARD_COL_WEIGHT / widthBase * 100 }%` }>Reward { currencyUnits.ether }</TableColumnHeader> }
-            { !isRollup && !config.slices.block.hiddenFields?.burnt_fees &&
+            { !isRollup && !chainConfig.slices.block.hiddenFields?.burnt_fees &&
               <TableColumnHeader width={ `${ FEES_COL_WEIGHT / widthBase * 100 }%` }>Burnt fees { currencyUnits.ether }</TableColumnHeader> }
-            { !isRollup && !config.slices.block.hiddenFields?.base_fee &&
+            { !isRollup && !chainConfig.slices.block.hiddenFields?.base_fee &&
               <TableColumnHeader width="150px" isNumeric>Base fee</TableColumnHeader> }
           </TableRow>
         </TableHeaderSticky>

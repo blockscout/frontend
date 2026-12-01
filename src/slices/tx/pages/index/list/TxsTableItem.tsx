@@ -10,6 +10,7 @@ import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import AddressFromTo from 'src/slices/address/components/from-to/AddressFromTo';
 import BlockPendingUpdateHint from 'src/slices/block/components/BlockPendingUpdateHint';
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 import TxAdditionalInfo from 'src/slices/tx/components/TxAdditionalInfo';
 import TxFee from 'src/slices/tx/components/TxFee';
@@ -21,7 +22,6 @@ import MetadataTag from 'src/features/address-metadata/components/tag/MetadataTa
 import { getVisibleProtocolTags } from 'src/features/address-metadata/utils/get-visible-protocol-tags';
 import TxTranslationType from 'src/features/tx-interpretation/noves/components/TxTranslationType';
 
-import config from 'src/config';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import ChainIcon from 'src/shared/external-chains/ChainIcon';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
@@ -54,6 +54,7 @@ const TxsTableItem = ({
   translationData,
   isMobile,
 }: Props) => {
+  const chainConfig = useChainConfig();
   const dataTo = tx.to ? tx.to : tx.created_contract;
 
   const protocolTag = tx.to?.hash !== currentAddress && getVisibleProtocolTags(tx.to?.metadata?.tags)[0];
@@ -137,7 +138,7 @@ const TxsTableItem = ({
           mode="compact"
         />
       </TableCell>
-      { !config.slices.tx.hiddenFields?.value && (
+      { !chainConfig.slices.tx.hiddenFields?.value && (
         <TableCell isNumeric>
           <NativeCoinValue
             amount={ tx.value }
@@ -150,7 +151,7 @@ const TxsTableItem = ({
           />
         </TableCell>
       ) }
-      { !config.slices.tx.hiddenFields?.tx_fee && (
+      { !chainConfig.slices.tx.hiddenFields?.tx_fee && (
         <TableCell isNumeric maxW="220px">
           <TxFee
             tx={ tx }
