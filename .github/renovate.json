@@ -44,10 +44,8 @@
       "enabled": false
     },
     {
-      "description": "A beta of a types package is pinned by hand (the publish-beta-types skill), and its builds are named by a commit hash, not ordered. Leaving it for a stable release is a major.",
-      "matchPackageNames": ["@blockscout/**"],
-      "matchCurrentVersion": "/-beta\\./",
-      "matchUpdateTypes": ["patch", "minor"],
+      "description": "The API types packages move by hand, with the feature that needs the new version: a release can add a field to a response, and then every stub and mock of it has to gain the field before the type check passes.",
+      "matchPackageNames": ["@blockscout/*-types"],
       "enabled": false
     },
     {
@@ -65,10 +63,46 @@
       "description": [
         "The wallet stack stays out of the weekly pull request, patches included: patches/@lifi__widget-light@4.3.2.patch and the peerDependencyRules of pnpm-workspace.yaml are written against exact wagmi and viem versions.",
         "wagmi, viem, Reown AppKit and WalletConnect move together in one pull request: AppKit pins exact versions of its own packages and of WalletConnect, and takes wagmi and viem as peers.",
-        "@lifi/widget-light gets a pull request of its own: each of its bumps means redoing its patch, which would hold the rest back."
+        "@lifi/widget-light gets a pull request of its own (below): each of its bumps means redoing its patch, which would hold the rest back."
       ],
       "matchPackageNames": ["wagmi", "viem", "@wagmi/**", "@reown/**", "@walletconnect/**"],
       "groupName": "wallet stack"
+    },
+    {
+      "description": "Reown AppKit stays below 1.8.0: the 1.8 line ships the Reown Community License in place of Apache-2.0, and we do not take a dependency on those terms. The license field of package.json is no marker: 1.8.2 still says Apache-2.0. Drop the rule once AppKit is replaced (blockscout/frontend#3966).",
+      "matchPackageNames": ["@reown/**"],
+      "allowedVersions": "<1.8.0"
+    },
+    {
+      "description": "An @lifi/widget-light pull request is opened only when someone asks for it on the Dependency Dashboard, once they are ready to redo the patch: until the patch and the peerDependencyRules name the new version, pnpm refuses to update the lock file.",
+      "matchPackageNames": ["@lifi/widget-light"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "monaco-editor supplies only the types of the editor, which the browser loads from a CDN URL pinned to a version in the code editor and in the Content Security Policy. It moves by hand, with that URL.",
+      "matchPackageNames": ["monaco-editor"],
+      "enabled": false
+    },
+    {
+      "description": [
+        "The packages below broke the weekly pull request, and each waits for someone to ask for it on the Dependency Dashboard and fix what it breaks. Drop a rule once its update has merged.",
+        "Chakra UI 3.38.0: the Open in menu of the contract code does not open on click, and the gas tracker trigger loses its open state color. @internationalized/date moves with it: Chakra resolves its own copy, and a second version makes the date picker types disagree."
+      ],
+      "matchPackageNames": ["@chakra-ui/**", "@internationalized/date"],
+      "groupName": "Chakra UI",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "typescript-eslint 8.73.0 runs ESLint out of memory on the whole repo.",
+      "matchPackageNames": ["typescript-eslint"],
+      "groupName": "typescript-eslint",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "@playwright/test 1.65.1 came without its component testing twin, and the fixture and matcher types of the two disagreed. They move together.",
+      "matchPackageNames": ["@playwright/**"],
+      "groupName": "Playwright",
+      "dependencyDashboardApproval": true
     }
   ]
 }

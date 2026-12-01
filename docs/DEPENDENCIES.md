@@ -83,6 +83,10 @@ patch in `patches/` and the `peerDependencyRules` of `pnpm-workspace.yaml` name 
 rules of `.github/renovate.json` say why). On the pull request's branch, move the rules to the new
 versions, and redo the patch when `@lifi/widget-light` itself moves.
 
+The `@lifi/widget-light` pull request is held for approval like a major: it opens without a lock file
+update, which pnpm refuses until the patch names the new version. Ask for it when you are ready to redo
+the patch.
+
 The smoke set connects an injected test wallet only, so a real wallet is checked by hand before the merge:
 
 1. Build and start the pull request's branch: `pnpm prod:preset staging`.

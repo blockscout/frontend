@@ -71,8 +71,8 @@ describe('matchTextShape', () => {
     expect(matchTextShape('0х05а3…f2d1')).toEqual({ signal: 'truncated-hash', entities: [ 'address', 'transaction' ], value: '0x05a3…f2d1' });
   });
 
-  it('reads a bare or grouped integer as a block, batch or epoch number and a # id as an NFT id', () => {
-    expect(matchTextShape('1248139')).toMatchObject({ signal: 'number', entities: [ 'block', 'batch', 'epoch' ] });
+  it('reads a bare or grouped integer as a block, batch or epoch number or a count, and a # id as an NFT id', () => {
+    expect(matchTextShape('1248139')).toMatchObject({ signal: 'number', entities: [ 'block', 'batch', 'epoch', 'count' ] });
     expect(matchTextShape('1,248,139')?.signal).toBe('number');
     expect(matchTextShape('0.5612')).toMatchObject({ signal: 'amount', entities: [ 'amount' ] });
     expect(matchTextShape('1,234.56')?.signal).toBe('amount');
@@ -94,9 +94,17 @@ describe('matchTextShape', () => {
     expect(matchTextShape('Eth')).toBeUndefined();
   });
 
-  it('ignores the trailing glyphs and matches nothing for prose or an amount', () => {
+  it('reads a dollar amount as fiat, whole, grouped or with decimals, and nothing else with a dollar sign', () => {
+    expect(matchTextShape('$0.56')).toMatchObject({ signal: 'fiat', entities: [ 'fiat' ] });
+    expect(matchTextShape('$2')?.signal).toBe('fiat');
+    expect(matchTextShape('$1,234.56')?.signal).toBe('fiat');
+    expect(matchTextShape('$')).toBeUndefined();
+    expect(matchTextShape('$0.56 USD')).toBeUndefined();
+    expect(matchTextShape('0.01 ETH  $0.01')).toBeUndefined();
+  });
+
+  it('ignores the trailing glyphs and matches nothing for prose', () => {
     expect(matchTextShape('0xa9059cbb ↗')?.signal).toBe('method-id');
-    expect(matchTextShape('$0.56')).toBeUndefined();
     expect(matchTextShape('Contract')).toBeUndefined();
     expect(matchTextShape('0x05a3')).toBeUndefined();
   });
@@ -150,12 +158,21 @@ describe('matchIconName', () => {
 
 describe('recognize', () => {
   it('runs text shapes first and icon names second, recording the signal on each decision', () => {
-    const leaves = [ text('t', '1248139'), icon('i', 'Icons/contracts/verified', 100, 100), text('p', '$0.56') ];
+    const leaves = [ text('t', '0xa9059cbb'), icon('i', 'Icons/contracts/verified', 100, 100), text('p', 'Protocol') ];
     expect(recognizeDark(leaves)).toEqual<Array<Recognition>>([
-      { id: 't', status: 'recognized', decision: { signal: 'number', value: '1248139', entities: [ 'block', 'batch', 'epoch' ] }, tokens: [], composite: null },
+      { id: 't', status: 'recognized', decision: { signal: 'method-id', value: '0xa9059cbb', entities: [ 'method' ] }, tokens: [], composite: null },
       { id: 'i', status: 'recognized', decision: { signal: 'icon', icon: 'contracts/verified' }, tokens: [], composite: null },
       { id: 'p', status: 'unrecognized', decision: null, tokens: [], composite: null },
     ]);
+  });
+
+  it('leaves a bare number ambiguous unless a ticker beside it makes it an amount', () => {
+    const alone = recognizeDark([ text('n', '1248139') ]);
+    expect(alone[0]).toMatchObject({ status: 'ambiguous', decision: { signal: 'number', entities: [ 'block', 'batch', 'epoch', 'count' ] } });
+    const withTicker = recognizeDark([ text('n', '1248139', 0, 0), text('c', 'USDT', 64, 0) ]);
+    expect(withTicker.map((recognition) => recognition.status)).toEqual([ 'recognized', 'recognized' ]);
+    const decimal = recognizeDark([ text('v', '0.5612') ]);
+    expect(decimal[0].status).toBe('recognized');
   });
 
   it('marks a truncated hash ambiguous when no icon sits beside it, recognized when one does', () => {
@@ -307,15 +324,16 @@ describe('renderRecognition', () => {
     ];
     expect(renderRecognition(leaves, recognizeDark(leaves))).toBe([
       'Recognized: 4 of 10',
-      '  - t text "1248139" — no font; text #63B3ED; at 10,20 60×20 — number: block or batch or epoch; tokens: text #63B3ED → link.primary',
+      '  - p text "$0.56" — no font; ; at 220,20 60×20 — fiat: fiat; tokens: no fill',
       '  - v text "0.5612" — no font; ; at 10,50 60×20 — amount: amount; tokens: no fill; amount of amount-ticker (amount v, ticker c)',
       '  - c text "ETH" — no font; ; at 80,50 60×20 — ticker: ticker; tokens: no fill; ticker of amount-ticker (amount v, ticker c)',
       '  - k box — background #101112; at 60,80 40×20 — every fill is a theme token; tokens: background #101112 → bg.primary',
-      'Ambiguous: 1',
+      'Ambiguous: 2',
+      '  - t text "1248139" — no font; text #63B3ED; at 10,20 60×20 — number: block or batch or epoch or count, no ticker beside it; ' +
+        'tokens: text #63B3ED → link.primary',
       '  - h text "0x05a3…f2d1" — no font; ; at 80,20 60×20 — truncated-hash: address or transaction, no icon beside it; tokens: no fill',
-      'Unrecognized: 5',
+      'Unrecognized: 4',
       '  - i icon "Icons/Sparkle" — ; at 180,20 20×20 — no sprite icon is named like "Icons/Sparkle"; tokens: no fill',
-      '  - p text "$0.56" — no font; ; at 220,20 60×20 — no text-shape rule matches; tokens: no fill',
       '  - b box — background #123456, border #FFFFFF/6; at 10,80 40×20 — no token serves background #123456; ' +
         'tokens: background #123456 → no token; border #FFFFFF/6 → border.divider, tag.root.select.border',
       '  - e box — ; at 110,80 40×20 — a painted box has no text or icon to read; tokens: no fill',

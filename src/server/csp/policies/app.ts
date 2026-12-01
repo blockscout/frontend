@@ -13,11 +13,11 @@ const MAIN_DOMAINS = [
 
 const COLOR_MODE_SCRIPT_HASHES = [
   // defaultTheme: system
-  '\'sha256-yYJq8IP5/WhJj6zxyTmujEqBFs/MufRufp2QKJFU76M=\'',
+  '\'sha256-cd+HpnSsLaEz1lKWBNn+k+xOe1m2p5ZgfjoyNvHy9eU=\'',
   // defaultTheme: dark
-  '\'sha256-Os32ny+s3zEaX+XxoAVngBThnQv/IOycQlrqgxXOgRI=\'',
+  '\'sha256-ajLvBa5Ur+hqZI0uwiHWuQhxljkv0lQHhfrIecjsJQo=\'',
   // defaultTheme: light
-  '\'sha256-/ZmmXHg9XaKeWp0VJihBDn4cJ7lLM1jUtpgqdgVFvmA=\'',
+  '\'sha256-vQsXc0D1JvYJ7cfeKzl1GKst8EtTw7+Cu1OatpeSAUM=\'',
 ];
 
 const externalFontsDomains = (() => {

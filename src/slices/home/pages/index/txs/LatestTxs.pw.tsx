@@ -29,6 +29,7 @@ test('default view +@dark-mode', async({ render, mockApiResponse }) => {
 
 test.describe('small desktop', () => {
   test.use({ viewport: pwConfig.viewport.md });
+
   test('one tag', async({ render, mockApiResponse }) => {
     await mockApiResponse('core:homepage_txs', [
       {

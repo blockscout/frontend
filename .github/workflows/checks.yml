@@ -42,7 +42,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -87,7 +87,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -140,7 +140,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -185,7 +185,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -274,7 +274,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
 
       - name: Setup node
         uses: actions/setup-node@v4
@@ -339,7 +339,7 @@ jobs:
         if: steps.check-reports.outputs.has_reports == 'true'
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node

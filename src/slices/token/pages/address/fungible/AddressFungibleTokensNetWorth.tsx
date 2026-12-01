@@ -6,7 +6,7 @@ import React from 'react';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
-import { currencyUnits } from 'src/slices/chain/units';
+import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 import NativeTokenIcon from 'src/slices/token/components/icon/TokenIconNative';
 
 import config from 'src/config';
@@ -40,6 +40,7 @@ const AddressFungibleTokensNetWorth = ({ addressHash }: Props) => {
 
   const coinBalance = addressQuery.data?.coin_balance;
   const exchangeRate = addressQuery.data?.exchange_rate;
+  const currencyUnits = useCurrencyUnits();
 
   const summary = React.useMemo(() => {
     const { valueBn, usdBn } = calculateUsdValue({
@@ -49,7 +50,7 @@ const AddressFungibleTokensNetWorth = ({ addressHash }: Props) => {
     });
 
     return getAddressFungibleTokensSummary({ symbol: currencyUnits.ether, balance: valueBn, usd: usdBn }, tokensQuery.data);
-  }, [ coinBalance, exchangeRate, tokensQuery.data ]);
+  }, [ coinBalance, currencyUnits.ether, exchangeRate, tokensQuery.data ]);
 
   if (addressQuery.isError || tokensQuery.isError) {
     return <ApiFetchAlert/>;

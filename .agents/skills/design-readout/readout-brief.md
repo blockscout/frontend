@@ -57,9 +57,9 @@ recognized node whose decision names more than one entity.
 
 ### Context override
 
-The tool's text shapes say what a value *can* be (`block or batch or epoch`, `address or
-transaction`); the task decides which. The ticket text and the API response type pick the entity and
-its variant:
+The tool's text shapes say what a value *can* be: a node's `decision` lists every entity its shape
+fits, from the `entities` of `TEXT_SHAPE_RULES` in `tools/design-readout/recognize/signals.ts`. The
+task decides which. The ticket text and the API response type pick the entity and its variant:
 
 | The context says | The family |
 | --- | --- |

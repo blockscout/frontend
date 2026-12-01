@@ -50,12 +50,12 @@ const AppError = ({ error, className }: Props) => {
     const resourceErrorPayload = getResourceErrorPayload(error);
     const cause = getErrorCause(error);
     const messageInPayload =
-          resourceErrorPayload &&
+      resourceErrorPayload &&
           typeof resourceErrorPayload === 'object' &&
           'message' in resourceErrorPayload &&
           typeof resourceErrorPayload.message === 'string' ?
-            resourceErrorPayload.message :
-            undefined;
+        resourceErrorPayload.message :
+        undefined;
     const statusCode = getErrorCauseStatusCode(error) || getErrorObjStatusCode(error);
 
     const isInvalidTxHash = cause && 'resource' in cause && cause.resource === 'core:tx' && statusCode === 404;
@@ -67,12 +67,12 @@ const AppError = ({ error, className }: Props) => {
 
     if (isBlockConsensus) {
       const hash =
-              resourceErrorPayload &&
+        resourceErrorPayload &&
               typeof resourceErrorPayload === 'object' &&
               'hash' in resourceErrorPayload &&
               typeof resourceErrorPayload.hash === 'string' ?
-                resourceErrorPayload.hash :
-                undefined;
+          resourceErrorPayload.hash :
+          undefined;
       return <AppErrorBlockConsensus hash={ hash }/>;
     }
 

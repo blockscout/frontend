@@ -42,6 +42,7 @@
       "props": {
         "type": "end"
       },
+      "status": "ambiguous",
       "shape": "number",
       "color": {
         "text": "text.primary"
