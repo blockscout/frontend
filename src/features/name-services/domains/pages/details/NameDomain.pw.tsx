@@ -38,7 +38,7 @@ test('history tab', async({ render, mockTextAd, mockApiResponse, mockAssetRespon
       ensDomainEventsMock.ensDomainEventB,
     ],
     next_page_params: {
-      page_token: `42_${ ensDomainEventsMock.ensDomainEventB.transaction_hash }`,
+      page_token: '1',
       page_size: 50,
     },
   }, {
