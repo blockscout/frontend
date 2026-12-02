@@ -501,11 +501,15 @@ const Container = ({ children }: { children: React.ReactNode }) => (
   >{ children }</Box>
 );
 
-const widgetConfig = Object.fromEntries(dappConfig?.chains.map((chainId) => {
+const widgetConfig = Object.fromEntries(dappConfig?.chains.flatMap((chainId) => {
   const chainConfig = essentialDappsChainsConfig()?.chains.find((chain) => chain.id === chainId);
   const explorerUrl = chainConfig?.app_config?.app?.baseUrl;
   const apiUrl = chainConfig?.app_config?.apis?.core?.endpoint;
-  return [
+  if (!explorerUrl || !apiUrl) {
+    return [];
+  }
+
+  return [ [
     chainId,
     {
       id: Number(chainId),
@@ -516,7 +520,7 @@ const widgetConfig = Object.fromEntries(dappConfig?.chains.map((chainId) => {
       rpcUrls: [ `${ apiUrl }/api/eth-rpc` ],
       blockScoutApiUrl: apiUrl,
     },
-  ];
+  ] ];
 }) || []);
 
 const Multisend = () => {

@@ -5,12 +5,13 @@ import React from 'react';
 
 import type * as multichain from '@blockscout/multichain-aggregator-types';
 import { WALLETS_INFO } from 'src/features/web3-wallet/types/wallets';
-import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import useAddChainClick from 'src/features/web3-wallet/hooks/useAddChainClick';
 import useProvider from 'src/features/web3-wallet/hooks/useProvider';
 
 import ChainSnippetList from 'src/shared/external-chains/ChainSnippetList';
+import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { IconButton } from 'src/toolkit/chakra/icon-button';
@@ -20,7 +21,7 @@ import { Tooltip } from 'src/toolkit/chakra/tooltip';
 
 interface Props {
   data: multichain.ChainMetrics;
-  chainInfo: ClusterChainConfig | undefined;
+  chainInfo: ClusterChainInfo;
   isLoading?: boolean;
 }
 
@@ -49,7 +50,7 @@ const MultichainEcosystemsTableItem = ({ data, isLoading, chainInfo }: Props) =>
   return (
     <TableRow alignItems="top">
       <TableCell verticalAlign="middle">
-        { chainInfo && <ChainSnippetList data={ chainInfo } isLoading={ isLoading }/> }
+        <ChainSnippetList data={ chainInfo } isLoading={ isLoading }/>
       </TableCell>
       <TableCell verticalAlign="middle">
         <HStack>
@@ -107,7 +108,7 @@ const MultichainEcosystemsTableItem = ({ data, isLoading, chainInfo }: Props) =>
           <Skeleton loading={ isLoading }>
             <span>{ Number(data.tps ?? 0).toLocaleString(undefined, { maximumFractionDigits: 2 }) }</span>
           </Skeleton>
-          { walletIcon ? (
+          { walletIcon && isClusterChainConfig(chainInfo) ? (
             <Tooltip content="Add to wallet">
               <IconButton
                 onClick={ handleAddToWalletClick }

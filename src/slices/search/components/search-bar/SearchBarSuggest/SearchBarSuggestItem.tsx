@@ -14,8 +14,9 @@ import SearchBarSuggestCluster from 'src/features/name-services/clusters/compone
 import SearchBarSuggestDomain from 'src/features/name-services/domains/components/SearchBarSuggestDomain';
 import SearchBarSuggestUserOp from 'src/features/user-ops/components/SearchBarSuggestUserOp';
 
-import { route } from 'src/shared/router/routes';
+import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
 
+import { getSuggestItemUrl } from './get-suggest-item-url';
 import SearchBarSuggestAddress from './SearchBarSuggestAddress';
 import SearchBarSuggestBlock from './SearchBarSuggestBlock';
 import SearchBarSuggestItemLink from './SearchBarSuggestItemLink';
@@ -33,59 +34,12 @@ interface Props {
 
 const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressFormat }: Props) => {
 
-  const multichainContext = React.useMemo(() => {
-    const chainInfo = 'chain_id' in data && multichainConfig()?.chains.find((chain) => chain.id === data.chain_id);
-    if (chainInfo) {
-      return {
-        chain: chainInfo,
-      };
-    }
+  const chainInfo = React.useMemo(() => {
+    const clusterConfig = multichainConfig();
+    return clusterConfig && 'chain_id' in data && data.chain_id ? getClusterChainInfo(clusterConfig, data.chain_id) : undefined;
   }, [ data ]);
 
-  const url = (() => {
-    switch (data.type) {
-      case 'token': {
-        return route({ pathname: '/token/[hash]', query: { hash: data.address_hash } }, multichainContext);
-      }
-      case 'contract':
-      case 'address':
-      case 'label':
-      case 'metadata_tag': {
-        return route({ pathname: '/address/[hash]', query: { hash: data.address_hash } });
-      }
-      case 'transaction': {
-        return route({ pathname: '/tx/[hash]', query: { hash: data.transaction_hash } }, multichainContext);
-      }
-      case 'block': {
-        const isFutureBlock = 'timestamp' in data && data.timestamp === undefined;
-        if (isFutureBlock) {
-          return route({ pathname: '/block/countdown/[height]', query: { height: String(data.block_number) } }, multichainContext);
-        }
-
-        const heightOrHash = data.block_hash || String(data.block_number);
-
-        return route({ pathname: '/block/[height_or_hash]', query: { height_or_hash: heightOrHash } }, multichainContext);
-      }
-      case 'user_operation': {
-        return route({ pathname: '/op/[hash]', query: { hash: data.user_operation_hash } });
-      }
-      case 'blob': {
-        return route({ pathname: '/blobs/[hash]', query: { hash: data.blob_hash } });
-      }
-      case 'ens_domain': {
-        if (data.address_hash) {
-          return route({ pathname: '/address/[hash]', query: { hash: data.address_hash } });
-        }
-        return route({ pathname: '/name-services/domains/[name]', query: { name: data.ens_info.name } });
-      }
-      case 'cluster': {
-        return route({ pathname: '/address/[hash]', query: { hash: data.address_hash } });
-      }
-      case 'tac_operation': {
-        return route({ pathname: '/operation/[id]', query: { id: data.tac_operation.operation_id } });
-      }
-    }
-  })();
+  const url = getSuggestItemUrl(data, chainInfo);
 
   const content = (() => {
     switch (data.type) {
@@ -96,7 +50,7 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
             searchTerm={ searchTerm }
             isMobile={ isMobile }
             addressFormat={ addressFormat }
-            chainInfo={ multichainContext?.chain }
+            chainInfo={ chainInfo }
           />
         );
       }
@@ -109,7 +63,7 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
             searchTerm={ searchTerm }
             isMobile={ isMobile }
             addressFormat={ addressFormat }
-            chainInfo={ multichainContext?.chain }
+            chainInfo={ chainInfo }
           />
         );
       }
@@ -124,10 +78,10 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
         );
       }
       case 'block': {
-        return <SearchBarSuggestBlock data={ data } searchTerm={ searchTerm } isMobile={ isMobile } chainInfo={ multichainContext?.chain }/>;
+        return <SearchBarSuggestBlock data={ data } searchTerm={ searchTerm } isMobile={ isMobile } chainInfo={ chainInfo }/>;
       }
       case 'transaction': {
-        return <SearchBarSuggestTx data={ data } searchTerm={ searchTerm } isMobile={ isMobile } chainInfo={ multichainContext?.chain }/>;
+        return <SearchBarSuggestTx data={ data } searchTerm={ searchTerm } isMobile={ isMobile } chainInfo={ chainInfo }/>;
       }
       case 'user_operation': {
         return <SearchBarSuggestUserOp data={ data } searchTerm={ searchTerm } isMobile={ isMobile }/>;

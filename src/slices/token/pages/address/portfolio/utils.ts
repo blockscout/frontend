@@ -9,6 +9,9 @@ import { isFungibleTokenType } from 'src/slices/token/utils/token-types';
 
 import { getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 
+import appConfig from 'src/config';
+import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { getClusterChainInfo, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import { clusterConfig } from 'src/shared/external-chains/cluster-config';
 
 import { ZERO } from 'src/toolkit/utils/consts';
@@ -27,13 +30,25 @@ export function formatPercentage(percentage: number): string {
 
 // An address-portfolio token item belongs to exactly one chain, the single key of `chain_values`.
 // An item without `chain_values` is a token of the current chain.
-export const getTokenChain = (data: Pick<AddressFungibleTokensItem, 'chain_values'>): ClusterChainConfig | undefined => {
+export const getTokenChain = (data: Pick<AddressFungibleTokensItem, 'chain_values'>): ClusterChainInfo | undefined => {
   if (!data.chain_values) {
     return;
   }
 
   const chainId = Object.keys(data.chain_values)[0];
-  return clusterConfig()?.chains.find((chain) => chain.id === chainId);
+  const config = clusterConfig();
+  if (!config || !chainId) {
+    return;
+  }
+
+  const chain = getClusterChainInfo(config, chainId);
+  const isCurrentChainOutsideCluster = !isClusterChainConfig(chain) && chainId === appConfig.chain.id;
+  return isCurrentChainOutsideCluster ? undefined : chain;
+};
+
+export const getTokenChainConfig = (data: Pick<AddressFungibleTokensItem, 'chain_values'>): ClusterChainConfig['app_config'] | undefined => {
+  const chain = getTokenChain(data);
+  return isClusterChainConfig(chain) ? chain.app_config : undefined;
 };
 
 export const calculateUsdValue = (data: AddressFungibleTokensItem): { readonly usd: BigNumber } | undefined => {
@@ -49,7 +64,7 @@ export const calculateUsdValue = (data: AddressFungibleTokensItem): { readonly u
   }
 
   const decimals = Number(data.token?.decimals || '18');
-  const multiplier = getUiMultiplier(data.token, getTokenChain(data)?.app_config);
+  const multiplier = getUiMultiplier(data.token, getTokenChainConfig(data));
   const value = BigNumber(data.value ?? '0').div(BigNumber(10 ** decimals));
   return {
     usd: (multiplier ? value.times(multiplier) : value).multipliedBy(BigNumber(exchangeRate)),

@@ -9,6 +9,7 @@ import type { ChainMetricsSortingField, ChainMetricsSortingValue } from 'src/fea
 import multichainConfig from 'src/features/multichain/chains-config';
 import { MultichainProvider } from 'src/features/multichain/context';
 
+import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 import getNextSortValue from 'src/shared/sort/get-next-sort-value';
 
@@ -28,7 +29,7 @@ interface Props {
 const MultichainEcosystemsTable = ({ data, isLoading, sort, setSorting, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
 
-  const chains = multichainConfig()?.chains;
+  const config = multichainConfig();
 
   const onSortToggle = React.useCallback((field: ChainMetricsSortingField) => {
     const value = getNextSortValue<ChainMetricsSortingField, ChainMetricsSortingValue>(SORT_SEQUENCE, field)(sort);
@@ -58,12 +59,12 @@ const MultichainEcosystemsTable = ({ data, isLoading, sort, setSorting, resetKey
         </TableRow>
       </TableHeaderSticky>
       <TableBody>
-        { data.slice(0, renderedItemsNum).map((item, index) => (
+        { config && data.slice(0, renderedItemsNum).map((item, index) => (
           <MultichainProvider key={ item.chain_id + (isLoading ? `_${ index }` : '') } chainId={ item.chain_id }>
             <MultichainEcosystemsTableItem
               data={ item }
               isLoading={ isLoading }
-              chainInfo={ chains?.find((chain) => chain.id === item.chain_id) }
+              chainInfo={ getClusterChainInfo(config, item.chain_id) }
             />
           </MultichainProvider>
         )) }

@@ -5,13 +5,14 @@ import { mapValues } from 'es-toolkit';
 import React from 'react';
 
 import type * as multichain from '@blockscout/multichain-aggregator-types';
-import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import { isFungibleTokenType } from 'src/slices/token/utils/token-types';
 
 import TokenEntity from 'src/slices/token/components/entity/TokenEntity';
 
 import * as contract from 'src/features/multichain/utils/contract';
 
+import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import { route } from 'src/shared/router/routes';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -22,18 +23,19 @@ import SearchResultListItem from '../SearchResultListItem';
 
 interface Props {
   data: multichain.AggregatedTokenInfo;
-  chain: ClusterChainConfig;
+  chain: ClusterChainInfo;
   isMobile?: boolean;
 }
 
 const SearchResultItemToken = ({ data, chain, isMobile }: Props) => {
-  const isFungibleToken = isFungibleTokenType(data.type, chain.app_config);
+  const clusterChain = isClusterChainConfig(chain) ? chain : undefined;
+  const isFungibleToken = isFungibleTokenType(data.type, clusterChain?.app_config);
 
   const isVerified = contract.isVerified({ chain_infos: mapValues(data.chain_infos, (chainInfo) => ({ ...chainInfo, is_contract: true, coin_balance: '0' })) });
 
   return (
     <SearchResultListItem
-      href={ route({ pathname: '/token/[hash]', query: { hash: data.address_hash } }, { chain }) }
+      href={ clusterChain ? route({ pathname: '/token/[hash]', query: { hash: data.address_hash } }, { chain: clusterChain }) : undefined }
     >
       <Box w={{ base: '100%', lg: '200px' }}>
         <TokenEntity
