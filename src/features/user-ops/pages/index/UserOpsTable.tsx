@@ -6,10 +6,10 @@ import type { schemas } from '@blockscout/api-types';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
@@ -29,7 +29,7 @@ type Props = {
 const UserOpsTable = ({ items, isLoading, top, showTx, showSender, resetKey }: Props) => {
   const multichainContext = useMultichainContext();
   const chainData = multichainContext?.chain;
-  const chainConfig = (multichainContext?.chain.app_config || config);
+  const chainConfig = useChainConfig();
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
 
   const statsQuery = useStatsQuery({ enabled: !isLoading });

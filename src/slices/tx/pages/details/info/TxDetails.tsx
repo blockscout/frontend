@@ -5,6 +5,7 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import LogDecodedInputData from 'src/slices/log/components/LogDecodedInputData';
 import TxSocketAlert from 'src/slices/tx/components/TxSocketAlert';
 
@@ -64,6 +65,7 @@ interface Props {
 
 const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
   const [ isExpanded, setIsExpanded ] = React.useState(false);
+  const chainConfig = useChainConfig();
 
   const recipients = React.useMemo(() => getBatchRecipients(data?.calls), [ data?.calls ]);
 
@@ -165,7 +167,7 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
       <TxDetailsFeePerGas txFee={ data.fee.value } gasUsed={ data.gas_used } isLoading={ isLoading }/>
 
-      { !config.slices.tx.additionalFields?.set_max_gas_limit && <TxDetailsGasUsage isLoading={ isLoading } data={ data }/> }
+      { !chainConfig.slices.tx.additionalFields?.set_max_gas_limit && <TxDetailsGasUsage isLoading={ isLoading } data={ data }/> }
 
       <TxDetailsArbitrumGasUsed data={ data } isLoading={ isLoading }/>
 

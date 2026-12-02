@@ -8,6 +8,7 @@ import type { TokenType } from 'src/slices/token/types/api';
 
 import ActionBar, { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TokenTransferFilter from 'src/slices/token-transfer/components/TokenTransferFilter';
 import { useTokenTransferColumns } from 'src/slices/token-transfer/hooks/useTokenTransferColumns';
 import { getTokenTransfersStub } from 'src/slices/token-transfer/stubs';
@@ -21,7 +22,6 @@ import useTxCrossChainTransfersQuery from 'src/features/cross-chain-txs/hooks/us
 import TxTokenTransferCrossChain from 'src/features/cross-chain-txs/pages/tx/TxTokenTransferCrossChain';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import useIsInitialLoading from 'src/shared/hooks/useIsInitialLoading';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 import ColumnsButton from 'src/shared/lists/columns/ColumnsButton';
@@ -54,7 +54,7 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
   const tab = getQueryParamString(router.query.tab);
 
   const areQueriesEnabled = !txQuery.isPlaceholderData && Boolean(txQuery.data?.status && txQuery.data?.hash);
-  const chainConfig = multichainContext?.chain?.app_config ?? config;
+  const chainConfig = useChainConfig();
 
   const localQuery = useApiPaginatedQuery({
     resourceName: 'core:tx_token_transfers',

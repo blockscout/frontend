@@ -4,9 +4,10 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import BatchEntityL2 from 'src/features/rollup/common/components/BatchEntityL2';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -17,7 +18,9 @@ interface Props {
 }
 
 const TxDetailsZkSyncBatch = ({ data, isLoading }: Props) => {
-  if (!data.zksync || config.slices.tx.hiddenFields?.batch) {
+  const chainConfig = useChainConfig();
+
+  if (!data.zksync || chainConfig.slices.tx.hiddenFields?.batch) {
     return null;
   }
 

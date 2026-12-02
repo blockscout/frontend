@@ -6,6 +6,7 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
@@ -14,8 +15,6 @@ import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoNativeCoinValue from 'src/shared/detailed-info/DetailedInfoNativeCoinValue';
 import GasPriceValue from 'src/shared/values/entity/GasPriceValue';
-
-const rollupFeature = config.features.rollup;
 
 interface Props {
   data: Pick<
@@ -27,11 +26,13 @@ interface Props {
 
 const TxDetailsOptimismL1Fees = ({ data, isLoading }: Props) => {
   const currencyUnits = useCurrencyUnits();
+  const chainConfig = useChainConfig();
+  const rollupFeature = chainConfig.features.rollup;
   if (!rollupFeature.isEnabled || rollupFeature.type !== 'optimistic') {
     return null;
   }
 
-  const hiddenFields = config.slices.tx.hiddenFields;
+  const hiddenFields = chainConfig.slices.tx.hiddenFields;
   const parentChainCurrency = rollupFeature.parentChain.currency;
 
   return (

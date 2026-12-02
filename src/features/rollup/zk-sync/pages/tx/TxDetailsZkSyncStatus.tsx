@@ -5,10 +5,11 @@ import React from 'react';
 import type { schemas } from '@blockscout/api-types';
 import { ZKSYNC_L2_TX_BATCH_STATUSES } from 'src/features/rollup/zk-sync/types/api';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 import { formatZkSyncL2TxnBatchStatus } from 'src/features/rollup/zk-sync/utils/format-txn-batch-status';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import VerificationSteps from 'src/shared/lifecycle/steps/VerificationSteps';
 
@@ -20,7 +21,9 @@ interface Props {
 }
 
 const TxDetailsZkSyncStatus = ({ data, isLoading }: Props) => {
-  if (config.slices.tx.hiddenFields?.L1_status || !data.zksync?.status) {
+  const chainConfig = useChainConfig();
+
+  if (chainConfig.slices.tx.hiddenFields?.L1_status || !data.zksync?.status) {
     return null;
   }
 

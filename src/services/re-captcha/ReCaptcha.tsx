@@ -3,9 +3,7 @@
 import React from 'react';
 import ReCaptcha from 'react-google-recaptcha';
 
-import { useMultichainContext } from 'src/features/multichain/context';
-
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import { Alert } from 'src/toolkit/chakra/alert';
 import { Link } from 'src/toolkit/chakra/link';
@@ -20,8 +18,7 @@ const ReCaptchaInvisible = ({ onInitError, hideWarning = false }: Props, ref: Re
   const [ isError, setIsError ] = React.useState(false);
   const isVisibleRef = React.useRef(false);
 
-  const multichainContext = useMultichainContext();
-  const chainConfig = multichainContext?.chain.app_config || config;
+  const chainConfig = useChainConfig();
 
   const handleChange = React.useCallback(() => {
     setAttempt(attempt + 1);

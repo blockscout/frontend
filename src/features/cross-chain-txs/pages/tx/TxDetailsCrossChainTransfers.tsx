@@ -2,9 +2,8 @@
 
 import React from 'react';
 
-import { useMultichainContext } from 'src/features/multichain/context';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import { route } from 'src/shared/router/routes';
 
@@ -19,8 +18,7 @@ interface Props {
 
 const TxDetailsCrossChainTransfers = ({ hash, isLoading: isLoadingProp }: Props) => {
 
-  const multichainContext = useMultichainContext();
-  const chainConfig = multichainContext?.chain.app_config ?? config;
+  const chainConfig = useChainConfig();
   const { data, isPending } = useTxCrossChainTransfersQuery({
     hash,
     enabled: chainConfig.features.crossChainTxs.isEnabled,

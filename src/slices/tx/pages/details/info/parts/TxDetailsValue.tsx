@@ -5,9 +5,10 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import type { BatchRecipients } from 'src/features/chain-variants/eden/utils/batch-recipients';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoNativeCoinValue from 'src/shared/detailed-info/DetailedInfoNativeCoinValue';
 
@@ -21,7 +22,9 @@ interface Props {
 }
 
 const TxDetailsValue = ({ data, isLoading, recipients, onRecipientsClick }: Props) => {
-  if (config.slices.tx.hiddenFields?.value) {
+  const chainConfig = useChainConfig();
+
+  if (chainConfig.slices.tx.hiddenFields?.value) {
     return null;
   }
 

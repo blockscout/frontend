@@ -5,9 +5,8 @@ import type { TxInterpretationSummary } from 'src/features/tx-interpretation/com
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
-import { useMultichainContext } from 'src/features/multichain/context';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
-import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
 
 interface Params {
@@ -22,8 +21,7 @@ interface TxReceiptInterpretation {
 }
 
 export function useTxReceiptInterpretation({ hash, status, isTxLoading }: Params): TxReceiptInterpretation {
-  const multichainContext = useMultichainContext();
-  const feature = multichainContext?.chain?.app_config.features.txInterpretation || config.features.txInterpretation;
+  const feature = useChainConfig().features.txInterpretation;
 
   // the endpoint has nothing for a pending transaction; asking only once it settles fetches the headline when it does
   const isEnabled = getFeaturePayload(feature)?.provider === 'blockscout' && Boolean(hash) && !isTxLoading && status !== null;

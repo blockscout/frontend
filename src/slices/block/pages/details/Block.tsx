@@ -17,6 +17,7 @@ import useBlockQuery from 'src/slices/block/hooks/useBlockQuery';
 import useBlockTxsQuery from 'src/slices/block/hooks/useBlockTxsQuery';
 import BlockDetails from 'src/slices/block/pages/details/BlockDetails';
 import BlockInternalTxs from 'src/slices/block/pages/details/BlockInternalTxs';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
 import InternalTxsZeroValueSwitch from 'src/slices/internal-tx/components/InternalTxsZeroValueSwitch';
 import TxsWithFrontendSorting from 'src/slices/tx/pages/index/list/TxsWithFrontendSorting';
@@ -31,7 +32,6 @@ import BlockCeloEpochTag from 'src/features/chain-variants/celo/pages/block/Bloc
 import useBlockBlobTxsQuery from 'src/features/data-availability/hooks/useBlockBlobTxsQuery';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import ApiDegradationAlert from 'src/shared/api-degradation/ApiDegradationAlert';
 import throwOnAbsentParamError from 'src/shared/errors/throw-on-absent-param-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
@@ -59,7 +59,7 @@ const BlockPageContent = () => {
   const tab = getQueryParamString(router.query.tab);
   const multichainContext = useMultichainContext();
 
-  const chainConfig = multichainContext?.chain.app_config ?? config;
+  const chainConfig = useChainConfig();
   const beaconChainFeature = chainConfig.features.beaconChain;
 
   const blockQuery = useBlockQuery({ heightOrHash });
