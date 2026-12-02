@@ -18,6 +18,8 @@ import { SocketProvider } from 'src/api/socket/context';
 import getSocketUrl from 'src/api/socket/get-socket-url';
 
 import { AppContextProvider } from 'src/shell/app/context';
+import AppErrorBoundary from 'src/shell/errors/AppErrorBoundary';
+import AppErrorGlobalContainer from 'src/shell/errors/AppErrorGlobalContainer';
 import Layout from 'src/shell/layout/Layout';
 import { SettingsContextProvider } from 'src/shell/top-bar/settings/context';
 import { SettingsModalContextProvider } from 'src/shell/top-bar/settings/modal/context';
@@ -30,8 +32,6 @@ import config from 'src/config';
 import GoogleAnalytics from 'src/services/google-analytics/GoogleAnalytics';
 import useLoadFeatures from 'src/services/growthbook/useLoadFeatures';
 import { Provider as RollbarProvider } from 'src/services/rollbar';
-import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
-import AppErrorGlobalContainer from 'src/shared/errors/AppErrorGlobalContainer';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
 import NextRouterProvider from 'src/shared/router/NextRouterProvider';
 import type { Route } from 'src/shared/router/routes';

@@ -2,12 +2,11 @@
 
 import React from 'react';
 
-import AdBanner from 'src/features/ads/banner/components/AdBanner';
-
 import config from 'src/config';
+import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import * as cookies from 'src/shared/storage/cookies';
 
-import * as DetailedInfo from './DetailedInfo';
+import AdBanner from './AdBanner';
 
 const feature = config.features.adsBanner;
 
@@ -15,7 +14,7 @@ interface Props {
   isLoading?: boolean;
 }
 
-const DetailedInfoSponsoredItem = ({ isLoading }: Props) => {
+const AdBannerDetailedInfoItem = ({ isLoading }: Props) => {
   const hasAdblockCookie = cookies.get(cookies.NAMES.ADBLOCK_DETECTED);
 
   if (!feature.isEnabled || hasAdblockCookie === 'true') {
@@ -37,4 +36,4 @@ const DetailedInfoSponsoredItem = ({ isLoading }: Props) => {
   );
 };
 
-export default React.memo(DetailedInfoSponsoredItem);
+export default React.memo(AdBannerDetailedInfoItem);

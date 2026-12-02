@@ -5,7 +5,7 @@ import React from 'react';
 
 import type { Props } from './types';
 
-import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
+import AppErrorBoundary from 'src/shell/errors/AppErrorBoundary';
 
 import * as Layout from './components';
 

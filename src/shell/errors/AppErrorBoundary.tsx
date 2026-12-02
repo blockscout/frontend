@@ -4,6 +4,7 @@ import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import { useRollbar } from 'src/services/rollbar';
+import ErrorBoundary from 'src/shared/errors/ErrorBoundary';
 import getErrorCause from 'src/shared/errors/get-error-cause';
 import getErrorCauseStatusCode from 'src/shared/errors/get-error-cause-status-code';
 import getErrorMessage from 'src/shared/errors/get-error-message';
@@ -11,7 +12,6 @@ import getErrorObjStatusCode from 'src/shared/errors/get-error-obj-status-code';
 import getErrorStack from 'src/shared/errors/get-error-stack';
 
 import AppError from './AppError';
-import ErrorBoundary from './ErrorBoundary';
 
 interface Props {
   className?: string;

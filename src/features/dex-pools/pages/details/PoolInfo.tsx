@@ -6,8 +6,9 @@ import type * as contractsInfo from '@blockscout/contracts-info-types';
 
 import TokenEntity from 'src/slices/token/components/entity/TokenEntity';
 
+import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import DetailedInfoSponsoredItem from 'src/shared/detailed-info/DetailedInfoSponsoredItem';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
@@ -143,7 +144,7 @@ const PoolInfo = ({ data, isPlaceholderData }: Props) => {
         </Skeleton>
       </DetailedInfo.ItemValue>
 
-      <DetailedInfoSponsoredItem isLoading={ isPlaceholderData }/>
+      <AdBannerDetailedInfoItem isLoading={ isPlaceholderData }/>
     </DetailedInfo.Container>
   );
 };

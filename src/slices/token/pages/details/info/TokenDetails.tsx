@@ -12,10 +12,10 @@ import type { TokenTabs } from 'src/slices/token/pages/details/Token';
 import { formatUiMultiplier, getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 
 import Address3rdPartyWidgets from 'src/features/address-3rd-party-widgets/pages/address/Address3rdPartyWidgets';
+import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import DetailedInfoSponsoredItem from 'src/shared/detailed-info/DetailedInfoSponsoredItem';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
 import { useRouter } from 'src/shared/router/useRouter';
 import AssetValue from 'src/shared/values/entity/AssetValue';
@@ -254,7 +254,7 @@ const TokenDetails = ({ data, counters, isLoading, isLoadingCounters, address3rd
         />
       ) }
 
-      <DetailedInfoSponsoredItem isLoading={ isLoading }/>
+      <AdBannerDetailedInfoItem isLoading={ isLoading }/>
 
       { ((address3rdPartyWidgets ?? []).length > 0) && (
         <>

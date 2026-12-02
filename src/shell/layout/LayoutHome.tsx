@@ -4,10 +4,9 @@ import React from 'react';
 
 import type { Props } from './types';
 
+import AppErrorBoundary from 'src/shell/errors/AppErrorBoundary';
 import HeaderAlert from 'src/shell/header/HeaderAlert';
 import HeaderMobile from 'src/shell/header/HeaderMobile';
-
-import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 
 import * as Layout from './components';
 
