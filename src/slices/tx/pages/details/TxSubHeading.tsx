@@ -9,6 +9,7 @@ import useApiQuery from 'src/api/hooks/useApiQuery';
 
 import ActionsMenu from 'src/shell/page/actions-menu/ActionsMenu';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 import type { TxQuery } from 'src/slices/tx/hooks/useTxQuery';
 
@@ -19,7 +20,6 @@ import TxInterpretation from 'src/features/tx-interpretation/common/components/T
 import { NOVES_TRANSLATE } from 'src/features/tx-interpretation/noves/stubs';
 import { createNovesSummaryObject } from 'src/features/tx-interpretation/noves/utils/createNovesSummaryObject';
 
-import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
 import { TX_ACTIONS_BLOCK_ID } from 'src/shared/detailed-info/DetailedInfoActionsWrapper';
 import { route } from 'src/shared/router/routes';
@@ -37,7 +37,7 @@ type Props = {
 
 const TxSubHeading = ({ hash, hasTag, txQuery }: Props) => {
   const multichainContext = useMultichainContext();
-  const feature = multichainContext?.chain?.app_config.features.txInterpretation || config.features.txInterpretation;
+  const feature = useChainConfig().features.txInterpretation;
 
   const hasInterpretationFeature = feature.isEnabled;
   const isNovesInterpretation = hasInterpretationFeature && feature.provider === 'noves';

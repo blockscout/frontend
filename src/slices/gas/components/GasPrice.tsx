@@ -6,11 +6,8 @@ import React from 'react';
 import type { schemas } from '@blockscout/api-types';
 import type { GasUnit } from 'src/slices/gas/types/config';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
-
-import { useMultichainContext } from 'src/features/multichain/context';
-
-import config from 'src/config';
 
 import formatGasValue from '../utils/format-gas-value';
 
@@ -27,8 +24,7 @@ interface Props {
 }
 
 const GasPrice = ({ data, prefix, className, unitMode = 'primary' }: Props) => {
-  const multichainContext = useMultichainContext();
-  const feature = multichainContext?.chain?.app_config.features.gasTracker || config.features.gasTracker;
+  const feature = useChainConfig().features.gasTracker;
   const gweiName = useCurrencyUnits().gwei;
 
   if (!data || !feature.isEnabled) {

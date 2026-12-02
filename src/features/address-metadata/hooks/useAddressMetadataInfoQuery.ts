@@ -4,9 +4,7 @@ import type { AddressMetadataInfoFormatted, AddressMetadataTagFormatted } from '
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
-import { useMultichainContext } from 'src/features/multichain/context';
-
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import parseMetaPayload from '../utils/parse-meta-payload';
 
@@ -14,9 +12,9 @@ export default function useAddressMetadataInfoQuery(addresses: Array<string>, is
 
   const resource = 'metadata:info';
 
-  const multichainContext = useMultichainContext();
-  const feature = multichainContext?.chain?.app_config.features.addressMetadata || config.features.addressMetadata;
-  const chainId = multichainContext?.chain?.app_config.chain.id || config.chain.id;
+  const chainConfig = useChainConfig();
+  const feature = chainConfig.features.addressMetadata;
+  const chainId = chainConfig.chain.id;
 
   return useApiQuery<typeof resource, unknown, AddressMetadataInfoFormatted>(resource, {
     queryParams: {
