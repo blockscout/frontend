@@ -88,7 +88,7 @@ export function buildClientConfig(accessToken: string): Configuration {
       'Cannot add property revert, object is not extensible',
     ],
     maxItems: 10, // Max items per page load
-    // uncaught / unhandledrejection coverage is owned by the early window listeners in queue.ts —
+    // uncaught / unhandledrejection coverage is owned by the monitoring layer's early window listener —
     // enabling Rollbar's built-in capture here would double-report
     captureUncaught: false,
     captureUnhandledRejections: false,

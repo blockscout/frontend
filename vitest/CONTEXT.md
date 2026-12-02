@@ -59,7 +59,8 @@ reason.
 | Boundary or category | Specs | Reason |
 | --- | --- | --- |
 | Wallet stack: `wagmi`, `viem`, Reown AppKit, and the wallet feature's own modules mocked beside them | the isolated specs under `src/features/connect-wallet/`, and `useRevoke.isolated.spec.ts` | Real collaborators mean a real wallet runtime in jsdom |
-| `rollbar` | `queue.isolated.spec.ts` | The SDK is a constructor the code under test instantiates. The spec resets the registry around the module-level queue it feeds |
+| `rollbar` | `src/services/rollbar/provider.isolated.spec.ts` | The SDK is a constructor the code under test instantiates. The spec resets the registry around the module-level instance the provider keeps |
+| Monitoring provider registry | `src/shared/monitoring/queue.isolated.spec.ts` | The queue is driven with several fake providers, which the registry cannot supply while it lists one. The spec resets the registry around the module-level queue |
 | `next/script` | `AdbutlerBanner.isolated.spec.tsx` | It is a component rendered as JSX, so there is no method call to spy on. Replacing it needs a source change |
 | Specify publisher SDK | `SpecifyBanner.isolated.spec.tsx` | The SDK is a class instantiated inside the feature's client factory. Observing it means replacing the constructor |
 | `phoenix`, through `mockSocket` | `AddressTokenTransfers.isolated.spec.tsx` | The transport is replaced as a module by design |
@@ -71,7 +72,7 @@ reason.
 Two of these specs also mock something a shared spec drives for real. Rewriting that mock would not move
 them, because their row keeps them isolated:
 
-- `src/services/rollbar/queue.isolated.spec.ts` mocks the app config and the Rollbar client config. A
+- `src/services/rollbar/provider.isolated.spec.ts` mocks the app config and the Rollbar client config. A
   shared spec would set the token with `withEnvs`.
 - `src/features/connect-wallet/hooks/wallet/useWalletReown.isolated.spec.ts` mocks the analytics event
   logger. A shared spec would spy on the SDK the logger calls.

@@ -29,10 +29,10 @@ import { MarketplaceContextProvider } from 'src/features/marketplace/context';
 import config from 'src/config';
 import GoogleAnalytics from 'src/services/google-analytics/GoogleAnalytics';
 import useLoadFeatures from 'src/services/growthbook/useLoadFeatures';
-import { Provider as RollbarProvider } from 'src/services/rollbar';
 import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 import AppErrorGlobalContainer from 'src/shared/errors/AppErrorGlobalContainer';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
+import MonitoringProvider from 'src/shared/monitoring/MonitoringProvider';
 import NextRouterProvider from 'src/shared/router/NextRouterProvider';
 import type { Route } from 'src/shared/router/routes';
 import { FallbackProvider } from 'src/shared/utils/fallback-provider';
@@ -143,7 +143,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
       <PageMetadata pathname={ router.pathname as Route['pathname'] } query={ pageProps.query } apiData={ pageProps.apiData }/>
       <SpriteInjector/>
       <ChakraProvider>
-        <RollbarProvider>
+        <MonitoringProvider>
           <AppErrorBoundary
             { ...ERROR_SCREEN_STYLES }
             Container={ AppErrorGlobalContainer }
@@ -152,7 +152,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
               { walletBoundary }
             </QueryClientProvider>
           </AppErrorBoundary>
-        </RollbarProvider>
+        </MonitoringProvider>
       </ChakraProvider>
     </NextRouterProvider>
   );
