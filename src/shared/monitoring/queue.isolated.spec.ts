@@ -18,7 +18,7 @@ vi.mock('./providers', () => ({
 }));
 
 const CALL_TIME_MS = 1_752_600_000_000;
-const QUEUE_CAP = 100;
+const PAGE_LOAD_CAP = 10;
 // Uncaught errors are only forwarded when the browser attributes them to a script in our own bundle
 // (`/_next/`); this is the filename such an event carries.
 const APP_BUNDLE_FILENAME = 'https://host.blockscout.com/_next/static/chunks/main.js';
@@ -35,6 +35,13 @@ function createFailingProvider(): FakeProvider {
     init: vi.fn<MonitoringProvider['init']>().mockRejectedValue(new Error('chunk load failed')),
     report: vi.fn<MonitoringProvider['report']>(),
   };
+}
+
+// jsdom's `DOMException` is not an instance of the test realm's `Error`, as a browser's is.
+function createNamedError(name: string, message: string): Error {
+  const error = new Error(message);
+  error.name = name;
+  return error;
 }
 
 async function importQueue() {
@@ -88,15 +95,174 @@ describe('monitoring queue', () => {
       ]);
     });
 
-    it('should drop reports once the buffer is full', async() => {
-      const queue = await importQueue();
+  });
 
-      for (let i = 0; i < QUEUE_CAP + 5; i++) {
-        queue.getClient()?.warn(`msg-${ i }`);
-      }
+  describe('the cap of reports per page load', () => {
+    it('should send the 11th report to no provider', async() => {
+      const otherProvider = createProvider();
+      mockState.enabledProviders = [ provider, otherProvider ];
+      const queue = await importQueue();
       await queue.init();
 
-      expect(provider.report).toHaveBeenCalledTimes(QUEUE_CAP);
+      for (let i = 1; i <= PAGE_LOAD_CAP + 2; i++) {
+        queue.getClient()?.warn(`msg-${ i }`);
+      }
+
+      expect(provider.report).toHaveBeenCalledTimes(PAGE_LOAD_CAP);
+      expect(otherProvider.report).toHaveBeenCalledTimes(PAGE_LOAD_CAP);
+      expect(provider.report).toHaveBeenLastCalledWith(expect.objectContaining({ message: 'msg-10' }));
+    });
+
+    it('should count buffered, sent and uncaught reports together', async() => {
+      const queue = await importQueue();
+      const remove = queue.installEarlyListener();
+
+      for (let i = 1; i <= 4; i++) {
+        queue.getClient()?.warn(`buffered-${ i }`);
+      }
+      await queue.init();
+      for (let i = 1; i <= 4; i++) {
+        window.dispatchEvent(new ErrorEvent('error', { message: `uncaught-${ i }`, error: null, filename: APP_BUNDLE_FILENAME }));
+      }
+      for (let i = 1; i <= 4; i++) {
+        queue.getClient()?.error(`sent-${ i }`);
+      }
+
+      expect(provider.report).toHaveBeenCalledTimes(PAGE_LOAD_CAP);
+      expect(provider.report).toHaveBeenLastCalledWith(expect.objectContaining({ message: 'sent-2' }));
+
+      remove();
+    });
+
+    it('should not count a filtered report', async() => {
+      const queue = await importQueue();
+      await queue.init();
+
+      for (let i = 1; i <= PAGE_LOAD_CAP; i++) {
+        queue.getClient()?.warn('Failed to fetch');
+      }
+      for (let i = 1; i <= PAGE_LOAD_CAP; i++) {
+        queue.getClient()?.warn(`msg-${ i }`);
+      }
+
+      expect(provider.report.mock.calls.map(([ report ]) => report.message)).toEqual([
+        'msg-1', 'msg-2', 'msg-3', 'msg-4', 'msg-5', 'msg-6', 'msg-7', 'msg-8', 'msg-9', 'msg-10',
+      ]);
+    });
+  });
+
+  describe('a filtered report', () => {
+    let otherProvider: FakeProvider;
+
+    beforeEach(() => {
+      otherProvider = createProvider();
+      mockState.enabledProviders = [ provider, otherProvider ];
+    });
+
+    it('should reach no provider when it is made before init', async() => {
+      const queue = await importQueue();
+
+      queue.getClient()?.error('Failed to fetch');
+      await queue.init();
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      'Resource load error',
+      'Required param not provided',
+      'Network Error',
+      'Failed to fetch',
+      'Blocked a frame from accessing a cross-origin frame.',
+      'Route change was cancelled navigation',
+      'The node to be removed is not a child of this node.',
+      'Proposal expired',
+      'Pairing expired',
+      'Session request expired',
+      'JWT validation error: JWT Token is not yet valid',
+      'Cannot add property revert, object is not extensible',
+      'The script at \'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js\' failed to load.',
+    ])('should reach no provider with the message "%s"', async(message) => {
+      const queue = await importQueue();
+      await queue.init();
+
+      queue.getClient()?.error(message);
+      queue.getClient()?.error(new Error(message));
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
+    });
+
+    it('should reach no provider when the error boundary reports a NotFoundError', async() => {
+      const queue = await importQueue();
+      await queue.init();
+      const crash = createNamedError('NotFoundError', 'Failed to execute \'removeChild\' on \'Node\': The node to be removed is not a child of this node.');
+
+      queue.getClient()?.critical(crash);
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
+    });
+
+    it.each([ 'AbortError', 'NotFoundError' ])('should reach no provider when it is an uncaught %s', async(errorClass) => {
+      const queue = await importQueue();
+      const remove = queue.installEarlyListener();
+      await queue.init();
+      const error = createNamedError(errorClass, 'The operation failed');
+
+      window.dispatchEvent(new ErrorEvent('error', { message: error.message, error, filename: APP_BUNDLE_FILENAME }));
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
+
+      remove();
+    });
+
+    it('should reach no provider when it is an uncaught error with a frame in the Monaco CDN bundle', async() => {
+      const queue = await importQueue();
+      const remove = queue.installEarlyListener();
+      await queue.init();
+      const error = new Error('Can only have one anonymous define call per script file');
+      error.stack = [
+        'Error: Can only have one anonymous define call per script file',
+        '    at define (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:1:1)',
+        `    at getProvider (${ APP_BUNDLE_FILENAME }:1:1)`,
+      ].join('\n');
+
+      window.dispatchEvent(new ErrorEvent('error', { message: error.message, error, filename: APP_BUNDLE_FILENAME }));
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
+
+      remove();
+    });
+
+    it.each([
+      'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+      'Mozilla/5.0 (X11; Linux x86_64) headless Chrome/126.0.0.0',
+    ])('should reach no provider when the user agent is %s', async(userAgent) => {
+      vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+      const queue = await importQueue();
+      await queue.init();
+
+      queue.getClient()?.error('Test error');
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
+    });
+
+    it('should reach no provider when the page URL is inside the app bundle path', async() => {
+      const pageUrl = window.location.href;
+      window.history.replaceState(null, '', '/_next/static/chunks/main.js');
+      const queue = await importQueue();
+      await queue.init();
+
+      queue.getClient()?.error('Test error');
+      window.history.replaceState(null, '', pageUrl);
+
+      expect(provider.report).not.toHaveBeenCalled();
+      expect(otherProvider.report).not.toHaveBeenCalled();
     });
   });
 

@@ -20,9 +20,9 @@ const UNTITLED_ERROR_MESSAGE = 'Application error';
 
 let sdk: Rollbar | undefined;
 
-// Only an uncaught error goes in as the Error instance. Passing the instance makes Rollbar build a stack
-// trace, and its ignore rules read that trace: `isMonacoCdnError` would drop a code editor render crash,
-// whose frames run through the Monaco CDN bundle. An error reported by app code goes in as plain data.
+// Only an uncaught error goes in as the Error instance. Passing the instance makes Rollbar build the item
+// from the stack trace, with the error class and message as its title. An error reported by app code goes
+// in as plain data, so its item keeps the title the call site gave it.
 function toLogCall(report: MonitoringReport): LogCall {
   if (!report.error) {
     return { subject: report.message, custom: report.data };

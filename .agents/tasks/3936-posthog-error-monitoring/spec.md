@@ -22,12 +22,23 @@ compares the two tools and not two filter sets.
    to PostHog. The flag is documented, validated and mocked.
 2. Each provider is enabled independently: Rollbar alone, PostHog alone, both, or neither all work.
 3. With only Rollbar configured, what reaches Rollbar is unchanged: the same reports, with the same
-   level, message, custom data and context, and the same reports dropped.
+   level, message, custom data and context, and the same reports dropped. Exceptions, each a case where
+   Rollbar's own checks missed an item through the shape of its payload:
+   - An uncaught error with a `cause` is matched against the ignored error classes and the Monaco CDN
+     frames like any other uncaught error. Rollbar skipped both checks for it.
+   - An uncaught error whose message names the Monaco CDN is dropped even when no stack frame does.
+   - The error class is the error's `name`; Rollbar's fallback to the constructor name is gone.
+   - Rollbar's own "maxItems has been hit" notice is no longer sent in place of the 11th report.
+   - The page URL and the user agent a filter reads are those at the time of the call, not at the time
+     a buffered report is replayed.
 4. Every report that reaches Rollbar from the browser also reaches PostHog error tracking when it is
    enabled: uncaught errors from the app's own bundle, page crashes caught by the error boundary, and
    every explicit report made by app code.
 5. Every noise filter applies to both providers identically. A report dropped for one is dropped for
-   the other; no filter is defined per provider.
+   the other; no filter is defined per provider. Exception: Rollbar's `hostSafeList` stays in its config.
+   It drops an uncaught error with no stack frame on `NEXT_PUBLIC_APP_HOST`, which differs from the
+   own-bundle gate only on a page served from another host; there PostHog receives uncaught errors that
+   Rollbar drops.
 6. At most 10 reports are sent per page load, counted once for all providers.
 7. A PostHog report carries the severity of the original call (warning, error, critical), the app
    environment, the code version and the app instance, and is tagged with a release made of a fixed

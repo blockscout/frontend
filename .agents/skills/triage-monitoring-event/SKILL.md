@@ -72,8 +72,8 @@ Pick one outcome, with the test:
 | **Already fixed** | A bug by the Fix PR test, but a commit on `main` after the release already fixes it. |
 
 A mute silences one event signature. When the same noise family will come back under new titles (a
-variable URL, host or count in the message), a **filter** is the fix — a `checkIgnore` helper or an
-`ignoredMessages` entry in `src/services/rollbar/clientConfig.ts`, with the reason comment that file's
+variable URL, host or count in the message), a **filter** is the fix — a check in `isIgnoredReport` or an
+`IGNORED_MESSAGES` entry in `src/shared/monitoring/filters.ts`, with the reason comment that file's
 entries carry. That is the Fix PR outcome, and the event is muted too (step 6a), since the filter only
 lands with the next release — the one case where a fix PR also mutes.
 

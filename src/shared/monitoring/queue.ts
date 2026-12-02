@@ -4,6 +4,8 @@ import type { DistributedOmit, DistributedPick } from 'type-fest';
 
 import { SECOND } from 'src/toolkit/utils/consts';
 
+import { isIgnoredErrorEvent, isIgnoredReport } from './filters';
+import type { ReportEnvironment } from './filters';
 import type { MonitoringProvider } from './provider';
 import { getEnabledProviders } from './providers';
 import type { MonitoringData, MonitoringLevel, MonitoringReport, ReportSubject } from './report';
@@ -28,18 +30,17 @@ interface UncaughtReport {
   readonly data: MonitoringData | undefined;
 }
 
-// reports are rare and init takes a few seconds at most; the cap only guards against unbounded
-// growth when an SDK chunk hangs forever
-const MAX_QUEUE_LENGTH = 100;
+// Counted once for all providers, after the filters. It also bounds a provider's buffer when its SDK
+// chunk hangs forever.
+const MAX_REPORTS_PER_PAGE_LOAD = 10;
 
 // upper bound for the idle-callback deferral, so init is not postponed indefinitely on busy pages
 const IDLE_INIT_TIMEOUT = 2 * SECOND;
 
 const UNCAUGHT_ERROR_FALLBACK_MESSAGE = 'Uncaught error';
 
-const APP_BUNDLE_PATH = '/_next/';
-
 let channels: Array<Channel> | undefined;
+let acceptedReportsCount = 0;
 let initPromise: Promise<boolean> | undefined;
 let uninstallEarlyListener: (() => void) | undefined;
 
@@ -72,8 +73,19 @@ function toSubjectFields(subject: ReportSubject): DistributedPick<MonitoringRepo
   return { message: subject.message, error: subject.error };
 }
 
+function getReportEnvironment(): ReportEnvironment {
+  if (typeof window === 'undefined') {
+    return { userAgent: undefined, pageUrl: undefined };
+  }
+  return { userAgent: window.navigator.userAgent, pageUrl: window.location.href };
+}
+
 function report(level: MonitoringLevel, subject: ReportSubject, data: MonitoringData | undefined, isUncaught: boolean): void {
   const undeliveredReport: UndeliveredReport = { level, ...toSubjectFields(subject), data, timestamp: Date.now(), isUncaught };
+  if (isIgnoredReport(undeliveredReport, getReportEnvironment()) || acceptedReportsCount >= MAX_REPORTS_PER_PAGE_LOAD) {
+    return;
+  }
+  acceptedReportsCount++;
   getChannels().forEach((channel) => deliver(channel, undeliveredReport));
 }
 
@@ -83,9 +95,7 @@ function deliver(channel: Channel, undeliveredReport: UndeliveredReport): void {
       channel.provider.report({ ...undeliveredReport, isReplayed: false });
       break;
     case 'pending':
-      if (channel.buffer.length < MAX_QUEUE_LENGTH) {
-        channel.buffer.push({ ...undeliveredReport, isReplayed: true });
-      }
+      channel.buffer.push({ ...undeliveredReport, isReplayed: true });
       break;
     case 'failed':
       break;
@@ -136,20 +146,8 @@ function toUncaughtReport(value: unknown, message: string): UncaughtReport {
   return { subject: message || UNCAUGHT_ERROR_FALLBACK_MESSAGE, data: { error: value } };
 }
 
-function isOwnBundleError(event: ErrorEvent): boolean {
-  return typeof event.filename === 'string' && event.filename.includes(APP_BUNDLE_PATH);
-}
-
 function handleWindowError(event: ErrorEvent): void {
-  // Resource load failures (img/script/link) target the element, not window, and are invisible
-  // to an SDK's `window.onerror` capture — skip them so we don't burn the per-page report cap on noise.
-  // Listener is capture-phase so those events are observable here at all (they do not bubble).
-  if (event.target instanceof Element) {
-    return;
-  }
-  // Only report uncaught errors from our own bundle. Everything else on a public page is
-  // unactionable third-party noise, and the providers offer no positive allowlist to express this.
-  if (!isOwnBundleError(event)) {
+  if (isIgnoredErrorEvent(event)) {
     return;
   }
   const { subject, data } = toUncaughtReport(event.error, event.message);

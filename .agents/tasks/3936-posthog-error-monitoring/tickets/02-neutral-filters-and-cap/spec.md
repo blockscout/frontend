@@ -19,15 +19,15 @@ page URL. Each filter keeps its reason comment. What reaches Rollbar, and what i
 
 ## Acceptance criteria
 
-- [ ] `buildClientConfig` has no `checkIgnore`, `ignoredMessages` or `maxItems`.
-- [ ] Each filter in today's `checkIgnore` and `ignoredMessages` has a counterpart in the layer with its
+- [x] `buildClientConfig` has no `checkIgnore`, `ignoredMessages` or `maxItems`.
+- [x] Each filter in today's `checkIgnore` and `ignoredMessages` has a counterpart in the layer with its
       reason comment, and a spec case that a matching report reaches no provider.
-- [ ] The cases of `src/services/rollbar/utils.spec.ts` are ported to the neutral filters; the ignored
+- [x] The cases of `src/services/rollbar/utils.spec.ts` are ported to the neutral filters; the ignored
       exception class and Monaco CDN cases run against an `Error` and against a message-only report.
-- [ ] A report the error boundary makes from a `NotFoundError` is dropped, as it is today through the
+- [x] A report the error boundary makes from a `NotFoundError` is dropped, as it is today through the
       message match.
-- [ ] The 11th report of a page load reaches no provider; a filtered report does not count toward the cap.
-- [ ] `pnpm lint:tsc`, `pnpm lint:eslint --changed`, `pnpm test:code-complexity --changed` and the touched
+- [x] The 11th report of a page load reaches no provider; a filtered report does not count toward the cap.
+- [x] `pnpm lint:tsc`, `pnpm lint:eslint --changed`, `pnpm test:code-complexity --changed` and the touched
       Vitest specs pass.
 
 ## Details
@@ -47,7 +47,7 @@ page URL. Each filter keeps its reason comment. What reaches Rollbar, and what i
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Neutral filters in `src/shared/monitoring/`, with their reason comments, run before fan-out
-- [ ] 2 `[agent]` Per-page cap in the layer
-- [ ] 3 `[agent]` Strip the filters and `maxItems` from the Rollbar client config and its utils
-- [ ] 4 `[agent]` Port the filter specs, add the cap spec, fix doc pointers
+- [x] 1 `[agent]` Neutral filters in `src/shared/monitoring/`, with their reason comments, run before fan-out
+- [x] 2 `[agent]` Per-page cap in the layer
+- [x] 3 `[agent]` Strip the filters and `maxItems` from the Rollbar client config and its utils
+- [x] 4 `[agent]` Port the filter specs, add the cap spec, fix doc pointers
