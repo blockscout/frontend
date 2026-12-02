@@ -8,8 +8,8 @@ import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import BatchEntityL2 from 'src/features/rollup/common/components/BatchEntityL2';
+import { useParentChainEntity } from 'src/features/rollup/common/hooks/useParentChainEntity';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
-import { parentChain } from 'src/features/rollup/common/utils/parent-chain-entity';
 
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
@@ -24,6 +24,7 @@ const BlockDetailsArbitrumBatch = ({ data, isLoading }: Props) => {
   const chainConfig = useChainConfig();
   const rollupFeature = chainConfig.features.rollup;
   const isArbitrum = rollupFeature.isEnabled && rollupFeature.type === 'arbitrum';
+  const parentChain = useParentChainEntity();
 
   if (!isArbitrum || !data.arbitrum) {
     return null;

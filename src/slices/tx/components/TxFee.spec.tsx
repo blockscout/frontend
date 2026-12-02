@@ -10,6 +10,7 @@ import { chainA } from 'src/shared/external-chains/mocks';
 
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from 'vitest/lib';
+import withEnvs from 'vitest/utils/mockEnvs';
 
 import TxFee from './TxFee';
 
@@ -40,14 +41,20 @@ describe('the currency of the transaction fee', () => {
     expect(container.textContent).toMatch(/(?<![\d.])1\.5\s*ETH$/);
   });
 
-  it('is shown for a multichain view\'s chain that does not hide it', () => {
-    const { container } = render(
-      <MultichainContext.Provider value={{ chain: chainA }}>
-        <TxFee tx={ TX } noTooltip/>
-      </MultichainContext.Provider>,
-    );
+  it('is shown for a multichain view\'s chain that does not hide it, even when the app hides it', async() => {
+    await withEnvs([ [ 'NEXT_PUBLIC_VIEWS_TX_HIDDEN_FIELDS', '["fee_currency"]' ] ], async() => {
+      const { render: renderInEnvs } = await import('vitest/lib');
+      const { MultichainContext: MultichainContextInEnvs } = await import('src/features/multichain/context');
+      const { 'default': TxFeeInEnvs } = await import('./TxFee');
 
-    expect(container.textContent).toMatch(/(?<![\d.])1\.5\s*ETH$/);
+      const { container } = renderInEnvs(
+        <MultichainContextInEnvs.Provider value={{ chain: chainA }}>
+          <TxFeeInEnvs tx={ TX } noTooltip/>
+        </MultichainContextInEnvs.Provider>,
+      );
+
+      expect(container.textContent).toMatch(/(?<![\d.])1\.5\s*ETH$/);
+    });
   });
 
   it('is hidden for a multichain view\'s chain that hides it', () => {
