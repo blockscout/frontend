@@ -8,6 +8,7 @@ import { alt } from 'src/toolkit/utils/htmlEntities';
 import CodeEditorFileIcon from './CodeEditorFileIcon';
 import CodeEditorMainFileIndicator from './CodeEditorMainFileIndicator';
 import { splitDisplayPath } from './utils/compose-file-list';
+import { TAB_HEIGHT } from './utils/file-navigation-size';
 import getFilePathParts, { hasTwinTab } from './utils/getFilePathParts';
 import useThemeColors from './utils/useThemeColors';
 
@@ -39,15 +40,14 @@ const CodeEditorTab = ({ isActive, isMainFile, fileKey, path, hasRawPaths, onCli
 
   return (
     <Flex
+      data-file-key={ fileKey }
+      flexShrink={ 0 }
       pl="10px"
       pr="4px"
       fontSize="13px"
-      lineHeight="34px"
-      bgColor={ isActive ? themeColors['tab.activeBackground'] : themeColors['tab.inactiveBackground'] }
-      borderRightWidth="1px"
-      borderRightColor={ themeColors['tab.border'] }
-      borderBottomWidth="1px"
-      borderBottomColor={ isActive ? 'transparent' : themeColors['tab.border'] }
+      lineHeight={ `${ TAB_HEIGHT }px` }
+      bgColor={ isActive ? themeColors['tab.activeBackground'] : undefined }
+      borderTopRadius="sm"
       color={ isActive ? themeColors['tab.activeForeground'] : themeColors['tab.inactiveForeground'] }
       alignItems="center"
       fontWeight={ 400 }

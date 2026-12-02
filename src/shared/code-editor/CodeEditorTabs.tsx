@@ -6,6 +6,8 @@ import React from 'react';
 import type { File } from './types';
 
 import CodeEditorTab from './CodeEditorTab';
+import { TAB_ROW_PADDING_TOP } from './utils/file-navigation-size';
+import { scrollIntoRowView } from './utils/scroll-into-row-view';
 import useThemeColors from './utils/useThemeColors';
 
 interface Props {
@@ -20,16 +22,30 @@ interface Props {
 const CodeEditorTabs = ({ tabs, activeTab, mainFile, hasRawPaths, onTabSelect, onTabClose }: Props) => {
   const themeColors = useThemeColors();
 
+  const rowRef = React.useRef<HTMLDivElement>(null);
+
   const tabsPathChunks = React.useMemo(() => {
     return tabs.map((tab) => tab.display_path.split('/'));
   }, [ tabs ]);
 
+  React.useEffect(() => {
+    const row = rowRef.current;
+    const activeTabElement = Array.from(row?.querySelectorAll<HTMLElement>('[data-file-key]') ?? [])
+      .find((element) => element.getAttribute('data-file-key') === activeTab);
+
+    row && activeTabElement && scrollIntoRowView(activeTabElement, row);
+  }, [ activeTab, tabs.length ]);
+
   return (
     <Flex
-      borderTopLeftRadius="md"
-      overflow="hidden"
+      ref={ rowRef }
+      contain="inline-size"
+      pt={ `${ TAB_ROW_PADDING_TOP }px` }
+      px="4px"
+      overflowX="auto"
+      overscrollBehaviorX="contain"
+      scrollbar="hidden"
       bgColor={ themeColors['sideBar.background'] }
-      flexWrap="wrap"
     >
       { tabs.map((tab) => (
         <CodeEditorTab
