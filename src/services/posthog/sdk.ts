@@ -22,6 +22,8 @@ async function loadAndInit(): Promise<PostHog> {
     capture_pageleave: false,
     // uncaught-error coverage is owned by the monitoring layer's early window listener
     capture_exceptions: false,
+    // otherwise `captureException` drops any report with a browser-extension frame in its stack
+    error_tracking: { captureExtensionExceptions: true },
     disable_session_recording: true,
     // also skips the remote config fetch, so remotely enabled surveys, heatmaps, etc. stay off
     advanced_disable_flags: true,
@@ -32,8 +34,6 @@ async function loadAndInit(): Promise<PostHog> {
   return posthog;
 }
 
-// The one SDK init of the page load: the first caller starts it and every later caller joins it. It takes
-// no options for that reason; a caller applies its own with `set_config` on the returned instance.
 export function initSdk(): Promise<PostHog> {
   initPromise = initPromise ?? loadAndInit();
   return initPromise;

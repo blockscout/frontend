@@ -76,7 +76,7 @@ From `docs/ENVS.md` ("Blockchain interaction (writing to contract, etc.)"):
 - `.github/renovate.json`: the `@reown/**` `<1.8.0` cap and the "wallet stack" group.
 - `pnpm-workspace.yaml`: `@wagmi/connectors` override, `@walletconnect/utils@2.21>query-string: "-"`, the `zod` audit exception (held open by `@reown/appkit-wallet`), `allowBuilds` for `@reown/appkit`, and the LI.FI peer rules pinned to `wagmi` 2.19.5.
 - `patches/@lifi__widget-light@4.3.2.patch`: written against `wagmi` 2, while `@lifi/widget-light` 4.3.2 itself peers on `wagmi ^3.6.16` (verified in `node_modules`). AppKit is what holds this patch in place.
-- `src/server/csp/policies/connect-wallet.ts`, `src/services/rollbar/clientConfig.ts` (relay error filters), `next.config.js` (a fallback for `@metamask/sdk`), `playwright-ct.config.ts` plus `playwright/mocks/modules/@reown/appkit/react.js`, `tools/smoke/wallet.smoke.ts` and `swap.smoke.ts` (both locate `w3m-modal`), `docs/DEPENDENCIES.md` (manual wallet check).
+- `src/server/csp/policies/connect-wallet.ts`, `src/shared/monitoring/filters.ts` (relay error filters), `next.config.js` (a fallback for `@metamask/sdk`), `playwright-ct.config.ts` plus `playwright/mocks/modules/@reown/appkit/react.js`, `tools/smoke/wallet.smoke.ts` and `swap.smoke.ts` (both locate `w3m-modal`), `docs/DEPENDENCIES.md` (manual wallet check).
 - Lock file: 19 `@reown/*` entries (1.7.20, plus 1.7.8 through wagmi 2) and `@walletconnect/*` at 2.21.0, 2.21.1 and 2.21.7.
 
 The sibling `app-sdk` repo does not depend on `@reown/*` or `@walletconnect/*` (no match in its `package.json`, lock file or `src/`).

@@ -36,7 +36,6 @@ const BOT_PATTERNS = [
 
 const HEADLESS_BROWSER_PATTERNS = [ 'headless', 'phantomjs', 'selenium', 'puppeteer' ];
 
-// The server-side error page matches the same classes on its own provider's payload.
 export const IGNORED_ERROR_CLASSES: ReadonlyArray<string> = [
   // React errors — "NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed
   // is not a child of this node." — provoked by browser extensions mutating the DOM React owns.
@@ -159,7 +158,6 @@ function hasIgnoredMessage(report: FilterableReport): boolean {
   });
 }
 
-// Every noise filter of a report. The same verdict holds for all providers.
 export function isIgnoredReport(report: FilterableReport, environment: ReportEnvironment): boolean {
   return isBot(environment.userAgent) ||
     isHeadlessBrowser(environment.userAgent) ||
@@ -173,7 +171,6 @@ function isOwnBundleError(event: ErrorEvent): boolean {
   return typeof event.filename === 'string' && event.filename.includes(APP_BUNDLE_PATH);
 }
 
-// The filters of a window `error` event, applied before a report is made from it.
 export function isIgnoredErrorEvent(event: ErrorEvent): boolean {
   // Resource load failures (img/script/link) target the element, not window, and are invisible
   // to an SDK's `window.onerror` capture — skip them so we don't burn the per-page report cap on noise.

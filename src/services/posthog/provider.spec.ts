@@ -33,6 +33,7 @@ describe('posthog provider', () => {
       capture_pageview: false,
       capture_pageleave: false,
       capture_exceptions: false,
+      error_tracking: { captureExtensionExceptions: true },
       disable_session_recording: true,
       advanced_disable_flags: true,
       persistence: 'localStorage',

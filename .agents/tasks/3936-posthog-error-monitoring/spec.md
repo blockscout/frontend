@@ -31,6 +31,8 @@ compares the two tools and not two filter sets.
    - Rollbar's own "maxItems has been hit" notice is no longer sent in place of the 11th report.
    - The page URL and the user agent a filter reads are those at the time of the call, not at the time
      a buffered report is replayed.
+   - On a page served from a host other than `NEXT_PUBLIC_APP_HOST`, uncaught reports that Rollbar's
+     `hostSafeList` drops still count toward the 10-report cap (FR6).
 4. Every report that reaches Rollbar from the browser also reaches PostHog error tracking when it is
    enabled: uncaught errors from the app's own bundle, page crashes caught by the error boundary, and
    every explicit report made by app code.
@@ -49,7 +51,8 @@ compares the two tools and not two filter sets.
 10. Errors go to the same PostHog project and host as analytics, through one SDK instance. The host
     stays configurable through `NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES`, which is how a self-hosted
     deployment is addressed.
-11. The PostHog SDK's own exception autocapture stays off; the app decides what is reported.
+11. The PostHog SDK's own exception autocapture stays off; the app decides what is reported. Operator
+    overrides in `NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES` win over this default `capture_exceptions: false`.
 12. Reports made before a provider's SDK has loaded are buffered and replayed to it. A provider whose
     SDK fails to load is disabled for the page load without affecting the other.
 13. No call site imports a vendor module to report an error; all go through a provider-neutral

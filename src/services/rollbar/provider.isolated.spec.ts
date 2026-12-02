@@ -1,6 +1,7 @@
 import type { MonitoringReport } from 'src/shared/monitoring/report';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import withEnvs from 'vitest/utils/mockEnvs';
 
 const rollbarInstance = vi.hoisted(() => ({
   warn: vi.fn(),
@@ -12,27 +13,16 @@ const RollbarMock = vi.hoisted(() => vi.fn(function Rollbar() {
   return rollbarInstance;
 }));
 
-const mockState = vi.hoisted(() => ({
-  clientToken: 'test-token' as string | undefined,
-}));
-
 vi.mock('rollbar', () => ({ 'default': RollbarMock }));
 
-vi.mock('./clientConfig', () => ({
-  buildClientConfig: (accessToken: string) => ({ accessToken }),
-}));
-
-vi.mock('src/config', () => ({
-  'default': {
-    services: {
-      get rollbar() {
-        return { clientToken: mockState.clientToken };
-      },
-    },
-  },
-}));
-
 const ACCESS_TOKEN = 'test-token';
+const PROVIDER_ENVS: Array<[ string, string ]> = [
+  [ 'NEXT_PUBLIC_ROLLBAR_CLIENT_TOKEN', ACCESS_TOKEN ],
+  [ 'NEXT_PUBLIC_APP_ENV', 'staging' ],
+  [ 'NEXT_PUBLIC_GIT_TAG', 'v2.3.4' ],
+  [ 'NEXT_PUBLIC_APP_INSTANCE', 'eth_sepolia' ],
+  [ 'NEXT_PUBLIC_APP_HOST', 'eth-sepolia.blockscout.com' ],
+];
 const CALL_TIME_MS = 1_752_600_000_000;
 const CALL_TIME_S = 1_752_600_000;
 
@@ -53,30 +43,42 @@ function errorReport(error: Error, overrides: Partial<MonitoringReport> = {}): M
 }
 
 async function importReadyProvider() {
-  const { rollbarProvider } = await import('./provider');
-  await rollbarProvider.init();
-  return rollbarProvider;
+  return withEnvs(PROVIDER_ENVS, async() => {
+    const { rollbarProvider } = await import('./provider');
+    await rollbarProvider.init();
+    return rollbarProvider;
+  });
 }
 
 describe('rollbar monitoring provider', () => {
   beforeEach(() => {
     vi.resetModules();
     vi.resetAllMocks();
-    mockState.clientToken = ACCESS_TOKEN;
   });
 
   describe('init', () => {
-    it('should create the SDK instance with the client config', async() => {
+    it('should create the SDK instance with the app environment, version, instance and host', async() => {
       await importReadyProvider();
 
-      expect(RollbarMock).toHaveBeenCalledWith({ accessToken: ACCESS_TOKEN });
+      expect(RollbarMock).toHaveBeenCalledWith({
+        accessToken: ACCESS_TOKEN,
+        environment: 'staging',
+        payload: {
+          code_version: 'v2.3.4',
+          app_instance: 'eth_sepolia',
+        },
+        hostSafeList: [ 'eth-sepolia.blockscout.com' ],
+        captureUncaught: false,
+        captureUnhandledRejections: false,
+      });
     });
 
     it('should reject when there is no client token', async() => {
-      mockState.clientToken = undefined;
-      const { rollbarProvider } = await import('./provider');
+      await withEnvs([ [ 'NEXT_PUBLIC_ROLLBAR_CLIENT_TOKEN', '' ] ], async() => {
+        const { rollbarProvider } = await import('./provider');
 
-      await expect(rollbarProvider.init()).rejects.toThrow('Rollbar client token is not configured');
+        await expect(rollbarProvider.init()).rejects.toThrow('Rollbar client token is not configured');
+      });
       expect(RollbarMock).not.toHaveBeenCalled();
     });
 
@@ -84,9 +86,8 @@ describe('rollbar monitoring provider', () => {
       RollbarMock.mockImplementationOnce(() => {
         throw new Error('chunk load failed');
       });
-      const { rollbarProvider } = await import('./provider');
 
-      await expect(rollbarProvider.init()).rejects.toThrow('chunk load failed');
+      await expect(importReadyProvider()).rejects.toThrow('chunk load failed');
     });
   });
 

@@ -4,6 +4,7 @@ import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import getErrorCauseStatusCode from 'src/shared/errors/get-error-cause-status-code';
+import getErrorMessage from 'src/shared/errors/get-error-message';
 import getErrorObjStatusCode from 'src/shared/errors/get-error-obj-status-code';
 import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 
@@ -38,7 +39,7 @@ const AppErrorBoundary = ({ className, children, Container }: Props) => {
 
     // To this point, there can only be errors that lead to a page crash.
     // Therefore, we set the error level to "critical."
-    monitoring.critical(error);
+    monitoring.critical(error instanceof Error ? error : getErrorMessage(error) ?? 'Application error');
   }, [ monitoring ]);
 
   return (

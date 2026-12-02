@@ -69,13 +69,9 @@ reason.
 | Module singleton | `metrics.isolated.spec.ts` | A second, fresh instance of the module is the behaviour under test |
 | Primed-requests drift specs | every `*.primed.spec.tsx` | The harness resets the registry and mocks the socket transport |
 
-Two of these specs also mock something a shared spec drives for real. Rewriting that mock would not move
-them, because their row keeps them isolated:
-
-- `src/services/rollbar/provider.isolated.spec.ts` mocks the app config and the Rollbar client config. A
-  shared spec would set the token with `withEnvs`.
-- `src/features/connect-wallet/hooks/wallet/useWalletReown.isolated.spec.ts` mocks the analytics event
-  logger. A shared spec would spy on the SDK the logger calls.
+One of these specs also mocks something a shared spec drives for real. Rewriting that mock would not move
+it, because its row keeps it isolated: `src/features/connect-wallet/hooks/wallet/useWalletReown.isolated.spec.ts`
+mocks the analytics event logger. A shared spec would spy on the SDK the logger calls.
 
 ## Overriding environment variables
 

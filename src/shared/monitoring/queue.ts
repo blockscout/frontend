@@ -102,8 +102,6 @@ function deliver(channel: Channel, undeliveredReport: UndeliveredReport): void {
   }
 }
 
-// Each provider is initialized on its own: one that is slow or fails holds back no other. Concurrent and
-// repeated calls share one init. Never rejects: with no provider initialized it resolves to `false`.
 export function init(): Promise<boolean> {
   initPromise = initPromise ?? initOnce();
   return initPromise;

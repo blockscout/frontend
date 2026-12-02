@@ -83,7 +83,7 @@ const Login = () => {
         </>
       ) }
       <Flex columnGap={ 2 }>
-        <Button colorScheme="red" onClick={ checkMonitoring }>Check Rollbar</Button>
+        <Button colorScheme="red" onClick={ checkMonitoring }>Check monitoring</Button>
         <Button colorScheme="teal" onClick={ checkAnalytics }>Check analytics</Button>
       </Flex>
       <Flex columnGap={ 2 } alignItems="center">
