@@ -18,24 +18,56 @@ async function initProvider(envs: Array<[ string, string ]>, debug = false) {
 describe('posthog provider', () => {
   beforeEach(() => {
     vi.spyOn(posthog, 'init').mockImplementation(() => posthog);
+    vi.spyOn(posthog, 'set_config').mockImplementation(() => undefined);
     vi.spyOn(posthog, 'capture').mockImplementation(() => undefined);
     vi.spyOn(posthog, 'identify').mockImplementation(() => undefined);
     vi.spyOn(posthog, 'setPersonProperties').mockImplementation(() => undefined);
   });
 
   it('should initialize the SDK with the app defaults', async() => {
-    await initProvider([ [ 'NEXT_PUBLIC_POSTHOG_API_KEY', API_KEY ] ], true);
+    await initProvider([ [ 'NEXT_PUBLIC_POSTHOG_API_KEY', API_KEY ] ]);
 
     expect(posthog.init).toHaveBeenCalledWith(API_KEY, {
       api_host: 'https://eu.i.posthog.com',
       autocapture: false,
       capture_pageview: false,
       capture_pageleave: false,
+      capture_exceptions: false,
       disable_session_recording: true,
       advanced_disable_flags: true,
       persistence: 'localStorage',
-      debug: true,
     });
+    expect(posthog.set_config).not.toHaveBeenCalled();
+  });
+
+  it('should turn the SDK debug mode on after the init when asked to', async() => {
+    await initProvider([ [ 'NEXT_PUBLIC_POSTHOG_API_KEY', API_KEY ] ], true);
+
+    expect(posthog.set_config).toHaveBeenCalledWith({ debug: true });
+  });
+
+  it('should turn the debug mode on when the monitoring provider has already started the SDK', async() => {
+    await withEnvs([ [ 'NEXT_PUBLIC_POSTHOG_API_KEY', API_KEY ] ], async() => {
+      const { posthogMonitoringProvider } = await import('./monitoringProvider');
+      const { posthogProvider } = await import('./provider');
+
+      await posthogMonitoringProvider.init();
+      await posthogProvider.init({ debug: true });
+    });
+
+    expect(posthog.init).toHaveBeenCalledTimes(1);
+    expect(posthog.set_config).toHaveBeenCalledWith({ debug: true });
+  });
+
+  it('should initialize the SDK once when init is called again', async() => {
+    await withEnvs([ [ 'NEXT_PUBLIC_POSTHOG_API_KEY', API_KEY ] ], async() => {
+      const { posthogProvider } = await import('./provider');
+
+      await posthogProvider.init({ debug: false });
+      await posthogProvider.init({ debug: false });
+    });
+
+    expect(posthog.init).toHaveBeenCalledTimes(1);
   });
 
   it('should let the config overrides win over the app defaults', async() => {

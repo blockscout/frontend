@@ -2,7 +2,7 @@
 
 import * as v from 'valibot';
 
-import { envJson, requires } from '../utils';
+import { envBoolean, envJson, requires } from '../utils';
 
 export default v.pipe(
   v.object({
@@ -19,11 +19,15 @@ export default v.pipe(
 
     NEXT_PUBLIC_POSTHOG_API_KEY: v.optional(v.string()),
     NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: v.optional(envJson(v.record(v.string(), v.unknown()))),
+    NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: v.optional(envBoolean()),
   }),
   requires('NEXT_PUBLIC_MIXPANEL_CONFIG_OVERRIDES', 'NEXT_PUBLIC_MIXPANEL_PROJECT_TOKEN', {
     message: 'NEXT_PUBLIC_MIXPANEL_CONFIG_OVERRIDES can only be used if NEXT_PUBLIC_MIXPANEL_PROJECT_TOKEN is set to a non-empty string',
   }),
   requires('NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES', 'NEXT_PUBLIC_POSTHOG_API_KEY', {
     message: 'NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES can only be used if NEXT_PUBLIC_POSTHOG_API_KEY is set to a non-empty string',
+  }),
+  requires('NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED', 'NEXT_PUBLIC_POSTHOG_API_KEY', {
+    message: 'NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED can only be used if NEXT_PUBLIC_POSTHOG_API_KEY is set to a non-empty string',
   }),
 );

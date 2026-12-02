@@ -7,10 +7,10 @@ import config from 'src/config';
 export function buildClientConfig(accessToken: string): Configuration {
   return {
     accessToken,
-    environment: config.services.rollbar.environment,
+    environment: config.app.environment,
     payload: {
-      code_version: config.services.rollbar.codeVersion,
-      app_instance: config.services.rollbar.instance,
+      code_version: config.app.codeVersion,
+      app_instance: config.app.instance,
     },
     // Drops an uncaught error with no stack frame on the configured app host. The monitoring layer's
     // own-bundle gate lets such an error through when the page is served from another host.

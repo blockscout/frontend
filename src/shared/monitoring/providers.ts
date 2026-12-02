@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import config from 'src/config';
+import { posthogMonitoringProvider } from 'src/services/posthog/monitoringProvider';
 import { rollbarProvider } from 'src/services/rollbar/provider';
 
 import type { MonitoringProvider } from './provider';
@@ -12,6 +13,7 @@ interface ProviderRegistration {
 
 const PROVIDERS: ReadonlyArray<ProviderRegistration> = [
   { provider: rollbarProvider, isEnabled: () => Boolean(config.services.rollbar.clientToken) },
+  { provider: posthogMonitoringProvider, isEnabled: () => config.services.posthog.isErrorTrackingEnabled },
 ];
 
 export function getEnabledProviders(): Array<MonitoringProvider> {

@@ -73,6 +73,7 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_MIXPANEL_CONFIG_OVERRIDES: toEnvValue({ record_sessions_percent: 0.5, record_heatmap_data: true }),
   NEXT_PUBLIC_POSTHOG_API_KEY: 'xxx',
   NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: toEnvValue({ disable_session_recording: false }),
+  NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: 'true',
   NEXT_PUBLIC_GROWTH_BOOK_CLIENT_KEY: 'xxx',
   NEXT_PUBLIC_AD_TEXT_PROVIDER: 'sevio',
   NEXT_PUBLIC_AD_BANNER_PROVIDER: 'slise',

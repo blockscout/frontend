@@ -41,8 +41,7 @@ compares the two tools and not two filter sets.
    Rollbar drops.
 6. At most 10 reports are sent per page load, counted once for all providers.
 7. A PostHog report carries the severity of the original call (warning, error, critical), the app
-   environment, the code version and the app instance, and is tagged with a release made of a fixed
-   app name and the code version.
+   environment, the code version and the app instance.
 8. A report built from a real `Error` reaches PostHog as that error, with its type, message and stack.
    A message-only report reaches PostHog as an exception whose message is that text.
 9. PostHog error monitoring follows the gating of PostHog analytics: off in private mode, and off when
@@ -94,11 +93,11 @@ the neutral API, which makes it the manual check that a report reaches each enab
   it back to the shape it sends today (FR3); the PostHog sink calls `captureException` with the error.
 - **Severity** is sent to PostHog as the `$exception_level` property. Whether PostHog's UI makes use of
   it is one of the things the trial judges.
-- **Release** is set through the SDK's `error_tracking.release` option, so issues are tagged without
-  source maps.
-- **One PostHog SDK init, shared by analytics and monitoring.** Monitoring reports wait in the queue
-  until that init completes; if it never does, they are dropped at the queue cap. Accepted: PostHog
-  monitoring is only as early as PostHog analytics.
+- **No release tag.** The installed SDK has no release option, and PostHog's own releases need a
+  source-map upload; the code version on each event identifies the build.
+- **One PostHog SDK init, shared by analytics and monitoring.** Whichever of the two inits first starts
+  it, so a page that crashes before analytics inits still reports to PostHog. A report sent before
+  analytics has identified the user is anonymous.
 - **`advanced_disable_flags` stays on**, so the SDK fetches no remote config and applies no suppression
   rules in the browser. Rules and suppressed issues defined in PostHog still drop events at ingestion.
 - **No unhandled-rejection listener and no SDK autocapture**: the coverage decisions of the current

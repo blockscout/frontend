@@ -14,9 +14,12 @@ const configOverrides = (() => {
   return parseEnvJson<Readonly<Record<string, unknown>>>(value) || undefined;
 })();
 
+const gatedApiKey = !app.isPrivateMode && !(usercentrics && !usercentrics.consent?.posthog) ? apiKey : undefined;
+
 const config = Object.freeze({
-  apiKey: !app.isPrivateMode && !(usercentrics && !usercentrics.consent?.posthog) ? apiKey : undefined,
+  apiKey: gatedApiKey,
   configOverrides,
+  isErrorTrackingEnabled: Boolean(gatedApiKey) && getEnvValue('NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED') === 'true',
 });
 
 export default config;

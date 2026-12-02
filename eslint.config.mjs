@@ -108,6 +108,7 @@ const ANALYTICS_VENDOR_MESSAGE =
 
 const ANALYTICS_VENDOR_ALLOWED_FILES = [
   'src/shared/analytics/**',
+  'src/shared/monitoring/providers.ts',
   'src/services/mixpanel/**',
   'src/services/posthog/**',
   'src/config/**',

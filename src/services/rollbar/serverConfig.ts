@@ -9,10 +9,10 @@ import { isIgnoredExceptionClass } from './utils';
 export function buildServerConfig(accessToken: string): Configuration {
   return {
     accessToken,
-    environment: config.services.rollbar.environment,
+    environment: config.app.environment,
     payload: {
-      code_version: config.services.rollbar.codeVersion,
-      app_instance: config.services.rollbar.instance,
+      code_version: config.app.codeVersion,
+      app_instance: config.app.instance,
     },
     checkIgnore: (_isUncaught, _args, item) => isIgnoredExceptionClass(item),
     // On the server an uncaught page crash surfaces nowhere else. This config also runs in the browser on a
