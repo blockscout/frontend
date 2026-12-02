@@ -6,6 +6,7 @@ import React from 'react';
 import type { File } from './types';
 
 import CodeEditorTab from './CodeEditorTab';
+import { TAB_ROW_PADDING_TOP } from './utils/file-navigation-size';
 import { scrollIntoRowView } from './utils/scroll-into-row-view';
 import useThemeColors from './utils/useThemeColors';
 
@@ -39,7 +40,7 @@ const CodeEditorTabs = ({ tabs, activeTab, mainFile, hasRawPaths, onTabSelect, o
     <Flex
       ref={ rowRef }
       contain="inline-size"
-      pt="4px"
+      pt={ `${ TAB_ROW_PADDING_TOP }px` }
       px="4px"
       overflowX="auto"
       overscrollBehaviorX="contain"

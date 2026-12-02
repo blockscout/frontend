@@ -4,6 +4,7 @@ import { Box } from '@chakra-ui/react';
 import React from 'react';
 
 import CodeEditorOutlineItem from './CodeEditorOutlineItem';
+import { OUTLINE_ROW_HEIGHT } from './utils/outline-size';
 import { groupMembersByKind } from './utils/outline-symbols';
 import type { SoliditySymbol } from './utils/scan-solidity-symbols';
 
@@ -37,7 +38,7 @@ const CodeEditorOutlineTree = ({ symbols, collapsedSymbols, highlightedSymbol, o
             />
             { !isCollapsed && groupsBySymbol.get(symbol)?.map((group) => (
               <React.Fragment key={ group.kind }>
-                <Box pl="34px" pr="8px" lineHeight="22px" fontSize="11px" opacity={ 0.7 } whiteSpace="nowrap">
+                <Box pl="34px" pr="8px" lineHeight={ `${ OUTLINE_ROW_HEIGHT }px` } fontSize="11px" opacity={ 0.7 } whiteSpace="nowrap">
                   { group.label }
                 </Box>
                 { group.symbols.map((member, memberIndex) => (

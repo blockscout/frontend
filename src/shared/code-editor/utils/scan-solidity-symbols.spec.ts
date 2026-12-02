@@ -333,6 +333,25 @@ it('ignores declaration-like text in comments and strings', () => {
   ]);
 });
 
+it.each([
+  [ 'LF', '\n' ],
+  [ 'CRLF', '\r\n' ],
+  [ 'CR', '\r' ],
+])('reads past a string literal continued with a backslash before a %s line break', (_, lineBreak) => {
+  const source = [
+    'contract A {',
+    '  string public s = "a\\',
+    'b"; function f() public {}',
+    '  string public t = \'c\\',
+    'd\'; function g() public {}',
+    '}',
+  ].join(lineBreak);
+
+  expect(scanSoliditySymbols(source)).toMatchObject([
+    { name: 'A', children: [ { name: 's' }, { name: 'f' }, { name: 't' }, { name: 'g' } ] },
+  ]);
+});
+
 it('finds no symbols in an empty file or a file without declarations', () => {
   expect(scanSoliditySymbols('')).toEqual([]);
   expect(scanSoliditySymbols(lines('// SPDX-License-Identifier: MIT', 'pragma solidity ^0.8.0;', 'import "./A.sol";'))).toEqual([]);

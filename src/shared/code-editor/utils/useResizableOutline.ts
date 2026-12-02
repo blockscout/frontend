@@ -1,69 +1,32 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { Splitter } from '@chakra-ui/react';
+import { identity } from 'es-toolkit';
 import React from 'react';
 
 import { readOutlineSize, writeOutlineSize } from './layout-storage';
 import { getOutlineBounds, getOutlineSize } from './outline-size';
+import type { ResizableSplit, ResizableSplitModel } from './useResizableSplit';
+import { useResizableSplit } from './useResizableSplit';
 
-export const FILES_PANEL_ID = 'files';
-export const OUTLINE_PANEL_ID = 'outline';
+const PANEL_IDS: ResizableSplitModel['panelIds'] = [ 'files', 'outline' ];
 
-const UNMEASURED_PANELS: Array<Splitter.PanelData> = [ { id: FILES_PANEL_ID }, { id: OUTLINE_PANEL_ID } ];
-
-interface ResizableOutline extends Required<Pick<Splitter.RootProps, 'panels' | 'onResize' | 'onResizeEnd'>> {
-  readonly rootRef: React.RefCallback<HTMLDivElement>;
-  readonly size: Array<number> | undefined;
+// The Explorer tab is hidden while the Search tab is open; its zero height is not a size to lay out against.
+function measureVisibleHeight(node: HTMLElement): number | undefined {
+  const { height } = node.getBoundingClientRect();
+  return height > 0 ? height : undefined;
 }
 
-export function useResizableOutline(isExpanded: boolean): ResizableOutline {
-  const [ outlineSize, setOutlineSize ] = React.useState(readOutlineSize);
-  const [ containerHeight, setContainerHeight ] = React.useState(0);
+export function useResizableOutline(isExpanded: boolean): ResizableSplit {
+  const model = React.useMemo<ResizableSplitModel>(() => ({
+    orientation: 'vertical',
+    panelIds: PANEL_IDS,
+    measureContainer: measureVisibleHeight,
+    getEndPanelBounds: (containerHeight) => getOutlineBounds(containerHeight, isExpanded),
+    toEndPanelSize: (size, containerHeight) => getOutlineSize(size, containerHeight, isExpanded),
+    fromEndPanelSize: identity,
+    readStoredValue: readOutlineSize,
+    writeStoredValue: writeOutlineSize,
+  }), [ isExpanded ]);
 
-  const rootRef = React.useCallback((node: HTMLDivElement) => {
-    // The Explorer tab is hidden while the Search tab is open; its zero height is not a size to lay out against.
-    const measure = () => {
-      const { height } = node.getBoundingClientRect();
-      height > 0 && setContainerHeight(height);
-    };
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const panels = React.useMemo(() => {
-    if (containerHeight === 0) {
-      return UNMEASURED_PANELS;
-    }
-
-    const { minSize, maxSize } = getOutlineBounds(containerHeight, isExpanded);
-    return [ { id: FILES_PANEL_ID }, { id: OUTLINE_PANEL_ID, minSize, maxSize } ];
-  }, [ containerHeight, isExpanded ]);
-
-  const size = React.useMemo(() => {
-    if (containerHeight === 0) {
-      return undefined;
-    }
-
-    const visibleOutlineSize = getOutlineSize(outlineSize, containerHeight, isExpanded);
-    return [ 100 - visibleOutlineSize, visibleOutlineSize ];
-  }, [ containerHeight, isExpanded, outlineSize ]);
-
-  const onResize = React.useCallback(({ size: [ , nextOutlineSize ] }: Splitter.ResizeDetails) => {
-    setOutlineSize(nextOutlineSize);
-  }, []);
-
-  const onResizeEnd = React.useCallback(({ size: [ , nextOutlineSize ] }: Splitter.ResizeEndDetails) => {
-    writeOutlineSize(nextOutlineSize);
-  }, []);
-
-  return React.useMemo(() => ({
-    rootRef,
-    panels,
-    size,
-    onResize,
-    onResizeEnd,
-  }), [ rootRef, panels, size, onResize, onResizeEnd ]);
+  return useResizableSplit(model);
 }

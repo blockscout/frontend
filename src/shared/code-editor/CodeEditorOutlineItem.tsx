@@ -3,6 +3,7 @@
 import { Box, Flex, chakra } from '@chakra-ui/react';
 import React from 'react';
 
+import { OUTLINE_ROW_HEIGHT } from './utils/outline-size';
 import type { SoliditySymbol } from './utils/scan-solidity-symbols';
 import { getSymbolIconClassName } from './utils/solidity-symbol-kinds';
 import useThemeColors from './utils/useThemeColors';
@@ -38,7 +39,7 @@ const CodeEditorOutlineItem = ({ symbol, level, isHighlighted, isCollapsed, onSe
       overflow="hidden"
       whiteSpace="nowrap"
       cursor="pointer"
-      lineHeight="22px"
+      lineHeight={ `${ OUTLINE_ROW_HEIGHT }px` }
       title={ symbol.name }
       aria-current={ isHighlighted || undefined }
       bgColor={ isHighlighted ? selectionBackground : 'none' }

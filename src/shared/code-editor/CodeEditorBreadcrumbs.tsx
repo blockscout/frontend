@@ -3,6 +3,7 @@
 import { Flex, Box } from '@chakra-ui/react';
 import React from 'react';
 
+import { BREADCRUMBS_HEIGHT } from './utils/file-navigation-size';
 import { getBreadcrumbChunks } from './utils/get-breadcrumb-chunks';
 import useThemeColors from './utils/useThemeColors';
 
@@ -45,7 +46,7 @@ const CodeEditorBreadcrumbs = ({ path, hasRawPaths }: Props) => {
       pl="16px"
       pr="8px"
       fontSize="11px"
-      lineHeight="20px"
+      lineHeight={ `${ BREADCRUMBS_HEIGHT }px` }
       alignItems="center"
     >
       { chunks.map((chunk, index) => {

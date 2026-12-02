@@ -27,6 +27,7 @@ import addFileImportDecorations from './utils/addFileImportDecorations';
 import addMainContractCodeDecoration from './utils/addMainContractCodeDecoration';
 import { defGeas, configGeas } from './utils/defGeas';
 import { defScilla, configScilla } from './utils/defScilla';
+import { FILE_NAVIGATION_HEIGHT } from './utils/file-navigation-size';
 import { findImportedFileIndex } from './utils/find-imported-file-index';
 import { getImportLinkPath } from './utils/get-import-link-path';
 import { registerSoliditySymbolProvider } from './utils/register-solidity-symbol-provider';
@@ -52,9 +53,6 @@ const EDITOR_OPTIONS: EditorProps['options'] = {
   dragAndDrop: false,
 };
 
-const TABS_HEIGHT = 35;
-const BREADCRUMBS_HEIGHT = 20;
-const FILE_NAVIGATION_HEIGHT = TABS_HEIGHT + BREADCRUMBS_HEIGHT;
 export const EDITOR_HEIGHT = 500;
 export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = 600;
 

@@ -6,7 +6,7 @@ import React from 'react';
 
 import CodeEditorCollapseButton from './CodeEditorCollapseButton';
 import CodeEditorOutlineTree from './CodeEditorOutlineTree';
-import { OUTLINE_HEADER_HEIGHT } from './utils/outline-size';
+import { OUTLINE_HEADER_HEIGHT, OUTLINE_ROW_HEIGHT } from './utils/outline-size';
 import { findVisibleSymbolAtPosition } from './utils/outline-symbols';
 import type { SoliditySymbol } from './utils/scan-solidity-symbols';
 import { scanSoliditySymbols } from './utils/scan-solidity-symbols';
@@ -109,7 +109,7 @@ const CodeEditorOutline = ({ fileKey, source, editor, isExpanded, onExpandedTogg
               onToggle={ handleSymbolToggle }
             />
           ) : (
-            <Box px="8px" lineHeight="22px">No symbols found</Box>
+            <Box px="8px" lineHeight={ `${ OUTLINE_ROW_HEIGHT }px` }>No symbols found</Box>
           ) }
         </Box>
       ) }

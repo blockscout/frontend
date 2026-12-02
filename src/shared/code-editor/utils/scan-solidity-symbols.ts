@@ -44,7 +44,7 @@ interface Declaration {
 
 type Container = Pick<Declaration, 'kind' | 'name'>;
 
-const TOKEN = /\/\/.*|\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\\r\n]|\\.)*"?|'(?:[^'\\\r\n]|\\.)*'?|[\w$]+|\S/g;
+const TOKEN = /\/\/.*|\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\\r\n]|\\(?:\r\n|[\s\S]))*"?|'(?:[^'\\\r\n]|\\(?:\r\n|[\s\S]))*'?|[\w$]+|\S/g;
 const TRIVIA = /^(?:\/[/*]|["'])/;
 const IDENTIFIER = /^[A-Z_$][\w$]*$/i;
 const LINE_BREAK = /\r\n|\r|\n/g;
