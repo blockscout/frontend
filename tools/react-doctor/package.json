@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "devDependencies": {
-    "react-doctor": "0.9.13"
+    "react-doctor": "0.9.23"
   }
 }
