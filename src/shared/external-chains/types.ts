@@ -26,7 +26,6 @@ export type UnavailableClusterChain = Pick<ExternalChain, 'id' | 'name' | 'logo'
 
 export interface ClusterConfig {
   chains: Array<ClusterChainConfig>;
-  // Chains of the cluster whose instance config could not be fetched when the config was generated.
   unavailable_chains?: Array<UnavailableClusterChain>;
 }
 

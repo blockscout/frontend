@@ -108,7 +108,7 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
   }
 
   return (
-    <SearchBarSuggestItemLink onClick={ onClick } href={ url }>
+    <SearchBarSuggestItemLink onClick={ url ? onClick : undefined } href={ url }>
       { content }
     </SearchBarSuggestItemLink>
   );
