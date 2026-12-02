@@ -7,12 +7,12 @@ import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 
 import UserOpEntity from 'src/features/user-ops/components/entity/UserOpEntity';
 import UserOpStatus from 'src/features/user-ops/components/UserOpStatus';
 
-import config from 'src/config';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import ChainIcon from 'src/shared/external-chains/ChainIcon';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
@@ -29,6 +29,7 @@ type Props = {
 };
 
 const UserOpsTableItem = ({ item, isLoading, showTx, showSender, chainData, exchangeRate }: Props) => {
+  const chainConfig = useChainConfig();
   return (
     <TableRow>
       { chainData && (
@@ -77,7 +78,7 @@ const UserOpsTableItem = ({ item, isLoading, showTx, showSender, chainData, exch
           noIcon
         />
       </TableCell>
-      { !config.slices.tx.hiddenFields?.tx_fee && (
+      { !chainConfig.slices.tx.hiddenFields?.tx_fee && (
         <TableCell verticalAlign="middle" isNumeric>
           <NativeCoinValue amount={ item.fee } loading={ isLoading } exchangeRate={ exchangeRate } layout="vertical" noSymbol/>
         </TableCell>

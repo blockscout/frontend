@@ -2,17 +2,15 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { useMultichainContext } from 'src/features/multichain/context';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
-import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
 
 import detectWallet from '../utils/detect-wallet';
 import useDetectWalletEip6963 from './useDetectWalletEip6963';
 
 export default function useProvider() {
-  const multichainContext = useMultichainContext();
-  const feature = (multichainContext?.chain.app_config ?? config).features.web3Wallet;
+  const feature = useChainConfig().features.web3Wallet;
   const wallets = getFeaturePayload(feature)?.wallets;
 
   const { detect: detectWalletEip6963 } = useDetectWalletEip6963();

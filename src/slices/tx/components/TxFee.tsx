@@ -6,7 +6,8 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import type { Props as AssetValueProps } from 'src/shared/values/entity/AssetValue';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import TokenValue from 'src/shared/values/entity/TokenValue';
@@ -24,6 +25,7 @@ interface Props extends BoxProps, Pick<AssetValueProps, 'usdColor'> {
 }
 
 const TxFee = ({ tx, accuracy, accuracyUsd, loading, noSymbol: noSymbolProp, noUsd, noTooltip, hasExchangeRateToggle, ...rest }: Props) => {
+  const chainConfig = useChainConfig();
 
   if ('celo' in tx && tx.celo?.gas_token) {
     return (
@@ -51,7 +53,7 @@ const TxFee = ({ tx, accuracy, accuracyUsd, loading, noSymbol: noSymbolProp, noU
     );
   }
 
-  const noSymbol = noSymbolProp || config.slices.tx.hiddenFields?.fee_currency;
+  const noSymbol = noSymbolProp || chainConfig.slices.tx.hiddenFields?.fee_currency;
   const exchangeRate = 'exchange_rate' in tx ? tx.exchange_rate : null;
   const historicalExchangeRate = 'historic_exchange_rate' in tx ? tx.historic_exchange_rate : null;
 

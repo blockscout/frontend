@@ -1,0 +1,26 @@
+diff --git a/dist/splitter.dom.js b/dist/splitter.dom.js
+index 200b76985c8887ab23cc10fe040a1ec7d0155f40..afae69e649c1d99f65d3374160c9da0a438f1d47 100644
+--- a/dist/splitter.dom.js
++++ b/dist/splitter.dom.js
+@@ -90,7 +90,7 @@ var setupGlobalCursor = (ctx, state, x, nonce) => {
+   const styleEl = getGlobalCursorEl(ctx);
+   const textContent = `* { cursor: ${getCursor(state, x)} !important; }`;
+   if (styleEl) {
+-    styleEl.textContent = textContent;
++    if (styleEl.textContent !== textContent) styleEl.textContent = textContent;
+   } else {
+     const style = ctx.getDoc().createElement("style");
+     if (nonce) style.nonce = nonce;
+diff --git a/dist/splitter.dom.mjs b/dist/splitter.dom.mjs
+index 13654986af8c79937087b2fcbb923261f9eea704..713c61d769d5468c311c53da6dcc8ca73ba9c37e 100644
+--- a/dist/splitter.dom.mjs
++++ b/dist/splitter.dom.mjs
+@@ -54,7 +54,7 @@ var setupGlobalCursor = (ctx, state, x, nonce) => {
+   const styleEl = getGlobalCursorEl(ctx);
+   const textContent = `* { cursor: ${getCursor(state, x)} !important; }`;
+   if (styleEl) {
+-    styleEl.textContent = textContent;
++    if (styleEl.textContent !== textContent) styleEl.textContent = textContent;
+   } else {
+     const style = ctx.getDoc().createElement("style");
+     if (nonce) style.nonce = nonce;

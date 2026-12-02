@@ -12,6 +12,7 @@ import type { ResourceError } from 'src/api/resources';
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 
 import UserOpEntity from 'src/features/user-ops/components/entity/UserOpEntity';
@@ -40,6 +41,7 @@ interface Props {
 }
 
 const UserOpDetails = ({ query }: Props) => {
+  const chainConfig = useChainConfig();
   const { data, isPlaceholderData, isError, error } = query;
 
   const statsQuery = useStatsQuery({ enabled: !isPlaceholderData && !isError });
@@ -145,7 +147,7 @@ const UserOpDetails = ({ query }: Props) => {
         </>
 
       ) }
-      { !config.slices.tx.hiddenFields?.tx_fee && (
+      { !chainConfig.slices.tx.hiddenFields?.tx_fee && (
         <>
           <DetailedInfo.ItemLabel
             hint="Total User operation fee"
@@ -254,7 +256,7 @@ const UserOpDetails = ({ query }: Props) => {
           { BigNumber(data.pre_verification_gas).toFormat() }
         </DetailedInfo.ItemValue>
 
-        { !config.slices.tx.hiddenFields?.gas_fees && (
+        { !chainConfig.slices.tx.hiddenFields?.gas_fees && (
           <>
             <DetailedInfo.ItemLabel
               hint="Maximum fee per gas "

@@ -6,10 +6,9 @@ import { useAccount, useSwitchChain, useWriteContract, useSendTransaction } from
 
 import type { FormSubmitResult, SmartContractMethod } from './types';
 
-import { useMultichainContext } from 'src/features/multichain/context';
-import useRewardsActivity from 'src/features/rewards/hooks/useRewardsActivity';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
-import config from 'src/config';
+import useRewardsActivity from 'src/features/rewards/hooks/useRewardsActivity';
 
 import { getNativeCoinValue } from './utils';
 
@@ -20,8 +19,7 @@ interface Params {
 }
 
 export default function useCallMethodWalletClient(): (params: Params) => Promise<FormSubmitResult> {
-  const multichainContext = useMultichainContext();
-  const chainConfig = (multichainContext?.chain.app_config ?? config).chain;
+  const chainConfig = useChainConfig().chain;
   const targetChainId = chainConfig?.id ? Number(chainConfig.id) : undefined;
 
   const { isConnected, chainId, address: account } = useAccount();

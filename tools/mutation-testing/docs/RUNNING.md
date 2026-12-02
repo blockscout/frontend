@@ -57,9 +57,8 @@ For the summary to be readable, `../vitest.config.ts` has to name a reporter: Vi
 
 ## Why Stryker needed repo-level plumbing
 
-Two integration issues are solved outside this folder and are easy to misdiagnose:
+One integration issue is easy to misdiagnose:
 
-- **`pnpm-workspace.yaml` has a scoped `minimatch@10>brace-expansion` override.** The repo globally pins `brace-expansion` to a 1.x security override, but Stryker's `minimatch` dependency needs the 5.x ESM build. Without the scoped override, Stryker does not boot. The global pin remains unchanged.
 - **`../stryker.config.json` explicitly lists the Vitest runner in `plugins`.** Otherwise Stryker discovers plugins by globbing its own `node_modules` scope, which pnpm's isolated layout prevents. The resulting “no TestRunner plugins were loaded” error looks like a missing dependency rather than a resolution-layout issue.
 
 The config's `ignorePatterns` address the same problem: Stryker copies the project into a per-run sandbox, and without them the copy fails on symlinks under agent worktree directories. The allowlist is also what a test can read from inside the sandbox: a path a test reads that is missing from the list fails only under Stryker, never under plain vitest.

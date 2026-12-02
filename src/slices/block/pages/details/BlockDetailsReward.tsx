@@ -4,9 +4,9 @@ import { Text } from '@chakra-ui/react';
 import React from 'react';
 
 import type getBlockReward from 'src/slices/block/utils/get-block-reward';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import { WEI } from 'src/shared/values/entity/utils';
@@ -15,8 +15,6 @@ import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 import { ZERO } from 'src/toolkit/utils/consts';
 import { space } from 'src/toolkit/utils/htmlEntities';
-
-const rollupFeature = config.features.rollup;
 
 interface Props {
   reward: ReturnType<typeof getBlockReward>;
@@ -54,7 +52,8 @@ const BlockDetailsRewardBreakdown = ({ reward, isLoading }: Pick<Props, 'reward'
 
 const BlockDetailsReward = ({ reward, validatorTitle, isLoading }: Props) => {
   const currencyUnits = useCurrencyUnits();
-  if (rollupFeature.isEnabled || reward.totalReward.isEqualTo(ZERO) || config.slices.block.hiddenFields?.total_reward) {
+  const chainConfig = useChainConfig();
+  if (chainConfig.features.rollup.isEnabled || reward.totalReward.isEqualTo(ZERO) || chainConfig.slices.block.hiddenFields?.total_reward) {
     return null;
   }
 

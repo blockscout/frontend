@@ -5,16 +5,14 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoNativeCoinValue from 'src/shared/detailed-info/DetailedInfoNativeCoinValue';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { ZERO } from 'src/toolkit/utils/consts';
-
-const rollupFeature = config.features.rollup;
 
 interface Props {
   data: Pick<schemas['TransactionResponse'], 'transaction_burnt_fee' | 'blob_gas_used' | 'blob_gas_price' | 'exchange_rate' | 'historic_exchange_rate'>;
@@ -23,8 +21,10 @@ interface Props {
 
 const TxDetailsBurntFees = ({ data, isLoading }: Props) => {
   const currencyUnits = useCurrencyUnits();
+  const chainConfig = useChainConfig();
+  const rollupFeature = chainConfig.features.rollup;
 
-  if (config.slices.tx.hiddenFields?.burnt_fees || (rollupFeature.isEnabled && rollupFeature.type === 'optimistic')) {
+  if (chainConfig.slices.tx.hiddenFields?.burnt_fees || (rollupFeature.isEnabled && rollupFeature.type === 'optimistic')) {
     return null;
   }
 

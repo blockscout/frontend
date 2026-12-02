@@ -4,10 +4,10 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import TextSeparator from 'src/shared/texts/TextSeparator';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
@@ -19,8 +19,9 @@ interface Props {
 
 const TxDetailsGasFees = ({ data, isLoading }: Props) => {
   const currencyUnits = useCurrencyUnits();
+  const chainConfig = useChainConfig();
 
-  if (config.slices.tx.hiddenFields?.gas_fees || !(data.base_fee_per_gas || data.max_fee_per_gas || data.max_priority_fee_per_gas)) {
+  if (chainConfig.slices.tx.hiddenFields?.gas_fees || !(data.base_fee_per_gas || data.max_fee_per_gas || data.max_priority_fee_per_gas)) {
     return null;
   }
 

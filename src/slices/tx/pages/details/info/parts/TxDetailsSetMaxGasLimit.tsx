@@ -5,7 +5,8 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoNativeCoinValue from 'src/shared/detailed-info/DetailedInfoNativeCoinValue';
 
@@ -16,7 +17,9 @@ interface Props {
 }
 
 const TxDetailsSetMaxGasLimit = ({ data }: Props) => {
-  if (!config.slices.tx.additionalFields?.set_max_gas_limit) {
+  const chainConfig = useChainConfig();
+
+  if (!chainConfig.slices.tx.additionalFields?.set_max_gas_limit) {
     return null;
   }
 

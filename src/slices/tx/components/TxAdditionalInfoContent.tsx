@@ -6,6 +6,7 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 import TxFee from 'src/slices/tx/components/TxFee';
 import TxStatus from 'src/slices/tx/components/TxStatus';
@@ -13,7 +14,6 @@ import TxStatus from 'src/slices/tx/components/TxStatus';
 import BlobEntity from 'src/features/data-availability/components/entity/BlobEntity';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
 import { route } from 'src/shared/router/routes';
 import TextSeparator from 'src/shared/texts/TextSeparator';
@@ -27,6 +27,7 @@ import { Skeleton } from 'src/toolkit/chakra/skeleton';
 const TxAdditionalInfoContent = ({ tx, isLoading }: { tx: schemas['Transaction'] | schemas['TransactionResponse']; isLoading?: boolean }) => {
   const multichainContext = useMultichainContext();
   const currencyUnits = useCurrencyUnits();
+  const chainConfig = useChainConfig();
 
   const handleReceiptClick = React.useCallback(() => {
     analytics.logEvent(analytics.EventTypes.BUTTON_CLICK, { Content: 'Receipt', Source: 'Additional info' });
@@ -91,7 +92,7 @@ const TxAdditionalInfoContent = ({ tx, isLoading }: { tx: schemas['Transaction']
           />
         </VStack>
 
-        { !config.slices.tx.hiddenFields?.tx_fee && (tx.stability_fee !== undefined || tx.fee.value !== null) && (
+        { !chainConfig.slices.tx.hiddenFields?.tx_fee && (tx.stability_fee !== undefined || tx.fee.value !== null) && (
           <VStack alignItems="stretch" gap={ 1 }>
             <Skeleton loading={ isLoading } { ...sectionTitleProps }>
               <span>Transaction fee</span>
@@ -114,7 +115,7 @@ const TxAdditionalInfoContent = ({ tx, isLoading }: { tx: schemas['Transaction']
           </VStack>
         ) }
 
-        { !config.slices.tx.hiddenFields?.gas_fees &&
+        { !chainConfig.slices.tx.hiddenFields?.gas_fees &&
           (tx.base_fee_per_gas !== null || tx.max_fee_per_gas !== null || tx.max_priority_fee_per_gas !== null) && (
           <VStack alignItems="stretch" gap={ 1 }>
             <Skeleton loading={ isLoading } { ...sectionTitleProps }>

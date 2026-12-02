@@ -169,10 +169,12 @@ overrides:
   handlebars: ^4.7.10
   js-yaml: ^4.3.2
   viem>ws: ^8.21.0
+  typed-rest-client>qs: ^6.16.1
   '@walletconnect/utils@2.21>query-string': '-'
 
 patchedDependencies:
   '@lifi/widget-light@4.3.2': 8ee9f6665560f5ce16422afed5a38522d274ad98ca518fe83619f682b53ed378
+  '@zag-js/splitter@1.41.2': fe52d55bee7588ee889376ecd95888d31bedf8e56d0084ea0a0276a633ec70fc
 
 importers:
 
@@ -11109,8 +11111,8 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
-  qs@6.15.1:
-    resolution: {integrity: sha512-6YHEFRL9mfgcAvql/XhwTvf5jKcOiiupt2FiJxHkiX1z4j7WL8J/jRHYLluORvc1XxB5rV20KoeK00gVJamspg==}
+  qs@6.17.1:
+    resolution: {integrity: sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==}
     engines: {node: '>=0.6'}
 
   quansync@0.2.11:
@@ -13227,7 +13229,7 @@ snapshots:
       '@zag-js/select': 1.41.2
       '@zag-js/signature-pad': 1.41.2
       '@zag-js/slider': 1.41.2
-      '@zag-js/splitter': 1.41.2
+      '@zag-js/splitter': 1.41.2(patch_hash=fe52d55bee7588ee889376ecd95888d31bedf8e56d0084ea0a0276a633ec70fc)
       '@zag-js/steps': 1.41.2
       '@zag-js/switch': 1.41.2
       '@zag-js/tabs': 1.41.2
@@ -13299,7 +13301,7 @@ snapshots:
       '@zag-js/select': 1.41.2
       '@zag-js/signature-pad': 1.41.2
       '@zag-js/slider': 1.41.2
-      '@zag-js/splitter': 1.41.2
+      '@zag-js/splitter': 1.41.2(patch_hash=fe52d55bee7588ee889376ecd95888d31bedf8e56d0084ea0a0276a633ec70fc)
       '@zag-js/steps': 1.41.2
       '@zag-js/switch': 1.41.2
       '@zag-js/tabs': 1.41.2
@@ -22858,7 +22860,7 @@ snapshots:
       '@zag-js/types': 1.41.2
       '@zag-js/utils': 1.41.2
 
-  '@zag-js/splitter@1.41.2':
+  '@zag-js/splitter@1.41.2(patch_hash=fe52d55bee7588ee889376ecd95888d31bedf8e56d0084ea0a0276a633ec70fc)':
     dependencies:
       '@zag-js/anatomy': 1.41.2
       '@zag-js/core': 1.41.2
@@ -27687,8 +27689,9 @@ snapshots:
       pngjs: 5.0.0
       yargs: 15.4.1
 
-  qs@6.15.1:
+  qs@6.17.1:
     dependencies:
+      es-define-property: 1.0.1
       side-channel: 1.1.1
 
   quansync@0.2.11: {}
@@ -29088,7 +29091,7 @@ snapshots:
     dependencies:
       des.js: 1.1.0
       js-md4: 0.3.2
-      qs: 6.15.1
+      qs: 6.17.1
       tunnel: 0.0.6
       underscore: 1.13.8
 

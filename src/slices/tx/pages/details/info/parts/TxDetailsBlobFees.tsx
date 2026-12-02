@@ -5,9 +5,9 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoNativeCoinValue from 'src/shared/detailed-info/DetailedInfoNativeCoinValue';
 import TextSeparator from 'src/shared/texts/TextSeparator';
@@ -23,6 +23,7 @@ interface Props {
 
 const TxDetailsBlobFees = ({ data, isLoading }: Props) => {
   const currencyUnits = useCurrencyUnits();
+  const chainConfig = useChainConfig();
   if (!data.blob_gas_used && !data.max_fee_per_blob_gas && !data.blob_gas_price) {
     return null;
   }
@@ -38,7 +39,7 @@ const TxDetailsBlobFees = ({ data, isLoading }: Props) => {
           </DetailedInfo.ItemLabel>
           <DetailedInfoNativeCoinValue
             amount={ BigNumber(data.blob_gas_used).multipliedBy(data.blob_gas_price).toString() }
-            noSymbol={ config.slices.tx.hiddenFields?.fee_currency }
+            noSymbol={ chainConfig.slices.tx.hiddenFields?.fee_currency }
             exchangeRate={ data.exchange_rate }
             historicalExchangeRate={ data.historic_exchange_rate }
             hasExchangeRateToggle
