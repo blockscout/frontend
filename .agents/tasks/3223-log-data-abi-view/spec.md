@@ -27,7 +27,8 @@ The goal is a structured view of the decoded log data, with every value under it
 way the event declares it, in the style the contract "Read/Write" method result already uses
 (`ContractMethodOutput`).
 
-The task is phased. There are no mockups: the UI is assembled from existing components.
+The task is phased. The prototype had no mockups and was assembled from existing components; the final
+version follows the mockups listed in the UI inventory.
 
 1. **Prototype** — a first take on the view, shown to colleagues to collect feedback.
 2. **Final version** — scoped from that feedback.
@@ -53,7 +54,11 @@ To be scoped after the prototype.
 
 - Affected component: `LogItem`. It renders on the transaction "Logs" tab, the address "Logs" tab and the
   multichain address "Logs" tab. No new route, no new navigation entry.
-- No Figma nodes.
+- Figma nodes:
+  - light theme:
+    https://www.figma.com/design/ErLH8qySSkpprB87H0onWw/%F0%9F%96%A5%EF%B8%8F-Blockscout-desktop-pages?node-id=30976-15350&m=dev
+  - dark theme, event signature line:
+    https://www.figma.com/design/ErLH8qySSkpprB87H0onWw/%F0%9F%96%A5%EF%B8%8F-Blockscout-desktop-pages?node-id=30976-16573&m=dev
 - Which sections of `LogItem` change, and how: to be scoped after the prototype.
 
 ## Implementation decisions
