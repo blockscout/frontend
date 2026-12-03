@@ -14,3 +14,12 @@
   format dropdown preselects the known type and offers that type and hex. (4) Mockups provided; max height
   with scroll for "Data", an empty "Data", the accordion and the "view source" link follow the mockups.
   — 2026-11-30 weekly, mockups 2026-12-03
+
+### Q02 — How is the method id of a log's event presented?
+
+- Owner: PM (Nikita S.)
+- Status: `pending`
+- Resolved when: the reply states whether the method id gets an element of its own in the log item, or its
+  only presentation is the first four bytes of topic 0 in bold, as the mockup draws them
+- Slack: —
+- Answer:
