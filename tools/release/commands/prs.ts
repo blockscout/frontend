@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- CLI subcommand, console output is the interface */
-import type { FlagSpec } from '../../cli/flags';
-import { parseArgs } from '../../cli/flags';
+import type { FlagSpec } from 'frontend-home/cli';
+import { parseArgs } from 'frontend-home/cli';
+
 import { fetchTags, hasLocalRef, listTags } from '../git';
 import { nestedEnvChanges } from '../notes-sections';
 import type { ReleasePullRequest } from '../release-prs';

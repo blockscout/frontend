@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- CLI tool, console output is the interface */
-import type { FlagSpec } from '../cli/flags';
-import { parseArgs } from '../cli/flags';
+import type { FlagSpec } from 'frontend-home/cli';
+import { parseArgs } from 'frontend-home/cli';
+
 import { alphaCommand } from './commands/alpha';
 import { checkPrCommand } from './commands/check-pr';
 import { checkTagCommand } from './commands/check-tag';

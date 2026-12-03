@@ -1,8 +1,8 @@
 /* eslint-disable no-console -- CLI subcommand, console output is the interface */
+import { parseArgs } from 'frontend-home/cli';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseArgs } from '../../cli/flags';
 import { checkPr } from '../check-pr';
 import { repoRoot } from '../git';
 import { fetchPullRequest } from '../github';

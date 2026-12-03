@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- --help prints the usage to stdout and exits */
-import type { FlagSpec } from '../../cli/flags';
-import { parseArgs as parseFlags } from '../../cli/flags';
+import type { FlagSpec } from 'frontend-home/cli';
+import { parseArgs as parseFlags } from 'frontend-home/cli';
+
 import { CALIBRATION_DIR, GAP_CATEGORIES, GAP_STAGES, OVERRIDE_COLOR_PROPS } from '../config';
 import type { NodeRef } from '../fetch/url';
 import { parseNodeId as parseCanonicalNodeId, parseNodeRef } from '../fetch/url';
