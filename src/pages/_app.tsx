@@ -32,7 +32,7 @@ import useLoadFeatures from 'src/services/growthbook/useLoadFeatures';
 import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 import AppErrorGlobalContainer from 'src/shared/errors/AppErrorGlobalContainer';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
-import MonitoringProvider from 'src/shared/monitoring/MonitoringProvider';
+import MonitoringRoot from 'src/shared/monitoring/MonitoringRoot';
 import NextRouterProvider from 'src/shared/router/NextRouterProvider';
 import type { Route } from 'src/shared/router/routes';
 import { FallbackProvider } from 'src/shared/utils/fallback-provider';
@@ -143,7 +143,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
       <PageMetadata pathname={ router.pathname as Route['pathname'] } query={ pageProps.query } apiData={ pageProps.apiData }/>
       <SpriteInjector/>
       <ChakraProvider>
-        <MonitoringProvider>
+        <MonitoringRoot>
           <AppErrorBoundary
             { ...ERROR_SCREEN_STYLES }
             Container={ AppErrorGlobalContainer }
@@ -152,7 +152,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
               { walletBoundary }
             </QueryClientProvider>
           </AppErrorBoundary>
-        </MonitoringProvider>
+        </MonitoringRoot>
       </ChakraProvider>
     </NextRouterProvider>
   );

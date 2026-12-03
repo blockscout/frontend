@@ -21,7 +21,7 @@ async function getEnabledProviderNames(envs: Envs): Promise<Array<EnabledProvide
   return withEnvs(envs, async() => {
     const { getEnabledProviders } = await import('./providers');
     const { rollbarProvider } = await import('src/services/rollbar/provider');
-    const { posthogMonitoringProvider } = await import('src/services/posthog/monitoringProvider');
+    const { posthogMonitoringProvider } = await import('src/services/posthog/monitoring-provider');
 
     return getEnabledProviders().map((provider) => {
       if (provider === rollbarProvider) {

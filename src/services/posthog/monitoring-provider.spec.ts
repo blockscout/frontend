@@ -44,7 +44,7 @@ function errorReport(error: Error, overrides: Partial<MonitoringReport> = {}): M
 
 async function importReadyProvider(envs: Envs = ENVS) {
   return withEnvs(envs, async() => {
-    const { posthogMonitoringProvider } = await import('./monitoringProvider');
+    const { posthogMonitoringProvider } = await import('./monitoring-provider');
     await posthogMonitoringProvider.init();
     return posthogMonitoringProvider;
   });
@@ -70,7 +70,7 @@ describe('posthog monitoring provider', () => {
     ] as const)('should make one SDK init for the page when %s starts before %s', async(first, second) => {
       await withEnvs(ENVS, async() => {
         const { posthogProvider } = await import('./provider');
-        const { posthogMonitoringProvider } = await import('./monitoringProvider');
+        const { posthogMonitoringProvider } = await import('./monitoring-provider');
         const inits = {
           monitoring: () => posthogMonitoringProvider.init(),
           analytics: () => posthogProvider.init({ debug: false }),
@@ -88,7 +88,7 @@ describe('posthog monitoring provider', () => {
       });
 
       await withEnvs(ENVS, async() => {
-        const { posthogMonitoringProvider } = await import('./monitoringProvider');
+        const { posthogMonitoringProvider } = await import('./monitoring-provider');
 
         await expect(posthogMonitoringProvider.init()).rejects.toThrow('init failed');
       });
@@ -96,7 +96,7 @@ describe('posthog monitoring provider', () => {
 
     it('should send nothing before the SDK is ready', async() => {
       await withEnvs(ENVS, async() => {
-        const { posthogMonitoringProvider } = await import('./monitoringProvider');
+        const { posthogMonitoringProvider } = await import('./monitoring-provider');
 
         posthogMonitoringProvider.report(messageReport('too early'));
       });

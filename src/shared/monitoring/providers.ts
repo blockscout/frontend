@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import config from 'src/config';
-import { posthogMonitoringProvider } from 'src/services/posthog/monitoringProvider';
+import { posthogMonitoringProvider } from 'src/services/posthog/monitoring-provider';
 import { rollbarProvider } from 'src/services/rollbar/provider';
 
 import type { MonitoringProvider } from './provider';

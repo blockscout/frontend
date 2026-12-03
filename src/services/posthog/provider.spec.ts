@@ -49,7 +49,7 @@ describe('posthog provider', () => {
 
   it('should turn the debug mode on when the monitoring provider has already started the SDK', async() => {
     await withEnvs([ [ 'NEXT_PUBLIC_POSTHOG_API_KEY', API_KEY ] ], async() => {
-      const { posthogMonitoringProvider } = await import('./monitoringProvider');
+      const { posthogMonitoringProvider } = await import('./monitoring-provider');
       const { posthogProvider } = await import('./provider');
 
       await posthogMonitoringProvider.init();
