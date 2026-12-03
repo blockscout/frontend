@@ -215,24 +215,6 @@ const clustersApi = (() => {
   });
 })();
 
-const zetachainApi = (() => {
-  const apiHost = getEnvValue('NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST');
-  if (!apiHost) {
-    return;
-  }
-
-  try {
-    const url = new URL(apiHost);
-
-    return Object.freeze({
-      endpoint: apiHost,
-      socketEndpoint: `wss://${ url.host }/socket`,
-    });
-  } catch (error) {
-    return;
-  }
-})();
-
 const apis: Apis = Object.freeze({
   core: coreApi,
   admin: adminApi,
@@ -248,7 +230,6 @@ const apis: Apis = Object.freeze({
   tac: tacApi,
   userOps: userOpsApi,
   visualize: visualizeApi,
-  zetachain: zetachainApi,
 });
 
 export default apis;

@@ -13,10 +13,6 @@ const Transactions = dynamic(() => {
     return import('src/features/multichain/pages/txs/MultichainTxs');
   }
 
-  if (config.features.zetachain.isEnabled) {
-    return import('src/features/chain-variants/zeta-chain/pages/cctx-index/TransactionsZetaChain');
-  }
-
   if (config.features.crossChainTxs.isEnabled) {
     return import('src/features/cross-chain-txs/pages/txs/Transactions');
   }

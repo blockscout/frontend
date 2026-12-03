@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { NavGroupItem, NavItem } from '../types';
-import type { NavLocation } from './types';
 
 import config from 'src/config';
+import type { Route } from 'src/shared/router/routes';
 
 import { hasActiveItem } from '../utils';
 import { getApiNavItem } from './api';
@@ -14,7 +14,7 @@ import { getTokensNavItems } from './tokens';
 
 const marketplaceFeature = config.features.marketplace;
 
-function getMarketplaceNavItem(pathname: NavLocation['pathname']): NavItem | null {
+function getMarketplaceNavItem(pathname: Route['pathname']): NavItem | null {
   if (!marketplaceFeature.isEnabled) {
     return null;
   }
@@ -27,9 +27,8 @@ function getMarketplaceNavItem(pathname: NavLocation['pathname']): NavItem | nul
   };
 }
 
-export function getMainNavItems(location: NavLocation): Array<NavItem | NavGroupItem> {
-  const { pathname } = location;
-  const blockchainNavItems = getBlockchainNavItems(location);
+export function getMainNavItems(pathname: Route['pathname']): Array<NavItem | NavGroupItem> {
+  const blockchainNavItems = getBlockchainNavItems(pathname);
   const tokensNavItems = getTokensNavItems(pathname);
   const otherNavItems = getOtherNavItems(pathname);
 

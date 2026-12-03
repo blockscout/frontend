@@ -396,8 +396,6 @@
               "staging_multichain",
               "tac",
               "tac_spb",
-              "zetachain",
-              "zetachain_testnet",
               "zilliqa",
               "zksync",
               // presets:end

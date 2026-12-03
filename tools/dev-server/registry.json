@@ -30,8 +30,6 @@
   "staging_multichain": "https://superchain.k8s-dev.blockscout.com",
   "tac": "https://explorer.tac.build",
   "tac_spb": "https://spb.explorer.tac.build",
-  "zetachain": "https://zetascan.com",
-  "zetachain_testnet": "https://testnet.zetascan.com",
   "zilliqa": "https://zilliqa.blockscout.com",
   "zksync": "https://zksync.blockscout.com"
 }

@@ -15,7 +15,6 @@
         "tools/dev-server/.env.localhost",
         "vitest/.env.vitest",
         "playwright/.env.pw",
-        "src/features/chain-variants/zeta-chain/mocks/cctx.ts",
         "src/features/address-metadata/mocks/tags.ts",
         "playwright/mocks/file_mock_with_very_long_name.json",
         "playwright/fixtures/rewards.ts",
@@ -201,7 +200,6 @@
         "xname",
         "yatki",
         "zagjs",
-        "zerossl",
-        "zetavaloper"
+        "zerossl"
     ]
 }

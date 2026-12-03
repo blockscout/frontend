@@ -12,7 +12,6 @@ import { TX } from 'src/slices/tx/stubs/tx';
 
 import { isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
 
-import config from 'src/config';
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import { route } from 'src/shared/router/routes';
 
@@ -22,8 +21,6 @@ import { TableBody, TableContainerScrollable, TableRoot } from 'src/toolkit/chak
 import LatestTxsDegradedNewItems from './LatestTxsDegradedNewItems';
 import LatestTxsFallback from './LatestTxsFallback';
 import LatestTxsItem, { LATEST_TXS_TABLE_MIN_WIDTH } from './LatestTxsItem';
-
-const zetachainFeature = config.features.zetachain;
 
 interface Props {
   maxNum: number;
@@ -52,7 +49,7 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
     return <Box textStyle="sm">No latest transactions found.</Box>;
   }
 
-  const txsUrl = route({ pathname: `/txs`, query: zetachainFeature.isEnabled ? { tab: 'evm' } : undefined });
+  const txsUrl = route({ pathname: `/txs` });
   const overflow = clamp(totalTxs - maxNum, 0, Infinity);
 
   return (

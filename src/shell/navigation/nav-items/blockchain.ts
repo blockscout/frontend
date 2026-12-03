@@ -1,44 +1,25 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { NavItem } from '../types';
-import type { NavLocation } from './types';
 
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
+import type { Route } from 'src/shared/router/routes';
 
 import { rightLineArrow } from 'src/toolkit/utils/htmlEntities';
 
-type Pathname = NavLocation['pathname'];
-
-function getTxsItem({ pathname, tab }: NavLocation): NavItem {
+function getTxsItem(pathname: Route['pathname']): NavItem {
   return {
     text: 'Transactions',
     nextRoute: { pathname: '/txs' as const },
     icon: 'navigation/transactions',
-    isActive:
-      // sorry, but this is how it was designed
-      (pathname === '/txs' && (!config.features.zetachain.isEnabled || !tab || !tab.includes('cctx'))) ||
-      pathname === '/tx/[hash]' ||
-      pathname === '/chain/[chain_slug_or_id]/tx/[hash]',
+    isActive: pathname === '/txs' || pathname === '/tx/[hash]' || pathname === '/chain/[chain_slug_or_id]/tx/[hash]',
   };
 }
 
-function getCctxsItem({ pathname, tab }: NavLocation): NavItem | null {
-  if (!config.features.zetachain.isEnabled) {
-    return null;
-  }
-
-  return {
-    text: 'Cross-chain transactions',
-    nextRoute: { pathname: '/txs' as const, query: { tab: 'cctx' } },
-    icon: 'navigation/cross_chain_txs',
-    isActive: pathname === '/cc/tx/[hash]' || (pathname === '/txs' && tab?.includes('cctx')),
-  };
-}
-
-function getOperationsItem(pathname: Pathname): NavItem | null {
+function getOperationsItem(pathname: Route['pathname']): NavItem | null {
   if (!config.features.tac.isEnabled) {
     return null;
   }
@@ -51,7 +32,7 @@ function getOperationsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getInternalTxsItem(pathname: Pathname): NavItem | null {
+function getInternalTxsItem(pathname: Route['pathname']): NavItem | null {
   if (!config.slices.internalTx.isEnabled) {
     return null;
   }
@@ -64,7 +45,7 @@ function getInternalTxsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getUserOpsItem(pathname: Pathname): NavItem | null {
+function getUserOpsItem(pathname: Route['pathname']): NavItem | null {
   if (!config.features.userOps.isEnabled) {
     return null;
   }
@@ -77,7 +58,7 @@ function getUserOpsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getBlocksItem(pathname: Pathname): NavItem {
+function getBlocksItem(pathname: Route['pathname']): NavItem {
   return {
     text: 'Blocks',
     nextRoute: { pathname: '/blocks' as const },
@@ -86,7 +67,7 @@ function getBlocksItem(pathname: Pathname): NavItem {
   };
 }
 
-function getEpochsItem(pathname: Pathname): NavItem | null {
+function getEpochsItem(pathname: Route['pathname']): NavItem | null {
   if (!config.features.celo.isEnabled) {
     return null;
   }
@@ -99,7 +80,7 @@ function getEpochsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getTopAccountsItem(pathname: Pathname): NavItem | null {
+function getTopAccountsItem(pathname: Route['pathname']): NavItem | null {
   if (config.slices.address.hiddenViews?.top_accounts) {
     return null;
   }
@@ -112,7 +93,7 @@ function getTopAccountsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getValidatorsItem(pathname: Pathname): NavItem | null {
+function getValidatorsItem(pathname: Route['pathname']): NavItem | null {
   if (!config.features.validators.isEnabled) {
     return null;
   }
@@ -125,7 +106,7 @@ function getValidatorsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getVerifiedContractsItem(pathname: Pathname): NavItem {
+function getVerifiedContractsItem(pathname: Route['pathname']): NavItem {
   return {
     text: 'Verified contracts',
     nextRoute: { pathname: '/verified-contracts' as const },
@@ -134,7 +115,7 @@ function getVerifiedContractsItem(pathname: Pathname): NavItem {
   };
 }
 
-function getNameLookupItem(pathname: Pathname): NavItem | null {
+function getNameLookupItem(pathname: Route['pathname']): NavItem | null {
   if (!config.features.nameServices.isEnabled) {
     return null;
   }
@@ -147,7 +128,7 @@ function getNameLookupItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getRollupDepositsItem(pathname: Pathname): NavItem {
+function getRollupDepositsItem(pathname: Route['pathname']): NavItem {
   return {
     text: `Deposits (${ layerLabels.parent }${ rightLineArrow }${ layerLabels.current })`,
     nextRoute: { pathname: '/deposits' as const },
@@ -156,7 +137,7 @@ function getRollupDepositsItem(pathname: Pathname): NavItem {
   };
 }
 
-function getRollupWithdrawalsItem(pathname: Pathname): NavItem {
+function getRollupWithdrawalsItem(pathname: Route['pathname']): NavItem {
   return {
     text: `Withdrawals (${ layerLabels.current }${ rightLineArrow }${ layerLabels.parent })`,
     nextRoute: { pathname: '/withdrawals' as const },
@@ -165,7 +146,7 @@ function getRollupWithdrawalsItem(pathname: Pathname): NavItem {
   };
 }
 
-function getRollupTxnBatchesItem(pathname: Pathname): NavItem {
+function getRollupTxnBatchesItem(pathname: Route['pathname']): NavItem {
   return {
     text: 'Txn batches',
     nextRoute: { pathname: '/batches' as const },
@@ -174,7 +155,7 @@ function getRollupTxnBatchesItem(pathname: Pathname): NavItem {
   };
 }
 
-function getRollupDisputeGamesItem(pathname: Pathname): NavItem | null {
+function getRollupDisputeGamesItem(pathname: Route['pathname']): NavItem | null {
   if (!getFeaturePayload(config.features.rollup)?.faultProofSystemEnabled) {
     return null;
   }
@@ -187,7 +168,7 @@ function getRollupDisputeGamesItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getRollupOutputRootsItem(pathname: Pathname): NavItem | null {
+function getRollupOutputRootsItem(pathname: Route['pathname']): NavItem | null {
   if (!getFeaturePayload(config.features.rollup)?.outputRootsEnabled) {
     return null;
   }
@@ -200,7 +181,7 @@ function getRollupOutputRootsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getBeaconChainDepositsItem(pathname: Pathname): NavItem | null {
+function getBeaconChainDepositsItem(pathname: Route['pathname']): NavItem | null {
   const feature = getFeaturePayload(config.features.beaconChain);
 
   if (!feature || feature.withdrawalsOnly) {
@@ -215,7 +196,7 @@ function getBeaconChainDepositsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getBeaconChainWithdrawalsItem(pathname: Pathname): NavItem | null {
+function getBeaconChainWithdrawalsItem(pathname: Route['pathname']): NavItem | null {
   if (!config.features.beaconChain.isEnabled) {
     return null;
   }
@@ -228,12 +209,10 @@ function getBeaconChainWithdrawalsItem(pathname: Pathname): NavItem | null {
   };
 }
 
-function getOptimisticStackColumns(location: NavLocation): Array<Array<NavItem>> {
-  const { pathname } = location;
-
+function getOptimisticStackColumns(pathname: Route['pathname']): Array<Array<NavItem>> {
   return [
     [
-      getTxsItem(location),
+      getTxsItem(pathname),
       getInternalTxsItem(pathname),
       getRollupDepositsItem(pathname),
       getRollupWithdrawalsItem(pathname),
@@ -256,12 +235,10 @@ function getOptimisticStackColumns(location: NavLocation): Array<Array<NavItem>>
   ];
 }
 
-function getShibariumColumns(location: NavLocation): Array<Array<NavItem>> {
-  const { pathname } = location;
-
+function getShibariumColumns(pathname: Route['pathname']): Array<Array<NavItem>> {
   return [
     [
-      getTxsItem(location),
+      getTxsItem(pathname),
       getInternalTxsItem(pathname),
       getRollupDepositsItem(pathname),
       getRollupWithdrawalsItem(pathname),
@@ -276,12 +253,10 @@ function getShibariumColumns(location: NavLocation): Array<Array<NavItem>> {
   ];
 }
 
-function getZkSyncColumns(location: NavLocation): Array<Array<NavItem>> {
-  const { pathname } = location;
-
+function getZkSyncColumns(pathname: Route['pathname']): Array<Array<NavItem>> {
   return [
     [
-      getTxsItem(location),
+      getTxsItem(pathname),
       getInternalTxsItem(pathname),
       getUserOpsItem(pathname),
       getBlocksItem(pathname),
@@ -296,14 +271,11 @@ function getZkSyncColumns(location: NavLocation): Array<Array<NavItem>> {
   ];
 }
 
-function getFlatItems(location: NavLocation): Array<NavItem> {
-  const { pathname } = location;
-
+function getFlatItems(pathname: Route['pathname']): Array<NavItem> {
   return [
-    getTxsItem(location),
+    getTxsItem(pathname),
     getOperationsItem(pathname),
     getInternalTxsItem(pathname),
-    getCctxsItem(location),
     getUserOpsItem(pathname),
     getBlocksItem(pathname),
     getEpochsItem(pathname),
@@ -316,17 +288,17 @@ function getFlatItems(location: NavLocation): Array<NavItem> {
   ].filter(Boolean);
 }
 
-export function getBlockchainNavItems(location: NavLocation): Array<NavItem> | Array<Array<NavItem>> {
+export function getBlockchainNavItems(pathname: Route['pathname']): Array<NavItem> | Array<Array<NavItem>> {
   switch (getFeaturePayload(config.features.rollup)?.type) {
     case 'optimistic':
     case 'arbitrum':
     case 'scroll':
-      return getOptimisticStackColumns(location);
+      return getOptimisticStackColumns(pathname);
     case 'shibarium':
-      return getShibariumColumns(location);
+      return getShibariumColumns(pathname);
     case 'zkSync':
-      return getZkSyncColumns(location);
+      return getZkSyncColumns(pathname);
     default:
-      return getFlatItems(location);
+      return getFlatItems(pathname);
   }
 }

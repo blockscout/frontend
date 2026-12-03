@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { NavItem } from '../types';
-import type { NavLocation } from './types';
 
 import config from 'src/config';
+import type { Route } from 'src/shared/router/routes';
 
-export function getTokensNavItems(pathname: NavLocation['pathname']): Array<NavItem> {
+export function getTokensNavItems(pathname: Route['pathname']): Array<NavItem> {
   return [
     {
       text: 'Tokens',

@@ -7,9 +7,6 @@ import useApiQuery from 'src/api/hooks/useApiQuery';
 import { fromBech32Address, isBech32Address } from 'src/slices/address/utils/bech32';
 import { SEARCH_RESULT_ITEM } from 'src/slices/search/stubs';
 
-import { getExternalSearchItem } from 'src/features/chain-variants/zeta-chain/utils/external-search';
-
-import config from 'src/config';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { useDebouncedFilterChange } from 'src/shared/pagination/useDebouncedFilterChange';
 import { usePaginationParams } from 'src/shared/pagination/usePaginationParams';
@@ -40,16 +37,6 @@ export default function useSearchQuery(withRedirectCheck?: boolean) {
     queryOptions: { enabled: Boolean(q.current) && withRedirectCheck },
   });
 
-  const zetaChainCCTXQuery = useApiQuery('zetachain:transactions', {
-    queryParams: {
-      hash: appliedSearchTerm,
-      limit: 50,
-      offset: 0,
-      direction: 'DESC',
-    },
-    queryOptions: { enabled: config.features.zetachain.isEnabled && appliedSearchTerm.trim().length > 0 },
-  });
-
   const { onFilterChange } = query;
   const applySearchTerm = useDebouncedFilterChange((value) => onFilterChange({ q: value }));
 
@@ -65,7 +52,5 @@ export default function useSearchQuery(withRedirectCheck?: boolean) {
     query,
     redirectCheckQuery,
     pathname,
-    zetaChainCCTXQuery,
-    externalSearchItem: getExternalSearchItem(appliedSearchTerm),
-  }), [ appliedSearchTerm, pathname, query, redirectCheckQuery, searchTerm, zetaChainCCTXQuery, handleSearchTermChange ]);
+  }), [ appliedSearchTerm, pathname, query, redirectCheckQuery, searchTerm, handleSearchTermChange ]);
 }

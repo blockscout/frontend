@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { NavItem } from '../types';
-import type { NavLocation } from './types';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
+import type { Route } from 'src/shared/router/routes';
 
-export function getOtherNavItems(pathname: NavLocation['pathname']): Array<NavItem> {
+export function getOtherNavItems(pathname: Route['pathname']): Array<NavItem> {
   return [
     config.features.multichain.isEnabled ? {
       text: 'Verify contract',

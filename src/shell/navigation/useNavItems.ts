@@ -17,10 +17,9 @@ interface ReturnType {
 export default function useNavItems(): ReturnType {
   const router = useRouter();
   const pathname = router.pathname;
-  const tab = router.query.tab;
 
   return React.useMemo(() => ({
-    mainNavItems: getMainNavItems({ pathname, tab }),
+    mainNavItems: getMainNavItems(pathname),
     accountNavItems: getAccountNavItems(pathname),
-  }), [ pathname, tab ]);
+  }), [ pathname ]);
 }

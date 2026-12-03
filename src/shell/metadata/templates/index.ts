@@ -662,16 +662,6 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
     },
   },
-  '/cc/tx/[hash]': {
-    metadata: {
-      title: {
-        'default': '%chain_name% cross-chain transaction %hash% details',
-      },
-      description: {
-        'default': 'View cross-chain transaction %hash%, including source, destination, and status.',
-      },
-    },
-  },
   '/bridge/[bridgeId]/cross-chain-tx/[id]': {
     metadata: {
       title: {

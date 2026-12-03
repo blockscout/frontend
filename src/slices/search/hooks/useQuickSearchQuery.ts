@@ -6,11 +6,9 @@ import useApiQuery from 'src/api/hooks/useApiQuery';
 
 import { isBech32Address, fromBech32Address } from 'src/slices/address/utils/bech32';
 
-import { getExternalSearchItem } from 'src/features/chain-variants/zeta-chain/utils/external-search';
 import multichainConfig from 'src/features/multichain/chains-config';
 import useQuickSearchQueryMultichain from 'src/features/multichain/hooks/useQuickSearchQueryMultichain';
 
-import config from 'src/config';
 import useDebounce from 'src/shared/hooks/useDebounce';
 
 export default function useQuickSearchQuery() {
@@ -38,16 +36,6 @@ export default function useQuickSearchQuery() {
     queryOptions: { enabled: Boolean(debouncedSearchTerm) && !isMultichain },
   });
 
-  const zetaChainCCTXQuery = useApiQuery('zetachain:transactions', {
-    queryParams: {
-      hash: debouncedSearchTerm,
-      limit: 10,
-      offset: 0,
-      direction: 'DESC',
-    },
-    queryOptions: { enabled: debouncedSearchTerm.trim().length > 0 && config.features.zetachain.isEnabled },
-  });
-
   const query = isMultichain ? multichainQuery : mainQuery;
 
   return React.useMemo(() => ({
@@ -56,7 +44,5 @@ export default function useQuickSearchQuery() {
     handleSearchTermChange: setSearchTerm,
     query,
     redirectCheckQuery,
-    externalSearchItem: getExternalSearchItem(debouncedSearchTerm),
-    zetaChainCCTXQuery,
-  }), [ debouncedSearchTerm, query, redirectCheckQuery, searchTerm, zetaChainCCTXQuery ]);
+  }), [ debouncedSearchTerm, query, redirectCheckQuery, searchTerm ]);
 }

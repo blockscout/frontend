@@ -45,4 +45,3 @@ export { default as validators } from 'src/features/validators/config';
 export { default as verifiedTokens } from 'src/features/verified-tokens/config';
 export { default as web3Wallet } from 'src/features/web3-wallet/config';
 export { default as xStarScore } from 'src/features/x-star-score/config';
-export { default as zetachain } from 'src/features/chain-variants/zeta-chain/config';

@@ -2,7 +2,7 @@
 
 ## Domain terminology
 
-Product and feature codenames used throughout the codebase (e.g. `tac`, `bens`, `cctx`, `kettle`, `epoch`) are defined in `.agents/GLOSSARY.md` — consult it whenever you encounter an unfamiliar term.
+Product and feature codenames used throughout the codebase (e.g. `tac`, `bens`, `kettle`, `epoch`) are defined in `.agents/GLOSSARY.md` — consult it whenever you encounter an unfamiliar term.
 
 ## Architecture
 

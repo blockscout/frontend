@@ -210,9 +210,6 @@ importers:
       '@blockscout/visualizer-types':
         specifier: 0.2.0
         version: 0.2.0
-      '@blockscout/zetachain-cctx-types':
-        specifier: 1.0.0-rc.10
-        version: 1.0.0-rc.10
       '@chakra-ui/react':
         specifier: 3.36.1
         version: 3.36.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1725,9 +1722,6 @@ packages:
 
   '@blockscout/visualizer-types@0.2.0':
     resolution: {integrity: sha512-gasqbEL89iH8YnH/TIEk0MBSG9SwhEJegY9tnQ1c/jFZOCYjiVkgNwm4oH0ncwCKoNX1GoKAregbkEUwDDw7FQ==}
-
-  '@blockscout/zetachain-cctx-types@1.0.0-rc.10':
-    resolution: {integrity: sha512-VMxFV5tswe9CEVEoeVO/Vbi0Q/uGoEUW4Do/Z3qW7KudEa7KMKUqeaD9uYwH8q00SXJK9dL0Kn1rP5AMmw2bdg==}
 
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
@@ -14382,8 +14376,6 @@ snapshots:
   '@blockscout/tac-operation-lifecycle-types@0.0.1-beta.71a05d5': {}
 
   '@blockscout/visualizer-types@0.2.0': {}
-
-  '@blockscout/zetachain-cctx-types@1.0.0-rc.10': {}
 
   '@borewit/text-codec@0.2.3': {}
 

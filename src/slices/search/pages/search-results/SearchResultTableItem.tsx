@@ -23,7 +23,6 @@ import SearchResultTacOperationCells from './table-item/SearchResultTacOperation
 import SearchResultTokenCells from './table-item/SearchResultTokenCells';
 import SearchResultTxCells from './table-item/SearchResultTxCells';
 import SearchResultUserOpCells from './table-item/SearchResultUserOpCells';
-import SearchResultZetaChainCCTXCells from './table-item/SearchResultZetaChainCCTXCells';
 
 interface Props {
   data: SearchResultRowItem;
@@ -61,8 +60,6 @@ const SearchResultTableItem = ({ data, searchTerm, isLoading, addressFormat }: P
         return <SearchResultBlockCells data={ data } { ...cellsProps }/>;
       case 'transaction':
         return <SearchResultTxCells data={ data } { ...cellsProps }/>;
-      case 'zetaChainCCTX':
-        return <SearchResultZetaChainCCTXCells data={ data } { ...cellsProps }/>;
       case 'tac_operation':
         return <SearchResultTacOperationCells data={ data } { ...cellsProps }/>;
       case 'blob':

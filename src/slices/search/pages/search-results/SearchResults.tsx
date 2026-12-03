@@ -20,10 +20,8 @@ import useSearchQuery from 'src/slices/search/hooks/useSearchQuery';
 import type { SearchResultAppItem } from 'src/slices/search/utils/search-categories';
 import { buildFutureBlockItem, getRedirectRoute, isDisplayableResultItem } from 'src/slices/search/utils/search-results';
 
-import ExternalSearchItem from 'src/features/chain-variants/zeta-chain/components/ExternalSearchItem';
 import useMarketplaceApps from 'src/features/marketplace/hooks/useMarketplaceApps';
 
-import config from 'src/config';
 import ApiFetchAlert from 'src/shared/alerts/ApiFetchAlert';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
@@ -49,8 +47,6 @@ const SearchResultsPageContent = () => {
     searchTerm,
     appliedSearchTerm,
     handleSearchTermChange,
-    zetaChainCCTXQuery,
-    externalSearchItem,
   } = useSearchQuery(withRedirectCheck);
   const { data, isError, isInitialLoading, pagination } = query;
   const [ showContent, setShowContent ] = React.useState(!withRedirectCheck);
@@ -103,12 +99,6 @@ const SearchResultsPageContent = () => {
 
     return [
       ...(pagination.page === 1 && !isLoading ? marketplaceApps.displayedApps.map((item) => ({ type: 'app' as const, app: item })) : []),
-      ...(
-        config.features.zetachain.isEnabled &&
-        pagination.page === 1 &&
-        !isLoading &&
-        zetaChainCCTXQuery.data ?
-          zetaChainCCTXQuery.data.items.map((item) => ({ type: 'zetaChainCCTX' as const, cctx: item })) : []),
       futureBlockItem,
       ...apiData,
     ].filter(Boolean);
@@ -120,7 +110,6 @@ const SearchResultsPageContent = () => {
     appliedSearchTerm,
     marketplaceApps.displayedApps,
     isLoading,
-    zetaChainCCTXQuery.data,
   ]);
 
   const content = (() => {
@@ -156,10 +145,6 @@ const SearchResultsPageContent = () => {
     const text = (() => {
       if (isLoading && pagination.page === 1) {
         return <Skeleton loading h={ 6 } w="280px" borderRadius="full" mb={ pagination.isVisible ? 0 : 6 }/>;
-      }
-
-      if (resultsCount === 0 && externalSearchItem) {
-        return <ExternalSearchItem item={ externalSearchItem }/>;
       }
 
       return (

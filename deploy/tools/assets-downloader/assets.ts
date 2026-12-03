@@ -20,6 +20,5 @@ export const ASSET_ENVS: ReadonlyArray<AssetEnv> = [
   { envName: 'NEXT_PUBLIC_NETWORK_ICON_DARK', kind: 'image' },
   { envName: 'NEXT_PUBLIC_OG_IMAGE_URL', kind: 'image' },
   { envName: 'NEXT_PUBLIC_ADDRESS_3RD_PARTY_WIDGETS_CONFIG_URL', kind: 'json-object' },
-  { envName: 'NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL', kind: 'json-array' },
   { envName: 'NEXT_PUBLIC_HOMEPAGE_HIGHLIGHTS_CONFIG', kind: 'json-array' },
 ];
