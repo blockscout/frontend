@@ -10,9 +10,9 @@ import React from 'react';
 import type { File, Monaco } from './types';
 import type { SmartContractExternalLibrary } from 'src/slices/contract/types/api';
 
-import { useRollbar } from 'src/services/rollbar';
 import ErrorBoundary from 'src/shared/errors/ErrorBoundary';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 import isMetaKey from 'src/shared/utils/is-meta-key';
 
 import { useColorMode } from 'src/toolkit/chakra/color-mode';
@@ -89,7 +89,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
   const { colorMode } = useColorMode();
   const isMobile = useIsMobile();
   const themeColors = useThemeColors();
-  const rollbar = useRollbar();
+  const monitoring = useMonitoring();
   const { isFullPage, toggleFullPage } = useFullPageMode(hasFileNavigation && !isMobile);
 
   const editorLanguage = (() => {
@@ -149,7 +149,7 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
     const newModels = filesToCreate.map((file) => monaco.editor.createModel(file.source_code, editorLanguage, monaco.Uri.parse(file.key)));
 
     repeatedKeys.forEach((key) => {
-      rollbar?.warn('Code editor skipped a file with a repeated model key', { key });
+      monitoring?.warn('Code editor skipped a file with a repeated model key', { key });
     });
 
     if (language === 'solidity') {
@@ -303,12 +303,9 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
     return <Center bgColor={ themeColors['editor.background'] } w="100%" h="100%" borderRadius="base">Oops! Something went wrong!</Center>;
   }, [ themeColors ]);
 
-  // Reported with the error as plain data, not the Error instance: passing the instance makes Rollbar
-  // build a stack trace, and an editor render crash's frames run through the Monaco CDN bundle, so
-  // `isMonacoCdnError` would drop the very report we want to keep.
   const handleEditorError = React.useCallback((error: Error) => {
-    rollbar?.error('Code editor failed to render', { cause: error.cause, stack: error.stack });
-  }, [ rollbar ]);
+    monitoring?.error({ message: 'Code editor failed to render', error });
+  }, [ monitoring ]);
 
   const codePane = (
     <Box flexGrow={ 1 } h="100%" borderRadius="base" overflow="hidden">

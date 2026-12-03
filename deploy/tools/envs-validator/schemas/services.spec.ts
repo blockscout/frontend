@@ -22,6 +22,7 @@ describe('servicesSchema', () => {
       NEXT_PUBLIC_MIXPANEL_CONFIG_OVERRIDES: toEnvValue(mixpanelOverrides),
       NEXT_PUBLIC_POSTHOG_API_KEY: 'xxx',
       NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: toEnvValue(posthogOverrides),
+      NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: 'true',
     })).toEqual([]);
   });
 
@@ -61,6 +62,23 @@ describe('servicesSchema', () => {
         NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: 'not json',
       })).toEqual([
         'NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: Invalid JSON: Received "not json"',
+      ]);
+    });
+  });
+
+  describe('PostHog error tracking flag', () => {
+    it('rejects the flag without the API key', () => {
+      expect(getValidationErrors(servicesSchema, { NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: 'true' })).toEqual([
+        'NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED can only be used if NEXT_PUBLIC_POSTHOG_API_KEY is set to a non-empty string',
+      ]);
+    });
+
+    it('rejects a value that is not a boolean', () => {
+      expect(getValidationErrors(servicesSchema, {
+        NEXT_PUBLIC_POSTHOG_API_KEY: 'xxx',
+        NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: 'yes',
+      })).toEqual([
+        'NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: Expected "true" or "false" but received "yes"',
       ]);
     });
   });

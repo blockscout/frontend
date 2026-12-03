@@ -8,8 +8,8 @@ import PageTitle from 'src/shell/page/title/PageTitle';
 
 import config from 'src/config';
 import useFeatureValue from 'src/services/growthbook/useFeatureValue';
-import { useRollbar } from 'src/services/rollbar';
 import * as analytics from 'src/shared/analytics';
+import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 import useGradualIncrement from 'src/shared/numbers/useGradualIncrement';
 import * as cookies from 'src/shared/storage/cookies';
 
@@ -19,7 +19,7 @@ import { Textarea } from 'src/toolkit/chakra/textarea';
 import { toaster } from 'src/toolkit/chakra/toaster';
 
 const Login = () => {
-  const rollbar = useRollbar();
+  const monitoring = useMonitoring();
   const [ num, setNum ] = useGradualIncrement(0);
   const testFeature = useFeatureValue('test_value', 'fallback');
 
@@ -31,9 +31,9 @@ const Login = () => {
     setFormVisibility(Boolean(!token && config.features.account.isEnabled));
   }, []);
 
-  const checkRollbar = React.useCallback(() => {
-    rollbar?.error('Test error', { payload: 'foo' });
-  }, [ rollbar ]);
+  const checkMonitoring = React.useCallback(() => {
+    monitoring?.error('Test error', { payload: 'foo' });
+  }, [ monitoring ]);
 
   const checkAnalytics = React.useCallback(() => {
     analytics.logEvent(analytics.EventTypes.BUTTON_CLICK, { Content: 'Check analytics', Source: 'Login page' });
@@ -83,7 +83,7 @@ const Login = () => {
         </>
       ) }
       <Flex columnGap={ 2 }>
-        <Button colorScheme="red" onClick={ checkRollbar }>Check Rollbar</Button>
+        <Button colorScheme="red" onClick={ checkMonitoring }>Check monitoring</Button>
         <Button colorScheme="teal" onClick={ checkAnalytics }>Check analytics</Button>
       </Flex>
       <Flex columnGap={ 2 } alignItems="center">

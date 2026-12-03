@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box, chakra, VStack } from '@chakra-ui/react';
+import { Box, chakra, Flex, VStack } from '@chakra-ui/react';
 import React from 'react';
 
 import type * as multichain from '@blockscout/multichain-aggregator-types';
@@ -8,6 +8,8 @@ import type * as multichain from '@blockscout/multichain-aggregator-types';
 import multichainConfig from 'src/features/multichain/chains-config';
 
 import ChainIcon from 'src/shared/external-chains/ChainIcon';
+import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { getClusterChainInfo, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import { route } from 'src/shared/router/routes';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -27,9 +29,14 @@ const ClusterChainsPopover = ({ addressHash, data, isLoading }: Props) => {
     return null;
   }
 
-  const chains = multichainConfig()?.chains;
+  const config = multichainConfig();
   const activeChainsIds = Object.keys(data.chain_infos ?? {});
-  const activeChains = chains?.filter((chain) => activeChainsIds.includes(String(chain.id))) ?? [];
+  const activeChains: Array<ClusterChainInfo> = config ? [
+    ...config.chains.filter((chain) => activeChainsIds.includes(chain.id)),
+    ...activeChainsIds
+      .filter((chainId) => !config.chains.some((chain) => chain.id === chainId))
+      .map((chainId) => getClusterChainInfo(config, chainId)),
+  ] : [];
 
   if (!isLoading && activeChains.length === 0) {
     return null;
@@ -58,7 +65,12 @@ const ClusterChainsPopover = ({ addressHash, data, isLoading }: Props) => {
         <PopoverBody >
           <chakra.span color="text.secondary" textStyle="xs">Chains this address has interacted with</chakra.span>
           <VStack gap={ 2 } mt={ 1 } alignItems="flex-start">
-            { activeChains.map((chain) => (
+            { activeChains.map((chain) => !isClusterChainConfig(chain) ? (
+              <Flex key={ chain.id } alignItems="center" py="7px">
+                <ChainIcon data={ chain } mr={ 2 }/>
+                { chain.name }
+              </Flex>
+            ) : (
               <Link
                 key={ chain.id }
                 href={ route({

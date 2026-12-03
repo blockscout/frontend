@@ -15,6 +15,7 @@ import { getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 import multichainConfig from 'src/features/multichain/chains-config';
 
 import config from 'src/config';
+import { getClusterChainInfo, hasChainPages, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import { route } from 'src/shared/router/routes';
 import calculateUsdValue from 'src/shared/values/entity/calculateUsdValue';
 
@@ -39,9 +40,10 @@ const TokenSelectItem = ({ data }: Props) => {
     }
 
     const chainId = Object.keys(data.chain_values)[0];
-    const chain = multichainConfig()?.chains.find((chain) => chain.id === chainId);
-    return chain;
+    const clusterConfig = multichainConfig();
+    return clusterConfig && chainId ? getClusterChainInfo(clusterConfig, chainId) : undefined;
   }, [ data.chain_values ]);
+  const clusterChain = isClusterChainConfig(chain) ? chain : undefined;
 
   if (!data.token) {
     return null;
@@ -59,10 +61,10 @@ const TokenSelectItem = ({ data }: Props) => {
       );
     }
 
-    const isFungibleToken = isFungibleTokenType(data.token.type, chain?.app_config);
+    const isFungibleToken = isFungibleTokenType(data.token.type, clusterChain?.app_config);
 
     if (isFungibleToken) {
-      const multiplier = getUiMultiplier(data.token, chain?.app_config);
+      const multiplier = getUiMultiplier(data.token, clusterChain?.app_config);
       const { valueStr } = calculateUsdValue({
         amount: data.value,
         decimals: data.token.decimals ?? DEFAULT_FUNGIBLE_DECIMALS,
@@ -122,7 +124,7 @@ const TokenSelectItem = ({ data }: Props) => {
     }
   })();
 
-  const url = route({ pathname: '/token/[hash]', query: { hash: data.token.address_hash } }, { chain });
+  const url = hasChainPages(chain) ? route({ pathname: '/token/[hash]', query: { hash: data.token.address_hash } }, { chain: clusterChain }) : undefined;
 
   return (
     <Link
