@@ -26,6 +26,11 @@ export const base: schemas['Log'] = {
   block_hash: '0x404bd417203769f968aacb1d66211510db86b81303b0c68283b4eb4572e6845c',
 };
 
+export const withEmptyData: schemas['Log'] = {
+  ...base,
+  data: '0x',
+};
+
 const ORDER_FULFILLED_ABI = {
   anonymous: false,
   inputs: [

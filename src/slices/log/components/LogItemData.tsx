@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { createListCollection, Flex } from '@chakra-ui/react';
+import { createListCollection } from '@chakra-ui/react';
 import React from 'react';
-
-import type { schemas } from '@blockscout/api-types';
 
 import ContractMethodResultItem from 'src/slices/contract/pages/details/methods/form/resultPublicClient/Item';
 
@@ -14,24 +12,19 @@ import hexToUtf8 from 'src/shared/data/transformers/hex-to-utf8';
 import type { OnValueChangeHandler, SelectOption } from 'src/toolkit/chakra/select';
 import { Select } from 'src/toolkit/chakra/select';
 
-import { decodeLogData } from '../utils/decode-log-data';
+import type { DecodedLogInput } from '../utils/resolve-log-event';
 
 type DisplayType = 'ABI' | DataType;
 
 interface Props {
-  data: Pick<schemas['Log'], 'decoded' | 'topics' | 'data'>;
+  hex: string;
+  abiInputs: ReadonlyArray<DecodedLogInput> | undefined;
   isLoading: boolean | undefined;
   defaultDataType: DataType | undefined;
 }
 
-const LogItemData = ({ data, isLoading, defaultDataType }: Props) => {
-  const { decoded, topics, data: hex } = data;
+const LogItemData = ({ hex, abiInputs, isLoading, defaultDataType }: Props) => {
   const [ pickedDisplayType, setPickedDisplayType ] = React.useState<DisplayType>();
-
-  const abiInputs = React.useMemo(() => {
-    const result = decodeLogData({ decoded, topics, data: hex });
-    return result.ok ? result.inputs : undefined;
-  }, [ decoded, topics, hex ]);
 
   const hasAbiView = Boolean(abiInputs);
   const hasUtf8View = Boolean(defaultDataType);
@@ -51,34 +44,20 @@ const LogItemData = ({ data, isLoading, defaultDataType }: Props) => {
     setPickedDisplayType(displayTypes.find((type) => type === value[0]));
   }, [ displayTypes ]);
 
-  if (displayTypes.length === 1) {
-    return (
-      <RawDataSnippet
-        isLoading={ isLoading }
-        data={ hex }
-        showCopy={ false }
-      />
-    );
-  }
-
   const defaultDisplayType = hasAbiView ? 'ABI' : (defaultDataType ?? 'Hex');
   const displayType = pickedDisplayType && displayTypes.includes(pickedDisplayType) ? pickedDisplayType : defaultDisplayType;
 
   const content = (() => {
     if (displayType === 'ABI' && abiInputs) {
-      return (
-        <Flex flexDir="column" rowGap={ 2 }>
-          { abiInputs.map(({ abiParameter, value }, index) => (
-            <ContractMethodResultItem key={ index } abiParameter={ abiParameter } data={ value } mode="result"/>
-          )) }
-        </Flex>
-      );
+      return abiInputs.map(({ abiParameter, value }, index) => (
+        <ContractMethodResultItem key={ index } abiParameter={ abiParameter } data={ value } mode="result"/>
+      ));
     }
 
     return displayType === 'UTF-8' ? hexToUtf8(hex) : hex;
   })();
 
-  const rightSlot = (
+  const displayTypeSelect = displayTypes.length > 1 ? (
     <Select
       collection={ collection }
       placeholder="Select type"
@@ -88,14 +67,14 @@ const LogItemData = ({ data, isLoading, defaultDataType }: Props) => {
       mr="auto"
       loading={ isLoading }
     />
-  );
+  ) : undefined;
 
   return (
     <RawDataSnippet
       data={ content }
-      rightSlot={ rightSlot }
+      rightSlot={ displayTypeSelect }
       isLoading={ isLoading }
-      textareaMaxHeight={ displayType === 'ABI' ? 'none' : '220px' }
+      textareaMaxHeight="220px"
       textareaMinHeight="53px"
       w="100%"
     />

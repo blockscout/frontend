@@ -59,8 +59,8 @@ How to verify: `pnpm dev:preset eth`, open
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Event util for a log's structured event, with its Vitest spec; the prototype's decode
+- [x] 1 `[agent]` Event util for a log's structured event, with its Vitest spec; the prototype's decode
       util folded into it
-- [ ] 2 `[agent]` "Data" row on the event util: option set, shared height limit, hidden on empty data
-- [ ] 3 `[agent]` Style the "Data" row to mockup —
+- [x] 2 `[agent]` "Data" row on the event util: option set, shared height limit, hidden on empty data
+- [x] 3 `[agent]` Style the "Data" row to mockup —
       [Figma](https://www.figma.com/design/ErLH8qySSkpprB87H0onWw/%F0%9F%96%A5%EF%B8%8F-Blockscout-desktop-pages?node-id=30976-15350&m=dev)

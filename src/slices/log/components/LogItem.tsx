@@ -18,10 +18,13 @@ import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { space } from 'src/toolkit/utils/htmlEntities';
 
+import { resolveLogEvent } from '../utils/resolve-log-event';
 import LogDecodedInputData from './LogDecodedInputData';
 import LogIndex from './LogIndex';
 import LogItemData from './LogItemData';
 import LogTopic from './LogTopic';
+
+const EMPTY_HEX = '0x';
 
 interface Props {
   data: schemas['Log'];
@@ -46,6 +49,13 @@ const LogItem = ({
 }: Props) => {
 
   const hasTxInfo = type === 'address' && data.transaction_hash;
+  const hasData = data.data !== EMPTY_HEX && data.data !== '';
+
+  const logEvent = React.useMemo(
+    () => resolveLogEvent({ decoded: data.decoded, topics: data.topics, data: data.data }),
+    [ data.decoded, data.topics, data.data ],
+  );
+  const abiInputs = logEvent.ok && logEvent.nonIndexedInputs.length > 0 ? logEvent.nonIndexedInputs : undefined;
 
   return (
     <Grid
@@ -123,8 +133,12 @@ const LogItem = ({
           />
         )) }
       </GridItem>
-      <RowHeader isLoading={ isLoading }>Data</RowHeader>
-      <LogItemData data={ data } isLoading={ isLoading } defaultDataType={ defaultDataType }/>
+      { hasData && (
+        <>
+          <RowHeader isLoading={ isLoading }>Data</RowHeader>
+          <LogItemData hex={ data.data } abiInputs={ abiInputs } isLoading={ isLoading } defaultDataType={ defaultDataType }/>
+        </>
+      ) }
     </Grid>
   );
 };
