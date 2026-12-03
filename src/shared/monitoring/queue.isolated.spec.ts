@@ -1,5 +1,7 @@
 /** @vitest-environment jsdom */
 
+import { SECOND } from 'src/toolkit/utils/consts';
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MonitoringProvider } from './provider';
@@ -60,6 +62,7 @@ describe('monitoring queue', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   describe('before init', () => {
@@ -95,6 +98,43 @@ describe('monitoring queue', () => {
       ]);
     });
 
+    it('should take a report made where there is no window, as on the server', async() => {
+      const queue = await importQueue();
+
+      vi.stubGlobal('window', undefined);
+      queue.getClient()?.error('Server render failed');
+      vi.unstubAllGlobals();
+      await queue.init();
+
+      expect(provider.report).toHaveBeenCalledWith(expect.objectContaining({ message: 'Server render failed' }));
+    });
+  });
+
+  describe('scheduled init', () => {
+    it('should start init when the browser is idle, at most 2 seconds later', async() => {
+      const requestIdleCallback = vi.fn<typeof window.requestIdleCallback>().mockReturnValue(1);
+      vi.stubGlobal('requestIdleCallback', requestIdleCallback);
+      const queue = await importQueue();
+
+      queue.scheduleInit();
+
+      expect(requestIdleCallback).toHaveBeenCalledWith(expect.any(Function), { timeout: 2 * SECOND });
+      expect(provider.init).not.toHaveBeenCalled();
+
+      const startInit = requestIdleCallback.mock.calls[0][0];
+      startInit({ didTimeout: false, timeRemaining: () => 0 });
+
+      await vi.waitFor(() => expect(provider.init).toHaveBeenCalledTimes(1));
+    });
+
+    it('should start init on a timer where the browser has no idle callback', async() => {
+      vi.stubGlobal('requestIdleCallback', undefined);
+      const queue = await importQueue();
+
+      queue.scheduleInit();
+
+      await vi.waitFor(() => expect(provider.init).toHaveBeenCalledTimes(1));
+    });
   });
 
   describe('the cap of reports per page load', () => {
@@ -473,6 +513,24 @@ describe('monitoring queue', () => {
       remove();
     });
 
+    it('should fall back to the event message when the engine leaves the error undefined', async() => {
+      const queue = await importQueue();
+      const remove = queue.installEarlyListener();
+      const event = new ErrorEvent('error', { message: 'Boom with an undefined error', filename: APP_BUNDLE_FILENAME });
+      Object.defineProperty(event, 'error', { value: undefined });
+
+      window.dispatchEvent(event);
+      await queue.init();
+
+      expect(provider.report).toHaveBeenCalledWith(expect.objectContaining({
+        message: 'Boom with an undefined error',
+        error: undefined,
+        data: undefined,
+      }));
+
+      remove();
+    });
+
     it('should use a fallback message when the event carries neither an error nor a message', async() => {
       const queue = await importQueue();
       const remove = queue.installEarlyListener();
@@ -510,19 +568,66 @@ describe('monitoring queue', () => {
       remove();
     });
 
-    it('should ignore resource load error events', async() => {
+    it('should ignore resource load error events, even for a file in the app bundle', async() => {
       const queue = await importQueue();
       const remove = queue.installEarlyListener();
       const img = document.createElement('img');
       document.body.appendChild(img);
 
       img.dispatchEvent(new ErrorEvent('error', { message: '', error: null }));
+      img.dispatchEvent(new ErrorEvent('error', { message: '', error: null, filename: APP_BUNDLE_FILENAME }));
       await queue.init();
 
       expect(provider.report).not.toHaveBeenCalled();
 
       remove();
       img.remove();
+    });
+
+    it('should ignore an error event that carries no file name', async() => {
+      const queue = await importQueue();
+      const addEventListenerSpy = vi.spyOn(window, 'addEventListener');
+      const remove = queue.installEarlyListener();
+      const handleError = addEventListenerSpy.mock.calls.find((call) => call[0] === 'error')?.[1];
+      await queue.init();
+
+      expect(handleError).toBeTypeOf('function');
+      // A plain `Event` named `error`, which third-party code can dispatch on the window, has no `filename`.
+      // Called directly, because jsdom swallows an exception thrown inside a dispatched listener.
+      expect(() => typeof handleError === 'function' && handleError(new Event('error'))).not.toThrow();
+      expect(provider.report).not.toHaveBeenCalled();
+
+      remove();
+    });
+
+    it('should install nothing where there is no window', async() => {
+      const queue = await importQueue();
+
+      vi.stubGlobal('window', undefined);
+      queue.installEarlyListener();
+      vi.unstubAllGlobals();
+      const remove = queue.installEarlyListener();
+      await queue.init();
+      window.dispatchEvent(new ErrorEvent('error', { message: 'Boom with no error object', error: null, filename: APP_BUNDLE_FILENAME }));
+
+      expect(provider.report).toHaveBeenCalledTimes(1);
+
+      remove();
+    });
+
+    it('should keep reporting when a removal left over from an earlier install is called again', async() => {
+      const queue = await importQueue();
+      const removeFirst = queue.installEarlyListener();
+      removeFirst();
+      const removeSecond = queue.installEarlyListener();
+      await queue.init();
+
+      removeFirst();
+      window.dispatchEvent(new ErrorEvent('error', { message: 'Boom with no error object', error: null, filename: APP_BUNDLE_FILENAME }));
+
+      expect(provider.report).toHaveBeenCalledTimes(1);
+
+      removeSecond();
     });
 
     it('should stop reporting once removed', async() => {

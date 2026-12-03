@@ -97,6 +97,7 @@ function deliver(channel: Channel, undeliveredReport: UndeliveredReport): void {
     case 'pending':
       channel.buffer.push({ ...undeliveredReport, isReplayed: true });
       break;
+    // Stryker disable next-line ConditionalExpression: the empty last case of an exhaustive switch; dropping its `break` changes nothing
     case 'failed':
       break;
   }
@@ -163,10 +164,13 @@ export function installEarlyListener(): () => void {
   window.addEventListener('error', handleWindowError, true);
 
   const uninstall = () => {
-    window.removeEventListener('error', handleWindowError, true);
-    if (uninstallEarlyListener === uninstall) {
-      uninstallEarlyListener = undefined;
+    // Every install shares one listener, so an uninstall left over from an earlier install would remove the
+    // current one's.
+    if (uninstallEarlyListener !== uninstall) {
+      return;
     }
+    window.removeEventListener('error', handleWindowError, true);
+    uninstallEarlyListener = undefined;
   };
 
   uninstallEarlyListener = uninstall;

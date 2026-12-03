@@ -117,6 +117,7 @@ describe('posthog monitoring provider', () => {
       provider.report(errorReport(crash, { level }));
 
       expect(posthog.captureException).toHaveBeenCalledWith(crash, { ...APP_FACTS, $exception_level: exceptionLevel });
+      expect(vi.mocked(posthog.captureException).mock.calls[0][1]).not.toHaveProperty('title');
     });
 
     it('should send the custom data next to the app environment, code version and instance', async() => {
