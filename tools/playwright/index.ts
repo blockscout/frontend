@@ -1,12 +1,11 @@
 /* eslint-disable no-console -- this is a CLI whose entire job is to drive playwright and print to stdout */
 import { execFileSync, spawnSync } from 'child_process';
 import dotenv from 'dotenv';
-import { getChangedFiles, resolveBaseCommit } from 'frontend-home/code-complexity';
+import { getChangedFiles, resolveBaseCommit, parseArgs as parseFlags } from 'frontend-home/cli';
+import type { FlagSpec } from 'frontend-home/cli';
 import fs from 'fs';
 import path from 'path';
 
-import type { FlagSpec } from '../cli/flags';
-import { parseArgs as parseFlags } from '../cli/flags';
 import {
   DEFAULT_BASE_REF,
   ENV_FILE,

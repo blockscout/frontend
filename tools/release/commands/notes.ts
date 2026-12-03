@@ -1,9 +1,9 @@
 /* eslint-disable no-console -- CLI subcommand, console output is the interface */
+import type { FlagSpec } from 'frontend-home/cli';
+import { parseArgs } from 'frontend-home/cli';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { FlagSpec } from '../../cli/flags';
-import { parseArgs } from '../../cli/flags';
 import { repoRoot } from '../git';
 import { releaseNotes } from '../notes';
 import { RELEASE_SOURCE } from '../release-source';

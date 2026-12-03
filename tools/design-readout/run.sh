@@ -7,7 +7,7 @@ set -e
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$DIR/../.." && pwd)"
 
-# The tool imports the shared flag parser from ../cli and the theme defaults from ../../src, so tsc's
+# The tool imports the checkout helpers from ../cli and the theme defaults from ../../src, so tsc's
 # rootDir is the repo root and the entry point lands two levels deeper than the outDir.
 # A module that moved or was renamed leaves its old .js in dist, and Node would still resolve it.
 rm -rf "$DIR/dist"

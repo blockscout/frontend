@@ -77,7 +77,6 @@ Some directories have a `CONTEXT.md` documenting non-obvious patterns specific t
 - `tools/design-readout/` — the Figma design readout.
 - `tools/dev-server/` — how the dev server and demo deploy get their env vars from a running instance config.
 - `tools/home/` — the home repo dependency: the pin and its bump, and the registry of the tools it supplies.
-- `tools/mutation-testing/` — the mutation-testing gate for unit-test assertion strength.
 - `tools/playwright/` — the runner for Playwright component tests.
 - `tools/profiling/` — React render profiling: production profiling build and DevTools trace aggregation.
 - `tools/react-doctor/` — the React Doctor PR gate: reading a failure, suppressing a finding, changing the rule allowlist.

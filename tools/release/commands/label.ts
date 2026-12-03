@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- CLI subcommand, console output is the interface */
-import type { FlagSpec } from '../../cli/flags';
-import { parseArgs } from '../../cli/flags';
+import type { FlagSpec } from 'frontend-home/cli';
+import { parseArgs } from 'frontend-home/cli';
+
 import { addLabel, BACKPORT_LABEL, ensureLabel, listLabeled, removeLabel } from '../github';
 import type { ReleasePullRequest } from '../release-prs';
 import { issuesToLabel, releasePrs } from '../release-prs';

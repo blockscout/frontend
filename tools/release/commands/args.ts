@@ -1,5 +1,5 @@
-import type { FlagSpec } from '../../cli/flags';
-import { parseArgs } from '../../cli/flags';
+import type { FlagSpec } from 'frontend-home/cli';
+import { parseArgs } from 'frontend-home/cli';
 
 export interface PhaseArgs {
   readonly target: string;

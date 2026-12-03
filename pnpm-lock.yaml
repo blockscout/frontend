@@ -647,8 +647,8 @@ importers:
         specifier: 0.5.4
         version: 0.5.4(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(@typescript/typescript6@6.0.2)(eslint@9.39.5(supports-color@10.2.2))(supports-color@10.2.2))(@typescript/typescript6@6.0.2)(eslint@9.39.5(supports-color@10.2.2))(supports-color@10.2.2))(@typescript/typescript6@6.0.2)(eslint@9.39.5(supports-color@10.2.2))(supports-color@10.2.2)(vitest@5.1.1)
       frontend-home:
-        specifier: github:blockscout/frontend-home#70e6e8439d81624b009c60d0ed97489cec7f595f
-        version: https://codeload.github.com/blockscout/frontend-home/tar.gz/70e6e8439d81624b009c60d0ed97489cec7f595f(@typescript/typescript6@6.0.2)
+        specifier: github:blockscout/frontend-home#66f0a17cd1c6ff59c2a1b3716d677e493c417a41
+        version: https://codeload.github.com/blockscout/frontend-home/tar.gz/66f0a17cd1c6ff59c2a1b3716d677e493c417a41(@stryker-mutator/api@10.1.1)(@stryker-mutator/core@10.1.1(@types/node@24.19.2))(@stryker-mutator/vitest-runner@10.1.1(@stryker-mutator/core@10.1.1(@types/node@24.19.2))(vitest@5.1.1))(@typescript/typescript6@6.0.2)(eslint@9.39.5(supports-color@10.2.2))
       globals:
         specifier: 15.15.0
         version: 15.15.0
@@ -8916,13 +8916,26 @@ packages:
   from-exponential@1.1.1:
     resolution: {integrity: sha512-VBE7f5OVnYwdgB3LHa+Qo29h8qVpxhVO9Trlc+AWm+/XNAgks1tAwMFHb33mjeiof77GglsJzeYF7OqXrROP/A==}
 
-  frontend-home@https://codeload.github.com/blockscout/frontend-home/tar.gz/70e6e8439d81624b009c60d0ed97489cec7f595f:
-    resolution: {gitHosted: true, integrity: sha512-MvJ/eoIfpFCRWVpi/GAnvL3I2HeibvChgpeE45+qGYSNhGcHpQa1t8vcYCHCI149H1iAZ6pjT9dAL+R19WzZUg==, tarball: https://codeload.github.com/blockscout/frontend-home/tar.gz/70e6e8439d81624b009c60d0ed97489cec7f595f}
+  frontend-home@https://codeload.github.com/blockscout/frontend-home/tar.gz/66f0a17cd1c6ff59c2a1b3716d677e493c417a41:
+    resolution: {gitHosted: true, integrity: sha512-7isrVMlJIWzMl4bKxzm+0SiFeQeRMM4ycpTWD3kqffcMQeXAY0NTGklU733hLBenOM+cT8jI6jzVAKvFCFAe8Q==, tarball: https://codeload.github.com/blockscout/frontend-home/tar.gz/66f0a17cd1c6ff59c2a1b3716d677e493c417a41}
     version: 0.0.0
     engines: {node: '>=24.21.0', pnpm: '>=9.0.0'}
     hasBin: true
     peerDependencies:
+      '@stryker-mutator/api': '>=10.1.1 <11'
+      '@stryker-mutator/core': '>=10.1.1 <11'
+      '@stryker-mutator/vitest-runner': '>=10.1.1 <11'
+      eslint: '>=9'
       typescript: '>=5.7'
+    peerDependenciesMeta:
+      '@stryker-mutator/api':
+        optional: true
+      '@stryker-mutator/core':
+        optional: true
+      '@stryker-mutator/vitest-runner':
+        optional: true
+      eslint:
+        optional: true
 
   fs-extra@11.3.6:
     resolution: {integrity: sha512-w8ZNZr2mKIc7qeNaQ9AVPT1+iFaI+Avd4xudVOvdDJ8VytREi1Ft5Ih7hd9jjehod8vAM5GMsfQ/TpPf4EyoEA==}
@@ -25205,9 +25218,14 @@ snapshots:
 
   from-exponential@1.1.1: {}
 
-  frontend-home@https://codeload.github.com/blockscout/frontend-home/tar.gz/70e6e8439d81624b009c60d0ed97489cec7f595f(@typescript/typescript6@6.0.2):
+  frontend-home@https://codeload.github.com/blockscout/frontend-home/tar.gz/66f0a17cd1c6ff59c2a1b3716d677e493c417a41(@stryker-mutator/api@10.1.1)(@stryker-mutator/core@10.1.1(@types/node@24.19.2))(@stryker-mutator/vitest-runner@10.1.1(@stryker-mutator/core@10.1.1(@types/node@24.19.2))(vitest@5.1.1))(@typescript/typescript6@6.0.2)(eslint@9.39.5(supports-color@10.2.2)):
     dependencies:
       typescript: '@typescript/typescript6@6.0.2'
+    optionalDependencies:
+      '@stryker-mutator/api': 10.1.1
+      '@stryker-mutator/core': 10.1.1(@types/node@24.19.2)
+      '@stryker-mutator/vitest-runner': 10.1.1(@stryker-mutator/core@10.1.1(@types/node@24.19.2))(vitest@5.1.1)
+      eslint: 9.39.5(supports-color@10.2.2)
 
   fs-extra@11.3.6:
     dependencies:

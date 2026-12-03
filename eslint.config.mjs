@@ -14,6 +14,7 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import * as regexpPlugin from 'eslint-plugin-regexp';
 import vitestPlugin from 'eslint-plugin-vitest';
+import { strykerDisableRule } from 'frontend-home/mutation-testing/eslint';
 import globals from 'globals';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +22,6 @@ import { fileURLToPath } from 'node:url';
 import tseslint from 'typescript-eslint';
 
 import { commentLengthAndJsdocRule } from './tools/eslint/comment-length-and-jsdoc.mjs';
-import { strykerDisableRule } from './tools/mutation-testing/eslint/well-formed-disable.mjs';
 
 const SPDX_HEADER = '// SPDX-License-Identifier: LicenseRef-Blockscout';
 
