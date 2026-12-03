@@ -25,7 +25,6 @@ function generateCspPolicy(isPrivateMode = false, nonce?: string, primerScriptHa
     descriptors.reCaptcha(isPrivateMode),
     descriptors.safe(),
     descriptors.verifiedFetch(),
-    descriptors.zetachain(),
   );
 
   return makePolicyString(policyDescriptor);

@@ -43,7 +43,6 @@ a **beta** first, manually, and pinned by exact version.
 | `contractInfo` | `@blockscout/contracts-info-types` | `blockscout/blockscout-admin` | publish-types-dev.yml | service: contracts-info |
 | `admin` | `@blockscout/admin-rs-types` | `blockscout/blockscout-admin` | publish-types-dev.yml | service: admin-rs |
 | `rewards` | `@blockscout/points-types` | `blockscout/points` | npm-publisher-dev.yml | - |
-| `zetachain` | `@blockscout/zetachain-cctx-types` | `blockscout/blockscout-rs` | manual / ad-hoc — not merged upstream, maintenance only | - |
 
 If a cell is unknown or stale, discover it with `gh workflow list --repo <repo>` and
 `gh workflow view <workflow> --repo <repo>` (shows the dispatch inputs); the authoritative

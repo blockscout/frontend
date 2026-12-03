@@ -113,7 +113,6 @@ const schema = composeSchemas([
   featuresSchemas.tacSchema,
   featuresSchemas.tokenActionButtonSchema,
   featuresSchemas.userOpsSchema,
-  featuresSchemas.zetaChainSchema,
   servicesSchema,
 ]);
 

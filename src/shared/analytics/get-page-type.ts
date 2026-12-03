@@ -67,7 +67,6 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/pools/[hash]': 'Pool details',
   '/operations': 'Operations',
   '/operation/[id]': 'Operation details',
-  '/cc/tx/[hash]': 'Cross-chain transaction details',
   '/bridge/[bridgeId]/cross-chain-tx/[id]': 'Cross-chain transaction details',
   '/ictt-users': 'ICTT users',
 

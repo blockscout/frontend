@@ -5,25 +5,21 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import { debounce } from 'es-toolkit';
 import React from 'react';
 
-import type { ListCctxsResponse } from '@blockscout/zetachain-cctx-types';
 import type { QuickSearchResultItem } from 'src/slices/search/types/client';
 
 import type { ResourceError } from 'src/api/resources';
 
 import { useSettingsContext } from 'src/shell/top-bar/settings/context';
 
+import { getScrolledCategoryId } from 'src/slices/search/utils/scrolled-category';
 import type { ApiCategory, Category, ItemsCategoriesMap } from 'src/slices/search/utils/search-categories';
 import { getItemCategory, getSearchCategories } from 'src/slices/search/utils/search-categories';
 
 import TextAd from 'src/features/ads/text/components/TextAd';
-import ExternalSearchItem from 'src/features/chain-variants/zeta-chain/components/ExternalSearchItem';
-import SearchBarSuggestZetaChainCCTX from 'src/features/chain-variants/zeta-chain/components/SearchBarSuggestZetaChainCCTX';
-import type { ExternalSearchItem as ExternalSearchItemType } from 'src/features/chain-variants/zeta-chain/utils/external-search';
 import SearchBarSuggestApp from 'src/features/marketplace/components/SearchBarSuggestApp';
 import useMarketplaceApps from 'src/features/marketplace/hooks/useMarketplaceApps';
 import multichainConfig from 'src/features/multichain/chains-config';
 
-import config from 'src/config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import AdaptiveTabs from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
@@ -37,13 +33,11 @@ const TABS_HEIGHT = 72;
 
 interface Props {
   query: UseQueryResult<Array<QuickSearchResultItem>, ResourceError<unknown>>;
-  zetaChainCCTXQuery: UseQueryResult<ListCctxsResponse, ResourceError<unknown>>;
-  externalSearchItem: ExternalSearchItemType;
   searchTerm: string;
   onItemClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searchTerm, onItemClick }: Props) => {
+const SearchBarSuggest = ({ query, searchTerm, onItemClick }: Props) => {
   const isMobile = useIsMobile();
 
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
@@ -56,29 +50,19 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
 
   const handleScroll = React.useCallback(() => {
     const container = scrollContainerRef.current;
-    if (!container || (!query.data?.length && !zetaChainCCTXQuery.data?.items.length)) {
+    if (!container || !query.data?.length) {
       return;
     }
     const topLimit = container.getBoundingClientRect().y + TABS_HEIGHT;
-    if (categoriesRefs.current[categoriesRefs.current.length - 1].getBoundingClientRect().y <= topLimit) {
-      const lastCategory = categoriesRefs.current[categoriesRefs.current.length - 1];
-      const lastCategoryId = lastCategory.getAttribute('data-id');
-      if (lastCategoryId) {
-        setCurrentTab(lastCategoryId as Category);
-      }
-      return;
+    const positions = categoriesRefs.current.map((element) => ({
+      id: element?.getAttribute('data-id') ?? null,
+      top: element?.getBoundingClientRect().y ?? Number.NaN,
+    }));
+    const categoryId = getScrolledCategoryId(positions, topLimit);
+    if (categoryId) {
+      setCurrentTab(categoryId as Category);
     }
-    for (let i = 0; i < categoriesRefs.current.length - 1; i++) {
-      if (categoriesRefs.current[i]?.getBoundingClientRect().y <= topLimit && categoriesRefs.current[i + 1]?.getBoundingClientRect().y > topLimit) {
-        const currentCategory = categoriesRefs.current[i];
-        const currentCategoryId = currentCategory.getAttribute('data-id');
-        if (currentCategoryId) {
-          setCurrentTab(currentCategoryId as Category);
-        }
-        break;
-      }
-    }
-  }, [ query.data, zetaChainCCTXQuery.data ]);
+  }, [ query.data ]);
 
   React.useEffect(() => {
     const container = scrollContainerRef.current;
@@ -94,7 +78,7 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
   }, [ handleScroll ]);
 
   const itemsGroups = React.useMemo(() => {
-    if (!query.data && !zetaChainCCTXQuery.data?.items.length && !marketplaceApps.displayedApps) {
+    if (!query.data && !marketplaceApps.displayedApps) {
       return {};
     }
 
@@ -117,10 +101,6 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
       map.app = marketplaceApps.displayedApps;
     }
 
-    if (zetaChainCCTXQuery.data?.items.length) {
-      map.zetaChainCCTX = zetaChainCCTXQuery.data.items;
-    }
-
     if (Object.keys(map).length > 0 && !map.block && regexp.BLOCK_HEIGHT.test(searchTerm) && !chainsConfig) {
       map['block'] = [ {
         type: 'block',
@@ -132,7 +112,7 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
     }
 
     return map;
-  }, [ query.data, marketplaceApps.displayedApps, searchTerm, zetaChainCCTXQuery.data?.items ]);
+  }, [ query.data, marketplaceApps.displayedApps, searchTerm ]);
 
   const searchCategories = React.useMemo(() => {
     return getSearchCategories(multichainConfig()?.chains.map((chain) => chain.app_config));
@@ -171,7 +151,7 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
   }, [ searchCategories, itemsGroups, isMobile ]);
 
   const content = (() => {
-    if (query.isPending || marketplaceApps.isPlaceholderData || (config.features.zetachain.isEnabled && zetaChainCCTXQuery.isPending)) {
+    if (query.isPending || marketplaceApps.isPlaceholderData) {
       return <ContentLoader text="We are searching, please wait... " fontSize="sm" maxW="250px"/>;
     }
 
@@ -181,7 +161,7 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
 
     const resultCategories = searchCategories.filter(cat => itemsGroups[cat.id]);
 
-    if (resultCategories.length === 0 && !externalSearchItem) {
+    if (resultCategories.length === 0) {
       if (regexp.BLOCK_HEIGHT.test(searchTerm)) {
         return <SearchBarSuggestBlockCountdown blockHeight={ searchTerm } isMultichain={ Boolean(multichainConfig()) } onClick={ onItemClick }/>;
       }
@@ -228,7 +208,7 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
                 >
                   { cat.title }
                 </Text>
-                { cat.id !== 'app' && cat.id !== 'zetaChainCCTX' && itemsGroups[cat.id]?.map((item, index) => (
+                { cat.id !== 'app' && itemsGroups[cat.id]?.map((item, index) => (
                   <SearchBarSuggestItem
                     key={ index }
                     data={ item }
@@ -241,13 +221,9 @@ const SearchBarSuggest = ({ query, zetaChainCCTXQuery, externalSearchItem, searc
                 { cat.id === 'app' && itemsGroups[cat.id]?.map((item, index) =>
                   <SearchBarSuggestApp key={ index } data={ item } isMobile={ isMobile } searchTerm={ searchTerm } onClick={ onItemClick }/>,
                 ) }
-                { cat.id === 'zetaChainCCTX' && itemsGroups[cat.id]?.map((item, index) =>
-                  <SearchBarSuggestZetaChainCCTX key={ index } data={ item } isMobile={ isMobile } searchTerm={ searchTerm } onClick={ onItemClick }/>,
-                ) }
               </Box>
             );
           }) }
-          { externalSearchItem && <ExternalSearchItem item={ externalSearchItem }/> }
         </Flex>
       </>
     );

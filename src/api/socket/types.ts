@@ -3,7 +3,6 @@
 import type { Channel } from 'phoenix';
 
 import type { schemas } from '@blockscout/api-types';
-import type * as zetaChainCCTXType from '@blockscout/zetachain-cctx-types';
 import type { NewArbitrumBatchSocketResponse } from 'src/features/rollup/arbitrum/types/api';
 import type {
   AddressCoinBalanceSocketMessage,
@@ -47,7 +46,6 @@ SocketMessage.TokenTotalSupply |
 SocketMessage.TokenInstanceMetadataFetched |
 SocketMessage.ContractVerification |
 SocketMessage.NewArbitrumL2Batch |
-SocketMessage.NewZetaChainCCTXs |
 SocketMessage.Unknown;
 
 interface SocketMessageParamsGeneric<Event extends string | undefined, Payload extends object | unknown> {
@@ -90,6 +88,5 @@ export namespace SocketMessage {
   export type TokenInstanceMetadataFetched = SocketMessageParamsGeneric<'fetched_token_instance_metadata', TokenInstanceMetadataSocketMessage>;
   export type ContractVerification = SocketMessageParamsGeneric<'verification_result', SmartContractVerificationResponse>;
   export type NewArbitrumL2Batch = SocketMessageParamsGeneric<'new_arbitrum_batch', NewArbitrumBatchSocketResponse>;
-  export type NewZetaChainCCTXs = SocketMessageParamsGeneric<'new_cctxs', Array<zetaChainCCTXType.CctxListItem>>;
   export type Unknown = SocketMessageParamsGeneric<undefined, unknown>;
 }

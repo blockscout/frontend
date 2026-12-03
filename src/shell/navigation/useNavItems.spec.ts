@@ -61,13 +61,13 @@ const ROLLUP_TXS_COLUMN = [ 'Transactions', 'Internal transactions', 'Deposits (
 
 const isGroup = (item: MainNavItem): item is NavGroupItem => 'subItems' in item;
 
-const loadNavItems = async(envs: Envs, pathname = '/', query: Record<string, string> = {}): Promise<NavItems> =>
+const loadNavItems = async(envs: Envs, pathname = '/'): Promise<NavItems> =>
   withEnvs(envs, async() => {
     const [ { routerStandIn }, { 'default': useNavItems } ] = await Promise.all([
       import('vitest/utils/routerStandIn'),
       import('./useNavItems'),
     ]);
-    routerStandIn.reset({ pathname, query });
+    routerStandIn.reset({ pathname });
     const { result } = renderHook(() => useNavItems(), { wrapper: routerStandIn.wrapper });
     return result.current;
   });
@@ -194,9 +194,6 @@ describe('useNavItems', () => {
     });
 
     it.each<[ string, Envs, Array<string> ]>([
-      [ 'ZetaChain', ENVS_MAP.zetaChain, [
-        'Transactions', 'Internal transactions', 'Cross-chain transactions', 'Blocks', 'Top accounts', 'Verified contracts', 'Name services lookup',
-      ] ],
       [ 'TAC', ENVS_MAP.tac, [
         'Transactions', 'Operations', 'Internal transactions', 'Blocks', 'Top accounts', 'Verified contracts', 'Name services lookup',
       ] ],
@@ -284,12 +281,6 @@ describe('useNavItems', () => {
       [ OPTIMISTIC_ROLLUP_FULL, { text: 'Dispute games', nextRoute: { pathname: '/dispute-games' }, icon: 'navigation/games', isActive: false } ],
       [ OPTIMISTIC_ROLLUP_FULL, { text: 'Output roots', nextRoute: { pathname: '/output-roots' }, icon: 'navigation/output_roots', isActive: false } ],
       [ ENVS_MAP.arbitrumRollup, { text: 'Txn withdrawals', nextRoute: { pathname: '/txn-withdrawals' }, isActive: false } ],
-      [ ENVS_MAP.zetaChain, {
-        text: 'Cross-chain transactions',
-        nextRoute: { pathname: '/txs', query: { tab: 'cctx' } },
-        icon: 'navigation/cross_chain_txs',
-        isActive: false,
-      } ],
       [ ENVS_MAP.tac, { text: 'Operations', nextRoute: { pathname: '/operations' }, icon: 'navigation/operation', isActive: false } ],
       [ ENVS_MAP.beaconChain, { text: 'Deposits', nextRoute: { pathname: '/deposits' }, icon: 'navigation/deposits', isActive: false } ],
       [ ENVS_MAP.beaconChain, { text: 'Withdrawals', nextRoute: { pathname: '/withdrawals' }, icon: 'navigation/withdrawals', isActive: false } ],
@@ -314,17 +305,11 @@ describe('useNavItems', () => {
   });
 
   describe('active item', () => {
-    it.each<[ string, Array<string>, Envs?, Record<string, string>? ]>([
+    it.each<[ string, Array<string>, Envs? ]>([
       [ '/', [] ],
       [ '/txs', [ 'Blockchain', 'Transactions' ] ],
       [ '/tx/[hash]', [ 'Blockchain', 'Transactions' ] ],
       [ '/chain/[chain_slug_or_id]/tx/[hash]', [ 'Blockchain', 'Transactions' ] ],
-      [ '/txs', [ 'Blockchain', 'Transactions' ], [], { tab: 'cctx' } ],
-      [ '/txs', [ 'Blockchain', 'Transactions' ], ENVS_MAP.zetaChain ],
-      [ '/txs', [ 'Blockchain', 'Transactions' ], ENVS_MAP.zetaChain, { tab: 'validated' } ],
-      [ '/txs', [ 'Blockchain', 'Cross-chain transactions' ], ENVS_MAP.zetaChain, { tab: 'cctx' } ],
-      [ '/txs', [ 'Blockchain', 'Cross-chain transactions' ], ENVS_MAP.zetaChain, { tab: 'cctx_pending' } ],
-      [ '/cc/tx/[hash]', [ 'Blockchain', 'Cross-chain transactions' ], ENVS_MAP.zetaChain ],
       [ '/operations', [ 'Blockchain', 'Operations' ], ENVS_MAP.tac ],
       [ '/operation/[id]', [ 'Blockchain', 'Operations' ], ENVS_MAP.tac ],
       [ '/internal-txs', [ 'Blockchain', 'Internal transactions' ] ],
@@ -375,8 +360,8 @@ describe('useNavItems', () => {
       [ '/account/api-key', [ 'API keys' ] ],
       [ '/account/custom-abi', [ 'Custom ABI' ] ],
       [ '/account/verified-addresses', [ 'Verified addrs' ] ],
-    ])('on %s marks %j as active', async(pathname, expected, envs = [], query = {}) => {
-      const navItems = await loadNavItems(envs, pathname, query);
+    ])('on %s marks %j as active', async(pathname, expected, envs = []) => {
+      const navItems = await loadNavItems(envs, pathname);
 
       expect(getActiveTexts(navItems)).toEqual(expected);
     });

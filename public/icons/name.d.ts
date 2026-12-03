@@ -112,7 +112,6 @@
 	| "navigation/block"
 	| "navigation/blockchain"
 	| "navigation/chain_stats"
-	| "navigation/cross_chain_txs"
 	| "navigation/custom_abi"
 	| "navigation/deposits"
 	| "navigation/dex_tracker"

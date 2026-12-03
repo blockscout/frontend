@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { MarketplaceDapp } from '@blockscout/admin-rs-types';
-import type { CctxListItem } from '@blockscout/zetachain-cctx-types';
 import type { QuickSearchResultItem } from 'src/slices/search/types/client';
 import type { TokenType } from 'src/slices/token/types/api';
 import { getAdditionalTokenTypes, isConfidentialTokenType, isFungibleTokenType } from 'src/slices/token/utils/token-types';
@@ -22,12 +21,11 @@ export type ApiCategory =
   'cluster' |
   'tac_operation' |
   'confidential_token';
-export type Category = ApiCategory | 'app' | 'zetaChainCCTX';
+export type Category = ApiCategory | 'app';
 
 export type ItemsCategoriesMap =
 Record<ApiCategory, Array<QuickSearchResultItem>> &
-Record<'app', Array<MarketplaceDapp>> &
-Record<'zetaChainCCTX', Array<CctxListItem>>;
+Record<'app', Array<MarketplaceDapp>>;
 
 export type SearchResultAppItem = {
   type: 'app';
@@ -141,13 +139,6 @@ export const getSearchCategories =
         itemTitle: 'Operation',
         itemTitleShort: 'Operation',
       },
-      {
-        id: 'zetaChainCCTX',
-        title: 'CCTXs',
-        tabTitle: 'CCTXs',
-        itemTitle: 'CCTX',
-        itemTitleShort: 'CCTX',
-      },
       ...(config.features.userOps.isEnabled ? [
         {
           id: 'user_operation' as const,
@@ -211,9 +202,6 @@ export function getItemCategory(item: QuickSearchResultItem | SearchResultAppIte
     }
     case 'tac_operation': {
       return 'tac_operation';
-    }
-    case 'zetaChainCCTX': {
-      return 'zetaChainCCTX';
     }
   }
 }

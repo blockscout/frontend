@@ -116,12 +116,6 @@ describe('single-chain schema', () => {
         NEXT_PUBLIC_NETWORK_VERIFICATION_TYPE: 'validation',
       })).toEqual([ 'NEXT_PUBLIC_NETWORK_VERIFICATION_TYPE can not be set for Arbitrum rollups' ]);
     });
-
-    it('rejects the zetaChain API host without the chains config', () => {
-      expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST: 'https://example.com' })).toEqual([
-        'NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST cannot be used without NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL',
-      ]);
-    });
   });
 
   describe('NEXT_PUBLIC_API_KEYS_ALERT_MESSAGE', () => {

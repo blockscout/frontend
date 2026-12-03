@@ -12,29 +12,12 @@ import { rightLineArrow } from 'src/toolkit/utils/htmlEntities';
 
 type Pathname = NavLocation['pathname'];
 
-function getTxsItem({ pathname, tab }: NavLocation): NavItem {
+function getTxsItem(pathname: Pathname): NavItem {
   return {
     text: 'Transactions',
     nextRoute: { pathname: '/txs' as const },
     icon: 'navigation/transactions',
-    isActive:
-      // sorry, but this is how it was designed
-      (pathname === '/txs' && (!config.features.zetachain.isEnabled || !tab || !tab.includes('cctx'))) ||
-      pathname === '/tx/[hash]' ||
-      pathname === '/chain/[chain_slug_or_id]/tx/[hash]',
-  };
-}
-
-function getCctxsItem({ pathname, tab }: NavLocation): NavItem | null {
-  if (!config.features.zetachain.isEnabled) {
-    return null;
-  }
-
-  return {
-    text: 'Cross-chain transactions',
-    nextRoute: { pathname: '/txs' as const, query: { tab: 'cctx' } },
-    icon: 'navigation/cross_chain_txs',
-    isActive: pathname === '/cc/tx/[hash]' || (pathname === '/txs' && tab?.includes('cctx')),
+    isActive: pathname === '/txs' || pathname === '/tx/[hash]' || pathname === '/chain/[chain_slug_or_id]/tx/[hash]',
   };
 }
 
@@ -233,7 +216,7 @@ function getOptimisticStackColumns(location: NavLocation): Array<Array<NavItem>>
 
   return [
     [
-      getTxsItem(location),
+      getTxsItem(pathname),
       getInternalTxsItem(pathname),
       getRollupDepositsItem(pathname),
       getRollupWithdrawalsItem(pathname),
@@ -261,7 +244,7 @@ function getShibariumColumns(location: NavLocation): Array<Array<NavItem>> {
 
   return [
     [
-      getTxsItem(location),
+      getTxsItem(pathname),
       getInternalTxsItem(pathname),
       getRollupDepositsItem(pathname),
       getRollupWithdrawalsItem(pathname),
@@ -281,7 +264,7 @@ function getZkSyncColumns(location: NavLocation): Array<Array<NavItem>> {
 
   return [
     [
-      getTxsItem(location),
+      getTxsItem(pathname),
       getInternalTxsItem(pathname),
       getUserOpsItem(pathname),
       getBlocksItem(pathname),
@@ -300,10 +283,9 @@ function getFlatItems(location: NavLocation): Array<NavItem> {
   const { pathname } = location;
 
   return [
-    getTxsItem(location),
+    getTxsItem(pathname),
     getOperationsItem(pathname),
     getInternalTxsItem(pathname),
-    getCctxsItem(location),
     getUserOpsItem(pathname),
     getBlocksItem(pathname),
     getEpochsItem(pathname),

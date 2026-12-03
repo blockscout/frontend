@@ -45,7 +45,6 @@ The value is used as set: apostrophes and single-quoted attribute values stay as
   - [TAC Operation Lifecycle API](#tac-operation-lifecycle-api)
   - [User Operations Indexer API](#user-operations-indexer-api)
   - [Visualize API](#visualize-api)
-  - [ZetaChain Service API](#zetachain-service-api)
 - [App shell](#app-shell)
   - [Favicon](#favicon)
   - [Footer](#footer)
@@ -280,16 +279,6 @@ Solidity-to-UML smart contract visualizer.
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_VISUALIZE_API_HOST | `string` | Visualize API endpoint url | Required | - | `https://visualizer.services.blockscout.com` | v1.0.x+ |
 | NEXT_PUBLIC_VISUALIZE_API_BASE_PATH | `string` | Path prefix the Visualize API is served under on its host; it is put between the host and the path of every request to the service | - | - | `/poa/core` | v1.29.0+ |
-
-&nbsp;
-
-### ZetaChain Service API
-
-ZetaChain cross-chain transaction (CCTX) tracking.
-
-| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
-| --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST | `string` | ZetaChain cross-chain transactions service API endpoint url | Required | - | `https://zetachain-cctx.services.blockscout.com` | v2.3.2+ |
 
 &nbsp;
 
@@ -864,32 +853,6 @@ For Ton Application Chains, this feature enables additional views, such as a lis
 | Variable | Compulsoriness |
 | --- | --- |
 | [NEXT_PUBLIC_TAC_OPERATION_LIFECYCLE_API_HOST](#tac-operation-lifecycle-api) | Required |
-
-#### ZetaChain
-
-ZetaChain cross-chain transaction (CCTX) pages and views on ZetaChain instances.
-
-| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
-| --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL | `string` | URL of configuration file (`.json` format only) which contains chains info for the supported chains. See [below](#zetachain-supported-chain-configuration-properties) for available properties. | - | - | `https://example.com/zetachain_chains_config.json` | v2.3.2+ |
-| NEXT_PUBLIC_ZETACHAIN_EXTERNAL_SEARCH_CONFIG | `Array<{ regex: string; template: string }>` | List of objects with regex, template and name fields to build redirect links for external searches. The first matching regex will be used to generate the URL from the provided hash. | - | - | `'[{"regex":"^0x[0-9a-fA-F]{64}$","template":"https://example.com/cosmos/tx/{hash}","name":"Cosmos SDK style transaction"}]'` | v2.4.0+ |
-
-**Dependencies**
-
-| Variable | Compulsoriness |
-| --- | --- |
-| [NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST](#zetachain-service-api) | Required |
-
-#### ZetaChain supported chain configuration properties
-
-| Property | Type | Description | Compulsoriness | Example value |
-| --- | --- | --- | --- | --- |
-| chain_id | `string` | Id of the chain | Required | `'11155111'` |
-| chain_name | `string` | Displayed name of the chain | Required | `'Sepolia Testnet'` |
-| chain_logo | `string` | Chain logo URL. Image should be at least 40x40 px | - | `'https://example.com/logo.svg'` |
-| instance_url | `string` | Base URL of the blockscout explorer for the chain | - | `'https://eth-sepolia.blockscout.com/'` |
-| address_url_template | `string` | Address url template on external explorer. `{hash}` will be replaced with the address hash | - | `'https://external.explorer.com/address/{hash}'` |
-| tx_url_template | `string` | Transaction url template on external explorer. `{hash}` will be replaced with the transaction hash | - | `'https://external.explorer.com/tx/{hash}'` |
 
 &nbsp;
 
