@@ -21,6 +21,14 @@ describe('getScrolledCategoryId', () => {
     ], TOP_LIMIT)).toBe('address');
   });
 
+  it('picks the category whose title sits exactly on the limit over the one above it', () => {
+    expect(getScrolledCategoryId([
+      { id: 'token', top: -300 },
+      { id: 'address', top: TOP_LIMIT },
+      { id: 'block', top: 400 },
+    ], TOP_LIMIT)).toBe('address');
+  });
+
   it('picks nothing while every title is below the limit', () => {
     expect(getScrolledCategoryId([
       { id: 'token', top: 150 },
