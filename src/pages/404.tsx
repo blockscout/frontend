@@ -6,9 +6,8 @@ import type { NextPageWithLayout } from 'src/server/types';
 
 import PageNextJs from 'src/server/PageNextJs';
 
+import AppError from 'src/shell/errors/AppError';
 import LayoutError from 'src/shell/layout/LayoutError';
-
-import AppError from 'src/shared/errors/AppError';
 
 const error = new Error('Not found', { cause: { status: 404 } });
 

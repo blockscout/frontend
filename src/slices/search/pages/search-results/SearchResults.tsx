@@ -6,6 +6,7 @@ import React from 'react';
 
 import type { SearchResultItem } from 'src/slices/search/types/client';
 
+import AppErrorBoundary from 'src/shell/errors/AppErrorBoundary';
 import HeaderAlert from 'src/shell/header/HeaderAlert';
 import HeaderDesktop from 'src/shell/header/HeaderDesktop';
 import HeaderMobile from 'src/shell/header/HeaderMobile';
@@ -24,7 +25,6 @@ import useMarketplaceApps from 'src/features/marketplace/hooks/useMarketplaceApp
 
 import config from 'src/config';
 import ApiFetchAlert from 'src/shared/alerts/ApiFetchAlert';
-import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import removeQueryParam from 'src/shared/router/remove-query-param';

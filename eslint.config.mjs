@@ -187,6 +187,15 @@ const ARCH_BOUNDARY_ELEMENTS = [
   { type: 'src-features', pattern: 'src/features/**', mode: 'full' },
 ];
 
+const SHARED_TO_FEATURE_IMPORT_MESSAGE =
+  'Shared code does not depend on features. Move the code into the feature, or compose it at a higher level (shell, slice or page).';
+// The entity-link base reads the multichain context and chains config, which have ~150 importers and are
+// moved separately - https://github.com/blockscout/frontend/issues/3977
+const SHARED_TO_FEATURE_ALLOWED_GLOBS = [
+  'src/features/multichain/context.tsx',
+  'src/features/multichain/chains-config/**',
+];
+
 const APP_CONFIG_MODULE_GLOBS = [
   'src/api/config.ts',
   'src/features/**/config.ts',
@@ -546,6 +555,15 @@ export default tseslint.config(
             // is one element only), and the layer policy still applies to it
             from: { path: 'src/api/**' },
             disallow: { to: { type: [ 'src-slices', 'src-features' ] }, dependency: { kind: 'value' } },
+          },
+          {
+            from: { path: 'src/shared/**' },
+            disallow: { to: { type: 'src-features' }, dependency: { kind: 'value' } },
+            message: SHARED_TO_FEATURE_IMPORT_MESSAGE,
+          },
+          {
+            from: { path: 'src/shared/**' },
+            allow: { to: { path: SHARED_TO_FEATURE_ALLOWED_GLOBS } },
           },
         ],
       } ],

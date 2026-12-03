@@ -8,18 +8,15 @@ import type { schemas } from '@blockscout/api-types';
 import type { EntityProps as TokenEntityProps } from 'src/slices/token/components/entity/TokenEntity';
 import TokenEntity from 'src/slices/token/components/entity/TokenEntity';
 
-import { parentChain } from 'src/features/rollup/common/utils/parent-chain-entity';
-
 import type { Props as AssetValueProps } from './AssetValue';
 import AssetValue from './AssetValue';
 
 interface Props extends Omit<AssetValueProps, 'asset'> {
   token: schemas['Token'];
   tokenEntityProps?: Omit<TokenEntityProps, 'token'> & BoxProps;
-  layer?: 'L1';
 }
 
-const TokenValue = ({ token, tokenEntityProps, layer, ...rest }: Props) => {
+const TokenValue = ({ token, tokenEntityProps, ...rest }: Props) => {
   const asset = (
     <TokenEntity
       token={ token }
@@ -30,7 +27,6 @@ const TokenValue = ({ token, tokenEntityProps, layer, ...rest }: Props) => {
       ml={ 2 }
       icon={{ marginRight: 1 }}
       { ...tokenEntityProps }
-      chain={ layer === 'L1' ? parentChain : tokenEntityProps?.chain }
     />
   );
   return (

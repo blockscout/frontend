@@ -11,13 +11,13 @@ import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get
 
 import Address3rdPartyWidgets from 'src/features/address-3rd-party-widgets/pages/address/Address3rdPartyWidgets';
 import useAddress3rdPartyWidgets from 'src/features/address-3rd-party-widgets/pages/address/useAddress3rdPartyWidgets';
+import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
 import AddressCeloAccount from 'src/features/chain-variants/celo/pages/address/AddressCeloAccount';
 import AddressDetailsFilecoin from 'src/features/chain-variants/filecoin/pages/address/AddressDetailsFilecoin';
 
 import ApiFetchAlert from 'src/shared/alerts/ApiFetchAlert';
 import ApiDegradationAlert from 'src/shared/api-degradation/ApiDegradationAlert';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import DetailedInfoSponsoredItem from 'src/shared/detailed-info/DetailedInfoSponsoredItem';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
@@ -167,7 +167,7 @@ const AddressDetails = ({ addressQuery, countersQuery, isLoading }: Props) => {
           </>
         ) }
 
-        <DetailedInfoSponsoredItem isLoading={ isLoading }/>
+        <AdBannerDetailedInfoItem isLoading={ isLoading }/>
 
         { (address3rdPartyWidgets.isEnabled && address3rdPartyWidgets.items.length > 0) && (
           <>

@@ -9,6 +9,7 @@ import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import LogDecodedInputData from 'src/slices/log/components/LogDecodedInputData';
 import TxSocketAlert from 'src/slices/tx/components/TxSocketAlert';
 
+import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
 import TxDetailsEden from 'src/features/chain-variants/eden/pages/tx/TxDetailsEden';
 import { getBatchRecipients } from 'src/features/chain-variants/eden/utils/batch-recipients';
 import TxDetailsSuave from 'src/features/chain-variants/suave/pages/tx/TxDetailsSuave';
@@ -34,7 +35,6 @@ import TxDetailsActions from 'src/features/tx-actions/pages/tx/TxDetailsActions'
 import config from 'src/config';
 import RawInputData from 'src/shared/data/RawInputData';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import DetailedInfoSponsoredItem from 'src/shared/detailed-info/DetailedInfoSponsoredItem';
 
 import { CollapsibleDetails } from 'src/toolkit/chakra/collapsible';
 
@@ -122,7 +122,7 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
       <TxDetailsSuave data={ data } isLoading={ isLoading }/>
 
-      <DetailedInfoSponsoredItem isLoading={ isLoading }/>
+      <AdBannerDetailedInfoItem isLoading={ isLoading }/>
 
       <DetailedInfo.ItemDivider/>
 
