@@ -1,8 +1,8 @@
 /* eslint-disable no-console -- this is a CLI whose entire job is to drive playwright and print to stdout */
 import { execFileSync, spawnSync } from 'child_process';
 import dotenv from 'dotenv';
-import { getChangedFiles, resolveBaseCommit, parseArgs as parseFlags } from 'frontend-home/cli';
 import type { FlagSpec } from 'frontend-home/cli';
+import { getChangedFiles, parseArgs as parseFlags, resolveBaseCommit } from 'frontend-home/cli';
 import fs from 'fs';
 import path from 'path';
 
@@ -226,7 +226,7 @@ export function run(argv: ReadonlyArray<string>, runtime: Runtime = DEFAULT_RUNT
 
 // run.sh always executes the compiled entry point, so that path is what marks this module as the
 // process entry.
-const CLI_ENTRY_PATH = 'playwright/dist/playwright/index.js';
+const CLI_ENTRY_PATH = 'playwright/dist/index.js';
 
 function isProcessEntryPoint(): boolean {
   const entry = process.argv[1]?.replace(/\\/g, '/');
