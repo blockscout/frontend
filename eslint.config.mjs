@@ -108,6 +108,7 @@ const ANALYTICS_VENDOR_MESSAGE =
 
 const ANALYTICS_VENDOR_ALLOWED_FILES = [
   'src/shared/analytics/**',
+  'src/shared/monitoring/providers.ts',
   'src/services/mixpanel/**',
   'src/services/posthog/**',
   'src/config/**',
@@ -116,14 +117,12 @@ const ANALYTICS_VENDOR_ALLOWED_FILES = [
   '**/*.spec.{ts,tsx}',
 ];
 
-const RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS = {
+const ANALYTICS_VENDOR_RESTRICTIONS = {
   paths: [
-    ...RESTRICTED_MODULES.paths,
     { name: 'mixpanel-browser', message: ANALYTICS_VENDOR_MESSAGE },
     { name: 'posthog-js', message: ANALYTICS_VENDOR_MESSAGE },
   ],
   patterns: [
-    ...RESTRICTED_MODULES.patterns,
     {
       group: [
         'mixpanel-browser/**',
@@ -137,6 +136,46 @@ const RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS = {
     },
   ],
 };
+
+const MONITORING_VENDOR_MESSAGE =
+  'Monitoring vendors are reached only through the provider-neutral layer. Please import from "src/shared/monitoring" instead.';
+
+const MONITORING_VENDOR_ALLOWED_FILES = [
+  'src/shared/monitoring/providers.ts',
+  'src/services/rollbar/**',
+  'src/pages/_error.tsx',
+  'src/config/**',
+  '**/*.spec.{ts,tsx}',
+];
+
+const MONITORING_VENDOR_RESTRICTIONS = {
+  paths: [
+    { name: 'rollbar', message: MONITORING_VENDOR_MESSAGE },
+  ],
+  patterns: [
+    {
+      group: [
+        'rollbar/**',
+        'src/services/rollbar',
+        'src/services/rollbar/**',
+      ],
+      message: MONITORING_VENDOR_MESSAGE,
+    },
+  ],
+};
+
+// A file allowed to import both kinds of vendor: a later block replaces `no-restricted-imports` whole,
+// so these need a block of their own after the two single-vendor ones.
+const ALL_VENDORS_ALLOWED_FILES = ANALYTICS_VENDOR_ALLOWED_FILES.filter((glob) => MONITORING_VENDOR_ALLOWED_FILES.includes(glob));
+
+function withRestrictions(...restrictions) {
+  return {
+    paths: [ ...RESTRICTED_MODULES.paths, ...restrictions.flatMap(({ paths }) => paths) ],
+    patterns: [ ...RESTRICTED_MODULES.patterns, ...restrictions.flatMap(({ patterns }) => patterns) ],
+  };
+}
+
+const RESTRICTED_MODULES_WITH_VENDORS = withRestrictions(ANALYTICS_VENDOR_RESTRICTIONS, MONITORING_VENDOR_RESTRICTIONS);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -700,7 +739,7 @@ export default tseslint.config(
 
       // restricted imports, properties and syntax
       'no-restricted-syntax': [ 'error', ...RESTRICTED_SYNTAX ],
-      'no-restricted-imports': [ 'error', RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS ],
+      'no-restricted-imports': [ 'error', RESTRICTED_MODULES_WITH_VENDORS ],
       'no-restricted-properties': [ 2,
         {
           object: 'process',
@@ -752,6 +791,18 @@ export default tseslint.config(
   {
     files: ANALYTICS_VENDOR_ALLOWED_FILES,
     rules: {
+      'no-restricted-imports': [ 'error', withRestrictions(MONITORING_VENDOR_RESTRICTIONS) ],
+    },
+  },
+  {
+    files: MONITORING_VENDOR_ALLOWED_FILES,
+    rules: {
+      'no-restricted-imports': [ 'error', withRestrictions(ANALYTICS_VENDOR_RESTRICTIONS) ],
+    },
+  },
+  {
+    files: ALL_VENDORS_ALLOWED_FILES,
+    rules: {
       'no-restricted-imports': [ 'error', RESTRICTED_MODULES ],
     },
   },
@@ -770,8 +821,8 @@ export default tseslint.config(
     files: ROUTER_FRAMEWORK_ALLOWED_FILES,
     rules: {
       'no-restricted-imports': [ 'error', {
-        paths: RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS.paths.filter((path) => !ROUTER_FRAMEWORK_MODULE_NAMES.includes(path.name)),
-        patterns: RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS.patterns,
+        paths: RESTRICTED_MODULES_WITH_VENDORS.paths.filter((path) => !ROUTER_FRAMEWORK_MODULE_NAMES.includes(path.name)),
+        patterns: RESTRICTED_MODULES_WITH_VENDORS.patterns,
       } ],
     },
   },

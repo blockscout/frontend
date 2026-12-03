@@ -3,12 +3,10 @@
 import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
-import { useRollbar } from 'src/services/rollbar';
-import getErrorCause from 'src/shared/errors/get-error-cause';
 import getErrorCauseStatusCode from 'src/shared/errors/get-error-cause-status-code';
 import getErrorMessage from 'src/shared/errors/get-error-message';
 import getErrorObjStatusCode from 'src/shared/errors/get-error-obj-status-code';
-import getErrorStack from 'src/shared/errors/get-error-stack';
+import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 
 import AppError from './AppError';
 import ErrorBoundary from './ErrorBoundary';
@@ -21,7 +19,7 @@ interface Props {
 
 const AppErrorBoundary = ({ className, children, Container }: Props) => {
 
-  const rollbar = useRollbar();
+  const monitoring = useMonitoring();
 
   const renderErrorScreen = React.useCallback((error?: Error) => {
     const content = <AppError error={ error } className={ className }/>;
@@ -33,7 +31,7 @@ const AppErrorBoundary = ({ className, children, Container }: Props) => {
 
   const handleError = React.useCallback((error: Error) => {
     const statusCode = getErrorCauseStatusCode(error) || getErrorObjStatusCode(error);
-    if (statusCode || !rollbar) {
+    if (statusCode || !monitoring) {
       // For now, we are not interested in logging errors from the API.
       // If an error from a resource should be logged, please consider passing "logError: true" to the useApiQuery or useApiFetch hook.
       return;
@@ -41,11 +39,8 @@ const AppErrorBoundary = ({ className, children, Container }: Props) => {
 
     // To this point, there can only be errors that lead to a page crash.
     // Therefore, we set the error level to "critical."
-    rollbar.critical(getErrorMessage(error) ?? 'Application error', {
-      cause: getErrorCause(error),
-      stack: getErrorStack(error),
-    });
-  }, [ rollbar ]);
+    monitoring.critical(error instanceof Error ? error : getErrorMessage(error) ?? 'Application error');
+  }, [ monitoring ]);
 
   return (
     <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleError }>

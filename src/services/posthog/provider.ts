@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { CaptureOptions, PostHog, PostHogConfig } from 'posthog-js';
+import type { CaptureOptions, PostHog } from 'posthog-js';
 
-import config from 'src/config';
 import { EventTypes } from 'src/shared/analytics/events';
 import type { AnalyticsProvider, TrackOptions } from 'src/shared/analytics/provider';
 
-import { POSTHOG_DEFAULT_API_HOST } from './consts';
+import { initSdk } from './sdk';
 
 let sdk: PostHog | undefined;
 
@@ -23,26 +22,10 @@ function getCaptureOptions({ timestamp, sendImmediately }: TrackOptions): Captur
 
 export const posthogProvider: AnalyticsProvider = {
   init: async({ debug }) => {
-    const { apiKey, configOverrides } = config.services.posthog;
-    if (!apiKey) {
-      throw new Error('PostHog API key is not configured');
+    sdk = await initSdk();
+    if (debug) {
+      sdk.set_config({ debug: true });
     }
-
-    const posthog = (await import('posthog-js')).default;
-    const posthogConfig: Partial<PostHogConfig> = {
-      api_host: POSTHOG_DEFAULT_API_HOST,
-      autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
-      disable_session_recording: true,
-      // also skips the remote config fetch, so remotely enabled surveys, heatmaps, etc. stay off
-      advanced_disable_flags: true,
-      persistence: 'localStorage',
-      debug,
-      ...configOverrides,
-    };
-    posthog.init(apiKey, posthogConfig);
-    sdk = posthog;
   },
   track: (event, properties, options) => {
     const eventName = event === EventTypes.PAGE_VIEW ? '$pageview' : event;
