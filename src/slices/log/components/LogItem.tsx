@@ -18,6 +18,7 @@ import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { space } from 'src/toolkit/utils/htmlEntities';
 
+import { mapLogTopics } from '../utils/map-log-topics';
 import { resolveLogEvent } from '../utils/resolve-log-event';
 import LogDecodedInputData from './LogDecodedInputData';
 import LogIndex from './LogIndex';
@@ -56,6 +57,7 @@ const LogItem = ({
     [ data.decoded, data.topics, data.data ],
   );
   const abiInputs = logEvent.ok && logEvent.nonIndexedInputs.length > 0 ? logEvent.nonIndexedInputs : undefined;
+  const topics = React.useMemo(() => mapLogTopics(data.topics, logEvent), [ data.topics, logEvent ]);
 
   return (
     <Grid
@@ -123,12 +125,13 @@ const LogItem = ({
         </>
       ) }
       <RowHeader isLoading={ isLoading }>Topics</RowHeader>
-      <GridItem>
-        { data.topics.filter(Boolean).map((item, index) => (
+      <GridItem display="flex" flexDir="column" gap={ 2 }>
+        { topics.map((topic) => (
           <LogTopic
-            key={ index }
-            hex={ item }
-            index={ index }
+            key={ topic.index }
+            hex={ topic.hex }
+            index={ topic.index }
+            parameter={ topic.parameter }
             isLoading={ isLoading }
           />
         )) }

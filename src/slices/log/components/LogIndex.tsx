@@ -9,11 +9,12 @@ import { Tooltip } from 'src/toolkit/chakra/tooltip';
 
 interface Props extends HTMLChakraProps<'div'> {
   isLoading?: boolean;
+  hint?: string;
 }
 
-const LogIndex = ({ children, isLoading, ...props }: Props) => {
+const LogIndex = ({ children, isLoading, hint, ...props }: Props) => {
   return (
-    <Tooltip content="Log index">
+    <Tooltip content={ hint ?? 'Log index' }>
       <Skeleton loading={ isLoading } asChild>
         <Center
           color={ isLoading ? 'transparent' : { _light: 'blue.600', _dark: 'gray.50' } }
