@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { NavItem } from '../types';
-import type { NavLocation } from './types';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
+import type { Route } from 'src/shared/router/routes';
 
-export function getAccountNavItems(pathname: NavLocation['pathname']): Array<NavItem> {
+export function getAccountNavItems(pathname: Route['pathname']): Array<NavItem> {
   return [
     {
       text: 'Watch list',

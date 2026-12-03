@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { NavItem } from '../types';
-import type { NavLocation } from './types';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
+import type { Route } from 'src/shared/router/routes';
 
-export function getApiNavItem(pathname: NavLocation['pathname']): NavItem | null {
+export function getApiNavItem(pathname: Route['pathname']): NavItem | null {
   const feature = getFeaturePayload(config.features.apiDocs);
 
   if (!feature) {

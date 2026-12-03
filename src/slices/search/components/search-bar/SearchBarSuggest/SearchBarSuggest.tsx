@@ -119,8 +119,8 @@ const SearchBarSuggest = ({ query, searchTerm, onItemClick }: Props) => {
   }, [ ]);
 
   React.useEffect(() => {
-    categoriesRefs.current = Array(Object.keys(itemsGroups).length).fill('').map((_, i) => categoriesRefs.current[i] || React.createRef());
     const resultCategories = searchCategories.filter(cat => itemsGroups[cat.id]);
+    categoriesRefs.current = categoriesRefs.current.slice(0, resultCategories.length);
     setCurrentTab(resultCategories[0]?.id);
   }, [ itemsGroups, searchCategories ]);
 

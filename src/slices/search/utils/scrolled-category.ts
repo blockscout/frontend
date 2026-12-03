@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-export interface CategoryPosition {
+interface CategoryPosition {
   readonly id: string | null;
   readonly top: number;
 }

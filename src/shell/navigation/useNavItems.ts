@@ -19,7 +19,7 @@ export default function useNavItems(): ReturnType {
   const pathname = router.pathname;
 
   return React.useMemo(() => ({
-    mainNavItems: getMainNavItems({ pathname }),
+    mainNavItems: getMainNavItems(pathname),
     accountNavItems: getAccountNavItems(pathname),
   }), [ pathname ]);
 }
