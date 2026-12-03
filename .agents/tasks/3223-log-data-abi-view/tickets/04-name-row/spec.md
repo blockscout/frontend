@@ -55,12 +55,12 @@ How to verify: `pnpm dev:preset eth`, open
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Event signature component with its coloured segments, and the Vitest spec of the
+- [x] 1 `[agent]` Event signature component with its coloured segments, and the Vitest spec of the
       segment builder
-- [ ] 2 `[agent]` "Name" row in `LogItem` in place of "Decode input data", with the plain-text and
+- [x] 2 `[agent]` "Name" row in `LogItem` in place of "Decode input data", with the plain-text and
       no-row cases
-- [ ] 3 `[agent]` Style the "Name" row to mockup —
+- [x] 3 `[agent]` Style the "Name" row to mockup —
       [Figma, light](https://www.figma.com/design/ErLH8qySSkpprB87H0onWw/%F0%9F%96%A5%EF%B8%8F-Blockscout-desktop-pages?node-id=30976-15350&m=dev)
       · [Figma, dark](https://www.figma.com/design/ErLH8qySSkpprB87H0onWw/%F0%9F%96%A5%EF%B8%8F-Blockscout-desktop-pages?node-id=30976-16573&m=dev)
-- [ ] 4 `[agent]` `LogItem.pw.tsx` cases and their mocks for the final log item
-- [ ] 5 `[human]` Regenerate the baselines of `LogItem.pw.tsx` and `LogTopic.pw.tsx`
+- [x] 4 `[agent]` `LogItem.pw.tsx` cases and their mocks for the final log item
+- [x] 5 `[human]` Regenerate the baselines of `LogItem.pw.tsx` and `LogTopic.pw.tsx`

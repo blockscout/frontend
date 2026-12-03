@@ -20,7 +20,7 @@ import { space } from 'src/toolkit/utils/htmlEntities';
 
 import { mapLogTopics } from '../utils/map-log-topics';
 import { resolveLogEvent } from '../utils/resolve-log-event';
-import LogDecodedInputData from './LogDecodedInputData';
+import LogEventSignature from './LogEventSignature';
 import LogIndex from './LogIndex';
 import LogItemData from './LogItemData';
 import LogTopic from './LogTopic';
@@ -57,6 +57,7 @@ const LogItem = ({
     [ data.decoded, data.topics, data.data ],
   );
   const abiInputs = logEvent.ok && logEvent.nonIndexedInputs.length > 0 ? logEvent.nonIndexedInputs : undefined;
+  const callSignature = data.decoded?.method_call;
   const topics = React.useMemo(() => mapLogTopics(data.topics, logEvent), [ data.topics, logEvent ]);
 
   return (
@@ -116,11 +117,13 @@ const LogItem = ({
           </GridItem>
         </>
       ) : null }
-      { data.decoded && (
+      { (logEvent.ok || callSignature) && (
         <>
-          <RowHeader isLoading={ isLoading }>Decode input data</RowHeader>
+          <RowHeader isLoading={ isLoading }>Name</RowHeader>
           <GridItem>
-            <LogDecodedInputData data={ data.decoded } isLoading={ isLoading }/>
+            { logEvent.ok ?
+              <LogEventSignature event={ logEvent.event } isLoading={ isLoading }/> :
+              <Skeleton loading={ isLoading } overflowWrap="anywhere">{ callSignature }</Skeleton> }
           </GridItem>
         </>
       ) }
