@@ -8,6 +8,7 @@ import type * as multichain from '@blockscout/multichain-aggregator-types';
 
 import multichainConfig from 'src/features/multichain/chains-config';
 
+import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
@@ -45,12 +46,13 @@ const SearchResultsList = <T extends QueryType>({ queryType, query, maxItems = I
         <React.Fragment key={ index }>
           { page.items.slice(0, maxItems).map((item) => {
 
-            const chain = 'chain_id' in item ? config?.chains.find((chain) => chain.id === item.chain_id) : undefined;
+            const chain = config && 'chain_id' in item && item.chain_id ? getClusterChainInfo(config, String(item.chain_id)) : undefined;
 
             switch (queryType) {
               case 'tokens':
               case 'nfts': {
-                const chain = 'chain_infos' in item ? config?.chains.find((chain) => chain.id === Object.keys(item.chain_infos)[0]) : undefined;
+                const chainId = 'chain_infos' in item ? Object.keys(item.chain_infos)[0] : undefined;
+                const chain = config && chainId ? getClusterChainInfo(config, chainId) : undefined;
                 if (!chain) {
                   return null;
                 }

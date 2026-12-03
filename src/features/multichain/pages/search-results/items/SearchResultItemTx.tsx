@@ -3,23 +3,24 @@
 import React from 'react';
 
 import type * as multichain from '@blockscout/multichain-aggregator-types';
-import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 
+import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import { route } from 'src/shared/router/routes';
 
 import SearchResultListItem from '../SearchResultListItem';
 
 interface Props {
   data: multichain.Hash;
-  chain: ClusterChainConfig;
+  chain: ClusterChainInfo;
 }
 
 const SearchResultItemTx = ({ data, chain }: Props) => {
   return (
     <SearchResultListItem
-      href={ route({ pathname: '/tx/[hash]', query: { hash: String(data.hash) } }, { chain }) }
+      href={ isClusterChainConfig(chain) ? route({ pathname: '/tx/[hash]', query: { hash: String(data.hash) } }, { chain }) : undefined }
     >
       <TxEntity
         hash={ data.hash }

@@ -5,7 +5,7 @@ import type BigNumber from 'bignumber.js';
 import { clamp } from 'es-toolkit';
 import React from 'react';
 
-import type { ClusterChainConfig } from 'src/shared/external-chains/types';
+import type { ExternalChain } from 'src/shared/external-chains/types';
 
 import { formatPercentage } from 'src/slices/token/pages/address/portfolio/utils';
 
@@ -17,7 +17,7 @@ import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
 
 interface Props {
-  chain: ClusterChainConfig;
+  chain: ExternalChain;
   value: BigNumber;
   share?: number;
   isLoading: boolean;

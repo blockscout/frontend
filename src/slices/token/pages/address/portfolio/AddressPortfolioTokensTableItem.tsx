@@ -16,6 +16,7 @@ import { getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 import TokenAddToWallet from 'src/features/web3-wallet/components/TokenAddToWallet';
 
 import config from 'src/config';
+import { hasChainPages, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import calculateUsdValue from 'src/shared/values/entity/calculateUsdValue';
 import ConfidentialValue from 'src/shared/values/entity/ConfidentialValue';
 import SimpleValue from 'src/shared/values/entity/SimpleValue';
@@ -36,7 +37,10 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
 
   const chainInfo = React.useMemo(() => getTokenChain(data), [ data ]);
 
-  const multiplier = getUiMultiplier(data.token, chainInfo?.app_config);
+  const chainConfig = isClusterChainConfig(chainInfo) ? chainInfo.app_config : undefined;
+  const isChainWithPages = hasChainPages(chainInfo);
+
+  const multiplier = getUiMultiplier(data.token, chainConfig);
 
   const {
     valueBn: tokenQuantity,
@@ -44,7 +48,7 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
     usdBn: tokenValue,
   } = calculateUsdValue({ amount: data.value, exchangeRate: data.token.exchange_rate, decimals: data.token.decimals, multiplier });
 
-  const nativeTokenAddress = (chainInfo?.app_config ?? config).slices.address.nativeTokenAddress;
+  const nativeTokenAddress = isChainWithPages ? (chainConfig ?? config).slices.address.nativeTokenAddress : undefined;
   const isNativeToken = nativeTokenAddress && data.token.address_hash.toLowerCase() === nativeTokenAddress.toLowerCase();
 
   const addressEntity = (
@@ -71,7 +75,7 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
             width="auto"
             noLink={ data.token.type === 'NATIVE' }
           />
-          { data.token.type !== 'NATIVE' && (hasAddToWallet ? (
+          { data.token.type !== 'NATIVE' && (hasAddToWallet && isChainWithPages ? (
             <Flex columnGap={ 2 } alignItems="center">
               { addressEntity }
               <TokenAddToWallet
@@ -80,13 +84,13 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
                 iconSize={ 5 }
                 opacity={ 0 }
                 _groupHover={{ opacity: 1 }}
-                chainConfig={ chainInfo?.app_config }
+                chainConfig={ chainConfig }
               />
             </Flex>
           ) : addressEntity) }
           { isNativeToken ?
-            <NativeTokenTag chainConfig={ chainInfo?.app_config }/> :
-            <Tag loading={ isLoading }>{ getTokenTypeName(data.token.type, chainInfo?.app_config) }</Tag> }
+            <NativeTokenTag chainConfig={ chainConfig }/> :
+            <Tag loading={ isLoading }>{ getTokenTypeName(data.token.type, chainConfig) }</Tag> }
         </VStack>
       </TableCell>
       <TableCell isNumeric>

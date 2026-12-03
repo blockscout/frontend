@@ -22,8 +22,11 @@ export interface ClusterChainConfig extends ExternalChain {
   app_config: typeof config;
 }
 
+export type UnavailableClusterChain = Pick<ExternalChain, 'id' | 'name' | 'logo'>;
+
 export interface ClusterConfig {
   chains: Array<ClusterChainConfig>;
+  unavailable_chains?: Array<UnavailableClusterChain>;
 }
 
 export interface EssentialDappsChainConfig extends ExternalChain {

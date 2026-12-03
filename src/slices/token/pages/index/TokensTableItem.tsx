@@ -16,6 +16,7 @@ import multichainConfig from 'src/features/multichain/chains-config';
 import TokenAddToWallet from 'src/features/web3-wallet/components/TokenAddToWallet';
 
 import config from 'src/config';
+import { getClusterChainInfo, hasChainPages, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import getItemIndex from 'src/shared/lists/get-item-index';
 import SimpleValue from 'src/shared/values/entity/SimpleValue';
 import { DEFAULT_ACCURACY_USD } from 'src/shared/values/entity/utils';
@@ -76,9 +77,10 @@ const TokensTableItem = ({
     }
 
     const chainId = Object.keys(chainInfos)[0];
-    const chain = multichainConfig()?.chains.find((chain) => chain.id === chainId);
-    return chain;
+    const clusterConfig = multichainConfig();
+    return clusterConfig && chainId ? getClusterChainInfo(clusterConfig, chainId) : undefined;
   }, [ chainInfos ]);
+  const chainConfig = isClusterChainConfig(chainInfo) ? chainInfo.app_config : undefined;
 
   return (
     <TableRow className="group">
@@ -114,18 +116,20 @@ const TokensTableItem = ({
                   fontWeight={ 500 }
                   link={{ variant: 'secondary' }}
                 />
-                <TokenAddToWallet
-                  token={ token }
-                  isLoading={ isLoading }
-                  iconSize={ 5 }
-                  opacity={ 0 }
-                  _groupHover={{ opacity: 1 }}
-                  chainConfig={ chainInfo?.app_config }
-                />
+                { hasChainPages(chainInfo) && (
+                  <TokenAddToWallet
+                    token={ token }
+                    isLoading={ isLoading }
+                    iconSize={ 5 }
+                    opacity={ 0 }
+                    _groupHover={{ opacity: 1 }}
+                    chainConfig={ chainConfig }
+                  />
+                ) }
               </Flex>
             ) }
             <Flex columnGap={ 1 }>
-              <Tag loading={ isLoading }>{ getTokenTypeName(type, chainInfo?.app_config) }</Tag>
+              <Tag loading={ isLoading }>{ getTokenTypeName(type, chainConfig) }</Tag>
               { bridgedChainTag && <Tag loading={ isLoading }>{ bridgedChainTag }</Tag> }
             </Flex>
           </Flex>
