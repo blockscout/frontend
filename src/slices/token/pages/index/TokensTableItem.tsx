@@ -16,7 +16,7 @@ import multichainConfig from 'src/features/multichain/chains-config';
 import TokenAddToWallet from 'src/features/web3-wallet/components/TokenAddToWallet';
 
 import config from 'src/config';
-import { getClusterChainInfo, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
+import { getClusterChainInfo, hasChainPages, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import getItemIndex from 'src/shared/lists/get-item-index';
 import SimpleValue from 'src/shared/values/entity/SimpleValue';
 import { DEFAULT_ACCURACY_USD } from 'src/shared/values/entity/utils';
@@ -81,7 +81,6 @@ const TokensTableItem = ({
     return clusterConfig && chainId ? getClusterChainInfo(clusterConfig, chainId) : undefined;
   }, [ chainInfos ]);
   const chainConfig = isClusterChainConfig(chainInfo) ? chainInfo.app_config : undefined;
-  const hasChainPages = !chainInfo || chainConfig !== undefined;
 
   return (
     <TableRow className="group">
@@ -117,7 +116,7 @@ const TokensTableItem = ({
                   fontWeight={ 500 }
                   link={{ variant: 'secondary' }}
                 />
-                { hasChainPages && (
+                { hasChainPages(chainInfo) && (
                   <TokenAddToWallet
                     token={ token }
                     isLoading={ isLoading }

@@ -16,3 +16,8 @@ export function getClusterChainInfo(config: ClusterConfig, chainId: string): Clu
 export function isClusterChainConfig(chain: ClusterChainInfo | undefined): chain is ClusterChainConfig {
   return chain !== undefined && 'slug' in chain && 'app_config' in chain;
 }
+
+// `undefined` stands for the app's own chain.
+export function hasChainPages(chain: ClusterChainInfo | undefined): boolean {
+  return chain === undefined || isClusterChainConfig(chain);
+}

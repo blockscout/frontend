@@ -15,7 +15,7 @@ import { getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 import multichainConfig from 'src/features/multichain/chains-config';
 
 import config from 'src/config';
-import { getClusterChainInfo, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
+import { getClusterChainInfo, hasChainPages, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import { route } from 'src/shared/router/routes';
 import calculateUsdValue from 'src/shared/values/entity/calculateUsdValue';
 
@@ -124,8 +124,7 @@ const TokenSelectItem = ({ data }: Props) => {
     }
   })();
 
-  const hasTokenPage = !chain || clusterChain !== undefined;
-  const url = hasTokenPage ? route({ pathname: '/token/[hash]', query: { hash: data.token.address_hash } }, { chain: clusterChain }) : undefined;
+  const url = hasChainPages(chain) ? route({ pathname: '/token/[hash]', query: { hash: data.token.address_hash } }, { chain: clusterChain }) : undefined;
 
   return (
     <Link

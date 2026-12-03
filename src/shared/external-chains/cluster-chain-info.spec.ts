@@ -4,7 +4,7 @@ import type { ClusterConfig } from './types';
 
 import { describe, expect, it } from 'vitest';
 
-import { getClusterChainInfo, isClusterChainConfig, UNKNOWN_CHAIN_NAME } from './cluster-chain-info';
+import { getClusterChainInfo, hasChainPages, isClusterChainConfig, UNKNOWN_CHAIN_NAME } from './cluster-chain-info';
 import { chainA, chainB } from './mocks';
 
 const UNAVAILABLE_CHAIN = { id: '34443', name: 'Mode', logo: 'https://example.com/mode.svg' };
@@ -44,5 +44,23 @@ describe('getClusterChainInfo', () => {
 describe('isClusterChainConfig', () => {
   it('rejects a missing chain', () => {
     expect(isClusterChainConfig(undefined)).toBe(false);
+  });
+});
+
+describe('hasChainPages', () => {
+  it('holds for the app\'s own chain', () => {
+    expect(hasChainPages(undefined)).toBe(true);
+  });
+
+  it('holds for a cluster chain with a config', () => {
+    expect(hasChainPages(chainA)).toBe(true);
+  });
+
+  it('fails for an unavailable chain', () => {
+    expect(hasChainPages(UNAVAILABLE_CHAIN)).toBe(false);
+  });
+
+  it('fails for a chain the config does not list', () => {
+    expect(hasChainPages({ id: '999', name: UNKNOWN_CHAIN_NAME })).toBe(false);
   });
 });

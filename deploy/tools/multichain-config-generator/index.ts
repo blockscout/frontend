@@ -6,6 +6,7 @@ import { dirname, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 
+import type * as multichain from '@blockscout/multichain-aggregator-types';
 import type { ClusterChainConfig, UnavailableClusterChain } from 'src/shared/external-chains/types';
 
 import type appConfig from 'src/config';
@@ -92,20 +93,13 @@ async function computeChainConfigWithRetry(url: string): Promise<typeof appConfi
   return undefined;
 }
 
-interface ClusterChain {
-  readonly id: string;
-  readonly name: string;
-  readonly explorer_url: string;
-  readonly icon_url?: string;
-}
-
-async function getClusterChains(): Promise<Array<ClusterChain>> {
+async function getClusterChains(): Promise<Array<multichain.Chain>> {
   try {
     const basePath = `/api/v1/clusters/${ process.env.NEXT_PUBLIC_MULTICHAIN_CLUSTER }/chains`;
     const url = new URL(basePath, process.env.NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST);
 
     const response = await fetch(url.toString());
-    const data = await response.json() as { items: Array<ClusterChain> };
+    const data = await response.json() as multichain.ListClusterChainsResponse;
 
     console.log(`💡 Found ${ data.items.length } chains in cluster.`);
 
@@ -131,7 +125,7 @@ async function run() {
     }
 
     const resolvedChains: Array<ResolvedChain> = [];
-    const unavailableChains: Array<ClusterChain> = [];
+    const unavailableChains: Array<multichain.Chain> = [];
     for (const clusterChain of clusterChains) {
       const chainConfig = await computeChainConfigWithRetry(clusterChain.explorer_url);
       if (chainConfig) {

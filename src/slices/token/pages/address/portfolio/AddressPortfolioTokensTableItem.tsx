@@ -16,7 +16,7 @@ import { getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 import TokenAddToWallet from 'src/features/web3-wallet/components/TokenAddToWallet';
 
 import config from 'src/config';
-import { isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
+import { hasChainPages, isClusterChainConfig } from 'src/shared/external-chains/cluster-chain-info';
 import calculateUsdValue from 'src/shared/values/entity/calculateUsdValue';
 import ConfidentialValue from 'src/shared/values/entity/ConfidentialValue';
 import SimpleValue from 'src/shared/values/entity/SimpleValue';
@@ -38,7 +38,7 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
   const chainInfo = React.useMemo(() => getTokenChain(data), [ data ]);
 
   const chainConfig = isClusterChainConfig(chainInfo) ? chainInfo.app_config : undefined;
-  const hasChainPages = !chainInfo || chainConfig !== undefined;
+  const isChainWithPages = hasChainPages(chainInfo);
 
   const multiplier = getUiMultiplier(data.token, chainConfig);
 
@@ -48,7 +48,7 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
     usdBn: tokenValue,
   } = calculateUsdValue({ amount: data.value, exchangeRate: data.token.exchange_rate, decimals: data.token.decimals, multiplier });
 
-  const nativeTokenAddress = hasChainPages ? (chainConfig ?? config).slices.address.nativeTokenAddress : undefined;
+  const nativeTokenAddress = isChainWithPages ? (chainConfig ?? config).slices.address.nativeTokenAddress : undefined;
   const isNativeToken = nativeTokenAddress && data.token.address_hash.toLowerCase() === nativeTokenAddress.toLowerCase();
 
   const addressEntity = (
@@ -75,7 +75,7 @@ const AddressPortfolioTokensTableItem = ({ data, isLoading, hasAddToWallet }: Pr
             width="auto"
             noLink={ data.token.type === 'NATIVE' }
           />
-          { data.token.type !== 'NATIVE' && (hasAddToWallet && hasChainPages ? (
+          { data.token.type !== 'NATIVE' && (hasAddToWallet && isChainWithPages ? (
             <Flex columnGap={ 2 } alignItems="center">
               { addressEntity }
               <TokenAddToWallet
