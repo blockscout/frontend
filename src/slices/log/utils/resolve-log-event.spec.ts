@@ -76,6 +76,15 @@ const SIGNED_ABI = {
   type: 'event',
 } satisfies AbiEvent;
 
+const AMOUNT_ABI = {
+  anonymous: false,
+  inputs: [
+    { indexed: false, name: 'amount', type: 'uint256' },
+  ],
+  name: 'Amount',
+  type: 'event',
+} satisfies AbiEvent;
+
 const NESTED_TUPLE_VALUE = { salt: BigInt(7), fee: { recipient: RECIPIENT, bps: 250 } } as const;
 const NESTED_TUPLE_DATA = encodeAbiParameters([ NESTED_TUPLE_ABI.inputs[1] ], [ NESTED_TUPLE_VALUE ]);
 
@@ -245,6 +254,7 @@ describe('resolveLogEvent', () => {
       [ 'the data is shorter than the event requires', { ...logMocks.withTupleArrayAbi, data: logMocks.withTupleArrayAbi.data.slice(0, 130) } ],
       [ 'the data is empty and the event has non-indexed inputs', { ...logMocks.withTupleArrayAbi, data: '0x' } ],
       [ 'the data is not hex', { ...logMocks.withTupleArrayAbi, data: 'duck' } ],
+      [ 'the data has hex digits but no 0x prefix', buildLog(AMOUNT_ABI, 'zz' + TOPIC_OF_TWO.slice(2), [ toEventSelector(AMOUNT_ABI) ]) ],
       [
         'the data is not empty and the event has no non-indexed inputs',
         buildLog(TRANSFER_ABI, ORDER_HASH, [ toEventSelector(TRANSFER_ABI), RECIPIENT_TOPIC, RECIPIENT_TOPIC, TOPIC_OF_TWO ]),

@@ -108,7 +108,6 @@ const decodeData = (event: AbiEvent, rawData: string): ReadonlyArray<DecodedLogI
   const nonIndexedInputs = event.inputs.filter((input) => !input.indexed);
   const data = rawData === '' ? '0x' : rawData;
 
-  // Stryker disable next-line ConditionalExpression: non-hex data fails the '0x' check or throws in decodeAbiParameters; the guard narrows it to Hex
   if (!isHex(data)) {
     return;
   }
