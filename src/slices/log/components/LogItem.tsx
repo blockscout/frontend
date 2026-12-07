@@ -36,7 +36,7 @@ interface Props {
 }
 
 const RowHeader = ({ children, isLoading }: { children: React.ReactNode; isLoading?: boolean }) => (
-  <GridItem _notFirst={{ my: { base: 4, lg: 0 } }}>
+  <GridItem>
     <Skeleton fontWeight={ 500 } loading={ isLoading } display="inline-block">{ children }</Skeleton>
   </GridItem>
 );
@@ -62,8 +62,8 @@ const LogItem = ({
 
   return (
     <Grid
-      gridTemplateColumns={{ base: 'minmax(0, 1fr)', lg: '200px minmax(0, 1fr)' }}
-      gap={{ base: 2, lg: 8 }}
+      gridTemplateColumns={{ base: 'minmax(0, 1fr)', lg: '150px minmax(0, 1fr)' }}
+      gap={{ base: 2, lg: 6 }}
       py={ 8 }
       _notFirst={{
         borderTopWidth: '1px',

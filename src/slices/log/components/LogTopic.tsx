@@ -66,7 +66,6 @@ const LogTopic = ({ hex, index, parameter, isLoading }: Props) => {
       columnGap={ 3 }
       rowGap={ 1 }
       minH={ 8 }
-      overflow="hidden"
       maxW="100%"
     >
       <LogIndex
