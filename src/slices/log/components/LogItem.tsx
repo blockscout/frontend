@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import type { GridItemProps } from '@chakra-ui/react';
 import { Grid, GridItem } from '@chakra-ui/react';
 import React from 'react';
 
@@ -35,8 +36,8 @@ interface Props {
   type: 'address' | 'transaction';
 }
 
-const RowHeader = ({ children, isLoading }: { children: React.ReactNode; isLoading?: boolean }) => (
-  <GridItem>
+const RowHeader = ({ children, isLoading, ...rest }: GridItemProps & { isLoading?: boolean }) => (
+  <GridItem pt={{ base: 0, lg: 1 }} { ...rest }>
     <Skeleton fontWeight={ 500 } loading={ isLoading } display="inline-block">{ children }</Skeleton>
   </GridItem>
 );
@@ -119,7 +120,7 @@ const LogItem = ({
       ) : null }
       { (logEvent.ok || callSignature) && (
         <>
-          <RowHeader isLoading={ isLoading }>Name</RowHeader>
+          <RowHeader isLoading={ isLoading } pt={ 0 }>Name</RowHeader>
           <GridItem>
             { logEvent.ok ?
               <LogEventSignature event={ logEvent.event } isLoading={ isLoading }/> :
