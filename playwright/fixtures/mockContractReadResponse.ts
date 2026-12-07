@@ -47,7 +47,7 @@ const fixture: TestFixture<MockContractReadResponseFixture, { page: Page }> = as
           args,
         }),
         to: address,
-        value: params?.value,
+        ...(params?.value !== undefined ? { value: params.value } : {}),
       };
 
       if (!isEqual(params, callParams) || id === undefined || json?.method !== rpcMethod) {
