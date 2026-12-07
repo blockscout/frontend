@@ -18,7 +18,7 @@ interface Props {
 const SearchResultItemDomain = ({ data }: Props) => {
   return (
     <SearchResultListItem
-      href={ route({ pathname: '/address/[hash]', query: { hash: String(data.address) } }) }
+      href={ data.address ? route({ pathname: '/address/[hash]', query: { hash: data.address } }) : undefined }
     >
       <EnsEntity
         domain={ data.name }

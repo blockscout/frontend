@@ -86,7 +86,7 @@ const SearchResultsList = <T extends QueryType>({ queryType, query, maxItems = I
               }
               case 'domains': {
                 const domain = item as multichain.Domain;
-                return <SearchResultItemDomain key={ domain.address } data={ domain }/>;
+                return <SearchResultItemDomain key={ `${ domain.protocol?.id }-${ domain.name }` } data={ domain }/>;
               }
               default:
                 return null;
@@ -97,7 +97,7 @@ const SearchResultsList = <T extends QueryType>({ queryType, query, maxItems = I
 
       { query.isFetching && <ContentLoader maxW="240px" mt={ 6 }/> }
 
-      <Box h="0" w="100px" ref={ cutRef }/>
+      { maxItems === Infinity && <Box h="0" w="100px" ref={ cutRef }/> }
     </Flex>
   );
 };
