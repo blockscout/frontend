@@ -26,14 +26,16 @@ const APPROVAL_ABI = {
   type: 'event',
 } satisfies AbiEvent;
 
-const buildLog = (abi: AbiEvent, topics: schemas['Log']['topics']): Pick<schemas['Log'], 'decoded' | 'topics' | 'data'> => ({
+type LogEventSource = Parameters<typeof resolveLogEvent>[0];
+
+const buildLog = (abi: AbiEvent, topics: schemas['Log']['topics']): LogEventSource => ({
   // The generated response type declares `abi` as an empty object, so an event ABI can only be assigned through a cast.
   decoded: { method_call: null, method_id: null, parameters: [], abi: abi as unknown as schemas['DecodedLogInput']['abi'] },
   topics,
   data: TOPIC_OF_TWO,
 });
 
-const mapTopicsOf = (log: Pick<schemas['Log'], 'decoded' | 'topics' | 'data'>): Array<[ number, string, string | undefined, string | undefined ]> =>
+const mapTopicsOf = (log: LogEventSource): Array<[ number, string, string | undefined, string | undefined ]> =>
   mapLogTopics(log.topics, resolveLogEvent(log)).map(({ index, hex, parameter }) => [ index, hex, parameter?.name, parameter?.type ]);
 
 describe('mapLogTopics', () => {

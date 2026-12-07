@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import { resolveLogEvent } from './resolve-log-event';
 
-type LogEventSource = Pick<schemas['Log'], 'decoded' | 'topics' | 'data'>;
+type LogEventSource = Parameters<typeof resolveLogEvent>[0];
 
 const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 const RECIPIENT = '0x32ce26D377421954918D8E22389e313663017514';

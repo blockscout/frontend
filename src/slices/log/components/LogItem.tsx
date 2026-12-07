@@ -36,7 +36,11 @@ interface Props {
   type: 'address' | 'transaction';
 }
 
-const RowHeader = ({ children, isLoading, ...rest }: GridItemProps & { isLoading?: boolean }) => (
+interface RowHeaderProps extends GridItemProps {
+  isLoading: boolean | undefined;
+}
+
+const RowHeader = ({ children, isLoading, ...rest }: RowHeaderProps) => (
   <GridItem pt={{ base: 0, lg: 1 }} { ...rest }>
     <Skeleton fontWeight={ 500 } loading={ isLoading } display="inline-block">{ children }</Skeleton>
   </GridItem>

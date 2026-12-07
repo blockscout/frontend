@@ -47,7 +47,7 @@ const LogItemData = ({ hex, abiInputs, isLoading, defaultDataType }: Props) => {
   const defaultDisplayType = hasAbiView ? 'ABI' : (defaultDataType ?? 'Hex');
   const displayType = pickedDisplayType && displayTypes.includes(pickedDisplayType) ? pickedDisplayType : defaultDisplayType;
 
-  const content = (() => {
+  const content = React.useMemo(() => {
     if (displayType === 'ABI' && abiInputs) {
       return abiInputs.map(({ abiParameter, value }, index) => (
         <ContractMethodResultItem key={ index } abiParameter={ abiParameter } data={ value } mode="result"/>
@@ -55,7 +55,7 @@ const LogItemData = ({ hex, abiInputs, isLoading, defaultDataType }: Props) => {
     }
 
     return displayType === 'UTF-8' ? hexToUtf8(hex) : hex;
-  })();
+  }, [ displayType, abiInputs, hex ]);
 
   const displayTypeSelect = displayTypes.length > 1 ? (
     <Select
@@ -73,7 +73,6 @@ const LogItemData = ({ hex, abiInputs, isLoading, defaultDataType }: Props) => {
     <RawDataSnippet
       data={ content }
       rightSlot={ displayTypeSelect }
-      showCopy={ Boolean(displayTypeSelect) }
       isLoading={ isLoading }
       textareaMaxHeight="220px"
       textareaMinHeight="53px"

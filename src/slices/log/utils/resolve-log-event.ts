@@ -59,8 +59,8 @@ const parseCallSignature = (methodCall: string | null | undefined): AbiEvent | u
 
   try {
     const signature: string = `event ${ methodCall }`;
-    const abiItem: unknown = parseAbiItem(signature);
-    return isAbiEvent(abiItem) ? abiItem : undefined;
+    const abiItem = parseAbiItem(signature);
+    return abiItem.type === 'event' ? abiItem : undefined;
   } catch {
     return;
   }
@@ -102,8 +102,9 @@ const decodeTopics = (event: AbiEvent, topics: ReadonlyArray<Hex>): ReadonlyArra
   }
 };
 
-const decodeData = (event: AbiEvent, data: string): ReadonlyArray<DecodedLogInput> | undefined => {
+const decodeData = (event: AbiEvent, rawData: string): ReadonlyArray<DecodedLogInput> | undefined => {
   const nonIndexedInputs = event.inputs.filter((input) => !input.indexed);
+  const data = rawData === '' ? '0x' : rawData;
 
   if (!isHex(data)) {
     return;

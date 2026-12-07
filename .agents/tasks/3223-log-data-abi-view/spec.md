@@ -40,8 +40,9 @@ topics and data.
 2. For a log with a known event, "Name" shows the event signature with its parts told apart by colour:
    the event name, the types, the `indexed` keyword and the parameter names. It reads correctly in the
    light and the dark theme.
-3. When the event cannot be structured but the response carries the call signature, "Name" shows that
-   signature as plain text.
+3. When the log has no known event but the response carries the call signature, "Name" shows that
+   signature as plain text. That holds both when no event can be structured and when the event does not
+   match the log's topics and data.
 4. A log with no decoded data, or with neither an event nor a call signature, shows no "Name" row. The
    "verify the contract" alert is shown as today.
 5. How the method id is presented is not decided yet (`questions.md`, Q02).
@@ -131,7 +132,9 @@ topics and data.
 - **Decoding stays on the client**, with viem, from the event plus `topics` and `data`. The backend's
   `decoded.parameters` is not a source for any part of the log item.
 - **Match check.** An event that does not match the log (the selector differs from topic 0, or the topics
-  or data do not decode with it) counts as no known event for the whole item, not per section.
+  or data do not decode with it) counts as no known event for the whole item, not per section: "Topics"
+  and "Data" show no event parts, and "Name" falls back to the call signature as plain text
+  (requirement 3).
 - **Topic to parameter mapping** follows the order of the event's indexed inputs, starting at topic 1, or
   at topic 0 for an anonymous event.
 - **Topic format options** come from the parameter type by the table in requirement 8. An indexed
@@ -139,7 +142,8 @@ topics and data.
   gets no option of its own.
 - **"Data" keeps the prototype's component**: the display type select, the option set built per log, and
   the tree built from the `Item` parts of `ContractMethodOutput`, imported from the contract slice as they
-  are.
+  are, with one change: an address value in the shared `ItemPrimitive` renders as an address entity with
+  no icon. That also changes address values in the contract read and write method results.
 - **Height.** The "ABI" view takes the same height limit the text views have; the prototype's exemption is
   dropped.
 - **`LogDecodedInputData` is not changed.** `LogItem` stops using it; its other consumers keep it.

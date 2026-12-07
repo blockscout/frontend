@@ -8,6 +8,7 @@ const ADDRESS_TOPIC = '0x00000000000000000000000032ce26d377421954918d8e22389e313
 const TOPIC_OF_ZERO = '0x0000000000000000000000000000000000000000000000000000000000000000';
 const TOPIC_OF_ONE = '0x0000000000000000000000000000000000000000000000000000000000000001';
 const TOPIC_OF_ALL_ONES = '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff';
+const MAX_UINT256 = '115792089237316195423570985008687907853269984665640564039457584007913129639935';
 const TEXT_TOPIC = '0x6475636b00000000000000000000000000000000000000000000000000000000';
 
 describe('getTopicFormats', () => {
@@ -50,11 +51,11 @@ describe('formatTopicValue', () => {
   });
 
   it.each([
-    [ 'an unsigned integer', 'uint256', '115792089237316195423570985008687907853269984665640564039457584007913129639935' ],
+    [ 'an unsigned integer', 'uint256', MAX_UINT256 ],
     [ 'a signed integer', 'int256', '-1' ],
     [ 'a narrow signed integer', 'int24', '-1' ],
-    [ 'a type with no reading of its own', 'bytes32', '115792089237316195423570985008687907853269984665640564039457584007913129639935' ],
-    [ 'a topic with no parameter', undefined, '115792089237316195423570985008687907853269984665640564039457584007913129639935' ],
+    [ 'a type with no reading of its own', 'bytes32', MAX_UINT256 ],
+    [ 'a topic with no parameter', undefined, MAX_UINT256 ],
   ])('reads a topic of all ones as a number for %s', (_, type, expected) => {
     expect(formatTopicValue(TOPIC_OF_ALL_ONES, 'number', type)).toBe(expected);
   });
