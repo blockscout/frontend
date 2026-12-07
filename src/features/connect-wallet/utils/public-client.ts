@@ -14,7 +14,7 @@ export const isPublicClientAvailable = !currentChain || Boolean(rpcUrl);
 let publicClientPromise: Promise<PublicClient | undefined> | undefined;
 
 // The first call imports viem, so call it from the async function that needs the client, not at module
-// load. All callers share one client, so its multicall batching spans them.
+// load.
 export function getPublicClient(): Promise<PublicClient | undefined> {
   if (!isPublicClientAvailable) {
     return Promise.resolve(undefined);
@@ -26,9 +26,6 @@ export function getPublicClient(): Promise<PublicClient | undefined> {
       return createPublicClient({
         chain: currentChain,
         transport: http(rpcUrl),
-        batch: {
-          multicall: true,
-        },
       });
     } catch {
       return undefined;
