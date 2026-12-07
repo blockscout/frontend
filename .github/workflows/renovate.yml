@@ -11,6 +11,13 @@ on:
   # A run by hand opens what was asked for on the Dependency Dashboard and refreshes the open pull
   # requests, at any time.
   workflow_dispatch:
+  # Every weekly pull request rewrites pnpm-lock.yaml, so a merged one, or any other merge that changes
+  # the lockfile, leaves the rest conflicted. Renovate rebases a conflicted pull request only when it runs,
+  # so this run does it right away instead of a week later. Outside the window it opens nothing new.
+  push:
+    branches: [ main ]
+    paths:
+      - 'pnpm-lock.yaml'
 
 permissions:
   contents: read
