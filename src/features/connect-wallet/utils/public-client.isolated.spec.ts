@@ -99,7 +99,6 @@ describe('public-client', () => {
       expect(viemMock.createPublicClient).toHaveBeenCalledWith({
         chain: chainsMock.currentChain,
         transport: HTTP_TRANSPORT,
-        batch: { multicall: true },
       });
     });
 
