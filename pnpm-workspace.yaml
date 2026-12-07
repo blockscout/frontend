@@ -34,6 +34,7 @@ overrides:
   handlebars: "^4.7.10" # eslint-plugin-boundaries and @boundaries/elements pin 4.7.9
   js-yaml: "^4.3.2" # swagger-ui-react pins 4.1.1
   'viem>ws': "^8.21.0" # viem pins 8.18.x
+  'engine.io-client>ws': "^8.23.0" # engine.io-client 6.6.8 pins ~8.21.0
   'typed-rest-client>qs': "^6.16.1" # typed-rest-client 2.3.1 pins 6.15.1, and @stryker-mutator/core holds it at 2.3.x
   # @walletconnect/utils 2.21.x pins query-string 7.1.3, which holds decode-uri-component 0.2.2, and never
   # imports it (2.21.9 dropped it as unused: WalletConnect/walletconnect-monorepo#6855)
