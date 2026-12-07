@@ -43,8 +43,10 @@ export const formatTopicValue = (hex: string, format: TopicFormat, parameterType
     case 'text':
       return hexToUtf8(hex);
     case 'number':
+      // Stryker disable next-line ConditionalExpression: the regexp rejects the string "undefined" anyway; the check narrows the type for test()
       return toBigInt(hex, parameterType !== undefined && SIGNED_INTEGER_TYPE_REGEXP.test(parameterType)).toString();
     case 'bool':
+      // Stryker disable next-line BooleanLiteral: a value is zero whether it is read as signed or unsigned
       return String(toBigInt(hex, false) !== BigInt(0));
   }
 };

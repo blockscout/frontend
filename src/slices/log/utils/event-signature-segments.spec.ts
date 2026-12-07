@@ -70,6 +70,12 @@ describe('getEventSignatureSegments', () => {
     expect(segments).toContainEqual({ kind: 'type', text: '(uint256,(uint8,address)[])' });
   });
 
+  it('writes a tuple that has no components as its type', () => {
+    const segments = getEventSignatureSegments(buildEvent([ { name: 'order', type: 'tuple' } ]));
+
+    expect(segments).toContainEqual({ kind: 'type', text: 'tuple' });
+  });
+
   it('writes an unnamed parameter as its type alone', () => {
     const segments = getEventSignatureSegments(buildEvent([
       { type: 'uint256', indexed: true },

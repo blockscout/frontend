@@ -68,6 +68,13 @@ describe('mapLogTopics', () => {
     ]);
   });
 
+  it('skips the empty topics', () => {
+    expect(mapLogTopics([ ADDRESS_TOPIC, '', null, TOPIC_OF_TWO ], { ok: false, reason: 'no_event' })).toEqual([
+      { index: 0, hex: ADDRESS_TOPIC, parameter: undefined },
+      { index: 1, hex: TOPIC_OF_TWO, parameter: undefined },
+    ]);
+  });
+
   it('leaves every topic without a parameter when the event does not match the log', () => {
     const log = buildLog(APPROVAL_ABI, [ toEventSelector(APPROVAL_ABI), ADDRESS_TOPIC, null, null ]);
 

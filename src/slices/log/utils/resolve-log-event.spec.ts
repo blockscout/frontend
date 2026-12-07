@@ -17,6 +17,7 @@ const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 const RECIPIENT = '0x32ce26D377421954918D8E22389e313663017514';
 const RECIPIENT_TOPIC = '0x00000000000000000000000032ce26d377421954918d8e22389e313663017514';
 const ORDER_HASH = '0xf0ddc1a089d95fc5eb13d4d8e7a9b3315f67bfe5f0a4b4bc341074951ef9859c';
+const TOPIC_OF_ONE = '0x0000000000000000000000000000000000000000000000000000000000000001';
 const TOPIC_OF_TWO = '0x0000000000000000000000000000000000000000000000000000000000000002';
 
 const NESTED_TUPLE_ABI = {
@@ -63,6 +64,15 @@ const FLAGGED_ABI = {
     { indexed: true, name: 'ids', type: 'uint256[]' },
   ],
   name: 'Flagged',
+  type: 'event',
+} satisfies AbiEvent;
+
+const SIGNED_ABI = {
+  anonymous: false,
+  inputs: [
+    { indexed: true, name: 'signature', type: 'bytes' },
+  ],
+  name: 'Signed',
   type: 'event',
 } satisfies AbiEvent;
 
@@ -130,17 +140,34 @@ describe('resolveLogEvent', () => {
     });
 
     it('decodes an indexed value of a static type and leaves a hashed one as its topic', () => {
-      const topics = [ toEventSelector(FLAGGED_ABI), '0x0000000000000000000000000000000000000000000000000000000000000001', ORDER_HASH, RECIPIENT_TOPIC ];
+      const topics = [ toEventSelector(FLAGGED_ABI), TOPIC_OF_ONE, ORDER_HASH, RECIPIENT_TOPIC ];
       const result = resolveLogEvent(buildLog(FLAGGED_ABI, '0x', topics));
 
       expect(result.ok && result.indexedInputs.map(({ value }) => value)).toEqual([ true, ORDER_HASH, RECIPIENT_TOPIC ]);
     });
 
-    it('resolves an event that has no non-indexed inputs with an empty list of them', () => {
+    it('leaves an indexed bytes value as its topic', () => {
+      const result = resolveLogEvent(buildLog(SIGNED_ABI, '0x', [ toEventSelector(SIGNED_ABI), ORDER_HASH ]));
+
+      expect(result.ok && result.indexedInputs.map(({ value }) => value)).toEqual([ ORDER_HASH ]);
+    });
+
+    it.each([
+      [ '0x', '0x' ],
+      [ 'empty', '' ],
+    ])('resolves an event that has no non-indexed inputs with an empty list of them when the data is %s', (_, data) => {
       const topics = [ toEventSelector(TRANSFER_ABI), RECIPIENT_TOPIC, RECIPIENT_TOPIC, TOPIC_OF_TWO ];
-      const result = resolveLogEvent(buildLog(TRANSFER_ABI, '0x', topics));
+      const result = resolveLogEvent(buildLog(TRANSFER_ABI, data, topics));
 
       expect(result.ok && result.nonIndexedInputs).toEqual([]);
+      expect(result.ok && result.indexedInputs.map(({ value }) => value)).toEqual([ RECIPIENT, RECIPIENT, BigInt(2) ]);
+    });
+
+    it('accepts an ABI input that has no name', () => {
+      const abi = { ...TRANSFER_ABI, inputs: [ ...TRANSFER_ABI.inputs.slice(0, 2), { indexed: true, type: 'uint256' } ] };
+      const topics = [ toEventSelector(TRANSFER_ABI), RECIPIENT_TOPIC, RECIPIENT_TOPIC, TOPIC_OF_TWO ];
+      const result = resolveLogEvent(buildLog(abi, '0x', topics));
+
       expect(result.ok && result.indexedInputs.map(({ value }) => value)).toEqual([ RECIPIENT, RECIPIENT, BigInt(2) ]);
     });
 
@@ -160,6 +187,9 @@ describe('resolveLogEvent', () => {
       [ 'an empty object', {} ],
       [ 'not an event', { ...TRANSFER_ABI, type: 'function' } ],
       [ 'an event with a tuple input that has no components', { ...TRANSFER_ABI, inputs: [ { name: 'order', type: 'tuple' } ] } ],
+      [ 'an event with an input that has no type', { ...TRANSFER_ABI, inputs: [ { name: 'from', indexed: true } ] } ],
+      [ 'an event with an input whose name is not a string', { ...TRANSFER_ABI, inputs: [ { name: 42, type: 'address', indexed: true } ] } ],
+      [ 'an event without a name', { ...TRANSFER_ABI, name: undefined } ],
     ])('resolves the event from the call signature when the ABI is %s', (_, abi) => {
       const result = resolveLogEvent(buildLog(abi, logMocks.withTupleArrayAbi.data, logMocks.withTupleArrayAbi.topics, METHOD_CALL));
 
@@ -203,6 +233,7 @@ describe('resolveLogEvent', () => {
       [ 'the log has more topics than the event has indexed inputs', [ toEventSelector(NESTED_TUPLE_ABI), RECIPIENT_TOPIC, RECIPIENT_TOPIC, null ] ],
       [ 'a topic does not hold a value of its type', [ toEventSelector(FLAGGED_ABI), TOPIC_OF_TWO, ORDER_HASH, RECIPIENT_TOPIC ] ],
       [ 'a topic is not hex', [ toEventSelector(FLAGGED_ABI), 'duck', ORDER_HASH, RECIPIENT_TOPIC ] ],
+      [ 'a topic of a hashed value is not hex', [ toEventSelector(FLAGGED_ABI), TOPIC_OF_ONE, 'duck', RECIPIENT_TOPIC ] ],
     ])('reports a topics mismatch when %s', (_, topics) => {
       const abi = topics[0] === toEventSelector(FLAGGED_ABI) ? FLAGGED_ABI : NESTED_TUPLE_ABI;
       const data = abi === FLAGGED_ABI ? '0x' : NESTED_TUPLE_DATA;

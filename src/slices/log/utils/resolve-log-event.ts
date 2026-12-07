@@ -53,6 +53,7 @@ const isAbiEvent = (value: unknown): value is AbiEvent =>
   value.inputs.every(isAbiParameter);
 
 const parseCallSignature = (methodCall: string | null | undefined): AbiEvent | undefined => {
+  // Stryker disable next-line ConditionalExpression: parseAbiItem throws on "event ", "event null" and "event undefined", and the catch returns undefined
   if (!methodCall) {
     return;
   }
@@ -60,6 +61,7 @@ const parseCallSignature = (methodCall: string | null | undefined): AbiEvent | u
   try {
     const signature: string = `event ${ methodCall }`;
     const abiItem = parseAbiItem(signature);
+    // Stryker disable next-line ConditionalExpression: the "event " prefix makes parseAbiItem return an event or throw; the check narrows AbiItem to AbiEvent
     return abiItem.type === 'event' ? abiItem : undefined;
   } catch {
     return;
@@ -106,6 +108,7 @@ const decodeData = (event: AbiEvent, rawData: string): ReadonlyArray<DecodedLogI
   const nonIndexedInputs = event.inputs.filter((input) => !input.indexed);
   const data = rawData === '' ? '0x' : rawData;
 
+  // Stryker disable next-line ConditionalExpression: non-hex data fails the '0x' check or throws in decodeAbiParameters; the guard narrows it to Hex
   if (!isHex(data)) {
     return;
   }
@@ -129,6 +132,7 @@ export const resolveLogEvent = ({ decoded, topics, data }: LogEventSource): LogE
     return { ok: false, reason: 'no_event' };
   }
 
+  // Stryker disable next-line ConditionalExpression: the response type and JSON rule out an undefined topic; the operand is a defensive guard
   const logTopics = topics.filter((topic) => topic !== null && topic !== undefined);
 
   if (!logTopics.every((topic): topic is Hex => isHex(topic))) {
