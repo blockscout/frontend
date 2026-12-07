@@ -76,7 +76,7 @@ topics and data.
 14. The "Hex" view shows the raw data.
 15. "UTF-8" is offered only in a log list that offers it today (a Zilliqa Scilla transaction or contract),
     with the same default as today.
-16. With a single display type, "Data" shows no select.
+16. With a single display type, "Data" shows no select and no copy button, as today.
 17. The copy button copies the shown text in the "Hex" and "UTF-8" views. The "ABI" view has no copy
     button.
 18. The content of "Data" has one height limit in every view and scrolls beyond it.

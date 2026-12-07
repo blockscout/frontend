@@ -73,6 +73,7 @@ const LogItemData = ({ hex, abiInputs, isLoading, defaultDataType }: Props) => {
     <RawDataSnippet
       data={ content }
       rightSlot={ displayTypeSelect }
+      showCopy={ Boolean(displayTypeSelect) }
       isLoading={ isLoading }
       textareaMaxHeight="220px"
       textareaMinHeight="53px"
