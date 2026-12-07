@@ -171,7 +171,7 @@ jobs:
     needs: [ vitest_tests ]
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
-    # Outside the run's own 15-min wall-clock budget (tools/mutation-testing/config.ts), leaving room
+    # Outside the run's own 15-min wall-clock budget (mutation-testing.config.json), leaving room
     # for checkout and install so that expiring the budget still reaches the truncation report rather
     # than being killed mid-write. A normal PR gets nowhere near either bound.
     timeout-minutes: 20

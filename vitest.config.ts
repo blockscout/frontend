@@ -39,7 +39,7 @@ export default defineConfig({
       '**/node_modules/**',
       '**/node_modules_linux/**',
       '.claude/worktrees/**',
-      'tools/mutation-testing/.stryker-tmp/**',
+      '.mutation-testing/**',
     ],
     projects: [
       {

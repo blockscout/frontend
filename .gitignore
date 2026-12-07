@@ -64,11 +64,8 @@ npm-debug.log*
 # compiled React profile aggregator
 /tools/profiling/dist/
 
-# mutation-testing per-run compile output, reports, Stryker's sandbox and the run lock
-/tools/mutation-testing/.build.*/
-/tools/mutation-testing/reports/
-/tools/mutation-testing/.stryker-tmp/
-/tools/mutation-testing/.lock
+# mutation-testing run output: reports, Stryker's sandbox and config, and the run lock
+/.mutation-testing/
 
 # compiled Playwright runner
 /tools/playwright/dist/
