@@ -1297,7 +1297,7 @@ To obtain the variable values, please refer to the [reCAPTCHA documentation](htt
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_POSTHOG_API_KEY | `string` | Project API key for [PostHog](https://posthog.com/) product analytics | Required | - | `<your-secret>` | v2.12.0+ |
 | NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES | `string` | JSON-like string with a subset of the [posthog-js config](https://posthog.com/docs/libraries/js/config) merged over the app defaults | - | - | `{"disable_session_recording": false}` | v2.12.0+ |
-| NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED | `boolean` | Set to `true` to send client-side errors to PostHog error tracking | - | `false` | `true` | upcoming |
+| NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED | `boolean` | Set to `true` to send client-side errors to PostHog error tracking | - | `false` | `true` | v2.14.0+ |
 
 &nbsp;
 
