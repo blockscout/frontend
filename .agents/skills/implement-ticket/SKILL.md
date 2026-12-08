@@ -44,7 +44,7 @@ linked node for structure, values and names, plus `get_screenshot`. Map what you
 components and theme tokens yourself, with `.agents/rules/design-conventions.md` for the settled layout
 questions.
 
-An icon or other visual asset the mockup shows and the spec does not name is a human touchpoint. Do not
+An icon or other visual asset the mockup shows and the repo lacks is a human touchpoint. Do not
 pick a stand-in: leave the leaf unchecked and hand off at it (Step 5), naming the asset.
 
 Every style leaf covers **all breakpoints**: the mobile node when the ticket links one, otherwise the
@@ -73,7 +73,7 @@ if this run started it. A server that was already running is the developer's and
 ## Step 5 — Close
 
 Key the close to whether the ticket has any **human touchpoint** — a `[human]` leaf, a `(human)`
-acceptance criterion, a spec deviation, or an asset the spec does not name (Step 3).
+acceptance criterion, a spec deviation, or an asset the repo lacks (Step 3).
 
 A **spec deviation** is work that goes beyond or against the main `spec.md`: its Functional Requirements,
 Data & API or UI inventory. The developer rules on every one, so it is a touchpoint even on a ticket that

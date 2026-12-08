@@ -33,7 +33,7 @@ Gather, in roughly this order:
 4. **Figma mockups** — enumerate the Figma links the task carries: one node link per screen and per
    state, hidden layers ignored. Record the links for the spec's UI inventory. List the icons and other
    visual assets the mockups show that the repo lacks, and ask the developer to save them into the repo
-   (icons in `src/sprite/icons/`), so the spec can name every asset the task uses.
+   (icons in `src/sprite/icons/`).
 
 Then run two mechanical cross-checks; every mismatch becomes an open question for the backend owner or PM:
 
