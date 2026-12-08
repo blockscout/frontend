@@ -6,108 +6,93 @@ import React from 'react';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 
-import hexToAddress from 'src/shared/data/transformers/hex-to-address';
-import hexToUtf8 from 'src/shared/data/transformers/hex-to-utf8';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
-import { SelectContent, SelectControl, SelectItem, SelectRoot, SelectValueText } from 'src/toolkit/chakra/select';
+import type { OnValueChangeHandler, SelectOption } from 'src/toolkit/chakra/select';
+import { Select } from 'src/toolkit/chakra/select';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
 
+import type { LogTopicItem } from '../utils/map-log-topics';
+import type { TopicFormat } from '../utils/topic-format';
+import { formatTopicValue, getTopicFormats } from '../utils/topic-format';
 import LogIndex from './LogIndex';
 
-interface Props {
-  hex: string;
-  index: number;
+interface Props extends Pick<LogTopicItem, 'hex' | 'index'> {
+  parameter?: LogTopicItem['parameter'];
   isLoading?: boolean;
 }
 
-type DataType = 'hex' | 'text' | 'address' | 'number';
+// The width a truncated address needs; with less room than this the value wraps to its own line on mobile.
+const VALUE_MIN_WIDTH = '120px';
 
-const VALUE_CONVERTERS: Record<DataType, (hex: string) => string> = {
-  hex: (hex) => hex,
-  text: hexToUtf8,
-  address: hexToAddress,
-  number: (hex) => BigInt(hex).toString(),
-};
-const OPTIONS: Array<DataType> = [ 'hex', 'address', 'text', 'number' ];
+const LogTopic = ({ hex, index, parameter, isLoading }: Props) => {
+  const [ pickedFormat, setPickedFormat ] = React.useState<TopicFormat>();
 
-const collection = createListCollection({
-  items: OPTIONS.map((option) => ({
-    value: option,
-    label: capitalize(option),
-  })),
-});
+  const parameterType = parameter?.type;
+  const formats = getTopicFormats(parameterType);
+  const format = pickedFormat && formats.includes(pickedFormat) ? pickedFormat : formats[0];
+  const hasFormatSelect = index !== 0 || Boolean(parameter);
 
-const LogTopic = ({ hex, index, isLoading }: Props) => {
-  const [ selectedDataType, setSelectedDataType ] = React.useState<DataType>('hex');
+  const collection = React.useMemo(() => createListCollection<SelectOption>({
+    items: formats.map((item) => ({ label: capitalize(item), value: item })),
+  }), [ formats ]);
 
-  const handleSelectChange = React.useCallback((details: { value: Array<string> }) => {
-    setSelectedDataType(details.value[0] as DataType);
-  }, []);
+  const handleValueChange: OnValueChangeHandler = React.useCallback(({ value }) => {
+    setPickedFormat(formats.find((item) => item === value[0]));
+  }, [ formats ]);
 
-  const value = VALUE_CONVERTERS[selectedDataType.toLowerCase() as Lowercase<DataType>](hex);
+  const value = formatTopicValue(hex, format, parameterType);
 
-  const content = (() => {
-    switch (selectedDataType) {
-      case 'hex':
-      case 'number':
-      case 'text': {
-        return (
-          <>
-            <Skeleton loading={ isLoading } overflow="hidden" whiteSpace="nowrap">
-              <Truncate value={ value }/>
-            </Skeleton>
-            <CopyToClipboard text={ value } isLoading={ isLoading }/>
-          </>
-        );
-      }
-
-      case 'address': {
-        return (
-          <AddressEntity
-            address={{ hash: value, name: '' }}
-            isLoading={ isLoading }
-          />
-        );
-      }
-    }
-  })();
+  const content = format === 'address' ? (
+    <AddressEntity
+      address={{ hash: value, name: '' }}
+      isLoading={ isLoading }
+      minW={ 0 }
+    />
+  ) : (
+    <>
+      <Skeleton loading={ isLoading } overflow="hidden" whiteSpace="nowrap">
+        <Truncate value={ value }/>
+      </Skeleton>
+      <CopyToClipboard text={ value } isLoading={ isLoading }/>
+    </>
+  );
 
   return (
-    <Flex alignItems="center" px={{ base: 0, lg: 3 }} _notFirst={{ mt: 3 }} overflow="hidden" maxW="100%">
+    <Flex
+      alignItems="center"
+      flexWrap={{ base: 'wrap', lg: 'nowrap' }}
+      columnGap={ 3 }
+      rowGap={ 1 }
+      minH={ 8 }
+      maxW="100%"
+    >
       <LogIndex
         isLoading={ isLoading }
-        textStyle="xs"
-        mr={ 3 }
-        minW={ 6 }
-        height={ 6 }
+        textStyle="sm"
+        minW={ 8 }
+        height={ 8 }
+        flexShrink={ 0 }
+        whiteSpace="nowrap"
+        hint="Topic index"
       >
-        { index }
+        { parameter?.name ? `${ index }: ${ parameter.name }` : index }
       </LogIndex>
-      { index !== 0 && (
-        <SelectRoot
+      { hasFormatSelect && (
+        <Select
           collection={ collection }
-          variant="outline"
-          value={ [ selectedDataType ] }
-          onValueChange={ handleSelectChange }
-          mr={ 3 }
+          placeholder="Data type"
+          value={ [ format ] }
+          onValueChange={ handleValueChange }
+          loading={ isLoading }
           flexShrink={ 0 }
           width="fit-content"
-        >
-          <SelectControl w="105px" loading={ isLoading }>
-            <SelectValueText placeholder="Data type"/>
-          </SelectControl>
-          <SelectContent>
-            { collection.items.map((item) => (
-              <SelectItem item={ item } key={ item.value }>
-                { item.label }
-              </SelectItem>
-            )) }
-          </SelectContent>
-        </SelectRoot>
+        />
       ) }
-      { content }
+      <Flex alignItems="center" minW={ 0 } minH={ 8 } flexGrow={ 1 } flexBasis={ VALUE_MIN_WIDTH }>
+        { content }
+      </Flex>
     </Flex>
   );
 };
