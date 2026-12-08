@@ -39,16 +39,10 @@ Start at the **first unchecked** leaf and work in order, checking each box as it
 after a human touchpoint skips the leaves already checked. Stop at the first **unchecked** `[human]` leaf
 and hand off (Step 5).
 
-**A style leaf** (the one linking a Figma node) takes the component to the mockup. The mockup is the source; the readout is an optional help, never a prerequisite:
-
-- **The leaf links a readout block** → read it (the task folder's `design-readout.md`) and the node's
-  sidecar in the main checkout (`tools/design-readout/CONTEXT.md` says where
-  and what is in it): the component, props and theme tokens per node are already settled there, and the
-  shipped code it names is the reference. Take a Figma screenshot (`get_screenshot` on the linked node)
-  to see what the rows do not show.
-- **No readout** → work from the mockup through the Figma MCP: `get_design_context` on the linked node
-  for structure, values and names, plus `get_screenshot`. Do **not** run `pnpm design:readout`. Map what you see to the repo's components and theme tokens yourself, with
-  `tools/design-readout/layout-conventions.md` for the settled layout questions.
+**A style leaf** (the one linking a Figma node) takes the component to the mockup. Work from the mockup through the Figma MCP: `get_design_context` on the
+linked node for structure, values and names, plus `get_screenshot`. Map what you see to the repo's
+components and theme tokens yourself, with `.agents/rules/design-conventions.md` for the settled layout
+questions.
 
 Every style leaf covers **all breakpoints**: the mobile node when the ticket links one, otherwise the
 desktop layout adapted the way neighbouring views do. An item that is still with the designer is a
@@ -84,7 +78,7 @@ has no other. The ticket's own `spec.md` is yours to edit until it freezes, and 
 deviation.
 
 - **No open touchpoint** — no unchecked `[human]` leaf, no `(human)` criterion the developer has not
-  yet confirmed, and no spec deviation the developer has not ruled on → commit (Step 7). Done. A ticket
+  yet confirmed, and no spec deviation the developer has not ruled on → commit (Step 6). Done. A ticket
   with no touchpoint at all lands here on its first run; a ticket whose touchpoints are all `[human]`
   leaves lands here once the last one is checked.
 - **An open touchpoint** → stop and hand off. Stop at the first **unchecked** `[human]` leaf; or, when no
@@ -122,11 +116,9 @@ deviation.
   - **At a `[human]` leaf** → **verify** in the running app and **fix** by hand, leaving the fixes
     unstaged; then check the leaf's box and ask the session to continue — it resumes from the next
     unchecked leaf (Step 3), never by re-invoking the skill.
-  - **At the `(human)` criteria, on a ticket with a style leaf** (one linking a Figma node) → **verify**
-    against the linked node at every breakpoint, **fix** by hand leaving the fixes unstaged, then say
-    **"record my corrections"** (Step 6). That reply also confirms the ticket's `(human)` criteria.
-  - **At the `(human)` criteria, no style leaf** → **verify** and **fix** the same way, then confirm the
-    criteria and ask the session to commit (Step 7).
+  - **At the `(human)` criteria** → **verify** and **fix** by hand, leaving the fixes unstaged; on a
+    ticket with a style leaf (one linking a Figma node), verify against the linked node at every
+    breakpoint. Then confirm the criteria and ask the session to commit (Step 6).
   - **With a spec deviation**, at any of the stops above or as the only touchpoint → **rule** on the
     proposed amendment. For each deviation the hand-off quotes the `spec.md` line as it stands and as you
     would write it, or the new line and where it goes.
@@ -139,7 +131,7 @@ deviation.
 
     - An unchecked leaf remains → resume Step 3.
     - Every leaf is checked and another touchpoint is still open → hand off again.
-    - No touchpoint is open → commit (Step 7).
+    - No touchpoint is open → commit (Step 6).
 
     A hand-off reached through either of the first two is a later hand-off, and stages as one.
 
@@ -148,15 +140,7 @@ deviation.
 
   The stopping turn ends at its bullet.
 
-## Step 6 — Record corrections
-
-Entered when the developer says **"record my corrections"** after a hand-off on a ticket with a style
-leaf. Spawn a **subagent** with [`record-corrections.md`](record-corrections.md) as its brief and the
-leaf's Figma node URL; when the leaf had a readout, point it at the node's block and
-sidecar too. The subagent reads the developer's unstaged fixes back as gap-log lines, confirms the batch
-with the developer and records it; it edits no source file. After the batch, commit (Step 7).
-
-## Step 7 — Commit
+## Step 6 — Commit
 
 Tick the box of each `(human)` criterion the developer confirmed. Check the ticket's box in `progress.md`, then **commit** the entire body of work — the box tick folded
 into the commit so the worktree is clean after, except an `inbox.md` written mid-run, which stays

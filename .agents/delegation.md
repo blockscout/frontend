@@ -23,11 +23,10 @@ agent-friendly, loosen the boundary here via a normal PR — don't renegotiate i
 - Fixing a red CI run inside the review loop (`.agents/skills/review-loop/ci-fixes.md`), including updating a Playwright
   baseline when the diff is explained by a spec requirement the commit cites; any other visual diff, and
   any fix that changes behaviour or restructures beyond the finding, stops for a human.
-- Design readouts from Figma nodes (`design-readout` skill) — recognition only, never implementation.
 
 ## Humans only, for now
 
-- Visual polish of any kind, and any visual asset the readout did not recognize and the spec does not name.
+- Visual polish of any kind, and any visual asset the spec does not name.
 - Generating and eyeballing Playwright screenshot baselines, beyond the cited-requirement case above — and
   only **once the component matches the mockup**, because a baseline of placeholder presentation is worse
   than no baseline at all.

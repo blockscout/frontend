@@ -44,7 +44,6 @@
     "test:vitest:watch": "vitest",
     "test:code-complexity": "code-complexity",
     "test:mutation-testing": "mutation-testing",
-    "design:readout": "./tools/design-readout/run.sh",
     "release": "./tools/release/run.sh",
     "home:bump": "home-bump",
     "monitoring:prometheus:local": "docker run --name blockscout_prometheus -d -p 127.0.0.1:9090:9090 -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus",

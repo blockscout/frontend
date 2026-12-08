@@ -106,7 +106,7 @@ commit, and `git status` is clean apart from an `inbox.md`. Any mismatch stops t
 2. Fire a `PushNotification`: the ticket and what the developer is asked to do, in one line.
 3. End the turn and wait.
 4. Send the developer's reply **verbatim** to the **same** worker with `SendMessage`. The worker holds the
-   ticket's context, so a hand-fix report, a bug to fix and "record my corrections" all go to it unread.
+   ticket's context, so a hand-fix report and a bug to fix both go to it unread.
 
 A ticket keeps one worker until it commits, across any number of these rounds.
 

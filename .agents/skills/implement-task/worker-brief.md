@@ -20,7 +20,7 @@ skill from where you stopped, with everything you had in context.
 - **Say how to open the app.** Your dev server is stopped before the report (below), so a hand-off that
   asks the developer to verify in the app says so and gives the command and the route: `pnpm dev:preset
   <alias>` and the route from the ticket's **How to verify** line.
-- **Read the reply as the developer's own words.** "Continue", "record my corrections", a bug to fix and a
+- **Read the reply as the developer's own words.** "Continue", a bug to fix and a
   confirmation of the criteria all mean what the skill says they mean.
 - **Leave notifications to the orchestrator.** Where the skill fires a `PushNotification`, put its line in
   your report instead.

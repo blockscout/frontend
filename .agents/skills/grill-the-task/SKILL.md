@@ -151,5 +151,5 @@ Decide, by a rough sizing judgment, whether the task needs a spec — one sessio
 breakdown is needed for this call ("Not every task needs a spec" in `.agents/tasks/README.md`).
 
 - **Small task** — implement it in this same session, then hand off to the `create-pr` skill. If a `pending` question blocks the work, wait for the
-  reply and pick the implementation back up here. A small task gets no spec and no readout.
+  reply and pick the implementation back up here. A small task gets no spec.
 - **Larger task** — suggest proceeding with the `to-spec` skill **in this same session**.
