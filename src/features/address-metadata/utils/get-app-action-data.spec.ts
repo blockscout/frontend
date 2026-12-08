@@ -37,6 +37,13 @@ describe('getAppActionData', () => {
     expect(getAppActionData([ serviceTagWithoutContent, hiddenProtocolTagWithMeta ])).toBe(hiddenProtocolTagWithMeta.meta);
   });
 
+  it('takes a service tag that has a link and either button text or a logo', () => {
+    const textOnlyServiceTag = { ...serviceTagWithMeta, meta: { ...serviceTagWithMeta.meta, appLogoURL: undefined } };
+    const logoOnlyServiceTag = { ...serviceTagWithMeta, meta: { ...serviceTagWithMeta.meta, appActionButtonText: undefined } };
+    expect(getAppActionData([ textOnlyServiceTag, hiddenProtocolTagWithMeta ])).toBe(textOnlyServiceTag.meta);
+    expect(getAppActionData([ logoOnlyServiceTag, hiddenProtocolTagWithMeta ])).toBe(logoOnlyServiceTag.meta);
+  });
+
   it('ignores an app action on a tag that is neither service nor protocol', () => {
     expect(getAppActionData([ { ...hiddenProtocolTagWithMeta, tagType: 'generic' } ])).toBeNull();
   });
