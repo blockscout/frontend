@@ -106,7 +106,7 @@ commit, and `git status` is clean apart from an `inbox.md`. Any mismatch stops t
 2. Fire a `PushNotification`: the ticket and what the developer is asked to do, in one line.
 3. End the turn and wait.
 4. Send the developer's reply **verbatim** to the **same** worker with `SendMessage`. The worker holds the
-   ticket's context, so a hand-fix report, a bug to fix and "record my corrections" all go to it unread.
+   ticket's context, so a hand-fix report and a bug to fix both go to it unread.
 
 A ticket keeps one worker until it commits, across any number of these rounds.
 
@@ -120,15 +120,15 @@ Two replies are addressed to the orchestrator, and it acts on them instead of re
 
 ## Step 5 — Stop the run
 
-A stop leaves the tree exactly as it is: staged work, the developer's unstaged fixes and the checked leaf
-boxes are what the next run resumes from.
+A stop leaves the tree exactly as it is: the uncommitted work, the developer's fixes in it and the checked
+leaf boxes are what the next run resumes from.
 
 1. Send the worker in play, the ticket's or the land step's, one message: stop every background process it
    started, change nothing else, and report what is still running.
 2. Stop a worker only when it is still running and that message cannot reach it. A worker that could not
    be messaged is named in the report instead.
 3. Print the reason for the stop, the worker's report verbatim when it gave one, and the state: the open
-   ticket, its checked leaf boxes, and whether the index holds staged work.
+   ticket, its checked leaf boxes, and whether the working tree holds uncommitted work.
 4. Fire a `PushNotification` with the reason in one line, unless the developer asked for the stop.
 
 **Done when**: the report is printed and no worker is running.

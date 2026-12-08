@@ -10,7 +10,7 @@ See `./rules/architecture.md` for project overview, tech stack, and directory la
 
 ## Design System Rules
 
-See `./rules/design-system.md` for Chakra UI v3 design system configuration and styling rules.
+See `./rules/design-system.md` for Chakra UI v3 design system configuration and styling rules, and `./rules/design-conventions.md` for the layout conventions a mockup does not override.
 
 ## Code Style & Quality
 
@@ -74,7 +74,6 @@ Some directories have a `CONTEXT.md` documenting non-obvious patterns specific t
 - `src/slices/` — slice ownership model (who owns an entity's rendering).
 - `src/sprite/` — SVG sprite build pipeline and which outputs are tracked vs. generated.
 - `src/toolkit/` — the `@blockscout/ui-toolkit` workspace package structure.
-- `tools/design-readout/` — the Figma design readout.
 - `tools/dev-server/` — how the dev server and demo deploy get their env vars from a running instance config.
 - `tools/home/` — the home repo dependency: the pin and its bump, and the registry of the tools it supplies.
 - `tools/playwright/` — the runner for Playwright component tests.

@@ -31,7 +31,9 @@ Gather, in roughly this order:
    skill resolves instance URLs; then `curl`). Note pagination/sorting/filtering params and whether the API
    is production-deployed or staging-only.
 4. **Figma mockups** — enumerate the Figma links the task carries: one node link per screen and per
-   state, hidden layers ignored. Record the links for the spec's UI inventory.
+   state, hidden layers ignored. Record the links for the spec's UI inventory. List the icons and other
+   visual assets the mockups show that the repo lacks, and ask the developer to save them into the repo
+   (icons in `src/sprite/icons/`).
 
 Then run two mechanical cross-checks; every mismatch becomes an open question for the backend owner or PM:
 
@@ -151,5 +153,5 @@ Decide, by a rough sizing judgment, whether the task needs a spec — one sessio
 breakdown is needed for this call ("Not every task needs a spec" in `.agents/tasks/README.md`).
 
 - **Small task** — implement it in this same session, then hand off to the `create-pr` skill. If a `pending` question blocks the work, wait for the
-  reply and pick the implementation back up here. A small task gets no spec and no readout.
+  reply and pick the implementation back up here.
 - **Larger task** — suggest proceeding with the `to-spec` skill **in this same session**.

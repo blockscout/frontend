@@ -52,8 +52,8 @@ Show the dispositions as one table (section, decision, disposition, text) and wa
 ## 3. Apply
 
 Make every approved edit. Then set each processed section's status to `folded`. Commit on the feature
-branch with a pathspec of the task files this run changed, `inbox.md` first among them: the index may
-already hold a ticket's staged hand-off, and that stays out of this commit. A plain subject naming the
+branch with a pathspec of the task files this run changed, `inbox.md` first among them: the working tree
+may already hold a ticket's uncommitted hand-off, and that stays out of this commit. A plain subject naming the
 source, the repo's `Co-Authored-By` trailer.
 
 **Done when:** no section is `pending` and the commit holds exactly the folded files.

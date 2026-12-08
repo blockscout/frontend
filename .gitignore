@@ -70,9 +70,6 @@ npm-debug.log*
 # compiled Playwright runner
 /tools/playwright/dist/
 
-# compiled design-readout CLI
-/tools/design-readout/dist/
-
 # compiled release tool
 /tools/release/dist/
 
