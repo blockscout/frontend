@@ -111,7 +111,6 @@ const schema = composeSchemas([
   featuresSchemas.nameServicesSchema,
   featuresSchemas.rollupSchema,
   featuresSchemas.tacSchema,
-  featuresSchemas.tokenActionButtonSchema,
   featuresSchemas.userOpsSchema,
   servicesSchema,
 ]);
