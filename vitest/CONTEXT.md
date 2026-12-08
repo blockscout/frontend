@@ -49,7 +49,7 @@ What breaks in a shared worker, and what does not:
   `beforeEach`, with an implementation that does nothing (`src/services/mixpanel/provider.spec.ts`,
   `src/shared/pagination/usePaginationActions.spec.ts`). Node, not Vitest, loads the package, so `withEnvs`
   does not re-evaluate it and the spy also reaches code imported inside the callback. Observe the app's
-  analytics event logger the same way, at the SDK it calls (`TokenActionButton.spec.tsx`).
+  analytics event logger the same way, at the SDK it calls.
 
 ### What stays isolated, and why
 

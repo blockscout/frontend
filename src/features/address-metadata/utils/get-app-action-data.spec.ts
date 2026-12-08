@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { hiddenProtocolTagWithMeta, nameTag, protocolTag, protocolTagWithMeta } from 'src/features/address-metadata/mocks/tags';
+import { hiddenProtocolTagWithMeta, nameTag, protocolTag, protocolTagWithMeta, serviceTagWithMeta } from 'src/features/address-metadata/mocks/tags';
 
 import { describe, expect, it } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';
@@ -15,7 +15,21 @@ describe('getAppActionData', () => {
     expect(getAppActionData([ nameTag, protocolTag, styledProtocolTag, hiddenProtocolTagWithMeta ])).toBe(hiddenProtocolTagWithMeta.meta);
   });
 
-  it('ignores an app action on a non-protocol tag', () => {
+  it('takes an app action from a service tag', () => {
+    expect(getAppActionData([ nameTag, serviceTagWithMeta ])).toBe(serviceTagWithMeta.meta);
+  });
+
+  it('prefers a service tag over a protocol tag, whatever their order', () => {
+    expect(getAppActionData([ hiddenProtocolTagWithMeta, serviceTagWithMeta ])).toBe(serviceTagWithMeta.meta);
+    expect(getAppActionData([ serviceTagWithMeta, hiddenProtocolTagWithMeta ])).toBe(serviceTagWithMeta.meta);
+  });
+
+  it('falls back to a protocol tag when the service tag carries no app action', () => {
+    const serviceTagWithoutAction = { ...serviceTagWithMeta, meta: null };
+    expect(getAppActionData([ serviceTagWithoutAction, hiddenProtocolTagWithMeta ])).toBe(hiddenProtocolTagWithMeta.meta);
+  });
+
+  it('ignores an app action on a tag that is neither service nor protocol', () => {
     expect(getAppActionData([ { ...hiddenProtocolTagWithMeta, tagType: 'generic' } ])).toBeNull();
   });
 
