@@ -26,7 +26,8 @@ agent-friendly, loosen the boundary here via a normal PR — don't renegotiate i
 
 ## Humans only, for now
 
-- Visual polish of any kind, and any visual asset the spec does not name.
+- Visual polish of any kind, and adding a visual asset to the repo: the developer saves the ones a mockup
+  needs while the task is grilled, and an asset the spec does not name stops the agent at a touchpoint.
 - Generating and eyeballing Playwright screenshot baselines, beyond the cited-requirement case above — and
   only **once the component matches the mockup**, because a baseline of placeholder presentation is worse
   than no baseline at all.

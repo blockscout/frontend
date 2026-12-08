@@ -44,6 +44,9 @@ linked node for structure, values and names, plus `get_screenshot`. Map what you
 components and theme tokens yourself, with `.agents/rules/design-conventions.md` for the settled layout
 questions.
 
+An icon or other visual asset the mockup shows and the spec does not name is a human touchpoint. Do not
+pick a stand-in: leave the leaf unchecked and hand off at it (Step 5), naming the asset.
+
 Every style leaf covers **all breakpoints**: the mobile node when the ticket links one, otherwise the
 desktop layout adapted the way neighbouring views do. An item that is still with the designer is a
 `Blocked by Q<NN>` edge on the ticket and nothing else — the leaf leaves no marker in the code for it.
@@ -70,27 +73,32 @@ if this run started it. A server that was already running is the developer's and
 ## Step 5 — Close
 
 Key the close to whether the ticket has any **human touchpoint** — a `[human]` leaf, a `(human)`
-acceptance criterion, or a spec deviation.
+acceptance criterion, a spec deviation, or an asset the spec does not name (Step 3).
 
 A **spec deviation** is work that goes beyond or against the main `spec.md`: its Functional Requirements,
 Data & API or UI inventory. The developer rules on every one, so it is a touchpoint even on a ticket that
 has no other. The ticket's own `spec.md` is yours to edit until it freezes, and a change there is never a
 deviation.
 
-- **No open touchpoint** — no unchecked `[human]` leaf, no `(human)` criterion the developer has not
+- **No open touchpoint** — no unchecked `[human]` leaf, no asset still to add, no `(human)` criterion the developer has not
   yet confirmed, and no spec deviation the developer has not ruled on → commit (Step 6). Done. A ticket
   with no touchpoint at all lands here on its first run; a ticket whose touchpoints are all `[human]`
   leaves lands here once the last one is checked.
-- **An open touchpoint** → stop and hand off. Stop at the first **unchecked** `[human]` leaf; or, when no
-  unchecked `[human]` leaf remains but an unconfirmed `(human)` criterion or an unruled spec deviation
+- **An open touchpoint** → stop and hand off. Stop at the first **unchecked** `[human]` leaf or at a style
+  leaf waiting on an asset; or, when neither remains but an unconfirmed `(human)` criterion or an unruled spec deviation
   does, after implementing the leaves and **before** committing. Leave the work in the working tree and stop — nothing is
   committed, staged or stashed.
+
+  A bug the developer reports during a hand-off is fixed in the working tree, on top of their own edits,
+  which stay as they are. Then Step 4 runs again and the close is keyed again from the top of this step.
 
   Say what the developer does next, keyed to where the run stopped:
 
   - **At a `[human]` leaf** → **verify** in the running app and **fix** by hand; then check the leaf's
     box and ask the session to continue — it resumes from the next unchecked leaf (Step 3), never by
     re-invoking the skill.
+  - **At a missing asset** → add it to the repo (an icon goes in `src/sprite/icons/`) and ask the
+    session to continue — it resumes the style leaf (Step 3).
   - **At the `(human)` criteria** → **verify** and **fix** by hand; on a ticket with a style leaf (one
     linking a Figma node), verify against the linked node at every breakpoint. Then confirm the criteria
     and ask the session to commit (Step 6).
@@ -98,8 +106,8 @@ deviation.
     proposed amendment. For each deviation the hand-off quotes the `spec.md` line as it stands and as you
     would write it, or the new line and where it goes.
     - **Confirmed** → edit `spec.md` with the confirmed wording. The edit lands in the ticket's commit.
-    - **Rejected** → the spec stands. Rework the code to it the way a bug reported during the hand-off
-      is fixed. When Step 4 has already run, run it again.
+    - **Rejected** → the spec stands. Rework the code to it the way a reported bug is fixed (above),
+      keeping the developer's edits. When Step 4 has already run, run it again.
 
     A ruling closes its deviation, not the ticket. After the last ruling, key the close again from the
     top of this step:
