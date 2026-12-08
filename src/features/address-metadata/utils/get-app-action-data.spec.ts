@@ -29,6 +29,14 @@ describe('getAppActionData', () => {
     expect(getAppActionData([ serviceTagWithoutAction, hiddenProtocolTagWithMeta ])).toBe(hiddenProtocolTagWithMeta.meta);
   });
 
+  it('falls back to a protocol tag when the service tag has a link but neither button text nor logo', () => {
+    const serviceTagWithoutContent = {
+      ...serviceTagWithMeta,
+      meta: { ...serviceTagWithMeta.meta, appActionButtonText: undefined, appLogoURL: undefined },
+    };
+    expect(getAppActionData([ serviceTagWithoutContent, hiddenProtocolTagWithMeta ])).toBe(hiddenProtocolTagWithMeta.meta);
+  });
+
   it('ignores an app action on a tag that is neither service nor protocol', () => {
     expect(getAppActionData([ { ...hiddenProtocolTagWithMeta, tagType: 'generic' } ])).toBeNull();
   });
@@ -47,6 +55,14 @@ describe('getAppActionData', () => {
     await withEnvs([ [ 'NEXT_PUBLIC_MARKETPLACE_ENABLED', 'false' ] ], async() => {
       const { getAppActionData } = await import('./get-app-action-data');
       expect(getAppActionData([ appIdOnlyTag ])).toBeNull();
+    });
+  });
+
+  it('takes an app id as the app action of a service tag when the marketplace is enabled', async() => {
+    const appIdOnlyServiceTag = { ...appIdOnlyTag, tagType: 'service' as const };
+    await withEnvs([ [ 'NEXT_PUBLIC_MARKETPLACE_ENABLED', 'true' ] ], async() => {
+      const { getAppActionData } = await import('./get-app-action-data');
+      expect(getAppActionData([ appIdOnlyServiceTag, hiddenProtocolTagWithMeta ])).toBe(appIdOnlyServiceTag.meta);
     });
   });
 });
