@@ -83,42 +83,17 @@ deviation.
   leaves lands here once the last one is checked.
 - **An open touchpoint** → stop and hand off. Stop at the first **unchecked** `[human]` leaf; or, when no
   unchecked `[human]` leaf remains but an unconfirmed `(human)` criterion or an unruled spec deviation
-  does, after implementing the leaves and **before** committing. **Stage** the work and stop — nothing is
-  committed or stashed. How to stage depends on whether the ticket has handed off before, by any path
-  into this stop:
-
-  - **The ticket's first hand-off** → `git add -A`, then `git reset -- '*/inbox.md'`: an `inbox.md` that
-    appeared mid-run belongs to `process-task-inbox`, not to the ticket.
-  - **Every later hand-off** → skip `git add -A`: the working tree holds the developer's fixes by then.
-    Put what you changed since the previous hand-off into the index by the procedure below.
-
-  From the first hand-off on, the index is the agent's work and the working tree on top of it is the developer's: their fixes stay
-  **unstaged**, so `git diff` reads back exactly what they changed. When the developer reports a bug during
-  the hand-off and the agent fixes it, the index must still hold only the agent's hunks afterwards. `git
-  add` cannot do that — it stages the whole file, developer hunks included — and no patch can be relied on
-  to lift them back out, because a fix next to a developer hunk breaks the patch's context. So the fix
-  goes into the index **by hand, beside the working tree**, per tracked file the agent edits:
-
-  ```bash
-  mkdir -p "$(dirname <scratchpad>/index/<path>)"   # the redirect below creates no parent directories
-  git show :<path> > <scratchpad>/index/<path>      # the index copy — the agent's work, no developer hunks
-  # … make the same fix in <path> (working tree) and in <scratchpad>/index/<path> …
-  git update-index --cacheinfo "$(git ls-files --format='%(objectmode)' <path>),$(git hash-object -w <scratchpad>/index/<path>),<path>"
-  ```
-
-  Nothing is applied, so nothing can fail to apply: the index gains exactly the fix, the developer's
-  hunks stay in the working tree, and `git diff` still reads back only what they changed. A file the agent
-  creates for the fix has no developer hunks and is plain `git add <path>`. A modified path the agent
-  did not touch is a developer fix and is never staged.
+  does, after implementing the leaves and **before** committing. Leave the work in the working tree and stop — nothing is
+  committed, staged or stashed.
 
   Say what the developer does next, keyed to where the run stopped:
 
-  - **At a `[human]` leaf** → **verify** in the running app and **fix** by hand, leaving the fixes
-    unstaged; then check the leaf's box and ask the session to continue — it resumes from the next
-    unchecked leaf (Step 3), never by re-invoking the skill.
-  - **At the `(human)` criteria** → **verify** and **fix** by hand, leaving the fixes unstaged; on a
-    ticket with a style leaf (one linking a Figma node), verify against the linked node at every
-    breakpoint. Then confirm the criteria and ask the session to commit (Step 6).
+  - **At a `[human]` leaf** → **verify** in the running app and **fix** by hand; then check the leaf's
+    box and ask the session to continue — it resumes from the next unchecked leaf (Step 3), never by
+    re-invoking the skill.
+  - **At the `(human)` criteria** → **verify** and **fix** by hand; on a ticket with a style leaf (one
+    linking a Figma node), verify against the linked node at every breakpoint. Then confirm the criteria
+    and ask the session to commit (Step 6).
   - **With a spec deviation**, at any of the stops above or as the only touchpoint → **rule** on the
     proposed amendment. For each deviation the hand-off quotes the `spec.md` line as it stands and as you
     would write it, or the new line and where it goes.
@@ -132,8 +107,6 @@ deviation.
     - An unchecked leaf remains → resume Step 3.
     - Every leaf is checked and another touchpoint is still open → hand off again.
     - No touchpoint is open → commit (Step 6).
-
-    A hand-off reached through either of the first two is a later hand-off, and stages as one.
 
   When Step 4 stopped the dev server, say so and give the developer the command and the route to open:
   `pnpm dev:preset <alias>` and the route from the ticket's **How to verify** line.

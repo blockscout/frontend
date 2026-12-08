@@ -120,15 +120,15 @@ Two replies are addressed to the orchestrator, and it acts on them instead of re
 
 ## Step 5 — Stop the run
 
-A stop leaves the tree exactly as it is: staged work, the developer's unstaged fixes and the checked leaf
-boxes are what the next run resumes from.
+A stop leaves the tree exactly as it is: the uncommitted work, the developer's fixes in it and the checked
+leaf boxes are what the next run resumes from.
 
 1. Send the worker in play, the ticket's or the land step's, one message: stop every background process it
    started, change nothing else, and report what is still running.
 2. Stop a worker only when it is still running and that message cannot reach it. A worker that could not
    be messaged is named in the report instead.
 3. Print the reason for the stop, the worker's report verbatim when it gave one, and the state: the open
-   ticket, its checked leaf boxes, and whether the index holds staged work.
+   ticket, its checked leaf boxes, and whether the working tree holds uncommitted work.
 4. Fire a `PushNotification` with the reason in one line, unless the developer asked for the stop.
 
 **Done when**: the report is printed and no worker is running.
