@@ -84,7 +84,7 @@ const AddressInternalTxs = ({ shouldRender = true, isQueryEnabled = true }: Prop
   return (
     <DataList
       isError={ isError }
-      itemsNum={ data?.items.length }
+      itemsNum={ data?.items?.length }
       hasActiveFilters={ Boolean(filterValue) }
       isTransitioning={ isTransitioning }
       emptyStateProps={{

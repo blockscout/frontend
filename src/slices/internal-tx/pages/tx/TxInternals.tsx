@@ -91,7 +91,7 @@ const TxInternals = ({ txQuery }: Props) => {
   }
 
   const filteredData = data?.items
-    .slice()
+    ?.slice()
     .sort(sortFn(sort));
 
   const content = filteredData ? (
@@ -142,7 +142,7 @@ const TxInternals = ({ txQuery }: Props) => {
   return (
     <DataList
       isError={ isError || txQuery.isError }
-      itemsNum={ data?.items.length }
+      itemsNum={ data?.items?.length }
       emptyText="There are no internal transactions for this transaction."
       actionBar={ actionBar }
       showActionBarIfEmpty

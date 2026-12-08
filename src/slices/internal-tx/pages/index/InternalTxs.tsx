@@ -69,7 +69,7 @@ const InternalTxs = () => {
       />
       <DataList
         isError={ isError }
-        itemsNum={ data?.items.length }
+        itemsNum={ data?.items?.length }
         emptyText="There are no internal transactions."
         hasActiveFilters={ Boolean(searchTerm) }
         isTransitioning={ isTransitioning }

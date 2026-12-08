@@ -104,7 +104,7 @@ const MultichainAddressInternalTxs = ({ addressData, isLoading }: Props) => {
   return (
     <DataList
       isError={ isError }
-      itemsNum={ data?.items.length }
+      itemsNum={ data?.items?.length }
       hasActiveFilters={ Boolean(filterValue) }
       emptyStateProps={{
         term: 'transaction',
