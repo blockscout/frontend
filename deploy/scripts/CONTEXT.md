@@ -1,7 +1,8 @@
 # Deploy — context
 
 How a Blockscout frontend container is built and how it starts up. The image
-is produced from `Dockerfile` (three stages: `deps` → `builder` → `runner`)
+is produced from `Dockerfile` (three stages: `deps` → `builder` → `runner`,
+and a `source-maps` stage that is exported and never shipped)
 and entered through `entrypoint.sh`. The orchestration lives in
 `deploy/scripts/`; the heavier programs it calls live in `deploy/tools/`.
 
@@ -24,6 +25,12 @@ folder.
 The Next.js build itself (`pnpm routes:generate`, `pnpm run build`) runs
 between these and produces the standalone server bundle copied into the
 runtime image.
+
+- **`extract_source_maps.sh`** — runs right after the Next.js build. A build with
+  `NEXT_SOURCE_MAPS_ENABLED=true` emits browser source maps; the script moves them, with the
+  chunks they belong to, into the `source-maps` stage and strips the references to them from
+  the app. The release workflow exports that stage and uploads the maps to Rollbar. Every
+  change to the browser chunks made after this script leaves the uploaded maps stale.
 
 ### Build the runtime tools
 

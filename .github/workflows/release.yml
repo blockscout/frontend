@@ -81,12 +81,59 @@ jobs:
         secrets: inherit
         with:
             platforms: linux/amd64,linux/arm64/v8
+            source_maps: true
             # NOTE: by default the image will be built with type=ref,event=tag; so we need to specify it here
             tags: |
                 type=raw,value=latest
         permissions:
             contents: read
             packages: write
+
+    # A job of its own, so that a failed upload can be re-run without building the image again.
+    upload_source_maps:
+        name: Upload source maps to Rollbar
+        needs: publish_image
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            -   name: Download source maps
+                uses: actions/download-artifact@v5
+                with:
+                    name: source-maps
+                    path: source-maps
+
+            -   name: Setup node
+                uses: actions/setup-node@v4
+                with:
+                    node-version: 24.21.0
+
+            # rollbar-cli is pinned to a commit of its repository: the npm package is years behind it.
+            # The URL prefix names the placeholder host that the app puts in place of its own host in the
+            # frames of a report, see src/services/rollbar/source-maps.ts.
+            -   name: Upload source maps
+                env:
+                    ROLLBAR_TOKEN: ${{ secrets.ROLLBAR_POST_SERVER_ITEM_TOKEN }}
+                    CODE_VERSION: ${{ github.ref_name }}
+                    FORCE_COLOR: 0
+                run: |
+                    set -euo pipefail
+                    [ -n "$ROLLBAR_TOKEN" ] || { echo "::error::The ROLLBAR_POST_SERVER_ITEM_TOKEN secret is not set"; exit 1; }
+
+                    npx --yes "git+https://github.com/rollbar/rollbar-cli.git#aef2dc8e2ebefba26cabf39f1e51a17fe27dafde" \
+                        upload-sourcemaps ./source-maps \
+                        --access-token "$ROLLBAR_TOKEN" \
+                        --url-prefix http://dynamichost/_next/static/ \
+                        --code-version "$CODE_VERSION" | tee upload.log
+
+                    # rollbar-cli exits with 0 when an upload fails, so the outcome is read from its output.
+                    valid=$(grep -c -E '^\s+valid$' upload.log || true)
+                    uploaded=$(grep -c 'Upload successful' upload.log || true)
+                    echo "Uploaded ${uploaded} of ${valid} source maps"
+                    if [ "$valid" -eq 0 ] || [ "$uploaded" -ne "$valid" ]; then
+                        echo "::error::Not every source map was uploaded, see the output above"
+                        exit 1
+                    fi
 
     publish_toolkit:
         name: Publish toolkit package to NPM

@@ -1,3 +1,5 @@
+import type { Configuration } from 'rollbar';
+
 import type { MonitoringReport } from 'src/shared/monitoring/report';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +11,7 @@ const rollbarInstance = vi.hoisted(() => ({
   critical: vi.fn(),
 }));
 
-const RollbarMock = vi.hoisted(() => vi.fn(function Rollbar() {
+const RollbarMock = vi.hoisted(() => vi.fn<(config: Configuration) => unknown>(function Rollbar() {
   return rollbarInstance;
 }));
 
@@ -57,7 +59,7 @@ describe('rollbar monitoring provider', () => {
   });
 
   describe('init', () => {
-    it('should create the SDK instance with the app environment, version, instance and host', async() => {
+    it('should create the SDK instance with the app environment, version and instance, and with source maps on', async() => {
       await importReadyProvider();
 
       expect(RollbarMock).toHaveBeenCalledWith({
@@ -66,11 +68,35 @@ describe('rollbar monitoring provider', () => {
         payload: {
           code_version: 'v2.3.4',
           app_instance: 'eth_sepolia',
+          client: { javascript: { source_map_enabled: true, code_version: 'v2.3.4' } },
         },
-        hostSafeList: [ 'eth-sepolia.blockscout.com' ],
+        transform: expect.any(Function),
+        hostSafeList: [ 'dynamichost' ],
         captureUncaught: false,
         captureUnhandledRejections: false,
       });
+    });
+
+    it('should point a frame on the app host to the safe-listed source maps host, and no frame of another host', async() => {
+      await importReadyProvider();
+      const { transform } = RollbarMock.mock.calls[0][0];
+      const ownTrace = { body: { trace: { frames: [ { filename: 'https://eth-sepolia.blockscout.com/_next/static/chunks/0a1b.js' } ] } } };
+      const foreignTrace = { body: { trace: { frames: [ { filename: 'https://eth.blockscout.com/_next/static/chunks/0a1b.js' } ] } } };
+
+      await transform?.(ownTrace, {});
+      await transform?.(foreignTrace, {});
+
+      expect(ownTrace.body.trace.frames[0].filename).toBe('http://dynamichost/_next/static/chunks/0a1b.js');
+      expect(foreignTrace.body.trace.frames[0].filename).toBe('https://eth.blockscout.com/_next/static/chunks/0a1b.js');
+    });
+
+    it('should let every trace through when the app host is not configured', async() => {
+      await withEnvs([ ...PROVIDER_ENVS, [ 'NEXT_PUBLIC_APP_HOST', '' ] ], async() => {
+        const { rollbarProvider } = await import('./provider');
+        await rollbarProvider.init();
+      });
+
+      expect(RollbarMock).toHaveBeenCalledWith(expect.objectContaining({ hostSafeList: [] }));
     });
 
     it('should reject when there is no client token', async() => {

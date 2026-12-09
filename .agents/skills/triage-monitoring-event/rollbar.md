@@ -33,8 +33,14 @@ the variable above is the one this skill expects.
   Raise `max_tokens` or lower the limit until the ones to read are `full`.
 - A **group item** answers `group_item_not_supported` instead of a list: its occurrences are on its
   constituent items, which the response does not name — the skill stops there and asks for one.
-- **Frames are minified and no source maps are uploaded**, so file, line and column in the trace name
-  nothing. Only the message, the page, the telemetry and the release locate the code.
+- **Frames name the source only in a trace of a final release.** Source maps are uploaded when a
+  `vX.Y.Z` release is published, and Rollbar applies them to `data.body.trace`: an uncaught error, or one
+  from the error page. Everywhere else frames are minified, and file, line and column name nothing: on an
+  alpha or a commit-SHA `code_version`, on a release older than the upload, and in the `custom.stack` of an
+  error the app reported itself. There only the message, the page, the telemetry and the release locate
+  the code.
+- A frame's file is on the placeholder host `dynamichost`, which the app puts in place of its own host so
+  that one upload serves every instance. The real host is in `data.request.url`.
 
 ## Muting
 

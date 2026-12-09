@@ -21,6 +21,11 @@ on:
                 required: false
                 type: boolean
                 default: true
+            source_maps:
+                description: Build with browser source maps and save them as the "source-maps" artifact; the image ships none of them
+                required: false
+                type: boolean
+                default: false
     workflow_call:
         inputs:
             tags:
@@ -41,6 +46,11 @@ on:
                 required: false
                 type: boolean
                 default: true
+            source_maps:
+                description: Build with browser source maps and save them as the "source-maps" artifact; the image ships none of them
+                required: false
+                type: boolean
+                default: false
 
 permissions:
     contents: read
@@ -119,6 +129,24 @@ jobs:
                     [ -n "$slug" ] || { echo "platforms input resolved to no platforms" >&2; exit 1; }
                     echo "tag=buildcache-$slug" >> "$GITHUB_OUTPUT"
 
+            # The image build and the source maps export get their args from this one place. With different
+            # args the export would build the app again, and its chunks would not be the ones in the image.
+            -   name: Compose build args
+                id: build-args
+                env:
+                    GIT_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+                    SOURCE_MAPS_ENABLED: ${{ inputs.source_maps && 'true' || '' }}
+                    EXTRA_BUILD_ARGS: ${{ inputs.build_args }}
+                run: |
+                    {
+                        echo 'value<<BUILD_ARGS_EOF'
+                        echo "GIT_COMMIT_SHA=$SHORT_SHA"
+                        echo "GIT_TAG=$GIT_TAG"
+                        echo "NEXT_SOURCE_MAPS_ENABLED=$SOURCE_MAPS_ENABLED"
+                        echo "$EXTRA_BUILD_ARGS"
+                        echo 'BUILD_ARGS_EOF'
+                    } >> "$GITHUB_OUTPUT"
+
             -   name: Build and push
                 uses: docker/build-push-action@v5
                 with:
@@ -135,7 +163,58 @@ jobs:
                     tags: ${{ steps.meta.outputs.tags }}
                     platforms: ${{ inputs.platforms }}
                     labels: ${{ steps.meta.outputs.labels }}
-                    build-args: |
-                        GIT_COMMIT_SHA=${{ env.SHORT_SHA }}
-                        GIT_TAG=${{ github.ref_type == 'tag' && github.ref_name || '' }}
-                        ${{ inputs.build_args }}
+                    build-args: ${{ steps.build-args.outputs.value }}
+
+            # Builds nothing new: the `source-maps` stage only copies out of the builder stage, which the
+            # step above has just built with the same args.
+            -   name: Export source maps
+                if: ${{ inputs.source_maps }}
+                uses: docker/build-push-action@v5
+                with:
+                    context: .
+                    file: ./Dockerfile
+                    target: source-maps
+                    outputs: type=local,dest=./source-maps-export
+                    cache-from: |
+                        type=registry,ref=${{ steps.image-name.outputs.image-name }}:${{ steps.cache-tag.outputs.tag }}
+                        type=registry,ref=${{ steps.image-name.outputs.image-name }}:buildcache-linux-amd64
+                    platforms: ${{ inputs.platforms }}
+                    build-args: ${{ steps.build-args.outputs.value }}
+
+            # A multi-platform export has one directory per platform, a single-platform one has none.
+            # Each platform is a build of its own, so its chunks can differ. A chunk is named after its
+            # content, so the platforms are merged into one set: a chunk they share is kept once, and a
+            # chunk only one of them has is kept too.
+            -   name: Merge source maps
+                if: ${{ inputs.source_maps }}
+                run: |
+                    set -euo pipefail
+                    if [ -d source-maps-export/chunks ]; then
+                        mv source-maps-export source-maps
+                        exit 0
+                    fi
+                    mkdir source-maps
+                    while IFS= read -r platform_dir; do
+                        added=0
+                        while IFS= read -r file; do
+                            target="source-maps/${file#"$platform_dir"/}"
+                            if [ -e "$target" ]; then
+                                cmp -s "$file" "$target" || echo "::warning::${file} differs from the chunk of the same name on another platform, so its source map is not saved."
+                                continue
+                            fi
+                            mkdir -p "$(dirname "$target")"
+                            cp "$file" "$target"
+                            added=$((added + 1))
+                        done < <(find "$platform_dir" -type f)
+                        echo "${platform_dir}: ${added} files added"
+                    done < <(find source-maps-export -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
+                    [ -d source-maps/chunks ] || { echo "the export has no source maps" >&2; exit 1; }
+
+            -   name: Save source maps
+                if: ${{ inputs.source_maps }}
+                uses: actions/upload-artifact@v5
+                with:
+                    name: source-maps
+                    path: source-maps
+                    if-no-files-found: error
+                    retention-days: 7
