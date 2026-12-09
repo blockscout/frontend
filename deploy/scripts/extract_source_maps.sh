@@ -26,6 +26,6 @@ find "$static_dir" -type f -name '*.map' -delete
 
 # Only the last line is a reference to the map: a chunk can also quote one inside the code it bundles.
 # `-i.bak` is the one in-place form GNU, BusyBox and BSD sed all accept.
-find "$static_dir" -type f -name '*.js' -exec sed -i.bak -e '${/^\/\/# sourceMappingURL=.*\.map$/d;}' {} \;
-find "$static_dir" -type f -name '*.css' -exec sed -i.bak -e '$s|/\*# sourceMappingURL=[^*]*\.map\*/$||' {} \;
+find "$static_dir" -type f -name '*.js' -exec sed -i.bak -e '${/^\/\/# sourceMappingURL=.*\.map$/d;}' {} +
+find "$static_dir" -type f -name '*.css' -exec sed -i.bak -e '$s|/\*# sourceMappingURL=[^*]*\.map\*/$||' {} +
 find "$static_dir" -type f -name '*.bak' -delete

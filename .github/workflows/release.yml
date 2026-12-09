@@ -130,7 +130,8 @@ jobs:
                     valid=$(grep -c -E '^\s+valid$' upload.log || true)
                     uploaded=$(grep -c 'Upload successful' upload.log || true)
                     echo "Uploaded ${uploaded} of ${valid} source maps"
-                    if [ "$valid" -eq 0 ] || [ "$uploaded" -ne "$valid" ]; then
+                    # A map that is missing or fails to parse prints neither "valid" nor "Upload successful".
+                    if [ "$valid" -eq 0 ] || [ "$uploaded" -ne "$valid" ] || grep -q -E '^\[Error|not valid$' upload.log; then
                         echo "::error::Not every source map was uploaded, see the output above"
                         exit 1
                     fi

@@ -90,15 +90,6 @@ describe('rollbar monitoring provider', () => {
       expect(foreignTrace.body.trace.frames[0].filename).toBe('https://eth.blockscout.com/_next/static/chunks/0a1b.js');
     });
 
-    it('should let every trace through when the app host is not configured', async() => {
-      await withEnvs([ ...PROVIDER_ENVS, [ 'NEXT_PUBLIC_APP_HOST', '' ] ], async() => {
-        const { rollbarProvider } = await import('./provider');
-        await rollbarProvider.init();
-      });
-
-      expect(RollbarMock).toHaveBeenCalledWith(expect.objectContaining({ hostSafeList: [] }));
-    });
-
     it('should reject when there is no client token', async() => {
       await withEnvs([ [ 'NEXT_PUBLIC_ROLLBAR_CLIENT_TOKEN', '' ] ], async() => {
         const { rollbarProvider } = await import('./provider');

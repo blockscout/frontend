@@ -4,7 +4,14 @@ import { buildClientPayload, rewriteAppHostInFrames } from './source-maps';
 
 const APP_HOST = 'eth.blockscout.com';
 
-function frame(filename: unknown) {
+interface Frame {
+  readonly filename: unknown;
+  readonly lineno: number;
+  readonly colno: number;
+  readonly method: string;
+}
+
+function frame(filename: unknown): Frame {
   return { filename, lineno: 1, colno: 22318, method: 'O' };
 }
 

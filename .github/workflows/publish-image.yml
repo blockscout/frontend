@@ -201,7 +201,7 @@ jobs:
                         while IFS= read -r file; do
                             target="source-maps/${file#"$platform_dir"/}"
                             if [ -e "$target" ]; then
-                                cmp -s "$file" "$target" || echo "::warning::${file} differs from the chunk of the same name on another platform, so its source map is not saved."
+                                cmp -s "$file" "$target" || echo "::warning::${file} differs from the file of the same name on an earlier platform, whose copy is kept, so frames of this platform's chunk will map wrongly."
                                 continue
                             fi
                             mkdir -p "$(dirname "$target")"
