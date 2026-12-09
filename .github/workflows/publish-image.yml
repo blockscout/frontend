@@ -175,6 +175,8 @@ jobs:
                     file: ./Dockerfile
                     target: source-maps
                     outputs: type=local,dest=./source-maps-export
+                    # The local exporter writes an attestation as a provenance.json beside the exported files.
+                    provenance: false
                     cache-from: |
                         type=registry,ref=${{ steps.image-name.outputs.image-name }}:${{ steps.cache-tag.outputs.tag }}
                         type=registry,ref=${{ steps.image-name.outputs.image-name }}:buildcache-linux-amd64
