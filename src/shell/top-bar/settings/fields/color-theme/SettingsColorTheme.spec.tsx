@@ -156,6 +156,7 @@ describe('SettingsColorTheme', () => {
     expect(Cookies.get(COLOR_THEME_COOKIE)).toBe('light');
     expect(Cookies.get(COLOR_MODE_COOKIE)).toBe('light');
     expect(window.localStorage.getItem(NEXT_THEMES_STORAGE_KEY)).toBe('light');
+    expect(window.localStorage.getItem(COLOR_THEME_COOKIE)).toBe('light');
     expect(window.document.documentElement.classList.contains('dark')).toBe(false);
 
     await act(async() => os.switchTo(false));
