@@ -13,7 +13,7 @@ const SOURCE_MAPS_ORIGIN = `http://${ SOURCE_MAPS_HOST }`;
 function toSourceMapsUrl(fileName: string, appHost: string): string | undefined {
   try {
     const url = new URL(fileName);
-    return url.hostname === appHost ? SOURCE_MAPS_ORIGIN + url.pathname + url.search : undefined;
+    return url.hostname === appHost ? SOURCE_MAPS_ORIGIN + url.pathname : undefined;
   } catch {
     return undefined;
   }

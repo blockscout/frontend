@@ -26,14 +26,14 @@ describe('rewriteAppHostInFrames', () => {
     expect(payload.body.trace.frames).toEqual([ frame('http://dynamichost/_next/static/chunks/28-5sl6k-7cuz.js') ]);
   });
 
-  it('should drop the port and the protocol of the app, which the uploaded maps do not carry', () => {
+  it('should drop the port, the protocol and the query of the app, which the uploaded maps do not carry', () => {
     const payload = {
       body: { trace: { frames: [ frame('http://localhost:3000/_next/static/chunks/0a1b.js?dpl=42') ] } },
     };
 
     rewriteAppHostInFrames(payload, 'localhost');
 
-    expect(payload.body.trace.frames).toEqual([ frame('http://dynamichost/_next/static/chunks/0a1b.js?dpl=42') ]);
+    expect(payload.body.trace.frames).toEqual([ frame('http://dynamichost/_next/static/chunks/0a1b.js') ]);
   });
 
   it('should rewrite every trace of a chain of causes', () => {

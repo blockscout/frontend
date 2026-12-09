@@ -34,11 +34,12 @@ the variable above is the one this skill expects.
 - A **group item** answers `group_item_not_supported` instead of a list: its occurrences are on its
   constituent items, which the response does not name — the skill stops there and asks for one.
 - **Frames name the source only in a trace of a final release.** Source maps are uploaded when a
-  `vX.Y.Z` release is published, and Rollbar applies them to `data.body.trace` or `data.body.trace_chain`:
-  an uncaught error, or one from the error page. Everywhere else frames are minified, and file, line and
-  column name nothing: on an alpha or a commit-SHA `code_version`, on a release older than the upload, on a
-  release whose upload failed, and in the `custom.stack` of an error the app reported itself. There only the message, the page, the telemetry and the release locate
-  the code.
+  `vX.Y.Z` release is published, and Rollbar applies them to `data.body.trace` or
+  `data.body.trace_chain`: an uncaught error, or one from the error page. Everywhere else frames are
+  minified, and file, line and column name nothing: on an alpha or a commit-SHA `code_version`, on a
+  release older than the upload, on a release whose upload failed, and in the `custom.stack` of an error
+  the app reported itself. There only the message, the page, the telemetry and the release locate the
+  code.
 - A frame's file is on the placeholder host `dynamichost`, which the app puts in place of its own host so
   that one upload serves every instance. The real host is in `data.request.url`.
 
