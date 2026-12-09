@@ -182,9 +182,9 @@ jobs:
                     build-args: ${{ steps.build-args.outputs.value }}
 
             # A multi-platform export has one directory per platform, a single-platform one has none.
-            # Each platform is a build of its own, so its chunks can differ. A chunk is named after its
-            # content, so the platforms are merged into one set: a chunk they share is kept once, and a
-            # chunk only one of them has is kept too.
+            # Each platform is a build of its own, so its chunks can differ. The platforms are merged into
+            # one set: a chunk they share is kept once, and a chunk only one of them has is kept too. Two
+            # chunks of one name are expected to be the same file, and a pair that is not is reported.
             -   name: Merge source maps
                 if: ${{ inputs.source_maps }}
                 run: |
