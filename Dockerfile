@@ -43,6 +43,8 @@ ARG GIT_TAG
 ENV NEXT_PUBLIC_GIT_TAG=$GIT_TAG
 ARG NEXT_OPEN_TELEMETRY_ENABLED
 ENV NEXT_OPEN_TELEMETRY_ENABLED=$NEXT_OPEN_TELEMETRY_ENABLED
+ARG NEXT_SOURCE_MAPS_ENABLED
+ENV NEXT_SOURCE_MAPS_ENABLED=$NEXT_SOURCE_MAPS_ENABLED
 
 ENV NODE_ENV production
 
@@ -66,6 +68,10 @@ RUN set -a && \
 ENV NODE_OPTIONS="--max-old-space-size=8192"
 RUN pnpm routes:generate
 RUN pnpm run build
+
+# Move the browser source maps, built only with NEXT_SOURCE_MAPS_ENABLED=true, out of the app:
+# the image ships none of them, and the source-maps stage below exports them
+RUN ./deploy/scripts/extract_source_maps.sh ./.next/static ./source-maps
 
 
 ### FEATURE REPORTER
@@ -101,7 +107,16 @@ RUN pnpm exec tsc -p ./tools/dev-server/tsconfig.json
 
 
 # *****************************
-# ******* STAGE 3: Run ********
+# *** STAGE 3: Source maps ****
+# *****************************
+# Not a part of the image. Built on request (`--target source-maps`) to export the browser chunks
+# and their source maps; empty unless the build had NEXT_SOURCE_MAPS_ENABLED=true.
+FROM scratch AS source-maps
+COPY --from=builder /app/source-maps /
+
+
+# *****************************
+# ******* STAGE 4: Run ********
 # *****************************
 # Production image, copy all the files and run next
 FROM node:24.21.0-alpine AS runner

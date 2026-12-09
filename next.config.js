@@ -80,7 +80,8 @@ const moduleExports = {
   outputFileTracingIncludes: {
     '/**': [ './node_modules/@swc/helpers/**' ],
   },
-  productionBrowserSourceMaps: false,
+  // Build-time only, see docs/BUILD-TIME_ENVS.md. The image build moves the maps out of the app.
+  productionBrowserSourceMaps: process.env.NEXT_SOURCE_MAPS_ENABLED === 'true',
   serverExternalPackages: [
     '@opentelemetry/sdk-node',
     '@opentelemetry/auto-instrumentations-node',
