@@ -31,7 +31,15 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  // the layout applies the stored color theme on mount, writing cookies, storage and the root element
+  Cookies.remove(COLOR_MODE_COOKIE);
+  Cookies.remove(COLOR_THEME_COOKIE);
+  window.localStorage.clear();
+  window.document.documentElement.className = '';
+  window.document.documentElement.removeAttribute('style');
+});
 
 describe('bare layout', () => {
   it('renders the page alone in the main landmark, without the app chrome', () => {
@@ -52,13 +60,6 @@ describe('bare layout', () => {
     beforeEach(() => {
       Cookies.set(COLOR_MODE_COOKIE, 'dark');
       Cookies.set(COLOR_THEME_COOKIE, 'dim');
-    });
-
-    afterEach(() => {
-      Cookies.remove(COLOR_MODE_COOKIE);
-      Cookies.remove(COLOR_THEME_COOKIE);
-      window.localStorage.clear();
-      window.document.documentElement.removeAttribute('style');
     });
 
     it('paints the dark variant the user picked in the explorer', () => {
