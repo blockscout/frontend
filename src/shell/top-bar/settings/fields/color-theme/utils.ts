@@ -7,6 +7,8 @@ import type { ColorMode } from 'src/toolkit/chakra/color-mode';
 import type { ColorThemeId, ConcreteColorThemeId } from './config';
 import { COLOR_THEMES, SYSTEM_COLOR_THEME_ID, isConcreteColorTheme } from './config';
 
+export const concreteThemes = config.shell.topBar.colorTheme.themes.filter(isConcreteColorTheme);
+
 const getNestedValue = (obj: Record<string, unknown>, property: string) => {
   const keys = property.split('.');
   let current = obj;
@@ -47,10 +49,9 @@ export function isColorThemeAvailable(colorThemeId: string): colorThemeId is Col
 }
 
 export function getDefaultColorTheme(colorMode: ColorMode): ConcreteColorThemeId {
-  const themes = config.shell.topBar.colorTheme.themes.filter(isConcreteColorTheme);
-  const colorTheme = themes.filter((theme) => theme.colorMode === colorMode).slice(-1)[0];
+  const colorTheme = concreteThemes.filter((theme) => theme.colorMode === colorMode).slice(-1)[0];
 
-  return (colorTheme ?? themes[0]).id;
+  return (colorTheme ?? concreteThemes[0]).id;
 }
 
 export function resolveColorTheme(colorThemeId: ColorThemeId, prefersDark: boolean): ConcreteColorThemeId {

@@ -2,7 +2,6 @@
 
 import React from 'react';
 
-import config from 'src/config';
 import * as cookies from 'src/shared/storage/cookies';
 
 import type { ColorMode } from 'src/toolkit/chakra/color-mode';
@@ -10,12 +9,10 @@ import { useColorMode } from 'src/toolkit/chakra/color-mode';
 
 import { useSettingsContext } from '../../context';
 import type { ColorThemeId } from './config';
-import { SYSTEM_COLOR_THEME_ID, isConcreteColorTheme } from './config';
-import { getInitialColorTheme, getThemeHexWithOverrides, isColorThemeAvailable, resolveColorTheme } from './utils';
+import { SYSTEM_COLOR_THEME_ID } from './config';
+import { concreteThemes, getInitialColorTheme, getThemeHexWithOverrides, isColorThemeAvailable, resolveColorTheme } from './utils';
 
 const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
-
-const concreteThemes = config.shell.topBar.colorTheme.themes.filter(isConcreteColorTheme);
 
 function getPrefersDark(): boolean {
   return window.matchMedia(PREFERS_DARK_QUERY).matches;

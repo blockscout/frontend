@@ -9,13 +9,12 @@ import config from 'src/config';
 import SettingsSample from '../../parts/SettingsSample';
 import SettingsSamplesRow from '../../parts/SettingsSamplesRow';
 import type { ColorThemeId } from './config';
-import { isConcreteColorTheme } from './config';
 import { useColorTheme } from './useColorTheme';
+import { concreteThemes } from './utils';
 
 const MIN_THEMES_FOR_SWITCHER = 2;
 
 const availableThemes = config.shell.topBar.colorTheme.themes;
-const concreteThemes = availableThemes.filter(isConcreteColorTheme);
 
 interface Props {
   onSelect?: () => void;
