@@ -9,10 +9,14 @@ const highlightedRoutes = (() => {
   return Array.isArray(parsedValue) ? parsedValue : [];
 })();
 
-const navigationPromoBanner = (() => {
-  const envValue = parseEnvJson<NavigationPromoBannerConfig>(getEnvValue('NEXT_PUBLIC_NAVIGATION_PROMO_BANNER_CONFIG'));
-  return envValue || undefined;
-})();
+// One-off xmas build for eth.blockscout.com: the promo banner is hard-coded, the env value is ignored.
+const navigationPromoBanner = ((): NavigationPromoBannerConfig | undefined => ({
+  img_url: {
+    small: '/static/xmas/banner-nav.png',
+    large: '/static/xmas/banner-main.png',
+  },
+  link_url: 'https://www.blockscout.com/?utm_source=blockscout&utm_medium=side-menu-banner',
+}))();
 
 const config = Object.freeze({
   highlightedRoutes,

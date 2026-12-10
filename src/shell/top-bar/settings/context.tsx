@@ -24,6 +24,8 @@ interface TSettingsContext {
   toggleIsLocalTime: () => void;
   colorTheme: ColorThemeId | undefined;
   setColorTheme: (value: ColorThemeId) => void;
+  isXmasDecorHidden: boolean;
+  toggleIsXmasDecorHidden: () => void;
 }
 
 export const SettingsContext = React.createContext<TSettingsContext | null>(null);
@@ -45,6 +47,16 @@ export function SettingsContextProvider({ children }: SettingsProviderProps) {
   );
 
   const [ colorTheme, setColorTheme ] = React.useState<ColorThemeId>();
+
+  const [ isXmasDecorHidden, setIsXmasDecorHidden ] = React.useState<boolean>(
+    cookies.get(cookies.NAMES.HIDE_XMAS_DECOR, appCookies) === 'true',
+  );
+
+  const toggleIsXmasDecorHidden = React.useCallback(() => {
+    const nextValue = !isXmasDecorHidden;
+    cookies.set(cookies.NAMES.HIDE_XMAS_DECOR, nextValue ? 'true' : 'false', { expires: 365 });
+    setIsXmasDecorHidden(nextValue);
+  }, [ isXmasDecorHidden ]);
 
   const toggleAddressFormat = React.useCallback(() => {
     const nextValue = addressFormat === 'base16' ? 'bech32' : 'base16';
@@ -74,8 +86,20 @@ export function SettingsContextProvider({ children }: SettingsProviderProps) {
       toggleIsLocalTime,
       colorTheme,
       setColorTheme,
+      isXmasDecorHidden,
+      toggleIsXmasDecorHidden,
     };
-  }, [ addressFormat, toggleAddressFormat, timeFormat, toggleTimeFormat, isLocalTime, toggleIsLocalTime, colorTheme ]);
+  }, [
+    addressFormat,
+    toggleAddressFormat,
+    timeFormat,
+    toggleTimeFormat,
+    isLocalTime,
+    toggleIsLocalTime,
+    colorTheme,
+    isXmasDecorHidden,
+    toggleIsXmasDecorHidden,
+  ]);
 
   return (
     <SettingsContext.Provider value={ value }>

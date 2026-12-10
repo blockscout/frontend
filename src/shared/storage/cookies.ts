@@ -31,6 +31,7 @@ export enum NAMES {
   APP_PROFILE = 'app_profile',
   CUSTOM_RPC_URL = 'custom_rpc_url',
   CUSTOM_RPC_IN_USE = 'custom_rpc_in_use',
+  HIDE_XMAS_DECOR = 'hide_xmas_decor',
 }
 
 /**

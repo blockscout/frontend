@@ -4,6 +4,9 @@
 // eslint-disable-next-line no-restricted-imports
 import { Box, Flex, Heading } from '@chakra-ui/react';
 import React from 'react';
+import XmasSnow from 'src/xmas/XmasSnow';
+
+import { useSettingsContext } from 'src/shell/top-bar/settings/context';
 
 import SearchBar from 'src/slices/search/components/search-bar/SearchBarDesktop';
 import SearchBarMobile from 'src/slices/search/components/search-bar/SearchBarMobile';
@@ -23,6 +26,7 @@ const BORDER_DEFAULT = 'none';
 const HeroBanner = () => {
 
   const isMobile = useIsMobile();
+  const isXmasDecorHidden = Boolean(useSettingsContext()?.isXmasDecorHidden);
 
   const background = {
     _light:
@@ -63,6 +67,7 @@ const HeroBanner = () => {
 
   return (
     <Flex
+      position="relative"
       w="100%"
       background={ background }
       border={ border }
@@ -71,7 +76,8 @@ const HeroBanner = () => {
       columnGap={ 8 }
       alignItems="center"
     >
-      <Box flexGrow={ 1 }>
+      { !isXmasDecorHidden && <XmasSnow/> }
+      <Box flexGrow={ 1 } position="relative">
         <Flex mb={{ base: 2, lg: 3 }} justifyContent="space-between" alignItems="center" columnGap={ 2 }>
           <Heading
             as="h1"
@@ -96,7 +102,7 @@ const HeroBanner = () => {
           <SearchBar isHeroBanner/>
         </Box>
       </Box>
-      { !isMobile && <AdBanner format="mobile" w="fit-content" flexShrink={ 0 } borderRadius="md" overflow="hidden"/> }
+      { !isMobile && <AdBanner format="mobile" w="fit-content" flexShrink={ 0 } borderRadius="md" overflow="hidden" position="relative"/> }
     </Flex>
   );
 };

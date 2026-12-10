@@ -10,6 +10,7 @@ import SettingsIdentIcon from '../../fields/ident-icon/SettingsIdentIcon';
 import SettingsAddressFormat from '../../fields/SettingsAddressFormat';
 import SettingsPoorReputationTokens from '../../fields/SettingsPoorReputationTokens';
 import SettingsScamTokens from '../../fields/SettingsScamTokens';
+import SettingsXmasDecor from '../../fields/SettingsXmasDecor';
 import SettingsLocalTime from '../../fields/time-format/SettingsLocalTime';
 import SettingsSectionTitle from '../../parts/SettingsSectionTitle';
 
@@ -26,6 +27,7 @@ const SettingsModalGeneralTab = () => {
         <SettingsScamTokens/>
         <SettingsPoorReputationTokens/>
         <SettingsLocalTime/>
+        <SettingsXmasDecor/>
       </VStack>
     </>
   );
