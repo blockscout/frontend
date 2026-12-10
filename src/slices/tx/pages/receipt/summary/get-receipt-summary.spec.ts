@@ -2,6 +2,7 @@ import type { schemas } from '@blockscout/api-types';
 import type { TxInterpretationSummary } from 'src/features/tx-interpretation/common/types/api';
 
 import * as addressMock from 'src/slices/address/mocks/address-param';
+import * as tokenTransferMock from 'src/slices/token-transfer/mocks';
 import { tokenInfo } from 'src/slices/token/mocks/info';
 
 import * as interpretationMock from 'src/features/tx-interpretation/blockscout/mocks';
@@ -20,6 +21,7 @@ const TX = {
   created_contract: null,
   method: 'transfer',
   value: '0',
+  token_transfers: null,
 };
 
 const CREATION_TX = { ...TX, to: null, created_contract: CONTRACT, method: null };
@@ -68,6 +70,47 @@ describe('getReceiptSummary', () => {
     expect(getReceiptSummary({ ...CREATION_TX, created_contract: recipient }, interpretationMock.nativeCoinTransfer.data.summaries, 18)).toMatchObject({
       type: 'transfer',
       to: recipient,
+    });
+  });
+
+  describe('a token transfer made through a contract, such as a Safe wallet', () => {
+    const SAFE: schemas['Address'] = { ...addressMock.withNameTag, hash: '0x242ba6d68FfEb4a098B591B32d370F973FF882B7', is_contract: true };
+    const SAFE_TRANSFER: schemas['TokenTransfer'] = { ...tokenTransferMock.erc20, from: SAFE, to: RECIPIENT };
+    const SAFE_TX = { ...TX, to: SAFE, method: 'execTransaction', token_transfers: [ SAFE_TRANSFER ] };
+
+    it('shows the sender as the address the tokens left, not the transaction signer', () => {
+      expect(getReceiptSummary(SAFE_TX, [ TOKEN_TRANSFER ], 18)).toMatchObject({ type: 'transfer', from: SAFE, to: RECIPIENT });
+    });
+
+    it('shows the recipient with the token transfer\'s data', () => {
+      const namedRecipient = { ...addressMock.withNameTag, hash: RECIPIENT.hash.toLowerCase() };
+      const tx = { ...SAFE_TX, token_transfers: [ { ...SAFE_TRANSFER, to: namedRecipient } ] };
+
+      expect(getReceiptSummary(tx, [ TOKEN_TRANSFER ], 18)).toMatchObject({ type: 'transfer', from: SAFE, to: namedRecipient });
+    });
+
+    it('keeps the transaction signer as the sender when no token transfer matches the token and the recipient', () => {
+      const otherToken = { ...SAFE_TRANSFER, token: { ...SAFE_TRANSFER.token, address_hash: CONTRACT.hash } };
+      const otherRecipient = { ...SAFE_TRANSFER, to: CONTRACT };
+
+      expect(getReceiptSummary({ ...SAFE_TX, token_transfers: [ otherToken, otherRecipient ] }, [ TOKEN_TRANSFER ], 18)).toMatchObject({ from: SENDER });
+      expect(getReceiptSummary({ ...SAFE_TX, token_transfers: null }, [ TOKEN_TRANSFER ], 18)).toMatchObject({ from: SENDER });
+    });
+
+    it('keeps the transaction signer as the sender of a native coin transfer', () => {
+      expect(getReceiptSummary(SAFE_TX, interpretationMock.nativeCoinTransfer.data.summaries, 18)).toMatchObject({
+        type: 'transfer',
+        asset: { type: 'native' },
+        from: SENDER,
+        to: RECIPIENT,
+      });
+    });
+
+    it('keeps the transaction signer as the sender when the interpretation names no recipient', () => {
+      const { to_address: _, ...variables } = TOKEN_TRANSFER.summary_template_variables;
+      const summary = { summary_template: '{action_type} {amount} {token}', summary_template_variables: variables };
+
+      expect(getReceiptSummary(SAFE_TX, [ summary ], 18)).toMatchObject({ type: 'transfer', from: SENDER, to: null });
     });
   });
 
