@@ -5,7 +5,7 @@ here; each tool reads it through its own directory via symlinks.
 
 | Path | What it is | Reached by |
 |---|---|---|
-| `AGENTS.md` | Always-loaded project context | `.claude/CLAUDE.md` → here; Cursor reads `AGENTS.md` natively |
+| `AGENTS.md` | Always-loaded project context | `.claude/CLAUDE.md` → here; Cursor reads only a root `AGENTS.md`, so a link there too |
 | `rules/*.md` | Coding rules, scoped to file patterns | `.claude/rules/` and `.cursor/rules/` — see below |
 | `skills/*/SKILL.md` | Workflows loaded on invocation | `.claude/skills/` → here |
 | `delegation.md`, `GLOSSARY.md`, `TEAM.md`, `slack-thread.md`, `slack-message.md`, `honk.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
