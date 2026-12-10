@@ -27,7 +27,7 @@ export const GARLAND_CSS = `
 .xmas-garland .gcube .body{transform-box:fill-box;transform-origin:center;animation:xmas-cblink 2.4s ease-in-out infinite;animation-delay:var(--d)}
 .xmas-garland .gcube .body polygon{fill:var(--c);stroke:var(--ny-cube-edge);stroke-width:1}
 .xmas-garland .gcube .body path{fill:none;stroke:var(--ny-cube-edge);stroke-width:1;opacity:.8}
-.xmas-garland .gcube .halo{fill:var(--c);filter:blur(6px);transform-box:fill-box;transform-origin:center}
+.xmas-garland .gcube .halo{fill:var(--c);transform-box:fill-box;transform-origin:center}
 .xmas-garland .gcube .halo{opacity:0;animation:xmas-hblink 2.4s ease-in-out infinite;animation-delay:var(--d)}
 .dark .xmas-garland .gcube .halo{transform:scale(1.25)}
 @keyframes xmas-cblink{0%,100%{opacity:.32}50%{opacity:1}}
