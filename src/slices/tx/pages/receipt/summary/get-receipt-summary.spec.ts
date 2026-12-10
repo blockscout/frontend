@@ -96,6 +96,22 @@ describe('getReceiptSummary', () => {
       expect(getReceiptSummary({ ...SAFE_TX, token_transfers: [ otherToken, otherRecipient ] }, [ TOKEN_TRANSFER ], 18)).toMatchObject({ from: SENDER });
       expect(getReceiptSummary({ ...SAFE_TX, token_transfers: null }, [ TOKEN_TRANSFER ], 18)).toMatchObject({ from: SENDER });
     });
+
+    it('keeps the transaction signer as the sender of a native coin transfer', () => {
+      expect(getReceiptSummary(SAFE_TX, interpretationMock.nativeCoinTransfer.data.summaries, 18)).toMatchObject({
+        type: 'transfer',
+        asset: { type: 'native' },
+        from: SENDER,
+        to: RECIPIENT,
+      });
+    });
+
+    it('keeps the transaction signer as the sender when the interpretation names no recipient', () => {
+      const { to_address: _, ...variables } = TOKEN_TRANSFER.summary_template_variables;
+      const summary = { summary_template: '{action_type} {amount} {token}', summary_template_variables: variables };
+
+      expect(getReceiptSummary(SAFE_TX, [ summary ], 18)).toMatchObject({ type: 'transfer', from: SENDER, to: null });
+    });
   });
 
   it('shows a transfer without a recipient when the interpretation names none', () => {
