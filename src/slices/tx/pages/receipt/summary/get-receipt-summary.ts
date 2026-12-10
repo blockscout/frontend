@@ -31,27 +31,45 @@ const getTransferAsset = ({ summary_template: template, summary_template_variabl
   return null;
 };
 
+interface ReceiptSummaryTx extends FallbackSummaryTx, Pick<schemas['TransactionResponse'], 'token_transfers'> {}
+
+const isSameHash = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
 // the transaction's own parties carry the names, tags and domains the interpretation leaves out
 const withTxPartyData = (address: schemas['Address'], tx: FallbackSummaryTx): schemas['Address'] => {
   const parties = [ tx.from, tx.to, tx.created_contract ].filter((party): party is schemas['Address'] => Boolean(party));
 
-  return parties.find((party) => party.hash.toLowerCase() === address.hash.toLowerCase()) ?? address;
+  return parties.find((party) => isSameHash(party.hash, address.hash)) ?? address;
 };
 
-const getTransferSummary = (summary: TxInterpretationSummary, tx: FallbackSummaryTx): TransferSummary | null => {
-  const { amount, to_address: recipient } = summary.summary_template_variables;
+// a transfer made through a contract (a Safe wallet, a relayer) moves the tokens out of that contract, not out of the signer
+const findTokenTransfer = (asset: TransferAsset, recipient: schemas['Address'] | null, tx: ReceiptSummaryTx): schemas['TokenTransfer'] | undefined => {
+  if (asset.type !== 'token' || !recipient) {
+    return;
+  }
+
+  return tx.token_transfers?.find((transfer) =>
+    isSameHash(transfer.token.address_hash, asset.token.address_hash) && isSameHash(transfer.to.hash, recipient.hash),
+  );
+};
+
+const getTransferSummary = (summary: TxInterpretationSummary, tx: ReceiptSummaryTx): TransferSummary | null => {
+  const { amount, to_address: recipientVariable } = summary.summary_template_variables;
   const asset = getTransferAsset(summary);
 
   if (getActionType(summary) !== TRANSFER_ACTION_TYPE || amount?.type !== 'currency' || !amount.value || !asset) {
     return null;
   }
 
+  const recipient = recipientVariable?.type === 'address' ? withTxPartyData(recipientVariable.value, tx) : null;
+  const tokenTransfer = findTokenTransfer(asset, recipient, tx);
+
   return {
     type: 'transfer',
     amount: amount.value,
     asset,
-    from: tx.from,
-    to: recipient?.type === 'address' ? withTxPartyData(recipient.value, tx) : null,
+    from: tokenTransfer?.from ?? tx.from,
+    to: tokenTransfer?.to ?? recipient,
   };
 };
 
@@ -85,7 +103,7 @@ const getSentenceSummary = (summary: TxInterpretationSummary, tx: FallbackSummar
 };
 
 export const getReceiptSummary = (
-  tx: FallbackSummaryTx,
+  tx: ReceiptSummaryTx,
   interpretations: ReadonlyArray<TxInterpretationSummary> | undefined,
   nativeCoinDecimals: number,
 ): ReceiptSummary => {
