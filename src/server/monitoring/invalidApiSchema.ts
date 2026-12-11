@@ -12,7 +12,7 @@ export const REPORTABLE_RESOURCES = [
 export type ReportableResource = typeof REPORTABLE_RESOURCES[number];
 
 export function isReportableResource(value: unknown): value is ReportableResource {
-  return typeof value === 'string' && (REPORTABLE_RESOURCES as ReadonlyArray<string>).includes(value);
+  return (REPORTABLE_RESOURCES as ReadonlyArray<unknown>).includes(value);
 }
 
 // Returns the reported resource, or undefined when the body is not a report of a reportable resource.
