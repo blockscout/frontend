@@ -47,10 +47,10 @@ const DataList = (props: Props) => {
 
   if (!props.itemsNum) {
     return (
-      <>
+      <Box className={ props.className }>
         { props.showActionBarIfEmpty && props.actionBar }
-        { Boolean(props.emptyText) && <Text className={ props.className }>{ props.emptyText }</Text> }
-      </>
+        { Boolean(props.emptyText) && <Text>{ props.emptyText }</Text> }
+      </Box>
     );
   }
 
