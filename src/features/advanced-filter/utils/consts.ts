@@ -87,6 +87,8 @@ export function getColumnStates(chainConfig?: ChainConfig): ColumnStates<Columns
 
 export const NATIVE_TOKEN_ADDRESS_HASH = 'native';
 
+export const POPULAR_TOKENS_COUNT = '7';
+
 export const FILTER_PARAM_NAMES: Record<keyof AdvancedFilterParams, string> = {
   // we don't show address_relation as filter tag
   address_relation: '',

@@ -34,7 +34,7 @@ import getValuesArrayFromQuery from 'src/shared/router/get-values-array-from-que
 import { Tag } from 'src/toolkit/chakra/tag';
 
 import { ADVANCED_FILTER_ITEM } from '../../stubs';
-import { getColumnStates, TABLE_COLUMNS } from '../../utils/consts';
+import { getColumnStates, POPULAR_TOKENS_COUNT, TABLE_COLUMNS } from '../../utils/consts';
 import { getAdvancedFilterTypes, getDurationFromAge, getFilterTags } from '../../utils/lib';
 import AdvancedFilterTable from './AdvancedFilterTable';
 
@@ -106,7 +106,7 @@ const AdvancedFilter = () => {
   });
 
   // maybe don't need to prefetch, but on dev sepolia those requests take several seconds.
-  useApiQuery('core:tokens', { queryParams: { limit: '7', q: '' }, queryOptions: { refetchOnMount: false } });
+  useApiQuery('core:tokens', { queryParams: { items_count: POPULAR_TOKENS_COUNT, q: '' }, queryOptions: { refetchOnMount: false } });
   useApiQuery('core:advanced_filter_methods', { queryParams: { q: '' }, queryOptions: { refetchOnMount: false } });
 
   const latestFilters = React.useRef(filters);

@@ -23,7 +23,7 @@ import { ClearButton } from 'src/toolkit/components/buttons/ClearButton';
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
 
 import { useNativeToken } from '../../hooks/useNativeToken';
-import { NATIVE_TOKEN_ADDRESS_HASH } from '../../utils/consts';
+import { NATIVE_TOKEN_ADDRESS_HASH, POPULAR_TOKENS_COUNT } from '../../utils/consts';
 
 const FILTER_PARAM_INCLUDE = 'token_contract_address_hashes_to_include';
 const FILTER_PARAM_EXCLUDE = 'token_contract_address_hashes_to_exclude';
@@ -75,7 +75,7 @@ const AssetFilter = ({ value = [], handleFilterChange }: Props) => {
   }, []);
 
   const tokensQuery = useApiQuery('core:tokens', {
-    queryParams: { limit: debouncedSearchTerm ? undefined : '7', q: debouncedSearchTerm },
+    queryParams: { items_count: debouncedSearchTerm ? undefined : POPULAR_TOKENS_COUNT, q: debouncedSearchTerm },
     queryOptions: {
       refetchOnMount: false,
     },
