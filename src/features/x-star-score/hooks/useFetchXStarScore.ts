@@ -4,7 +4,6 @@ import React from 'react';
 import * as v from 'valibot';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
-import buildUrl from 'src/api/utils/build-url';
 
 import config from 'src/config';
 
@@ -42,10 +41,7 @@ export default function useFetchXStarScore({ hash }: Params) {
     if (errorMessage === ERROR_NAME) {
       fetch('/node-api/monitoring/invalid-api-schema', {
         method: 'POST',
-        body: JSON.stringify({
-          resource: RESOURCE_NAME,
-          url: buildUrl(RESOURCE_NAME, { hash }, undefined, true),
-        }),
+        body: JSON.stringify({ resource: RESOURCE_NAME }),
       });
     }
   }, [ errorMessage, hash ]);
