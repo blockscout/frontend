@@ -11,7 +11,7 @@ test('base view +@dark-mode', async({ render, mockApiResponse, mockTextAd, mockE
   await mockEnvs(ENVS_MAP.additionalTokenTypes);
   await mockTextAd();
   await mockApiResponse('core:advanced_filter', advancedFilterMock.baseResponse);
-  await mockApiResponse('core:tokens', { items: [], next_page_params: null }, { queryParams: { limit: '7', q: '' } });
+  await mockApiResponse('core:tokens', { items: [], next_page_params: null }, { queryParams: { items_count: '7', q: '' } });
   await mockApiResponse('core:advanced_filter_methods', [], { queryParams: { q: '' } });
   await mockApiResponse('core:config_csv_export', csvExportMock.config);
 

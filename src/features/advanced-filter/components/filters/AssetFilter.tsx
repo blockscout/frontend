@@ -75,7 +75,7 @@ const AssetFilter = ({ value = [], handleFilterChange }: Props) => {
   }, []);
 
   const tokensQuery = useApiQuery('core:tokens', {
-    queryParams: { limit: debouncedSearchTerm ? undefined : '7', q: debouncedSearchTerm },
+    queryParams: { items_count: debouncedSearchTerm ? undefined : '7', q: debouncedSearchTerm },
     queryOptions: {
       refetchOnMount: false,
     },

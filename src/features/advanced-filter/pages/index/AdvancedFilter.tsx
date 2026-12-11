@@ -106,7 +106,7 @@ const AdvancedFilter = () => {
   });
 
   // maybe don't need to prefetch, but on dev sepolia those requests take several seconds.
-  useApiQuery('core:tokens', { queryParams: { limit: '7', q: '' }, queryOptions: { refetchOnMount: false } });
+  useApiQuery('core:tokens', { queryParams: { items_count: '7', q: '' }, queryOptions: { refetchOnMount: false } });
   useApiQuery('core:advanced_filter_methods', { queryParams: { q: '' }, queryOptions: { refetchOnMount: false } });
 
   const latestFilters = React.useRef(filters);

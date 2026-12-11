@@ -44,7 +44,7 @@ for (const column of columns) {
     await mockApiResponse('core:tokens', {
       items: [],
       next_page_params: null,
-    }, { queryParams: { limit: '7' } });
+    }, { queryParams: { items_count: '7' } });
     await mockApiResponse('core:advanced_filter_methods', [], { queryParams: { q: '' } });
     await mockApiResponse('core:stats', { ...statsMock.base, coin_image: null });
     await render(
