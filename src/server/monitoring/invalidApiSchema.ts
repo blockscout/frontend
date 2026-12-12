@@ -1,21 +1,12 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-// Resources whose responses the client validates and reports to /node-api/monitoring/invalid-api-schema.
-// The report endpoint is public and anonymous, so only these values become `resource` label values:
-// the set is fixed, which keeps the metric's series count bounded. Add a resource here when a new
-// hook starts reporting it.
-export const REPORTABLE_RESOURCES = [
-  'core:contract_solidity_scan_report',
-  'core:address_xstar_score',
-] as const;
+import type { ReportableResource } from 'src/shared/monitoring/report-invalid-api-schema';
+import { REPORTABLE_RESOURCES } from 'src/shared/monitoring/report-invalid-api-schema';
 
-export type ReportableResource = typeof REPORTABLE_RESOURCES[number];
-
-export function isReportableResource(value: unknown): value is ReportableResource {
+function isReportableResource(value: unknown): value is ReportableResource {
   return (REPORTABLE_RESOURCES as ReadonlyArray<unknown>).includes(value);
 }
 
-// Returns the reported resource, or undefined when the body is not a report of a reportable resource.
 export function parseReport(body: unknown): ReportableResource | undefined {
   let payload: unknown = body;
 

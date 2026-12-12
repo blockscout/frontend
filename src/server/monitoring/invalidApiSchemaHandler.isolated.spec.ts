@@ -15,32 +15,34 @@ async function loadHandler() {
   return { handler, registry };
 }
 
+// Only the members the handler uses. NextApiResponse is assignable to this type, so a single cast
+// turns the fake into the argument the handler takes.
+type FakeResponse = Pick<NextApiResponse, 'statusCode' | 'setHeader' | 'status' | 'json'>;
+
 function createResponse() {
-  const res = {
+  const sent = { headers: {} as Record<string, string> };
+
+  const res: FakeResponse = {
     statusCode: 200,
-    headers: {} as Record<string, string>,
-    body: undefined as unknown,
-    setHeader(name: string, value: string) {
-      res.headers[name] = value;
-      return res;
+    setHeader(name, value) {
+      sent.headers[name] = String(value);
+      return res as NextApiResponse;
     },
-    status(code: number) {
+    status(code) {
       res.statusCode = code;
-      return res;
+      return res as NextApiResponse;
     },
-    json(body: unknown) {
-      res.body = body;
-      return res;
-    },
+    json() {},
   };
-  return res;
+
+  return { res, sent };
 }
 
 async function send(method: string, body: unknown) {
   const { handler, registry } = await loadHandler();
-  const res = createResponse();
-  await handler({ method, body } as NextApiRequest, res as unknown as NextApiResponse);
-  return { res, exposition: await registry?.metrics() };
+  const { res, sent } = createResponse();
+  await handler({ method, body } as NextApiRequest, res as NextApiResponse);
+  return { status: res.statusCode, headers: sent.headers, exposition: await registry?.metrics() };
 }
 
 describe('POST /node-api/monitoring/invalid-api-schema', () => {
@@ -50,28 +52,28 @@ describe('POST /node-api/monitoring/invalid-api-schema', () => {
   });
 
   it('counts a report under its resource only, whatever URL the caller sends', async() => {
-    const { res, exposition } = await send('POST', JSON.stringify({
+    const { status, exposition } = await send('POST', JSON.stringify({
       resource: 'core:contract_solidity_scan_report',
       url: 'https://attacker.example/unique-1',
     }));
 
-    expect(res.statusCode).toBe(200);
+    expect(status).toBe(200);
     expect(exposition).toContain('invalid_api_schema{resource="core:contract_solidity_scan_report"} 1');
     expect(exposition).not.toContain('attacker.example');
   });
 
   it('records nothing for a resource outside the reportable set', async() => {
-    const { res, exposition } = await send('POST', JSON.stringify({ resource: 'core:block' }));
+    const { status, exposition } = await send('POST', JSON.stringify({ resource: 'core:block' }));
 
-    expect(res.statusCode).toBe(400);
+    expect(status).toBe(400);
     expect(exposition).not.toContain('invalid_api_schema{');
   });
 
   it('rejects methods other than POST', async() => {
-    const { res, exposition } = await send('GET', undefined);
+    const { status, headers, exposition } = await send('GET', undefined);
 
-    expect(res.statusCode).toBe(405);
-    expect(res.headers.Allow).toBe('POST');
+    expect(status).toBe(405);
+    expect(headers.Allow).toBe('POST');
     expect(exposition).not.toContain('invalid_api_schema{');
   });
 });

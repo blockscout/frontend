@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import { REPORTABLE_RESOURCES } from 'src/shared/monitoring/report-invalid-api-schema';
+
 import { describe, expect, it } from 'vitest';
 
-import { parseReport, REPORTABLE_RESOURCES } from './invalidApiSchema';
+import { parseReport } from './invalidApiSchema';
 
 describe('parseReport', () => {
   it.each(REPORTABLE_RESOURCES)('accepts a report of %s sent as a JSON string', (resource) => {
