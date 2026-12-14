@@ -46,6 +46,7 @@ monacoLoader.config({
 
 const EDITOR_OPTIONS: EditorProps['options'] = {
   readOnly: true,
+  domReadOnly: true,
   minimap: { enabled: false },
   scrollbar: {
     alwaysConsumeMouseWheel: true,
