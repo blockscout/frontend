@@ -42,6 +42,18 @@ const CsvExportDialogDescription = ({ type, params, chainInfo, recordsLimit }: P
     );
   }
 
+  if (type === 'token_transfers') {
+    return (
+      <Text>
+        <span>Export token transfers for token </span>
+        { params?.token_name && <chakra.span fontWeight="700">{ params.token_name }</chakra.span> }
+        { chainInfoElement }
+        <span> to CSV file. </span>
+        <span>Limited to the last { limitText } token transfers.</span>
+      </Text>
+    );
+  }
+
   if (type.startsWith('address_')) {
     const entityText = type.replace('address_', '').replace('_', ' ');
     const entityPrefix = getPrefixByFilter(params?.filter_type, params?.filter_value);
