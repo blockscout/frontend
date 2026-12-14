@@ -46,7 +46,6 @@ monacoLoader.config({
 
 const EDITOR_OPTIONS: EditorProps['options'] = {
   readOnly: true,
-  // Without the DOM attribute a phone raises its keyboard every time the editor takes focus
   domReadOnly: true,
   minimap: { enabled: false },
   scrollbar: {
