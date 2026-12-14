@@ -4,6 +4,8 @@ import React from 'react';
 
 import type { AddressTags, AddressTag } from 'src/features/account/types/api';
 
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
+
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
 import AddressTagTableItem from './AddressTagTableItem';
@@ -16,7 +18,11 @@ interface Props {
   top: number;
 }
 
+const getBaseKey = (item: AddressTag): string => String(item.id);
+
 const AddressTagTable = ({ data, onDeleteClick, onEditClick, isLoading, top }: Props) => {
+  const keys = useUniqueKeys(data, getBaseKey);
+
   return (
     <TableRoot minWidth="600px">
       <TableHeaderSticky top={ top }>
@@ -30,7 +36,7 @@ const AddressTagTable = ({ data, onDeleteClick, onEditClick, isLoading, top }: P
         { data?.map((item: AddressTag, index: number) => (
           <AddressTagTableItem
             item={ item }
-            key={ item.id + (isLoading ? String(index) : '') }
+            key={ keys[index] }
             onDeleteClick={ onDeleteClick }
             onEditClick={ onEditClick }
             isLoading={ isLoading }

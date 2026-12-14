@@ -8,6 +8,7 @@ import { AddressHighlightProvider } from 'src/slices/address/contexts/address-hi
 
 import config from 'src/config';
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -24,8 +25,11 @@ interface Props {
   resetKey?: string;
 };
 
+const getBaseKey = (item: schemas['BeaconWithdrawal']): string => String(item.index);
+
 const BeaconChainWithdrawalsTable = ({ items, isLoading, top, view, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(items, getBaseKey);
 
   if (!feature.isEnabled) {
     return null;
@@ -46,12 +50,7 @@ const BeaconChainWithdrawalsTable = ({ items, isLoading, top, view, resetKey }: 
         </TableHeaderSticky>
         <TableBody>
           { items.slice(0, renderedItemsNum).map((item, index) => (
-            <BeaconChainWithdrawalsTableItem
-              key={ `${ item.block_number }_${ item.index }${ isLoading ? `_${ index }` : '' }` }
-              item={ item }
-              view={ view }
-              isLoading={ isLoading }
-            />
+            <BeaconChainWithdrawalsTableItem key={ keys[index] } item={ item } view={ view } isLoading={ isLoading }/>
           )) }
           <TableRow ref={ cutRef }/>
         </TableBody>

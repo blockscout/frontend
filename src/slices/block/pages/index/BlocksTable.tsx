@@ -15,6 +15,7 @@ import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useInitialList from 'src/shared/lists/useInitialList';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
@@ -37,6 +38,8 @@ const GAS_COL_WEIGHT = 33;
 const REWARD_COL_WEIGHT = 22;
 const FEES_COL_WEIGHT = 22;
 
+const getBaseKey = (item: schemas['Block']): string => String(item.height);
+
 const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum, showSocketErrorAlert, chainData, resetKey }: Props) => {
   const currencyUnits = useCurrencyUnits();
   const chainConfig = useChainConfig();
@@ -47,6 +50,7 @@ const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum
     enabled: !isLoading,
   });
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(data, getBaseKey);
 
   const widthBase =
     (!chainConfig.slices.block.hiddenFields?.miner ? VALIDATOR_COL_WEIGHT : 0) +
@@ -91,7 +95,7 @@ const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum
           ) }
           { data.slice(0, renderedItemsNum).map((item, index) => (
             <BlocksTableItem
-              key={ item.height + (isLoading ? `${ index }_${ page }` : '') }
+              key={ keys[index] }
               data={ item }
               enableTimeIncrement={ page === 1 && !isLoading }
               isLoading={ isLoading }

@@ -8,6 +8,7 @@ import type { schemas } from '@blockscout/api-types';
 import { getUiMultiplierChangeStatuses } from 'src/slices/token/utils/ui-multiplier';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableContainerScrollable, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -22,8 +23,11 @@ interface Props {
   resetKey?: string;
 }
 
+const getBaseKey = (item: schemas['TokenUIMultiplierChange']): string => `${ item.block_number }-${ item.log_index }`;
+
 const TokenMultiplierHistoryTable = ({ data, page, top, isLoading, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(data, getBaseKey);
   const statuses = React.useMemo(() => getUiMultiplierChangeStatuses(data, page), [ data, page ]);
 
   return (
@@ -49,7 +53,7 @@ const TokenMultiplierHistoryTable = ({ data, page, top, isLoading, resetKey }: P
           <TableBody>
             { data.slice(0, renderedItemsNum).map((item, index) => (
               <TokenMultiplierHistoryTableItem
-                key={ `${ item.block_number }-${ item.log_index }` + (isLoading ? String(index) : '') }
+                key={ keys[index] }
                 data={ item }
                 status={ statuses[index] }
                 page={ page }
