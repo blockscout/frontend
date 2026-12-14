@@ -1,4 +1,7 @@
+import { HOUR } from 'src/toolkit/utils/consts';
+
 import { describe, it, expect } from 'vitest';
+import { mockLocalUtcOffset } from 'vitest/utils/mockTimeZone';
 
 import getExportDetailsText from './get-export-details-text';
 
@@ -17,6 +20,26 @@ describe('getExportDetailsText', () => {
     );
 
     expect(result).toBe('Token transfers for token Tether USD on Ethereum from Dec 12, 2026 0:00 UTC to Dec 13, 2026 8:30 UTC');
+  });
+
+  it('describes the period in local time for an item stored without the time zone flag', () => {
+    mockLocalUtcOffset(4 * HOUR);
+
+    const result = getExportDetailsText(
+      { type: 'token_transfers', params: { hash: HASH, token_name: 'Tether USD', from_period: UTC_PERIOD.from_period, to_period: UTC_PERIOD.to_period } },
+      undefined,
+    );
+
+    expect(result).toBe('Token transfers for token Tether USD from Dec 12, 2026 4:00 to Dec 13, 2026 12:30');
+  });
+
+  it('omits the period when only its start was submitted', () => {
+    const result = getExportDetailsText(
+      { type: 'token_transfers', params: { hash: HASH, token_name: 'Tether USD', from_period: UTC_PERIOD.from_period } },
+      undefined,
+    );
+
+    expect(result).toBe('Token transfers for token Tether USD');
   });
 
   it('describes a token holders export by the token alone when there is no chain or period', () => {

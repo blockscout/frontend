@@ -29,6 +29,16 @@ describe('getFileName', () => {
     expect(result).toBe(`token_transfers_${ HASH }.csv`);
   });
 
+  it('names a token transfers export without a period when only its start was submitted', () => {
+    const result = getFileName({
+      type: 'token_transfers',
+      params: { hash: HASH, from_period: PERIOD.from_period },
+      isLocalTime: false,
+    });
+
+    expect(result).toBe(`token_transfers_${ HASH }.csv`);
+  });
+
   it('names an address export by its filter, the address and the period', () => {
     const result = getFileName({
       type: 'address_token_transfers',

@@ -61,6 +61,7 @@ export default function getExportDetailsText(data: Pick<StorageItem, 'type' | 'p
     ].filter(Boolean).join(' '));
   }
 
+  // Stryker disable next-line ConditionalExpression: every other CsvExportType has returned above, so only advanced_filters reaches here
   if (data.type === 'advanced_filters') {
     const dateText = data.params.created_at ? `at ${ dayjs(data.params.created_at).format('lll') }` : undefined;
     return [
