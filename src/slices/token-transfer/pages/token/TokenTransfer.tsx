@@ -15,6 +15,7 @@ import TokenTransfersTable from 'src/slices/token-transfer/components/table/Toke
 import { useTokenTransferColumns } from 'src/slices/token-transfer/hooks/useTokenTransferColumns';
 
 import TokenAdvancedFilterLink from 'src/features/advanced-filter/pages/token/TokenAdvancedFilterLink';
+import CsvExport from 'src/features/csv-export/components/CsvExport';
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import ColumnsButton from 'src/shared/lists/columns/ColumnsButton';
@@ -105,6 +106,15 @@ const TokenTransfer = ({ tokenId, token, isLoading: isLoadingProp, tokenInstance
           onReset={ columnsState.onColumnsReset }
           isLoading={ isLoading }
         />
+        { !tokenId && (
+          <CsvExport
+            type="token_transfers"
+            resourceName="core:token_csv_export_transfers"
+            pathParams={{ hash: token.address_hash }}
+            extraParams={{ token_name: token.name || 'Unknown token' }}
+            loadingInitial={ isLoading }
+          />
+        ) }
         <TokenAdvancedFilterLink token={ token } isLoading={ isLoading } minH={ 8 }/>
       </HStack>
       { transfersQuery.pagination.isVisible && <Pagination ml="auto" { ...transfersQuery.pagination }/> }

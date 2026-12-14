@@ -2,7 +2,6 @@
 
 import { HStack, Spinner, Text, VStack } from '@chakra-ui/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { upperFirst } from 'es-toolkit';
 import React from 'react';
 import { useInView } from 'react-intersection-observer';
 
@@ -15,13 +14,11 @@ import dayjs from 'src/shared/date-and-time/dayjs';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button } from 'src/toolkit/chakra/button';
-import { DATE_PICKER_DATE_TIME_FORMAT } from 'src/toolkit/chakra/date-picker';
 import { Link } from 'src/toolkit/chakra/link';
 import { Status } from 'src/toolkit/chakra/status';
 import { SECOND } from 'src/toolkit/utils/consts';
-import { shortenString } from 'src/toolkit/utils/texts';
 
-import getPrefixByFilter from '../../utils/get-prefix-by-filter';
+import getExportDetailsText from '../../utils/get-export-details-text';
 import type { StorageItem } from '../../utils/storage';
 import * as storage from '../../utils/storage';
 
@@ -135,50 +132,7 @@ const CsvExportDownloadsItem = ({ index, data }: Props) => {
     }
   })();
 
-  const exportDetailsText = (() => {
-    const chainText = chainData ? `on ${ chainData.name }` : undefined;
-    // render the submitted period in the same zone (and matching format) the dialog showed — legacy
-    // items predating the toggle carry no flag and fall back to local time
-    const isLocalTime = data.params.is_local_time !== 'false';
-    const formatPeriod = (value: string) => {
-      const formatted = isLocalTime ? dayjs(value).format(DATE_PICKER_DATE_TIME_FORMAT) : dayjs(value).utc().format(DATE_PICKER_DATE_TIME_FORMAT);
-      return isLocalTime ? formatted : `${ formatted } UTC`;
-    };
-    const periodText = data.params.from_period && data.params.to_period ?
-      `from ${ formatPeriod(data.params.from_period) } to ${ formatPeriod(data.params.to_period) }` :
-      undefined;
-
-    if (data.type === 'token_holders') {
-      return [
-        'Token holders for token',
-        data.params.token_name,
-        chainText,
-        periodText,
-      ].filter(Boolean).join(' ');
-    }
-
-    if (data.type.startsWith('address_')) {
-      const entityPrefix = getPrefixByFilter(data.params?.filter_type, data.params?.filter_value);
-
-      return upperFirst([
-        entityPrefix,
-        data.type.replace('address_', '').replace('_', ' '),
-        'for',
-        shortenString(data.params.hash),
-        chainText,
-        periodText,
-      ].filter(Boolean).join(' '));
-    }
-
-    if (data.type === 'advanced_filters') {
-      const dateText = data.params.created_at ? `at ${ dayjs(data.params.created_at).format('lll') }` : undefined;
-      return [
-        'Filtered txs',
-        chainText,
-        dateText,
-      ].filter(Boolean).join(' ');
-    }
-  })();
+  const exportDetailsText = getExportDetailsText(data, chainData?.name);
 
   const downloadLink = (() => {
     if (data.status !== 'completed' || !data.file_id) {

@@ -58,6 +58,10 @@ export const CORE_API_TOKEN_RESOURCES = {
     path: '/api/v2/tokens/:hash/holders/csv',
     pathParams: [ 'hash' as const ],
   },
+  token_csv_export_transfers: {
+    path: '/api/v2/tokens/:hash/transfers/csv',
+    pathParams: [ 'hash' as const ],
+  },
 
   // TOKEN INSTANCE
   token_instance: {
