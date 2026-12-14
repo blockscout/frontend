@@ -110,6 +110,7 @@ const LogItem = ({
           ml="auto"
           minW={ 8 }
           height={ 8 }
+          flexShrink={ 0 }
         >
           { data.index }
         </LogIndex>

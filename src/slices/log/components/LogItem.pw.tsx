@@ -49,6 +49,19 @@ test('with a call signature only and empty data', async({ render }) => {
   await expect(component).toHaveScreenshot();
 });
 
+const NARROW_PHONE_WIDTH = 340;
+
+test('shows every address whole on a narrow phone -@default +@mobile', async({ render, page }) => {
+  await page.setViewportSize({ width: NARROW_PHONE_WIDTH, height: 812 });
+  const component = await render(<LogItem type="transaction" data={ logMocks.withAddressTopics }/>);
+
+  await expect.poll(() => component.evaluate((root) => {
+    return Array.from(root.querySelectorAll('a[href*="/address/"] > div'))
+      .filter((element) => element.scrollWidth > element.clientWidth)
+      .map((element) => element.textContent);
+  })).toEqual([]);
+});
+
 test('with default data type', async({ render }) => {
   const component = await render(
     <LogItem

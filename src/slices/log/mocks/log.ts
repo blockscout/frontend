@@ -115,3 +115,26 @@ export const withTupleArrayAbi: schemas['Log'] = {
     abi: ORDER_FULFILLED_ABI as unknown as schemas['DecodedLogInput']['abi'],
   },
 };
+
+export const withAddressTopics: schemas['Log'] = {
+  ...base,
+  address: addressParamMocks.withoutName,
+  index: 273,
+  topics: [
+    '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',
+    '0x0000000000000000000000004d2efe2b53379761edaa59fe2ccd8f2e46943af9',
+    '0x0000000000000000000000003bfa4769fb09eefc5a80d6e87c3b9c650f7ae48e',
+    null,
+  ],
+  data: '0x00000000000000000000000000000000000000000000000000002d79883d2000',
+  decoded: {
+    abi: null,
+    method_call: 'Transfer(address indexed sender, address indexed receiver, uint256 value)',
+    method_id: 'ddf252ad',
+    parameters: [
+      { indexed: true, name: 'sender', type: 'address', value: '0x4D2EfE2b53379761EDAa59Fe2ccd8f2E46943Af9' },
+      { indexed: true, name: 'receiver', type: 'address', value: '0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E' },
+      { indexed: false, name: 'value', type: 'uint256', value: '50000000000000' },
+    ],
+  },
+};

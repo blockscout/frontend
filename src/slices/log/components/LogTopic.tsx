@@ -24,7 +24,7 @@ interface Props extends Pick<LogTopicItem, 'hex' | 'index'> {
 }
 
 // The width a truncated address needs; with less room than this the value wraps to its own line on mobile.
-const VALUE_MIN_WIDTH = '120px';
+const VALUE_MIN_WIDTH = '160px';
 
 const LogTopic = ({ hex, index, parameter, isLoading }: Props) => {
   const [ pickedFormat, setPickedFormat ] = React.useState<TopicFormat>();
