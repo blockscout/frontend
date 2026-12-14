@@ -46,7 +46,12 @@ const BeaconChainWithdrawalsTable = ({ items, isLoading, top, view, resetKey }: 
         </TableHeaderSticky>
         <TableBody>
           { items.slice(0, renderedItemsNum).map((item, index) => (
-            <BeaconChainWithdrawalsTableItem key={ item.index + (isLoading ? String(index) : '') } item={ item } view={ view } isLoading={ isLoading }/>
+            <BeaconChainWithdrawalsTableItem
+              key={ `${ item.block_number }_${ item.index }${ isLoading ? `_${ index }` : '' }` }
+              item={ item }
+              view={ view }
+              isLoading={ isLoading }
+            />
           )) }
           <TableRow ref={ cutRef }/>
         </TableBody>
