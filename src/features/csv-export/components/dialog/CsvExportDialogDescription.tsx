@@ -44,7 +44,7 @@ const CsvExportDialogDescription = ({ type, params, chainInfo, recordsLimit }: P
 
   if (type === 'token_transfers') {
     return (
-      <Text>
+      <Text as="div">
         <span>Export token transfers for token </span>
         { params?.token_name && <chakra.span fontWeight="700">{ params.token_name }</chakra.span> }
         { chainInfoElement }
