@@ -390,7 +390,7 @@ Meta tags, Open Graph, and SEO.
 | url | `string` | Network explorer main page url | Required | - | `https://blockscout.com/xdai/mainnet` |
 | group | `Mainnets \| Testnets \| Other` | Indicates in which tab network appears in the menu | Required | - | `Mainnets` |
 | icon | `string` | Network icon; if not provided, the common placeholder will be shown; *Note* that icon size should be at least 60px by 60px | - | - | `https://placekitten.com/60/60` |
-| isActive | `boolean` | Pass `true` if item should be shown as active in the menu | - | - | `true` |
+| isActive | `boolean` | Whether the item is shown as active in the menu. Omit it in most cases: the app marks as active the item whose `url` has the same origin as the current page, so one config can be shared by several instances. Set it only when the origin cannot tell the items apart, for example when several items share one origin. | - | detected from `url` | `true` |
 | invertIconInDarkMode | `boolean` | Pass `true` if icon colors should be inverted in dark mode | - | - | `true` |
 
 &nbsp;
