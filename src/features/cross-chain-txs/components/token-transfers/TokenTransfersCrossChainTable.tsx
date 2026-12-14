@@ -9,6 +9,7 @@ import type { CrossChainFilters } from 'src/features/cross-chain-txs/types/api';
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -31,6 +32,7 @@ interface Props {
 
 const TokenTransfersCrossChainTable = ({ data, isLoading, top, currentAddress, resetKey, filters, onFilterChange }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(data, getItemKey);
 
   const renderFilter = (column: CrossChainFilterColumn) => {
     if (!filters || !onFilterChange) {
@@ -77,7 +79,7 @@ const TokenTransfersCrossChainTable = ({ data, isLoading, top, currentAddress, r
         <TableBody>
           { data.slice(0, renderedItemsNum).map((item, index) => (
             <TokenTransfersCrossChainTableItem
-              key={ getItemKey(item, isLoading ? index : undefined) }
+              key={ keys[index] }
               data={ item }
               isLoading={ isLoading }
               currentAddress={ currentAddress }

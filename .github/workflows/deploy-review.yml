@@ -28,6 +28,7 @@ on:
             - arbitrum_sepolia
             - arc_testnet
             - base
+            - bera_bepolia
             - blackfort_testnet
             - celo
             - celo_sepolia

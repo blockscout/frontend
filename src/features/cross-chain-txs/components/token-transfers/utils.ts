@@ -2,7 +2,7 @@
 
 import type { InterchainTransfer } from '@blockscout/interchain-indexer-types';
 
-export const getItemKey = (data: InterchainTransfer, index?: number) => {
+export const getItemKey = (data: InterchainTransfer): string => {
   return [
     data.message_id,
     data.sender?.hash,
@@ -10,7 +10,6 @@ export const getItemKey = (data: InterchainTransfer, index?: number) => {
     data.source_token?.address_hash ?? data.source_token?.symbol,
     data.source_amount,
     data.source_chain?.id,
-    index,
   ]
     .filter((item) => item !== undefined && item !== null)
     .join('-');

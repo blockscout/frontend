@@ -7,6 +7,7 @@ import type { schemas } from '@blockscout/api-types';
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -20,8 +21,12 @@ type Props = {
   resetKey?: string;
 };
 
+const getBaseKey = (item: schemas['ElectionReward']): string =>
+  (item.epoch_number ?? '0') + (item.type ?? 'unknown') + item.account.hash + item.associated_account.hash;
+
 const AddressEpochRewardsTable = ({ items, isLoading, top, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(items, getBaseKey);
 
   return (
     <AddressHighlightProvider>
@@ -41,13 +46,7 @@ const AddressEpochRewardsTable = ({ items, isLoading, top, resetKey }: Props) =>
           { items.slice(0, renderedItemsNum).map((item, index) => {
             return (
               <AddressEpochRewardsTableItem
-                key={
-                  (item.epoch_number ?? '0') +
-                  (item.type ?? 'unknown') +
-                  item.account.hash +
-                  item.associated_account.hash +
-                  (isLoading ? String(index) : '')
-                }
+                key={ keys[index] }
                 item={ item }
                 isLoading={ isLoading }
               />
