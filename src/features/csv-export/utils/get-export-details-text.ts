@@ -26,48 +26,48 @@ function getPeriodText(params: StorageItem['params']): string | undefined {
   return `from ${ formatPeriod(params.from_period) } to ${ formatPeriod(params.to_period) }`;
 }
 
-export default function getExportDetailsText(data: Pick<StorageItem, 'type' | 'params'>, chainName: string | undefined): string | undefined {
+export default function getExportDetailsText(data: Pick<StorageItem, 'type' | 'params'>, chainName: string | undefined): string {
   const chainText = chainName ? `on ${ chainName }` : undefined;
   const periodText = getPeriodText(data.params);
 
-  if (data.type === 'token_holders') {
-    return [
-      'Token holders for token',
-      data.params.token_name,
-      chainText,
-      periodText,
-    ].filter(Boolean).join(' ');
-  }
+  switch (data.type) {
+    case 'token_holders':
+      return [
+        'Token holders for token',
+        data.params.token_name,
+        chainText,
+        periodText,
+      ].filter(Boolean).join(' ');
 
-  if (data.type === 'token_transfers') {
-    return [
-      'Token transfers for token',
-      data.params.token_name,
-      chainText,
-      periodText,
-    ].filter(Boolean).join(' ');
-  }
+    case 'token_transfers':
+      return [
+        'Token transfers for token',
+        data.params.token_name,
+        chainText,
+        periodText,
+      ].filter(Boolean).join(' ');
 
-  if (data.type.startsWith('address_')) {
-    const entityPrefix = getPrefixByFilter(data.params?.filter_type, data.params?.filter_value);
+    case 'address_txs':
+    case 'address_internal_txs':
+    case 'address_token_transfers':
+    case 'address_logs':
+    case 'address_epoch_rewards':
+      return upperFirst([
+        getPrefixByFilter(data.params?.filter_type, data.params?.filter_value),
+        data.type.replace('address_', '').replace('_', ' '),
+        'for',
+        shortenString(data.params.hash),
+        chainText,
+        periodText,
+      ].filter(Boolean).join(' '));
 
-    return upperFirst([
-      entityPrefix,
-      data.type.replace('address_', '').replace('_', ' '),
-      'for',
-      shortenString(data.params.hash),
-      chainText,
-      periodText,
-    ].filter(Boolean).join(' '));
-  }
-
-  // Stryker disable next-line ConditionalExpression: every other CsvExportType has returned above, so only advanced_filters reaches here
-  if (data.type === 'advanced_filters') {
-    const dateText = data.params.created_at ? `at ${ dayjs(data.params.created_at).format('lll') }` : undefined;
-    return [
-      'Filtered txs',
-      chainText,
-      dateText,
-    ].filter(Boolean).join(' ');
+    case 'advanced_filters': {
+      const dateText = data.params.created_at ? `at ${ dayjs(data.params.created_at).format('lll') }` : undefined;
+      return [
+        'Filtered txs',
+        chainText,
+        dateText,
+      ].filter(Boolean).join(' ');
+    }
   }
 }
