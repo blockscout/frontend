@@ -9,6 +9,7 @@ import type { CrossChainFilters } from 'src/features/cross-chain-txs/types/api';
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -29,9 +30,12 @@ interface Props {
   onFilterChange?: CrossChainFilterChangeHandler;
 }
 
+const getBaseKey = (item: InterchainMessage): string => item.message_id;
+
 const TransactionsCrossChainTable = ({ data, isLoading, top, stickyHeader, currentAddress, resetKey, filters, onFilterChange }: Props) => {
   const TableHeaderComponent = stickyHeader ? TableHeaderSticky : TableHeader;
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(data, getBaseKey);
 
   const renderFilter = (column: CrossChainFilterColumn) => {
     if (!filters || !onFilterChange) {
@@ -80,7 +84,7 @@ const TransactionsCrossChainTable = ({ data, isLoading, top, stickyHeader, curre
         <TableBody>
           { data.slice(0, renderedItemsNum).map((item, index) => (
             <TransactionsCrossChainTableItem
-              key={ item.message_id + (isLoading ? String(index) : '') }
+              key={ keys[index] }
               data={ item }
               isLoading={ isLoading }
               currentAddress={ currentAddress }

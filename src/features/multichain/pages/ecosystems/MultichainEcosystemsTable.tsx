@@ -10,6 +10,7 @@ import multichainConfig from 'src/features/multichain/chains-config';
 import { MultichainProvider } from 'src/features/multichain/context';
 
 import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 import getNextSortValue from 'src/shared/sort/get-next-sort-value';
 
@@ -26,8 +27,11 @@ interface Props {
   resetKey?: string;
 }
 
+const getBaseKey = (item: multichain.ChainMetrics): string => item.chain_id;
+
 const MultichainEcosystemsTable = ({ data, isLoading, sort, setSorting, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(data, getBaseKey);
 
   const config = multichainConfig();
 
@@ -60,7 +64,7 @@ const MultichainEcosystemsTable = ({ data, isLoading, sort, setSorting, resetKey
       </TableHeaderSticky>
       <TableBody>
         { config && data.slice(0, renderedItemsNum).map((item, index) => (
-          <MultichainProvider key={ item.chain_id + (isLoading ? `_${ index }` : '') } chainId={ item.chain_id }>
+          <MultichainProvider key={ keys[index] } chainId={ item.chain_id }>
             <MultichainEcosystemsTableItem
               data={ item }
               isLoading={ isLoading }

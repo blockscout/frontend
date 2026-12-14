@@ -4,6 +4,8 @@ import React from 'react';
 
 import type { CustomAbis, CustomAbi } from 'src/features/account/types/api';
 
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
+
 import { TableBody, TableColumnHeader, TableHeader, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
 import CustomAbiTableItem from './CustomAbiTableItem';
@@ -15,7 +17,11 @@ interface Props {
   onDeleteClick: (item: CustomAbi) => void;
 }
 
+const getBaseKey = (item: CustomAbi): string => String(item.id);
+
 const CustomAbiTable = ({ data, isLoading, onDeleteClick, onEditClick }: Props) => {
+  const keys = useUniqueKeys(data, getBaseKey);
+
   return (
     <TableRoot minWidth="600px">
       <TableHeader>
@@ -27,7 +33,7 @@ const CustomAbiTable = ({ data, isLoading, onDeleteClick, onEditClick }: Props) 
       <TableBody>
         { data?.map((item, index) => (
           <CustomAbiTableItem
-            key={ item.id + (isLoading ? String(index) : '') }
+            key={ keys[index] }
             item={ item }
             isLoading={ isLoading }
             onDeleteClick={ onDeleteClick }
