@@ -28,9 +28,19 @@ const sourceRows = [
   { type: 'timestamp', timestamp: base.send_timestamp },
 ];
 
-const replacedSourceRows = [
+const sourceRowsWithoutTransaction = [
   { type: 'chain', chain: base.source_chain },
   { type: 'timestamp', timestamp: base.send_timestamp },
+];
+
+const replacedSourceRows = [
+  ...sourceRowsWithoutTransaction,
+  {
+    type: 'replaced-block',
+    chain: base.source_chain,
+    number: '70155417',
+    hash: '0xd5753152ee1586218a4389422bf0a19d495551cb25b8704d4f642d2f5cbae138',
+  },
 ];
 
 const destinationRows = [
@@ -41,6 +51,12 @@ const destinationRows = [
 
 const replacedDestinationRows = [
   { type: 'chain', chain: base.destination_chain },
+  {
+    type: 'replaced-block',
+    chain: base.destination_chain,
+    number: '52602650',
+    hash: '0x7ae0bfa02a518820251a0bcf5c09a3ac7685ae8aa8b454f210ed8c2906e0ee3b',
+  },
 ];
 
 const finalSource = { kind: 'detailed', status: 'success', isLast: false, label: undefined, expiration: undefined, rows: sourceRows };
@@ -68,7 +84,7 @@ describe('buildOpInteropMessageLifecycle', () => {
       });
     });
 
-    it('shows a replaced relay of an initiated message, with the expiration and without the relay transaction', () => {
+    it('shows a replaced relay of an initiated message, with the expiration and its replaced block instead of the relay transaction and timestamp', () => {
       expect(build(opInteropMock.relayReplaced)).toStrictEqual({
         initiated: finalSource,
         completed: { ...replacedRelay, expiration: DEADLINE },
@@ -103,7 +119,7 @@ describe('buildOpInteropMessageLifecycle', () => {
       });
     });
 
-    it('shows a source replaced before the relay, keeping its timestamp and hiding its transaction', () => {
+    it('shows a source replaced before the relay, keeping its timestamp and showing its replaced block instead of its transaction', () => {
       expect(build(opInteropMock.sourceReplaced)).toStrictEqual({
         initiated: replacedSource,
         completed: noRelay,
@@ -148,6 +164,6 @@ describe('buildOpInteropMessageLifecycle', () => {
   it('leaves out the transaction row of a source without a transaction hash', () => {
     const { initiated } = build({ ...opInteropMock.completed, source_transaction_hash: undefined });
 
-    expect(initiated).toMatchObject({ rows: replacedSourceRows });
+    expect(initiated).toMatchObject({ rows: sourceRowsWithoutTransaction });
   });
 });

@@ -34,6 +34,10 @@ function timestampRows(timestamp: string | undefined): Array<LifecycleStepRow> {
   return timestamp ? [ { type: 'timestamp', timestamp } ] : [];
 }
 
+function replacedBlockRows(chain: Chain, side: OpInteropMessageSide): Array<LifecycleStepRow> {
+  return side.safety === 'retracted' ? [ { type: 'replaced-block', chain, number: side.block_number, hash: side.block_hash } ] : [];
+}
+
 function buildSourceStep(message: InterchainMessage, source: OpInteropMessageSide): LifecycleStep {
   const isReplaced = source.safety === 'retracted';
 
@@ -46,6 +50,7 @@ function buildSourceStep(message: InterchainMessage, source: OpInteropMessageSid
       { type: 'chain', chain: message.source_chain },
       ...transactionRows(message.source_chain, isReplaced ? undefined : message.source_transaction_hash),
       ...timestampRows(message.send_timestamp),
+      ...replacedBlockRows(message.source_chain, source),
     ],
   };
 }
@@ -76,6 +81,7 @@ function buildDestinationStep(message: InterchainMessage, extra: OpInteropMessag
       { type: 'chain', chain: message.destination_chain },
       ...transactionRows(message.destination_chain, isReplaced ? undefined : message.destination_transaction_hash),
       ...timestampRows(isReplaced ? undefined : message.receive_timestamp),
+      ...replacedBlockRows(message.destination_chain, extra.destination),
     ],
   };
 }

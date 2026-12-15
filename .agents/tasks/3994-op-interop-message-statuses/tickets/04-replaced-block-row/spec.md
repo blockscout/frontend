@@ -18,16 +18,16 @@ replaced Completed step has none.
 How to verify: `pnpm dev:preset optimism_sepolia`, open an OP interop message with a replaced source and
 one with a replaced relay under `/bridge/1004/cross-chain-tx/<id>`
 
-- [ ] A new interchain block entity exists, built like `TxEntityInterchain` and `AddressEntityInterchain`:
+- [x] A new interchain block entity exists, built like `TxEntityInterchain` and `AddressEntityInterchain`:
   linked when the chain is linkable, plain text otherwise.
-- [ ] Its link is the chain's explorer URL plus the block page path with the block hash.
-- [ ] A replaced step shows the Chain row and the block row with "(replaced)", and no transaction hash.
-- [ ] A replaced Initiated step keeps its Timestamp row; a replaced Completed step has no Timestamp row.
-- [ ] A unit spec covers the entity's link and its no-explorer fallback.
-- [ ] `TxCrossChainDetailsLifecycle.pw.tsx` is extended with packed OP interop cases; no new `*.pw.tsx`
+- [x] Its link is the chain's explorer URL plus the block page path with the block hash.
+- [x] A replaced step shows the Chain row and the block row with "(replaced)", and no transaction hash.
+- [x] A replaced Initiated step keeps its Timestamp row; a replaced Completed step has no Timestamp row.
+- [x] A unit spec covers the entity's link and its no-explorer fallback.
+- [x] `TxCrossChainDetailsLifecycle.pw.tsx` is extended with packed OP interop cases; no new `*.pw.tsx`
   file.
-- [ ] `(human)` A replaced step matches the mockup at every breakpoint.
-- [ ] `(human)` The block link opens the replaced block on the other chain's explorer.
+- [x] `(human)` A replaced step matches the mockup at every breakpoint.
+- [x] `(human)` The block link opens the replaced block on the other chain's explorer.
 
 ## Details
 
@@ -40,8 +40,8 @@ one with a replaced relay under `/bridge/1004/cross-chain-tx/<id>`
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Add the interchain block entity, with a unit spec
-- [ ] 2 `[agent]` Render the replaced-block row and the Timestamp rule in the lifecycle steps
-- [ ] 3 `[agent]` Style the replaced step to mockup — [Figma](https://www.figma.com/design/CEgxqWOzVulwfTUHhs0gUC/%F0%9F%94%A5-RESEARCH-DRAFTs?node-id=6552-27)
-- [ ] 4 `[agent]` Extend `TxCrossChainDetailsLifecycle.pw.tsx` with packed OP interop cases
-- [ ] 5 `[human]` Generate and review the screenshot baselines, once the lifecycle matches the mockup
+- [x] 1 `[agent]` Add the interchain block entity, with a unit spec
+- [x] 2 `[agent]` Render the replaced-block row and the Timestamp rule in the lifecycle steps
+- [x] 3 `[agent]` Style the replaced step to mockup — [Figma](https://www.figma.com/design/CEgxqWOzVulwfTUHhs0gUC/%F0%9F%94%A5-RESEARCH-DRAFTs?node-id=6552-27)
+- [x] 4 `[agent]` Extend `TxCrossChainDetailsLifecycle.pw.tsx` with packed OP interop cases
+- [x] 5 `[human]` Generate and review the screenshot baselines, once the lifecycle matches the mockup

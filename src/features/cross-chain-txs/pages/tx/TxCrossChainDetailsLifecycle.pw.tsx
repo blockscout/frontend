@@ -1,4 +1,8 @@
+import { VStack } from '@chakra-ui/react';
+import React from 'react';
+
 import * as crossChainConfigMock from 'src/features/cross-chain-txs/mocks/config';
+import * as opInteropMock from 'src/features/cross-chain-txs/mocks/op-interop';
 import * as crossChainTransfersMock from 'src/features/cross-chain-txs/mocks/transfers';
 import * as crossChainTxMock from 'src/features/cross-chain-txs/mocks/txs';
 
@@ -35,6 +39,19 @@ test('failed on first step', async({ render }) => {
     ...crossChainTxMock.failed,
     destination_transaction_hash: undefined,
   }}/>);
+
+  await expect(component).toHaveScreenshot();
+});
+
+test('OP interop message states +@mobile', async({ render }) => {
+  const component = await render(
+    <VStack gap={ 6 } alignItems="stretch">
+      <TxCrossChainDetailsLifecycle data={ opInteropMock.awaitingRelay }/>
+      <TxCrossChainDetailsLifecycle data={ opInteropMock.relayReplaced }/>
+      <TxCrossChainDetailsLifecycle data={ opInteropMock.bothPendingFinality }/>
+      <TxCrossChainDetailsLifecycle data={ opInteropMock.sourceReplaced }/>
+    </VStack>,
+  );
 
   await expect(component).toHaveScreenshot();
 });

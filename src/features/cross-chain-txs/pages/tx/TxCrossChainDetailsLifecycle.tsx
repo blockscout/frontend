@@ -5,6 +5,7 @@ import React from 'react';
 
 import type { InterchainMessage } from '@blockscout/interchain-indexer-types';
 
+import BlockEntityInterchain from 'src/slices/block/components/entity/BlockEntityInterchain';
 import TxEntityInterchain from 'src/slices/tx/components/entity/TxEntityInterchain';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
@@ -118,7 +119,7 @@ interface ExpirationProps {
 
 const LifecycleStepExpiration = ({ deadline, isLoading }: ExpirationProps) => {
   return (
-    <HStack gap={ 2 } ml={ 1 } textStyle="sm" color="text.primary" fontWeight="normal">
+    <HStack gap={ 2 } textStyle="sm" color="text.primary" fontWeight="normal">
       <Skeleton loading={ isLoading }>Expires</Skeleton>
       <HStack gap={ 1 }>
         <TimeFormatToggle ml={ 0 } noLabel isLoading={ isLoading } buttonAs="div"/>
@@ -159,6 +160,22 @@ const LifecycleStepRowView = ({ row, isLoading }: RowProps) => {
       return (
         <ItemRow label="Timestamp" isLoading={ isLoading }>
           <DetailedInfoTimestamp timestamp={ row.timestamp } isLoading={ isLoading } flexWrap={{ base: 'wrap', lg: 'nowrap' }} py="6px"/>
+        </ItemRow>
+      );
+    }
+    case 'replaced-block': {
+      return (
+        <ItemRow label="Block" isLoading={ isLoading }>
+          <HStack gap={ 1 } py="6px">
+            <BlockEntityInterchain
+              chain={ row.chain }
+              number={ row.number }
+              hash={ row.hash }
+              isLoading={ isLoading }
+              noIcon
+            />
+            <Skeleton loading={ isLoading } color="text.secondary">(replaced)</Skeleton>
+          </HStack>
         </ItemRow>
       );
     }

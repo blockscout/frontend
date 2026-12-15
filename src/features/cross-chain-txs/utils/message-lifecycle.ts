@@ -11,7 +11,8 @@ export type Chain = InterchainMessage['source_chain'];
 export type LifecycleStepRow =
   { readonly type: 'chain'; readonly chain: Chain } |
   { readonly type: 'transaction'; readonly chain: Chain; readonly hash: string } |
-  { readonly type: 'timestamp'; readonly timestamp: string };
+  { readonly type: 'timestamp'; readonly timestamp: string } |
+  { readonly type: 'replaced-block'; readonly chain: Chain; readonly number: string; readonly hash: string };
 
 interface LifecycleStepHeader {
   readonly status: StepStatus;
