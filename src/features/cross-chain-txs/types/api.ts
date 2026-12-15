@@ -26,3 +26,19 @@ export interface CrossChainBridgedTokensSorting {
 export type CrossChainBridgedTokensSortingField = CrossChainBridgedTokensSorting['sort'];
 
 export type CrossChainBridgedTokensSortingValue = `${ CrossChainBridgedTokensSortingField }-${ CrossChainBridgedTokensSorting['order'] }` | 'default';
+
+export type OpInteropBlockSafety = 'provisional' | 'confirmed' | 'retracted';
+
+export interface OpInteropMessageSide {
+  readonly block_number: string;
+  readonly block_hash: string;
+  readonly log_index: string;
+  readonly safety: OpInteropBlockSafety;
+  readonly tx_hash?: string;
+}
+
+export interface OpInteropMessageExtra {
+  readonly source: OpInteropMessageSide;
+  readonly destination?: OpInteropMessageSide;
+  readonly expiry_deadline: string;
+}

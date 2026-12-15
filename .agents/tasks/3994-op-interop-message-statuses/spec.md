@@ -51,7 +51,7 @@ Lifecycle of an OP interop message
    block hash. Without an explorer for the chain it is plain text.
 8. A replaced Initiated step keeps its Timestamp row. A replaced Completed step has no Timestamp row.
 9. While the status is Initiated, an expiration time is shown beside the Completed step: a relative time
-   ("Expires in 2h 15m") with the usual toggle to an absolute date. It does not tick, has no urgency
+   ("Expires in 2h") with the usual toggle to an absolute date. It does not tick, has no urgency
    colouring, and the page never switches the status to Expired by itself. A deadline already in the past
    reads as a time in the past. For every other status the expiration is hidden.
 10. An expired message whose relay was replaced shows "No relay recorded" on Completed, like one that was
