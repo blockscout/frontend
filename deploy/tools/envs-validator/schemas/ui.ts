@@ -12,7 +12,7 @@ import { BLOCK_FIELDS_IDS, BLOCK_VIEWS_IDS } from 'src/slices/block/types/config
 import type { ContractCodeIde } from 'src/slices/contract/types/config';
 import { SMART_CONTRACT_EXTRA_VERIFICATION_METHODS } from 'src/slices/contract/types/config';
 import type { HeroBannerButtonState, HeroBannerSearchBorderColorState } from 'src/slices/home/types/config';
-import { CHAIN_INDICATOR_IDS, HOME_STATS_WIDGET_IDS } from 'src/slices/home/types/config';
+import { CHAIN_INDICATOR_IDS, HOME_STATS_WIDGET_IDS, HOME_TXS_REAL_TIME_FEED_MODES } from 'src/slices/home/types/config';
 import type { NftMarketplaceItem } from 'src/slices/token/types/client';
 import { TX_ADDITIONAL_FIELDS_IDS, TX_FIELDS_IDS, TX_VIEWS_IDS } from 'src/slices/tx/types/config';
 
@@ -77,6 +77,10 @@ export const homepageSchema = v.pipe(
     'NEXT_PUBLIC_STATS_API_HOST is required when total_operational_txs is enabled in NEXT_PUBLIC_HOMEPAGE_STATS',
   ),
 );
+
+export const homepageTxsSchema = v.object({
+  NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED: v.optional(v.picklist(HOME_TXS_REAL_TIME_FEED_MODES)),
+});
 
 const featuredNetworkSchema: v.GenericSchema<FeaturedNetwork> = v.object({
   title: requiredString(),

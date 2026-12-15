@@ -185,8 +185,8 @@ importers:
         specifier: 1.5.1
         version: 1.5.1
       '@blockscout/api-types':
-        specifier: 0.0.1-beta.e1f332f
-        version: 0.0.1-beta.e1f332f
+        specifier: 12.2.0
+        version: 12.2.0
       '@blockscout/bens-types':
         specifier: 0.0.1-beta.8733012
         version: 0.0.1-beta.8733012
@@ -1697,8 +1697,8 @@ packages:
   '@blockscout/admin-rs-types@1.5.1':
     resolution: {integrity: sha512-+wGwULmzzfwkASJKwPB1X09iqmNUeIPu7Pc5INQxL2XunllTs32bhyvji1XqyA+VmF5yOxxYhQuLhNqCeN4SfQ==}
 
-  '@blockscout/api-types@0.0.1-beta.e1f332f':
-    resolution: {integrity: sha512-PXmfc3JpAtHJ9eq7Leu7eo3MvEWHnMs7PFCSjbnwnN5NjO5du89gmSpqIcCeYA6QsKxrQmhzRsFfX81K7xmpig==}
+  '@blockscout/api-types@12.2.0':
+    resolution: {integrity: sha512-5Od5xtEnnyXZ5ifXTQnq7r5WmYiX0ZmXf97AFo58HZ/xYRkpBu8yGh+cvaUKCZCeYC2+iTwbwxwfwBw0o1XQJw==}
 
   '@blockscout/bens-types@0.0.1-beta.8733012':
     resolution: {integrity: sha512-K3qYzVA1QaNqfWO6fRkTGB2L2rSP8c/10um/WV/Tg0GviSN+2FDTxUAh6MrRG5x1+VbFFD1O+BJz7T9EGo0KbA==}
@@ -14342,7 +14342,7 @@ snapshots:
 
   '@blockscout/admin-rs-types@1.5.1': {}
 
-  '@blockscout/api-types@0.0.1-beta.e1f332f': {}
+  '@blockscout/api-types@12.2.0': {}
 
   '@blockscout/bens-types@0.0.1-beta.8733012': {}
 

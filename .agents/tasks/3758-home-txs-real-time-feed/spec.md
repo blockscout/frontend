@@ -25,7 +25,8 @@ slide into the list as they arrive, newest first, and the counter line disappear
    Documented, validated, mocked and listed like the other homepage envs.
 2. The toggle is a switch labelled "Real-time feed" with an info hint reading "See the latest
    transactions in real time, ordered chronologically." It sits in the tab row's right slot when the
-   widget renders tabs, and on the title row when there are no tabs. Match the Flashblocks page switch.
+   widget renders tabs on desktop, and on the title row when there are no tabs or on mobile. Match the
+   Flashblocks page switch.
 3. The toggle applies to the main "Latest txn" tab only. Other tabs (deposits, watchlist, cross-chain,
    ZetaChain) keep their current counter behaviour and never show the switch.
 4. Toggle off: current behaviour, unchanged — five items, counter notice line, "View all" link.

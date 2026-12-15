@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { ChainIndicatorId, HeroBannerConfig, HomeStatsWidgetId } from 'src/slices/home/types/config';
-import { HOME_STATS_WIDGET_IDS } from 'src/slices/home/types/config';
+import type { ChainIndicatorId, HeroBannerConfig, HomeStatsWidgetId, HomeTxsRealTimeFeedMode } from 'src/slices/home/types/config';
+import { HOME_STATS_WIDGET_IDS, HOME_TXS_REAL_TIME_FEED_MODES } from 'src/slices/home/types/config';
 
 import rollup from 'src/features/rollup/common/config';
 
@@ -23,11 +23,17 @@ const homePageStats: Array<HomeStatsWidgetId> = (() => {
   return parsedValue.filter((item) => HOME_STATS_WIDGET_IDS.includes(item));
 })();
 
+const txsRealTimeFeed: HomeTxsRealTimeFeedMode = (() => {
+  const value = getEnvValue('NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED');
+  return HOME_TXS_REAL_TIME_FEED_MODES.find((mode) => mode === value) ?? 'off';
+})();
+
 const config = Object.freeze({
   charts: parseEnvJson<Array<ChainIndicatorId>>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_CHARTS')) || [],
   stats: homePageStats,
   heroBanner: parseEnvJson<HeroBannerConfig>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG')),
   highlights: getExternalAssetFilePath('NEXT_PUBLIC_HOMEPAGE_HIGHLIGHTS_CONFIG'),
+  txsRealTimeFeed,
 });
 
 export default config;

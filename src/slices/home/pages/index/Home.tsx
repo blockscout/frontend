@@ -5,6 +5,7 @@ import React from 'react';
 
 import { HomeDataContextProvider } from 'src/slices/home/contexts/home-data-context';
 import { HomeRpcDataContextProvider } from 'src/slices/home/contexts/rpc-data-context';
+import { HomeTxsRealTimeFeedContextProvider } from 'src/slices/home/contexts/txs-real-time-feed-context';
 
 import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import LatestArbitrumL2Batches from 'src/features/rollup/arbitrum/pages/home/LatestArbitrumL2Batches';
@@ -49,7 +50,9 @@ const Home = () => {
           <Flex mt={ 8 } direction={{ base: 'column', lg: 'row' }} columnGap={ 12 } rowGap={ 6 }>
             { leftWidget }
             <Box flexGrow={ 1 }>
-              <Transactions/>
+              <HomeTxsRealTimeFeedContextProvider>
+                <Transactions/>
+              </HomeTxsRealTimeFeedContextProvider>
             </Box>
           </Flex>
         </Box>

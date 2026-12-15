@@ -3,6 +3,7 @@ import React from 'react';
 import * as addressMock from 'src/slices/address/mocks/address';
 import * as tokenMock from 'src/slices/token/mocks/info';
 import * as tokenInstanceMock from 'src/slices/token/mocks/instance';
+import { toTokenDetailModel } from 'src/slices/token/utils/model';
 
 import config from 'src/config';
 
@@ -18,7 +19,7 @@ const id = '42';
 test.describe.configure({ mode: 'serial' });
 
 test.beforeEach(async({ mockApiResponse, mockAssetResponse, mockTextAd }) => {
-  await mockApiResponse('core:token', tokenMock.tokenInfo, { pathParams: { hash } });
+  await mockApiResponse('core:token', toTokenDetailModel(tokenMock.tokenInfo), { pathParams: { hash } });
   await mockApiResponse('core:address', addressMock.token, { pathParams: { hash } });
   await mockApiResponse('core:token_instance', tokenInstanceMock.unique, { pathParams: { hash, id } });
   await mockApiResponse('core:token_instance_transfers', { items: [], next_page_params: null }, { pathParams: { hash, id } });

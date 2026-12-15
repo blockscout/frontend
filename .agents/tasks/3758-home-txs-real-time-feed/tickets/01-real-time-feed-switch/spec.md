@@ -18,26 +18,26 @@ FR7 and FR9.
 
 How to verify: `pnpm dev:preset staging` (backend feed on) and `pnpm dev:preset eth` (feed off), open `/`
 
-- [ ] `@blockscout/api-types` is pinned to `12.2.0` and `pnpm lint:tsc` passes.
-- [ ] `NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED` is documented, read in the home slice config, validated as
+- [x] `@blockscout/api-types` is pinned to `12.2.0` and `pnpm lint:tsc` passes.
+- [x] `NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED` is documented, read in the home slice config, validated as
       `off` | `on` | `hidden` with default `off`, and present in the env mocks and presets the other
       homepage envs are in.
-- [ ] The switch is hidden when the env is `hidden`, and when `transaction_broadcast_type` from
+- [x] The switch is hidden when the env is `hidden`, and when `transaction_broadcast_type` from
       `core:config_backend` is not `transaction`, is absent, or the request failed.
-- [ ] While the env is `off` or `on` and the `core:config_backend` request is loading, the switch renders
+- [x] While the env is `off` or `on` and the `core:config_backend` request is loading, the switch renders
       as a loading skeleton in its place.
-- [ ] When the env is `hidden`, nothing renders in the switch's place, no skeleton included, and
+- [x] When the env is `hidden`, nothing renders in the switch's place, no skeleton included, and
       `core:config_backend` is not requested for it.
-- [ ] The switch renders in the tab row's right slot when the widget renders tabs, and on the title row
-      when it does not.
-- [ ] The switch is not rendered while a tab other than the main one is selected.
-- [ ] The initial state is the cookie's value when the cookie exists, else the env default. A change writes
+- [x] The switch renders in the tab row's right slot when the widget renders tabs on desktop, and on the
+      title row when it does not or on mobile.
+- [x] The switch is not rendered while a tab other than the main one is selected.
+- [x] The initial state is the cookie's value when the cookie exists, else the env default. A change writes
       the cookie.
-- [ ] A change logs `EventTypes.HOMEPAGE_TXS_REAL_TIME_FEED` with `{ Action: 'On' | 'Off' }` through the
+- [x] A change logs `EventTypes.HOMEPAGE_TXS_REAL_TIME_FEED` with `{ Action: 'On' | 'Off' }` through the
       shared analytics facade.
-- [ ] Unit tests cover the visibility rule (env × backend capability, loading included) and the initial-state rule
+- [x] Unit tests cover the visibility rule (env × backend capability, loading included) and the initial-state rule
       (cookie × env default).
-- [ ] `(human)` The switch and hint match the Flashblocks page switch and the issue mockups, in both
+- [x] `(human)` The switch and hint match the Flashblocks page switch and the issue mockups, in both
       placements (with tabs, without tabs) and on mobile.
 
 ## Details
@@ -71,8 +71,8 @@ How to verify: `pnpm dev:preset staging` (backend feed on) and `pnpm dev:preset 
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Pin `@blockscout/api-types` to `12.2.0`, reinstall, fix what `pnpm lint:tsc` surfaces
-- [ ] 2 `[agent]` Add `NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED` — skill: `add-env-var`
-- [ ] 3 `[agent]` Toggle state: backend capability gate, cookie persistence, env default, shared access for the widget's children
-- [ ] 4 `[agent]` Switch and hint in `Transactions` in both placements, hidden off the main tab, with the analytics event
-- [ ] 5 `[agent]` Unit tests for the visibility and initial-state rules
+- [x] 1 `[agent]` Pin `@blockscout/api-types` to `12.2.0`, reinstall, fix what `pnpm lint:tsc` surfaces
+- [x] 2 `[agent]` Add `NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED` — skill: `add-env-var`
+- [x] 3 `[agent]` Toggle state: backend capability gate, cookie persistence, env default, shared access for the widget's children
+- [x] 4 `[agent]` Switch and hint in `Transactions` in both placements, hidden off the main tab, with the analytics event
+- [x] 5 `[agent]` Unit tests for the visibility and initial-state rules

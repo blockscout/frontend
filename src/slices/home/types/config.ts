@@ -19,6 +19,9 @@ export const HOME_STATS_WIDGET_IDS = [
 ] as const;
 export type HomeStatsWidgetId = typeof HOME_STATS_WIDGET_IDS[number];
 
+export const HOME_TXS_REAL_TIME_FEED_MODES = [ 'off', 'on', 'hidden' ] as const;
+export type HomeTxsRealTimeFeedMode = typeof HOME_TXS_REAL_TIME_FEED_MODES[number];
+
 export interface HeroBannerButtonState {
   background?: ColorModeValue;
   text_color?: ColorModeValue;

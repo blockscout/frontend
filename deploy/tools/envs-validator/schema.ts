@@ -90,6 +90,7 @@ const schema = composeSchemas([
   chainSchema,
   metaSchema,
   uiSchemas.homepageSchema,
+  uiSchemas.homepageTxsSchema,
   uiSchemas.navigationSchema,
   uiSchemas.footerSchema,
   uiSchemas.miscSchema,

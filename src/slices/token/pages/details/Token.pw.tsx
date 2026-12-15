@@ -2,6 +2,7 @@ import React from 'react';
 
 import { token as contract } from 'src/slices/address/mocks/address';
 import { tokenInfo, tokenCounters, bridgedTokenA } from 'src/slices/token/mocks/info';
+import { toTokenDetailModel } from 'src/slices/token/utils/model';
 
 import * as verifiedAddressesMocks from 'src/features/account/mocks/verified-addresses';
 
@@ -34,7 +35,7 @@ const addressMetadataQueryParams = {
 test.describe.configure({ mode: 'serial' });
 
 const mockTokenData = async(mockApiResponse: TestFnArgs['mockApiResponse']) => {
-  await mockApiResponse('core:token', tokenInfo, { pathParams: { hash } });
+  await mockApiResponse('core:token', toTokenDetailModel(tokenInfo), { pathParams: { hash } });
   await mockApiResponse('core:address', contract, { pathParams: { hash } });
   await mockApiResponse('core:token_counters', tokenCounters, { pathParams: { hash } });
   await mockApiResponse('core:token_transfers', { items: [], next_page_params: null }, { pathParams: { hash } });
@@ -104,7 +105,7 @@ test('bridged token', async({ render, page, createSocket, mockApiResponse, mockA
   };
 
   await mockEnvs(ENVS_MAP.bridgedTokens);
-  await mockApiResponse('core:token', bridgedTokenA, { pathParams: { hash } });
+  await mockApiResponse('core:token', toTokenDetailModel(bridgedTokenA), { pathParams: { hash } });
   await mockApiResponse('core:address', contract, { pathParams: { hash } });
   await mockApiResponse('core:token_counters', tokenCounters, { pathParams: { hash } });
   await mockApiResponse('core:token_transfers', { items: [], next_page_params: null }, { pathParams: { hash } });
@@ -133,7 +134,7 @@ test('scam token', async({ render, page, createSocket, mockApiResponse, mockEnvs
   ]);
   await mockTokenData(mockApiResponse);
   await mockOptionalServicesDown(mockApiResponse, page);
-  await mockApiResponse('core:token', { ...tokenInfo, reputation: 'scam' }, { pathParams: { hash } });
+  await mockApiResponse('core:token', toTokenDetailModel({ ...tokenInfo, reputation: 'scam' }), { pathParams: { hash } });
   const component = await render(<Token/>, { hooksConfig }, { withSocket: true });
 
   const socket = await createSocket();

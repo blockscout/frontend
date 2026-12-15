@@ -16,6 +16,8 @@ export const USER_OPS_ITEM: schemas['UserOperationInList'] = {
   fee: '48285720012071430',
   entry_point: ADDRESS_PARAMS,
   entry_point_version: 'v0.6',
+  exchange_rate: null,
+  historic_exchange_rate: null,
 };
 
 export const USER_OP: schemas['UserOperation'] = {
@@ -69,6 +71,8 @@ export const USER_OP: schemas['UserOperation'] = {
   entry_point_version: 'v0.6',
   execute_target: null,
   index: 0,
+  exchange_rate: null,
+  historic_exchange_rate: null,
 };
 
 export const USER_OPS_ACCOUNT: schemas['AccountAbstractionAccount'] = {

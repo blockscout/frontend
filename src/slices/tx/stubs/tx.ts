@@ -57,7 +57,6 @@ export const TX: schemas['TransactionResponse'] = {
 
 export const TX_ITEM: schemas['Transaction'] = {
   ...TX,
-  op_interop_messages: undefined,
 };
 
 export const TX_RAW_TRACE: schemas['RawTrace'] = [];
