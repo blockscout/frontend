@@ -17,14 +17,14 @@ ticket 03.
 
 ## Acceptance criteria
 
-- [ ] A pure function builds the step model from an `InterchainMessage` with the current rules, and
+- [x] A pure function builds the step model from an `InterchainMessage` with the current rules, and
   `TxCrossChainDetailsLifecycle` renders only from that model.
-- [ ] The model has room for what ticket 03 adds — a label, an expiration, a replaced block — without those
+- [x] The model has room for what ticket 03 adds — a label, an expiration, a replaced block — without those
   being produced here.
-- [ ] A unit spec covers the current cases: completed, initiated, no source transaction, failed with and
+- [x] A unit spec covers the current cases: completed, initiated, no source transaction, failed with and
   without a destination transaction.
-- [ ] Both steps are expanded by default for every bridge; a step with no content stays a disabled trigger.
-- [ ] `TxCrossChainDetailsLifecycle.pw.tsx` no longer clicks the triggers to expand them, and its existing
+- [x] Both steps are expanded by default for every bridge; a step with no content stays a disabled trigger.
+- [x] `TxCrossChainDetailsLifecycle.pw.tsx` no longer clicks the triggers to expand them, and its existing
   baselines pass unchanged.
 
 ## Details
@@ -36,6 +36,6 @@ ticket 03.
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Extract the step model and its builder for the current rules, with a unit spec
-- [ ] 2 `[agent]` Render `TxCrossChainDetailsLifecycle` from the model, both steps expanded by default
-- [ ] 3 `[agent]` Drop the expand clicks from `TxCrossChainDetailsLifecycle.pw.tsx` and confirm the baselines hold
+- [x] 1 `[agent]` Extract the step model and its builder for the current rules, with a unit spec
+- [x] 2 `[agent]` Render `TxCrossChainDetailsLifecycle` from the model, both steps expanded by default
+- [x] 3 `[agent]` Drop the expand clicks from `TxCrossChainDetailsLifecycle.pw.tsx` and confirm the baselines hold

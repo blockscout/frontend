@@ -21,15 +21,11 @@ test('successful tx +@mobile +@dark-mode', async({ render }) => {
 
   const component = await render(<TxCrossChainDetailsLifecycle data={ crossChainTxMock.base }/>);
 
-  await component.getByRole('button', { name: 'Initiated' }).click();
-  await component.getByRole('button', { name: 'Completed' }).click();
-
   await expect(component).toHaveScreenshot();
 });
 
 test('initiated tx', async({ render }) => {
   const component = await render(<TxCrossChainDetailsLifecycle data={ crossChainTxMock.pending }/>);
-  await component.getByRole('button', { name: 'Initiated' }).click();
 
   await expect(component).toHaveScreenshot();
 });
@@ -39,7 +35,6 @@ test('failed on first step', async({ render }) => {
     ...crossChainTxMock.failed,
     destination_transaction_hash: undefined,
   }}/>);
-  await component.getByRole('button', { name: 'Initiated' }).click();
 
   await expect(component).toHaveScreenshot();
 });
