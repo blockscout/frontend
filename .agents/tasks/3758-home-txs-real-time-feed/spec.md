@@ -29,7 +29,8 @@ slide into the list as they arrive, newest first, and the counter line disappear
 3. The toggle applies to the main "Latest txn" tab only. Other tabs (deposits, watchlist, cross-chain,
    ZetaChain) keep their current counter behaviour and never show the switch.
 4. Toggle off: current behaviour, unchanged — five items, counter notice line, "View all" link.
-5. Toggle on: the notice line is hidden; the transactions of each message received from the transaction
+5. Toggle on: the notice line is hidden, except to show the socket error alert when the feed connection
+   closes or errors; the transactions of each message received from the transaction
    feed socket topic are inserted at the top of the list with the fade-in animation used by the latest
    blocks widget; the list keeps the five newest items, dropping the oldest; no refetch of the list
    resource. A message carries a batch (up to 100 transactions, oldest first), so one message can
@@ -42,7 +43,8 @@ slide into the list as they arrive, newest first, and the counter line disappear
    polled block are prepended, keeping the five newest, and the overflow counter line is hidden.
 9. When the env is `off` or `on` but the backend does not broadcast transaction objects — the backend
    config's `transaction_broadcast_type` is not `transaction`, or the field is absent (older backend) —
-   the toggle is hidden as if the env were `hidden`. Support is per-instance and off by default.
+   the toggle is hidden as if the env were `hidden`. Support is per-instance and off by default. While
+   the backend config is loading, the toggle shows as a loading skeleton.
 
 ## Data & API
 
