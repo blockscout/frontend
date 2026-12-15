@@ -397,6 +397,7 @@
               "staging_multichain",
               "tac",
               "tac_spb",
+              "unichain_sepolia",
               "zilliqa",
               "zksync",
               // presets:end

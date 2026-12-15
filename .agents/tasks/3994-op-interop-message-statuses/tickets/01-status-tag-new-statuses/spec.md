@@ -19,13 +19,13 @@ OP interop messages locally and on the demo deploys.
 
 ## Acceptance criteria
 
-- [ ] `@blockscout/interchain-indexer-types` is pinned to 1.14.0 and `pnpm lint:tsc` passes.
-- [ ] `CrossChainTxsStatusTag` maps Pending finality to the neutral look of Initiated, and Expired and
+- [x] `@blockscout/interchain-indexer-types` is pinned to 1.14.0 and `pnpm lint:tsc` passes.
+- [x] `CrossChainTxsStatusTag` maps Pending finality to the neutral look of Initiated, and Expired and
   Invalidated to the error look with the error icon.
-- [ ] A status with no mapping renders a neutral tag, never `null`, with its text derived from the status
+- [x] A status with no mapping renders a neutral tag, never `null`, with its text derived from the status
   value in the form of the other statuses (`MESSAGE_STATUS_FOO_BAR` reads "Foo bar").
-- [ ] A unit spec covers every status of the mapping and the unknown one.
-- [ ] `pnpm dev:preset unichain_sepolia` starts, and both presets serve the cross-chain pages for bridge
+- [x] A unit spec covers every status of the mapping and the unknown one.
+- [x] `pnpm dev:preset unichain_sepolia` starts, and both presets serve the cross-chain pages for bridge
   `1004` from the testnet indexer.
 
 ## Details
@@ -43,6 +43,6 @@ OP interop messages locally and on the demo deploys.
 
 ## Leaf worklist
 
-- [ ] 1 `[agent]` Bump `@blockscout/interchain-indexer-types` to 1.14.0 and fix what the new enum members break
-- [ ] 2 `[agent]` Map the three new statuses and the unknown-status fallback in `CrossChainTxsStatusTag`, with a unit spec
-- [ ] 3 `[agent]` Add the `unichain_sepolia` preset to the dev-server registry and the bridge `1004` cross-chain envs to `.env.extra`
+- [x] 1 `[agent]` Bump `@blockscout/interchain-indexer-types` to 1.14.0 and fix what the new enum members break
+- [x] 2 `[agent]` Map the three new statuses and the unknown-status fallback in `CrossChainTxsStatusTag`, with a unit spec
+- [x] 3 `[agent]` Add the `unichain_sepolia` preset to the dev-server registry and the bridge `1004` cross-chain envs to `.env.extra`
