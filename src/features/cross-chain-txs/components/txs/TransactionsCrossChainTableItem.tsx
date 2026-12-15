@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { chakra, HStack, VStack } from '@chakra-ui/react';
-import { route } from 'nextjs-routes';
+import { chakra, VStack } from '@chakra-ui/react';
 import React from 'react';
 
 import type { InterchainMessage } from '@blockscout/interchain-indexer-types';
@@ -12,7 +11,7 @@ import TxEntityInterchain from 'src/slices/tx/components/entity/TxEntityIntercha
 import config from 'src/config';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import ChainLabel from 'src/shared/external-chains/ChainLabel';
-import TokenValueInterchain from 'src/shared/values/entity/TokenValueInterchain';
+import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -23,6 +22,7 @@ import CrossChainBridgeLink from '../CrossChainBridgeLink';
 import CrossChainFromToTagTx from '../CrossChainFromToTagTx';
 import CrossChainMessageEntity from '../CrossChainMessageEntity';
 import CrossChainTxsStatusTag from '../CrossChainTxsStatusTag';
+import TokenValueInterchain from '../TokenValueInterchain';
 
 interface Props {
   data: InterchainMessage;
@@ -54,7 +54,7 @@ const TransactionsCrossChainTableItem = ({ data, isLoading, currentAddress }: Pr
   return (
     <TableRow>
       <TableCell w="42px">
-        <HStack gap={ 1 }>
+        <VStack alignItems="start" gap={ 1.5 }>
           <CrossChainTxsStatusTag status={ data.status } loading={ isLoading }/>
           { currentAddress && (
             <CrossChainFromToTagTx
@@ -63,22 +63,21 @@ const TransactionsCrossChainTableItem = ({ data, isLoading, currentAddress }: Pr
               isLoading={ isLoading }
             />
           ) }
-        </HStack>
+        </VStack>
       </TableCell>
       <TableCell>
-        <CrossChainMessageEntity id={ data.message_id } bridgeId={ bridgeId } isLoading={ isLoading } lineHeight="24px" fontWeight={ 700 }/>
+        <VStack alignItems="start">
+          <CrossChainMessageEntity id={ data.message_id } bridgeId={ bridgeId } isLoading={ isLoading } lineHeight="24px" fontWeight={ 700 }/>
+          <TimeWithTooltip
+            timestamp={ data.send_timestamp || data.receive_timestamp }
+            isLoading={ isLoading }
+            enableIncrement
+            color="text.secondary"
+            whiteSpace="nowrap"
+          />
+        </VStack>
       </TableCell>
-      <TableCell>
-        <TimeWithTooltip
-          timestamp={ data.send_timestamp || data.receive_timestamp }
-          isLoading={ isLoading }
-          enableIncrement
-          color="text.secondary"
-          lineHeight="24px"
-          whiteSpace="nowrap"
-        />
-      </TableCell>
-      <TableCell maxW="150px">
+      <TableCell maxW="130px">
         { data.sender ? (
           <AddressEntityInterchain
             chain={ data.source_chain }
@@ -155,7 +154,7 @@ const TransactionsCrossChainTableItem = ({ data, isLoading, currentAddress }: Pr
           </Skeleton>
         ) }
       </TableCell>
-      <TableCell maxW="150px">
+      <TableCell maxW="200px">
         <VStack alignItems="start">
           { hasTransfers && (
             <>
@@ -202,7 +201,7 @@ const TransactionsCrossChainTableItem = ({ data, isLoading, currentAddress }: Pr
           ) }
         </VStack>
       </TableCell>
-      <TableCell maxW="150px">
+      <TableCell maxW="200px">
         { hasTransfers && (
           <VStack alignItems="start">
             {
@@ -232,7 +231,7 @@ const TransactionsCrossChainTableItem = ({ data, isLoading, currentAddress }: Pr
           </VStack>
         ) }
       </TableCell>
-      <TableCell>
+      <TableCell maxW="120px">
         <CrossChainBridgeLink data={ data.bridge } isLoading={ isLoading } messageId={ data.message_id } lineHeight="24px"/>
       </TableCell>
     </TableRow>

@@ -10,13 +10,12 @@
     "generate:dev": "../../../tools/dev-server/fetch.sh eth && dotenv -e ./.env.tmp -- node dist/index.js"
   },
   "dependencies": {
-    "dedent": "1.6.0"
+    "dedent": "1.7.2"
   },
   "devDependencies": {
     "@types/dedent": "0.7.2",
-    "@types/node": "24.13.4",
+    "@types/node": "24.19.4",
     "dotenv-cli": "10.0.0",
-    "typescript": "7.0.2",
-    "vite": "6.4.3"
+    "vite": "8.4.1"
   }
 }

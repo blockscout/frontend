@@ -14,13 +14,14 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import * as regexpPlugin from 'eslint-plugin-regexp';
 import vitestPlugin from 'eslint-plugin-vitest';
+import { strykerDisableRule } from 'frontend-home/mutation-testing/eslint';
 import globals from 'globals';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import tseslint from 'typescript-eslint';
 
-import { strykerDisableRule } from './tools/mutation-testing/eslint/well-formed-disable.mjs';
+import { commentLengthAndJsdocRule } from './tools/eslint/comment-length-and-jsdoc.mjs';
 
 const SPDX_HEADER = '// SPDX-License-Identifier: LicenseRef-Blockscout';
 
@@ -47,6 +48,25 @@ const spdxLicenseRule = {
     };
   },
 };
+
+const ROUTER_FRAMEWORK_MODULES = [
+  { name: 'next/router', message: 'Please use useRouter() from "src/shared/router/useRouter" instead' },
+  { name: 'next/navigation', message: 'Please use usePathname() from "src/shared/router/usePathname" instead' },
+  { name: 'next/link', message: 'Please use the Link component from "src/toolkit/chakra/link" instead' },
+  {
+    name: 'nextjs-routes',
+    message: 'Please import route() and the Route / Query / DynamicRoute types from "src/shared/router/routes" instead',
+  },
+];
+const ROUTER_FRAMEWORK_MODULE_NAMES = ROUTER_FRAMEWORK_MODULES.map((module) => module.name);
+
+const ROUTER_FRAMEWORK_ALLOWED_FILES = [
+  'src/shared/router/NextRouterProvider.tsx',
+  'src/shared/router/routes.ts',
+  'src/toolkit/router/**',
+  'vitest/**',
+  'playwright/**',
+];
 
 const RESTRICTED_MODULES = {
   paths: [
@@ -76,11 +96,7 @@ const RESTRICTED_MODULES = {
       ],
       message: 'Please use corresponding component or hook from "src/toolkit" instead',
     },
-    {
-      name: 'next/link',
-      importNames: [ 'default' ],
-      message: 'Please use toolkit/chakra/link component instead',
-    },
+    ...ROUTER_FRAMEWORK_MODULES,
   ],
   patterns: [
     { group: [ 'src/sprite/icons/*' ] },
@@ -92,21 +108,21 @@ const ANALYTICS_VENDOR_MESSAGE =
 
 const ANALYTICS_VENDOR_ALLOWED_FILES = [
   'src/shared/analytics/**',
+  'src/shared/monitoring/providers.ts',
   'src/services/mixpanel/**',
   'src/services/posthog/**',
   'src/config/**',
   'src/server/csp/**',
+  'tools/smoke/posthog.ts',
   '**/*.spec.{ts,tsx}',
 ];
 
-const RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS = {
+const ANALYTICS_VENDOR_RESTRICTIONS = {
   paths: [
-    ...RESTRICTED_MODULES.paths,
     { name: 'mixpanel-browser', message: ANALYTICS_VENDOR_MESSAGE },
     { name: 'posthog-js', message: ANALYTICS_VENDOR_MESSAGE },
   ],
   patterns: [
-    ...RESTRICTED_MODULES.patterns,
     {
       group: [
         'mixpanel-browser/**',
@@ -121,21 +137,65 @@ const RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS = {
   ],
 };
 
+const MONITORING_VENDOR_MESSAGE =
+  'Monitoring vendors are reached only through the provider-neutral layer. Please import from "src/shared/monitoring" instead.';
+
+const MONITORING_VENDOR_ALLOWED_FILES = [
+  'src/shared/monitoring/providers.ts',
+  'src/services/rollbar/**',
+  'src/pages/_error.tsx',
+  'src/config/**',
+  '**/*.spec.{ts,tsx}',
+];
+
+const MONITORING_VENDOR_RESTRICTIONS = {
+  paths: [
+    { name: 'rollbar', message: MONITORING_VENDOR_MESSAGE },
+  ],
+  patterns: [
+    {
+      group: [
+        'rollbar/**',
+        'src/services/rollbar',
+        'src/services/rollbar/**',
+      ],
+      message: MONITORING_VENDOR_MESSAGE,
+    },
+  ],
+};
+
+// A file allowed to import both kinds of vendor: a later block replaces `no-restricted-imports` whole,
+// so these need a block of their own after the two single-vendor ones.
+const ALL_VENDORS_ALLOWED_FILES = ANALYTICS_VENDOR_ALLOWED_FILES.filter((glob) => MONITORING_VENDOR_ALLOWED_FILES.includes(glob));
+
+function withRestrictions(...restrictions) {
+  return {
+    paths: [ ...RESTRICTED_MODULES.paths, ...restrictions.flatMap(({ paths }) => paths) ],
+    patterns: [ ...RESTRICTED_MODULES.patterns, ...restrictions.flatMap(({ patterns }) => patterns) ],
+  };
+}
+
+const RESTRICTED_MODULES_WITH_VENDORS = withRestrictions(ANALYTICS_VENDOR_RESTRICTIONS, MONITORING_VENDOR_RESTRICTIONS);
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const gitignorePath = path.resolve(__dirname, '.gitignore');
 
-/** @see src/ARCH_REDESIGN.md §8 — dependency layers for migrated code */
 const ARCH_BOUNDARY_ELEMENTS = [
   { type: 'src-api', pattern: 'src/api/**', mode: 'full' },
   { type: 'src-slices', pattern: 'src/slices/**', mode: 'full' },
   { type: 'src-features', pattern: 'src/features/**', mode: 'full' },
 ];
 
-/*
- * App config convention (src/config/CONTEXT.md) — the modules the root aggregator assembles.
- * `types/config.ts` and `mocks/config.ts` are companions, not config modules, and stay out.
- */
+const SHARED_TO_FEATURE_IMPORT_MESSAGE =
+  'Shared code does not depend on features. Move the code into the feature, or compose it at a higher level (shell, slice or page).';
+// The entity-link base reads the multichain context and chains config, which have ~150 importers and are
+// moved separately - https://github.com/blockscout/frontend/issues/3977
+const SHARED_TO_FEATURE_ALLOWED_GLOBS = [
+  'src/features/multichain/context.tsx',
+  'src/features/multichain/chains-config/**',
+];
+
 const APP_CONFIG_MODULE_GLOBS = [
   'src/api/config.ts',
   'src/features/**/config.ts',
@@ -171,6 +231,33 @@ const WINDOW_ENVS_RESTRICTION = {
   message: APP_CONFIG_ENVS_MESSAGE,
 };
 
+const ISOLATED_SPEC_GLOBS = [ '**/*.isolated.spec.{ts,tsx}', '**/*.primed.spec.tsx' ];
+const ISOLATED_SPEC_MESSAGE =
+  ' needs a module registry of its own. Rename the spec to `*.isolated.spec.ts(x)` — see "Isolation" in vitest/CONTEXT.md.';
+const HAND_SET_ENV_MESSAGE =
+  'An env variable changed by hand is ignored once an earlier spec in the worker has evaluated the app config, and leaks into every spec after it.' +
+  ' Override envs with `withEnvs` from vitest/utils/mockEnvs — see "Overriding environment variables" in vitest/CONTEXT.md.';
+const SHARED_SPEC_RESTRICTED_SYNTAX = [
+  {
+    selector: 'CallExpression[callee.object.name=\'vi\'][callee.property.name=/^(mock|doMock|unmock|doUnmock|resetModules)$/]',
+    message: 'Mocking a module or resetting the module registry' + ISOLATED_SPEC_MESSAGE,
+  },
+  {
+    selector: ':matches(ImportDeclaration, ImportExpression)[source.value=/(^|\\/)(mockSocket|checkPrimedRequests)$/]',
+    message: 'This helper re-evaluates or mocks modules, so a spec using it' + ISOLATED_SPEC_MESSAGE,
+  },
+  {
+    selector: 'CallExpression[callee.object.name=\'Object\'][callee.property.name=\'assign\']' +
+      '[arguments.0.object.name=\'process\'][arguments.0.property.name=\'env\']',
+    message: HAND_SET_ENV_MESSAGE,
+  },
+  {
+    selector: ':matches(AssignmentExpression > MemberExpression.left, UnaryExpression[operator=\'delete\'] > MemberExpression.argument)' +
+      '[object.object.name=\'process\'][object.property.name=\'env\']',
+    message: HAND_SET_ENV_MESSAGE,
+  },
+];
+
 const RESTRICTED_SYNTAX = [
   {
     selector: 'CallExpression[callee.property.name=\'localeCompare\']',
@@ -189,23 +276,18 @@ export default tseslint.config(
   { files: [ '**/*.{js,mjs,cjs,ts,mts,jsx,tsx}', '**/*.pw.tsx' ] },
 
   { ignores: [
-    // deploy/tools packages other than envs-validator keep their own toolchain and stay outside the root
-    // ESLint and TypeScript projects for now (issue #3675)
-    'deploy/tools/essential-dapps-chains-config-generator/',
-    'deploy/tools/favicon-generator/',
-    'deploy/tools/feature-reporter/',
-    'deploy/tools/llms-txt-generator/',
-    'deploy/tools/multichain-config-generator/',
-    'deploy/tools/sitemap-generator/',
-    'deploy/tools/envs-validator/dist/',
+    'deploy/tools/*/dist/',
     'deploy/tools/envs-validator/public/',
+    // generated files that only a nested .gitignore covers; includeIgnoreFile reads the root one alone
+    'deploy/tools/envs-validator/index.js',
+    '.design-sync/.cache/',
     'public/',
     '.git/',
     // agent worktrees are full checkouts of the repo; linting them doubles the work and can exhaust the heap
     '.claude/worktrees/',
     'next.config.js',
-    'tools/code-complexity/dist/',
-    'tools/review-screen/dist/',
+    // agents' throwaway probes (AGENTS.md → Temporary files); they are never committed
+    '.ai/**',
   ] },
 
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
@@ -408,7 +490,7 @@ export default tseslint.config(
 
   {
     ...playwrightPlugin.configs['flat/recommended'],
-    files: [ '**/*.pw.tsx' ],
+    files: [ '**/*.pw.tsx', 'tools/smoke/**/*.smoke.ts' ],
     rules: {
       ...playwrightPlugin.configs['flat/recommended'].rules,
       'playwright/no-standalone-expect': 'off', // this rules does not work correctly with extended test functions
@@ -454,25 +536,9 @@ export default tseslint.config(
     },
   },
 
-  // I have to disable this rule because of performance issues:
-  //    https://github.com/import-js/eslint-plugin-import/issues/3060
-  // Examples in our CI:
-  //    before: 1m15s - https://github.com/blockscout/frontend/actions/runs/23210591334/job/67457992864
-  //    after: 4m27s - https://github.com/blockscout/frontend/actions/runs/25108323146/job/73585871924
-  //
-  // {
-  //   files: [ 'src/**' ],
-  //   plugins: {
-  //     'import': importPlugin,
-  //   },
-  //   rules: {
-  //     'import/no-cycle': [ 'error', { maxDepth: 10 } ],
-  //   },
-  // },
+  // import/no-cycle stays off: it took the CI lint run from 1m15s to 4m27s,
+  // https://github.com/import-js/eslint-plugin-import/issues/3060
 
-  /*
-   * ARCH_REDESIGN.md §6 — two hard boundaries enforced as ESLint errors.
-   */
   {
     files: [
       'src/**/*.{ts,tsx}',
@@ -490,15 +556,21 @@ export default tseslint.config(
             from: { path: 'src/api/**' },
             disallow: { to: { type: [ 'src-slices', 'src-features' ] }, dependency: { kind: 'value' } },
           },
+          {
+            from: { path: 'src/shared/**' },
+            disallow: { to: { type: 'src-features' }, dependency: { kind: 'value' } },
+            message: SHARED_TO_FEATURE_IMPORT_MESSAGE,
+          },
+          {
+            from: { path: 'src/shared/**' },
+            allow: { to: { path: SHARED_TO_FEATURE_ALLOWED_GLOBS } },
+          },
         ],
       } ],
     },
   },
 
-  /*
-   * App config convention (src/config/CONTEXT.md): the root aggregator is the only import surface for
-   * config modules, and env values are read only inside them. Later policies override earlier ones.
-   */
+  // A later entry in `rules` below overrides an earlier one.
   {
     files: [
       'src/**/*.{ts,tsx}',
@@ -685,7 +757,7 @@ export default tseslint.config(
 
       // restricted imports, properties and syntax
       'no-restricted-syntax': [ 'error', ...RESTRICTED_SYNTAX ],
-      'no-restricted-imports': [ 'error', RESTRICTED_MODULES_WITH_ANALYTICS_VENDORS ],
+      'no-restricted-imports': [ 'error', RESTRICTED_MODULES_WITH_VENDORS ],
       'no-restricted-properties': [ 2,
         {
           object: 'process',
@@ -708,10 +780,18 @@ export default tseslint.config(
       'instrumentation*.ts',
       '*.config.ts',
       '*.config.js',
+      'tools/smoke/playwright.config.ts',
     ],
     rules: {
       // for configs allow to consume env variables from process.env directly; the raw browser env map stays off-limits
       'no-restricted-properties': [ 2, WINDOW_ENVS_RESTRICTION ],
+    },
+  },
+  {
+    // the deploy tools are CLIs that run at container startup; console is their output channel
+    files: [ 'deploy/tools/**' ],
+    rules: {
+      'no-console': 'off',
     },
   },
   {
@@ -729,6 +809,18 @@ export default tseslint.config(
   {
     files: ANALYTICS_VENDOR_ALLOWED_FILES,
     rules: {
+      'no-restricted-imports': [ 'error', withRestrictions(MONITORING_VENDOR_RESTRICTIONS) ],
+    },
+  },
+  {
+    files: MONITORING_VENDOR_ALLOWED_FILES,
+    rules: {
+      'no-restricted-imports': [ 'error', withRestrictions(ANALYTICS_VENDOR_RESTRICTIONS) ],
+    },
+  },
+  {
+    files: ALL_VENDORS_ALLOWED_FILES,
+    rules: {
       'no-restricted-imports': [ 'error', RESTRICTED_MODULES ],
     },
   },
@@ -739,8 +831,25 @@ export default tseslint.config(
       'src/toolkit/package/**',
     ],
     rules: {
-      // for toolkit components allow to import @chakra-ui/react directly
-      'no-restricted-imports': 'off',
+      // toolkit components import @chakra-ui/react directly; the package stays framework-neutral, so only the router ban applies
+      'no-restricted-imports': [ 'error', { paths: ROUTER_FRAMEWORK_MODULES } ],
+    },
+  },
+  {
+    files: ROUTER_FRAMEWORK_ALLOWED_FILES,
+    rules: {
+      'no-restricted-imports': [ 'error', {
+        paths: RESTRICTED_MODULES_WITH_VENDORS.paths.filter((path) => !ROUTER_FRAMEWORK_MODULE_NAMES.includes(path.name)),
+        patterns: RESTRICTED_MODULES_WITH_VENDORS.patterns,
+      } ],
+    },
+  },
+
+  {
+    files: [ '**/*.spec.{ts,tsx}' ],
+    ignores: ISOLATED_SPEC_GLOBS,
+    rules: {
+      'no-restricted-syntax': [ 'error', ...RESTRICTED_SYNTAX, ...SHARED_SPEC_RESTRICTED_SYNTAX ],
     },
   },
 
@@ -772,6 +881,14 @@ export default tseslint.config(
     files: [ '**/*.{ts,tsx,mjs,js,cjs}' ],
     rules: {
       'stryker/well-formed-disable': 'error',
+    },
+  },
+
+  {
+    plugins: { comments: { rules: { 'length-and-jsdoc': commentLengthAndJsdocRule } } },
+    files: [ '**/*.{js,mjs,cjs,jsx,ts,mts,tsx}' ],
+    rules: {
+      'comments/length-and-jsdoc': 'error',
     },
   },
 );

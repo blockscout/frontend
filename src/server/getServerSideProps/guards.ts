@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
-import type { Route } from 'nextjs-routes';
-import { route } from 'nextjs-routes';
 
 import type { RollupType } from 'src/features/rollup/common/types/config';
 
 import type { Props } from 'src/server/getServerSideProps/handlers';
 
+import { SERVICE_TAG_TYPE } from 'src/features/address-metadata/utils/is-hidden-tag';
+
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
+import { route } from 'src/shared/router/routes';
+import type { Route } from 'src/shared/router/routes';
 
 export type Guard = (chainConfig: typeof config) => <Pathname extends Route['pathname'] = never>(context: GetServerSidePropsContext) =>
 Promise<GetServerSidePropsResult<Props<Pathname>> | undefined>;
@@ -124,7 +126,7 @@ export const accounts: Guard = (chainConfig: typeof config) => async() => {
 };
 
 export const accountsLabelSearch: Guard = (chainConfig: typeof config) => async(context) => {
-  if (!chainConfig.features.addressMetadata.isEnabled || !context.query.tagType) {
+  if (!chainConfig.features.addressMetadata.isEnabled || !context.query.tagType || context.query.tagType === SERVICE_TAG_TYPE) {
     return {
       notFound: true,
     };
@@ -206,14 +208,6 @@ export const publicTagsSubmit: Guard = (chainConfig: typeof config) => async() =
 
 export const pools: Guard = (chainConfig: typeof config) => async() => {
   if (!chainConfig.features.dexPools.isEnabled) {
-    return {
-      notFound: true,
-    };
-  }
-};
-
-export const zetaChainCCTX: Guard = (chainConfig: typeof config) => async() => {
-  if (!chainConfig.features.zetachain.isEnabled) {
     return {
       notFound: true,
     };
@@ -310,15 +304,6 @@ export const tac: Guard = (chainConfig: typeof config) => async() => {
 
 export const celo: Guard = (chainConfig: typeof config) => async() => {
   if (!chainConfig.features.celo.isEnabled) {
-    return {
-      notFound: true,
-    };
-  }
-};
-
-export const interopMessages: Guard = (chainConfig: typeof config) => async() => {
-  const rollupFeature = chainConfig.features.rollup;
-  if (!rollupFeature.isEnabled || !rollupFeature.interopEnabled) {
     return {
       notFound: true,
     };

@@ -3,17 +3,18 @@
 import type { PublicClient } from 'viem';
 
 import { currentChain } from './chains';
+import { getRpcUrls } from './rpc-urls';
+
+const rpcUrl: string | undefined = getRpcUrls().filter(Boolean)[0];
 
 // Whether an RPC public client can be built for the current chain. Computed without importing
 // viem, so consumers can gate `enabled`/render synchronously while the client itself loads lazily.
-export const isPublicClientAvailable =
-  !currentChain || currentChain.rpcUrls.default.http.filter(Boolean).length > 0;
+export const isPublicClientAvailable = !currentChain || Boolean(rpcUrl);
 
 let publicClientPromise: Promise<PublicClient | undefined> | undefined;
 
-// Lazily builds (once) the viem public client, importing viem only on the first call. Every consumer
-// calls this inside an async query/watch function, so viem stays out of the critical bundle. Memoized,
-// so callers share a single client instance (viem request batching / multicall behaviour is preserved).
+// The first call imports viem, so call it from the async function that needs the client, not at module
+// load.
 export function getPublicClient(): Promise<PublicClient | undefined> {
   if (!isPublicClientAvailable) {
     return Promise.resolve(undefined);
@@ -24,10 +25,7 @@ export function getPublicClient(): Promise<PublicClient | undefined> {
       const { createPublicClient, http } = await import('viem');
       return createPublicClient({
         chain: currentChain,
-        transport: http(),
-        batch: {
-          multicall: true,
-        },
+        transport: http(rpcUrl),
       });
     } catch {
       return undefined;

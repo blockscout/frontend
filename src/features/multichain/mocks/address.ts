@@ -1,6 +1,6 @@
 import type * as multichain from '@blockscout/multichain-aggregator-types';
 
-import { chainA, chainB, chainC, chainD, chainE } from './chains';
+import { chainA, chainB, chainC, chainD, chainE } from 'src/shared/external-chains/mocks';
 
 export const domainProtocols: Array<multichain.ProtocolInfo> = [
   {

@@ -2,7 +2,6 @@
 
 import { chakra, Flex } from '@chakra-ui/react';
 import { capitalize } from 'es-toolkit';
-import { useRouter } from 'next/router';
 import React from 'react';
 
 import type { PaginationParams } from 'src/shared/pagination/types';
@@ -18,7 +17,9 @@ import useBlockQuery from 'src/slices/block/hooks/useBlockQuery';
 import useBlockTxsQuery from 'src/slices/block/hooks/useBlockTxsQuery';
 import BlockDetails from 'src/slices/block/pages/details/BlockDetails';
 import BlockInternalTxs from 'src/slices/block/pages/details/BlockInternalTxs';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
+import InternalTxsZeroValueSwitch from 'src/slices/internal-tx/components/InternalTxsZeroValueSwitch';
 import TxsWithFrontendSorting from 'src/slices/tx/pages/index/list/TxsWithFrontendSorting';
 
 import TextAd from 'src/features/ads/text/components/TextAd';
@@ -31,7 +32,6 @@ import BlockCeloEpochTag from 'src/features/chain-variants/celo/pages/block/Bloc
 import useBlockBlobTxsQuery from 'src/features/data-availability/hooks/useBlockBlobTxsQuery';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import ApiDegradationAlert from 'src/shared/api-degradation/ApiDegradationAlert';
 import throwOnAbsentParamError from 'src/shared/errors/throw-on-absent-param-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
@@ -39,6 +39,7 @@ import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { routeParams } from 'src/shared/router/routes';
+import { useRouter } from 'src/shared/router/useRouter';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
@@ -58,7 +59,7 @@ const BlockPageContent = () => {
   const tab = getQueryParamString(router.query.tab);
   const multichainContext = useMultichainContext();
 
-  const chainConfig = multichainContext?.chain.app_config ?? config;
+  const chainConfig = useChainConfig();
   const beaconChainFeature = chainConfig.features.beaconChain;
 
   const blockQuery = useBlockQuery({ heightOrHash });
@@ -153,7 +154,7 @@ const BlockPageContent = () => {
     hasPagination,
   ]);
 
-  let pagination;
+  let pagination: PaginationParams | undefined;
   if (tab === 'txs') {
     pagination = blockTxsQuery.pagination;
   } else if (tab === 'withdrawals') {
@@ -164,12 +165,26 @@ const BlockPageContent = () => {
     pagination = blockInternalTxsQuery.pagination;
   }
 
+  const isInternalTxsTab = tab === 'internal_txs';
+  const tabsRightSlot = !isMobile && (hasPagination || isInternalTxsTab) ? (
+    <Flex alignItems="center" columnGap={ 6 }>
+      { isInternalTxsTab && (
+        <InternalTxsZeroValueSwitch
+          isChecked={ blockInternalTxsQuery.isZeroValueShown }
+          onChange={ blockInternalTxsQuery.onZeroValueToggle }
+          isLoading={ blockInternalTxsQuery.pagination.isLoading }
+        />
+      ) }
+      { pagination && <Pagination { ...pagination }/> }
+    </Flex>
+  ) : null;
+
   throwOnAbsentParamError(heightOrHash);
 
   if (blockQuery.isError) {
     if (!blockQuery.isDegradedData && blockQuery.error.status === 404 && !heightOrHash.startsWith('0x') && blockQuery.isFutureBlock) {
       const url = routeParams({ pathname: '/block/countdown/[height]', query: { height: heightOrHash } }, multichainContext);
-      router.push(url, undefined, { shallow: true });
+      router.push(url, { shallow: true });
       return null;
     } else {
       throwOnResourceLoadError(blockQuery);
@@ -232,7 +247,7 @@ const BlockPageContent = () => {
         tabs={ tabs }
         isLoading={ blockQuery.isPlaceholderData }
         listProps={ isMobile ? undefined : TAB_LIST_PROPS }
-        rightSlot={ hasPagination ? <Pagination { ...(pagination as PaginationParams) }/> : null }
+        rightSlot={ tabsRightSlot }
         stickyEnabled={ hasPagination }
       />
     </>

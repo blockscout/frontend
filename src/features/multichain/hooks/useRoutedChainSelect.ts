@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { pickBy } from 'es-toolkit';
-import { useRouter } from 'next/router';
 import React from 'react';
 
 import getChainValueFromQuery from 'src/features/multichain/utils/get-chain-value-from-query';
+
+import { useRouter } from 'src/shared/router/useRouter';
 
 interface Props {
   persistedParams?: Array<string>;
@@ -15,17 +16,17 @@ interface Props {
 
 export default function useRoutedChainSelect(props?: Props) {
   const router = useRouter();
+  const chainIdFromQuery = getChainValueFromQuery(router.query, props?.chainIds, props?.withAllOption);
 
   const [ value, setValue ] = React.useState<Array<string> | undefined>(
-    props?.isLoading ? undefined : [ getChainValueFromQuery(router.query, props?.chainIds, props?.withAllOption) ].filter(Boolean),
+    props?.isLoading ? undefined : [ chainIdFromQuery ].filter(Boolean),
   );
 
   React.useEffect(() => {
     if (!props?.isLoading) {
-      setValue([ getChainValueFromQuery(router.query, props?.chainIds, props?.withAllOption) ].filter(Boolean));
+      setValue([ chainIdFromQuery ].filter(Boolean));
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ props?.isLoading, props?.chainIds ]);
+  }, [ props?.isLoading, chainIdFromQuery ]);
 
   const onValueChange = React.useCallback(({ value }: { value: Array<string> }) => {
     setValue(value);

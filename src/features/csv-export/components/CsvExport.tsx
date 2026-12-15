@@ -8,7 +8,7 @@ import React from 'react';
 import type { CsvExportDownloadResponse } from '../types/api';
 import type { CsvExportType } from '../types/client';
 import type { FormFields } from './dialog/types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import type { NextJsQueryParam } from 'src/shared/router/types';
 
 import useApiFetch from 'src/api/hooks/useApiFetch';

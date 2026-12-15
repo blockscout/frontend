@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { CaptureOptions, PostHog, PostHogConfig } from 'posthog-js';
+import type { CaptureOptions, PostHog } from 'posthog-js';
 
-import config from 'src/config';
 import { EventTypes } from 'src/shared/analytics/events';
 import type { AnalyticsProvider, TrackOptions } from 'src/shared/analytics/provider';
+
+import { initSdk } from './sdk';
 
 let sdk: PostHog | undefined;
 
@@ -21,26 +22,10 @@ function getCaptureOptions({ timestamp, sendImmediately }: TrackOptions): Captur
 
 export const posthogProvider: AnalyticsProvider = {
   init: async({ debug }) => {
-    const { apiKey, configOverrides } = config.services.posthog;
-    if (!apiKey) {
-      throw new Error('PostHog API key is not configured');
+    sdk = await initSdk();
+    if (debug) {
+      sdk.set_config({ debug: true });
     }
-
-    const posthog = (await import('posthog-js')).default;
-    const posthogConfig: Partial<PostHogConfig> = {
-      api_host: 'https://eu.i.posthog.com',
-      autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
-      disable_session_recording: true,
-      // also skips the remote config fetch, so remotely enabled surveys, heatmaps, etc. stay off
-      advanced_disable_flags: true,
-      persistence: 'localStorage',
-      debug,
-      ...configOverrides,
-    };
-    posthog.init(apiKey, posthogConfig);
-    sdk = posthog;
   },
   track: (event, properties, options) => {
     const eventName = event === EventTypes.PAGE_VIEW ? '$pageview' : event;
@@ -49,9 +34,14 @@ export const posthogProvider: AnalyticsProvider = {
   register: (superProps) => {
     sdk?.register(superProps);
   },
-  identify: (distinctId) => {
+  // every `setPersonProperties` call is its own `$set` event, so profile props travel inside `identify`
+  identify: (distinctId, profile) => {
     if (distinctId) {
-      sdk?.identify(distinctId);
+      sdk?.identify(distinctId, profile?.set, profile?.setOnce);
+      return;
+    }
+    if (profile?.set || profile?.setOnce) {
+      sdk?.setPersonProperties(profile.set, profile.setOnce);
     }
   },
   peopleSet: (props) => {

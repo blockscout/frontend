@@ -36,4 +36,9 @@ export interface EnsLookupSorting {
   order: Exclude<bens.Order, bens.Order.ORDER_UNSPECIFIED | bens.Order.UNRECOGNIZED>;
 }
 
+export interface EnsDomainEventsSorting {
+  sort: 'timestamp';
+  order: EnsLookupSorting['order'];
+}
+
 export type EnsDomainLookupFiltersOptions = Array<'resolved_to' | 'owned_by' | 'with_inactive'>;

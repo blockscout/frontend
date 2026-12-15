@@ -2,8 +2,9 @@
 
 import { Box, Flex } from '@chakra-ui/react';
 import { clamp } from 'es-toolkit';
-import { route } from 'nextjs-routes';
 import React from 'react';
+
+import type { schemas } from '@blockscout/api-types';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 import { useHomeRpcDataContext } from 'src/slices/home/contexts/rpc-data-context';
@@ -11,7 +12,8 @@ import { TX } from 'src/slices/tx/stubs/tx';
 
 import { isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
 
-import config from 'src/config';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
+import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { TableBody, TableContainerScrollable, TableRoot } from 'src/toolkit/chakra/table';
@@ -20,11 +22,11 @@ import LatestTxsDegradedNewItems from './LatestTxsDegradedNewItems';
 import LatestTxsFallback from './LatestTxsFallback';
 import LatestTxsItem, { LATEST_TXS_TABLE_MIN_WIDTH } from './LatestTxsItem';
 
-const zetachainFeature = config.features.zetachain;
-
 interface Props {
   maxNum: number;
 }
+
+const getBaseKey = (tx: schemas['Transaction']): string => tx.hash;
 
 const LatestTxsDegraded = ({ maxNum }: Props) => {
   const { txs, totalTxs, isError, isLoading, enable } = useHomeRpcDataContext();
@@ -36,17 +38,18 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
     };
   }, [ enable ]);
 
+  const items = React.useMemo(() => isLoading ? Array(maxNum).fill(TX) : txs.slice(0, maxNum), [ isLoading, maxNum, txs ]);
+  const keys = useUniqueKeys(items, getBaseKey);
+
   if (isError || !isPublicClientAvailable) {
     return <LatestTxsFallback/>;
   }
-
-  const items = isLoading ? Array(maxNum).fill(TX) : txs.slice(0, maxNum);
 
   if (items.length === 0) {
     return <Box textStyle="sm">No latest transactions found.</Box>;
   }
 
-  const txsUrl = route({ pathname: `/txs`, query: zetachainFeature.isEnabled ? { tab: 'evm' } : undefined });
+  const txsUrl = route({ pathname: `/txs` });
   const overflow = clamp(totalTxs - maxNum, 0, Infinity);
 
   return (
@@ -59,7 +62,7 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
               <TableBody>
                 { items.map(((tx, index) => (
                   <LatestTxsItem
-                    key={ tx.hash + (isLoading ? index : '') }
+                    key={ keys[index] }
                     tx={ tx }
                     isLoading={ isLoading }
                   />

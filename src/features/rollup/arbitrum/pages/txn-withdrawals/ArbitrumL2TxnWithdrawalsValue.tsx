@@ -6,10 +6,14 @@ import type { schemas } from '@blockscout/api-types';
 
 import { toTokenModel } from 'src/slices/token/utils/model';
 
+import { parentChain } from 'src/features/rollup/common/utils/parent-chain-entity';
+
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import TokenValue from 'src/shared/values/entity/TokenValue';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
+
+const TOKEN_ENTITY_PROPS = { noIcon: true, chain: parentChain };
 
 interface Props {
   data: schemas['ArbitrumWithdrawal'];
@@ -30,8 +34,7 @@ const ArbitrumL2TxnWithdrawalsValue = ({ data, loading }: Props) => {
       <TokenValue
         amount={ data.token.amount ?? '0' }
         token={ token }
-        layer="L1"
-        tokenEntityProps={{ noIcon: true }}
+        tokenEntityProps={ TOKEN_ENTITY_PROPS }
         loading={ loading }
       />
     );

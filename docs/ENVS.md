@@ -21,6 +21,11 @@ Please be aware that all environment variables prefixed with `NEXT_PUBLIC_` will
 ### Note about escaping variables values
 All json-like values should be single-quoted. If it contains a hash (`#`) or a dollar-sign (`$`) the whole value should be wrapped in single quotes as well (see `dotenv` [readme](https://github.com/bkeepers/dotenv#variable-substitution) for the reference)
 
+### HTML values
+A variable whose description says it accepts HTML code is rendered as HTML on the app's own origin, so its markup is limited to text formatting, links and images. `<script>`, `<iframe>`, `<form>`, `<svg>`, `<object>`, inline `style` attributes, `on*` event handlers and `javascript:` links are rejected at startup, with a message naming what was found, and stripped from the rendered markup.
+
+The value is used as set: apostrophes and single-quoted attribute values stay as they are (unlike json-like values, no quote rewriting happens). A variable typed `Array<string>` takes a JSON list of such strings. Double-quote its items and put HTML attribute values in single quotes or escape their double quotes, for example `["Hello", "<a href='https://example.com'>Link!</a>"]`; the single-quoted form `['Hello', '<b>World</b>']` also works as long as no item itself contains a single quote.
+
 &nbsp;
 
 ## Table of contents
@@ -40,7 +45,6 @@ All json-like values should be single-quoted. If it contains a hash (`#`) or a d
   - [TAC Operation Lifecycle API](#tac-operation-lifecycle-api)
   - [User Operations Indexer API](#user-operations-indexer-api)
   - [Visualize API](#visualize-api)
-  - [ZetaChain Service API](#zetachain-service-api)
 - [App shell](#app-shell)
   - [Favicon](#favicon)
   - [Footer](#footer)
@@ -69,6 +73,7 @@ All json-like values should be single-quoted. If it contains a hash (`#`) or a d
   - [API documentation](#api-documentation)
   - [Blockchain statistics](#blockchain-statistics)
   - [Bridged tokens](#bridged-tokens)
+  - [Bubblemaps](#bubblemaps)
   - [Chain variants](#chain-variants)
   - [Connect wallet](#connect-wallet)
   - [Cross-chain transactions](#cross-chain-transactions)
@@ -77,7 +82,6 @@ All json-like values should be single-quoted. If it contains a hash (`#`) or a d
   - [DeFi dropdown](#defi-dropdown)
   - [DEX pools](#dex-pools)
   - [Easter eggs](#easter-eggs)
-  - [External transactions](#external-transactions)
   - [Flashblocks](#flashblocks)
   - [Gas tracker](#gas-tracker)
   - [Get gas button](#get-gas-button)
@@ -86,6 +90,7 @@ All json-like values should be single-quoted. If it contains a hash (`#`) or a d
   - [MetaSuites extension](#metasuites-extension)
   - [Multichain button](#multichain-button)
   - [Multichain explorer](#multichain-explorer)
+  - [Multichain portfolio](#multichain-portfolio)
   - [Name services](#name-services)
   - [Rewards](#rewards)
   - [Rollup](#rollup)
@@ -108,7 +113,7 @@ All json-like values should be single-quoted. If it contains a hash (`#`) or a d
   - [Usercentrics CMP](#usercentrics-cmp)
 - [Misc](#misc)
   - [Design system](#design-system)
-  - [Pro API support](#pro-api-support)
+  - [Blockscout API support](#blockscout-api-support)
 
 &nbsp;
 
@@ -205,7 +210,7 @@ Address metadata (public tags, profiles) and the public-tag submission flow.
 
 ### Multichain Aggregator API
 
-Primary backend for the multichain explorer — aggregated chain, address, and transaction data.
+Aggregated chain, address, and transaction data across the chains of a cluster. Primary backend for the [Multichain explorer](#multichain-explorer); also serves the [Multichain portfolio](#multichain-portfolio) on a single-chain instance.
 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -241,7 +246,7 @@ Chain statistics and charts.
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_STATS_API_HOST | `string` | Stats API endpoint url | Required | - | `https://stats.services.blockscout.com` | v1.0.x+ |
-| NEXT_PUBLIC_STATS_API_BASE_PATH | `string` | Base path for Stats API endpoint url | - | - | `/poa/core` | v1.29.0+ |
+| NEXT_PUBLIC_STATS_API_BASE_PATH | `string` | Path prefix the Stats API is served under on its host; it is put between the host and the path of every request to the service | - | - | `/poa/core` | v1.29.0+ |
 | NEXT_PUBLIC_STATS_API_REFETCH_INTERVAL | `Record<StatsApiResourceName, number>` | Map that holds information about time in milliseconds that the resources should be continuously refetched; possible values for `StatsApiResourceName` are: `stats:counters`, `stats:pages_main` | - | - | `{'stats:pages_main': 10000}` | v2.9.0+ |
 
 &nbsp;
@@ -273,17 +278,7 @@ Solidity-to-UML smart contract visualizer.
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_VISUALIZE_API_HOST | `string` | Visualize API endpoint url | Required | - | `https://visualizer.services.blockscout.com` | v1.0.x+ |
-| NEXT_PUBLIC_VISUALIZE_API_BASE_PATH | `string` | Base path for Visualize API endpoint url | - | - | `/poa/core` | v1.29.0+ |
-
-&nbsp;
-
-### ZetaChain Service API
-
-ZetaChain cross-chain transaction (CCTX) tracking.
-
-| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
-| --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST | `string` | ZetaChain cross-chain transactions service API endpoint url | Required | - | `https://zetachain-cctx.services.blockscout.com` | v2.3.2+ |
+| NEXT_PUBLIC_VISUALIZE_API_BASE_PATH | `string` | Path prefix the Visualize API is served under on its host; it is put between the host and the path of every request to the service | - | - | `/poa/core` | v1.29.0+ |
 
 &nbsp;
 
@@ -320,7 +315,7 @@ The app version shown in the footer is derived from build-time ENV variables `NE
 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE | `string \| Array<string>` | Used to display custom announcements or alerts in the site's header, this feature can handle a single instance or an array of regular strings or HTML code. If an array of instances is provided, the banners will rotate randomly each time the user reloads the page. In this case, please ensure that you properly escape the values of HTML attributes or other special symbols (for example, `<a href=\\"https://example.com\\">Link!</a>`). | - | - | `Hello world! 🤪` | v1.13.0+ |
+| NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE | `string \| Array<string>` | Used to display custom announcements or alerts in the site's header, this feature can handle a single instance or an array of regular strings or HTML code (see [HTML values](#html-values)). If an array of instances is provided, the banners will rotate randomly each time the user reloads the page. | - | - | `Hello world! 🤪` | v1.13.0+ |
 
 &nbsp;
 
@@ -383,9 +378,9 @@ Meta tags, Open Graph, and SEO.
 | NEXT_PUBLIC_FEATURED_NETWORKS | `string` | URL of configuration file (`.json` format only) or file content string representation. It contains list of featured networks that will be shown in the network menu. See [below](#featured-network-configuration-properties) list of available properties for particular network | - | - | `https://example.com/featured_networks_config.json` \| `[{'title':'Astar(EVM)','url':'https://astar.blockscout.com/','group':'Mainnets','icon':'https://example.com/astar.svg'}]` | v1.0.x+ |
 | NEXT_PUBLIC_FEATURED_NETWORKS_ALL_LINK | `string` | Link to the all chains resource. Will be displayed at the bottom of featured networks list. | Works only if NEXT_PUBLIC_FEATURED_NETWORKS is set | - | `https://example.com` | v2.3.0+ |
 | NEXT_PUBLIC_FEATURED_NETWORKS_MODE | `tabs \| list` | Indicates how the networks are presented: in one list or in separate tabs. | Works only if NEXT_PUBLIC_FEATURED_NETWORKS is set | `list` | `tabs` | v2.5.0+ |
-| NEXT_PUBLIC_COLOR_THEMES | `Array<'light' \| 'dim' \| 'midnight' \| 'dark'>` | Color themes the app offers in the settings menu. | - | all themes | `['light', 'dark']` | v2.11.2+ |
-| NEXT_PUBLIC_COLOR_THEME_DEFAULT | `'light' \| 'dim' \| 'midnight' \| 'dark'` | Preferred color theme of the app. Must be one of the themes listed in NEXT_PUBLIC_COLOR_THEMES, if that variable is set. | - | none, unless the themes offered by NEXT_PUBLIC_COLOR_THEMES cannot cover both light and dark `prefers-color-scheme`, in which case the last (darkest) one of them | `midnight` | v1.30.0+ |
-| NEXT_PUBLIC_COLOR_THEME_OVERRIDES | `string` | Color overrides for the default theme; pass a JSON-like string that represents a subset of the `DEFAULT_THEME_COLORS` object (see `toolkit/theme/foundations/colors.ts`) to customize the app's main colors. See [here](https://www.figma.com/design/4In0X8UADoZaTfZ34HaZ3K/Blockscout-design-system?node-id=29124-23813&t=XOv4ahHUSsTDlNkN-4) the Figma worksheet with description of available color tokens. | - | - | `{'text':{'primary':{'_light':{'value':'rgba(16,17,18,0.80)'},'_dark':{'value':'rgba(222,217,217)'}}}}` | v2.3.0+ |
+| NEXT_PUBLIC_COLOR_THEMES | `Array<'light' \| 'dim' \| 'midnight' \| 'dark' \| 'system'>` | Color themes the app offers in the settings menu. The `system` theme ("Auto (System)") follows the OS `prefers-color-scheme` and is offered only when the list also covers both a light and a dark theme. | - | all themes | `['light', 'dark', 'system']` | v2.11.2+ |
+| NEXT_PUBLIC_COLOR_THEME_DEFAULT | `'light' \| 'dim' \| 'midnight' \| 'dark' \| 'system'` | Preferred color theme of the app. Must be one of the themes listed in NEXT_PUBLIC_COLOR_THEMES, if that variable is set. | - | `system`, unless the themes offered by NEXT_PUBLIC_COLOR_THEMES cannot cover both light and dark `prefers-color-scheme`, in which case the last (darkest) one of them | `midnight` | v1.30.0+ |
+| NEXT_PUBLIC_COLOR_THEME_OVERRIDES | `string` | Color overrides for the default theme; pass a JSON-like string that represents a subset of the `DEFAULT_THEME_COLORS` object (see `toolkit/theme/foundations/colors.ts`) to customize the app's main colors. A token that object does not have is rejected, and each `_light` / `_dark` entry must be an object with a non-empty string `value`. See [here](https://www.figma.com/design/4In0X8UADoZaTfZ34HaZ3K/Blockscout-design-system?node-id=29124-23813&t=XOv4ahHUSsTDlNkN-4) the Figma worksheet with description of available color tokens. | - | - | `{'text':{'primary':{'_light':{'value':'rgba(16,17,18,0.80)'},'_dark':{'value':'rgba(222,217,217)'}}}}` | v2.3.0+ |
 
 #### Featured network configuration properties
 
@@ -395,7 +390,7 @@ Meta tags, Open Graph, and SEO.
 | url | `string` | Network explorer main page url | Required | - | `https://blockscout.com/xdai/mainnet` |
 | group | `Mainnets \| Testnets \| Other` | Indicates in which tab network appears in the menu | Required | - | `Mainnets` |
 | icon | `string` | Network icon; if not provided, the common placeholder will be shown; *Note* that icon size should be at least 60px by 60px | - | - | `https://placekitten.com/60/60` |
-| isActive | `boolean` | Pass `true` if item should be shown as active in the menu | - | - | `true` |
+| isActive | `boolean` | Whether the item is shown as active in the menu. Omit it in most cases: the app marks as active the item whose `url` has the same origin as the current page, so one config can be shared by several instances. Set it only when the origin cannot tell the items apart, for example when several items share one origin. | - | detected from `url` | `true` |
 | invertIconInDarkMode | `boolean` | Pass `true` if icon colors should be inverted in dark mode | - | - | `true` |
 
 &nbsp;
@@ -424,6 +419,7 @@ Meta tags, Open Graph, and SEO.
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS | `Array<BlockFieldId>` | Array of the block fields ids that should be hidden. See below the list of the possible id values. | - | - | `'["burnt_fees","total_reward"]'` | v1.10.0+ |
+| NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS | `Array<BlockViewId>` | Block views that should be hidden. See below the list of the possible id values. | - | - | `'["reorgs","uncles"]'` | v2.13.0+ |
 | NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED | `boolean` | The flag enables indication of the incomplete data for the block in the list and detailed views of the re-indexing block and its transactions. *Feature is enabled by default; pass `false` to disable it.* | - | `true` | `false` | v2.4.0+ |
 
 #### Block fields list
@@ -436,6 +432,12 @@ Meta tags, Open Graph, and SEO.
 | `miner` | Address of block's miner or validator |
 | `L1_status` | Short interpretation of the batch lifecycle (applicable for Rollup chains) |
 | `batch` | Batch index (applicable for Rollup chains) |
+
+#### Block views list
+| Id | Description |
+| --- | --- |
+| `reorgs` | Forked blocks tab on the blocks page |
+| `uncles` | Uncle blocks tab on the blocks page |
 
 &nbsp;
 
@@ -605,16 +607,15 @@ _Note_ Some properties can hold an array of up to two strings. The first string 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_IS_ACCOUNT_SUPPORTED | `boolean` | Set to true if network has account feature | Required | - | `true` | v1.0.x+ |
-| NEXT_PUBLIC_ACCOUNT_AUTH_PROVIDER | `auth0 \| dynamic` | Auth provider that enables basic user authentication. | - | `auth0` | `dynamic` | v2.7.0+ |
-| NEXT_PUBLIC_ACCOUNT_DYNAMIC_ENVIRONMENT_ID | `string` | Environment ID of the Dynamic project. | Required, if provider is `dynamic` | - | `<your-secret>` | v2.7.0+ |
-| NEXT_PUBLIC_API_KEYS_ALERT_MESSAGE | `string` | Used for displaying custom alerts on the API keys page. Could be a regular string or HTML code. On chains supported by the Blockscout Pro API the page shows a built-in deprecation notice by default; this variable overrides it, and an empty value hides it. | - | - | `Hello world! 🤪` | v2.7.0+ |
-| NEXT_PUBLIC_TOKEN_INFO_EXPEDITED_REVIEW_HTML | `string` | Payment instructions shown in the "Need a faster review?" block of the token info application form, as a regular string or HTML code. Setting it enables the block; leaving it empty hides it. Only applies when the address verification workflow is enabled. | - | - | `Send <b>99 USDC</b> to <code>0x123…</code>` | v2.11.0+ |
+| NEXT_PUBLIC_ACCOUNT_AUTH_PROVIDER | `auth0` | Auth provider that enables basic user authentication. | - | `auth0` | `auth0` | v2.7.0+ |
+| NEXT_PUBLIC_API_KEYS_ALERT_MESSAGE | `string` | Used for displaying custom alerts on the API keys page. Could be a regular string or HTML code (see [HTML values](#html-values)). On chains supported by the Blockscout API the page shows a built-in deprecation notice by default; this variable overrides it, and an empty value hides it. | - | - | `Hello world! 🤪` | v2.7.0+ |
+| NEXT_PUBLIC_TOKEN_INFO_EXPEDITED_REVIEW_HTML | `string` | Payment instructions shown in the "Need a faster review?" block of the token info application form, as a regular string or HTML code (see [HTML values](#html-values)). Setting it enables the block; leaving it empty hides it. Only applies when the address verification workflow is enabled. | - | - | `Send <b>99 USDC</b> to <code>0x123…</code>` | v2.11.0+ |
 
 **Dependencies**
 
 | Variable | Compulsoriness |
 | --- | --- |
-| [NEXT_PUBLIC_RE_CAPTCHA_APP_SITE_KEY](#google-recaptcha) | Required when `NEXT_PUBLIC_ACCOUNT_AUTH_PROVIDER` is `auth0` |
+| [NEXT_PUBLIC_RE_CAPTCHA_APP_SITE_KEY](#google-recaptcha) | Required |
 | [NEXT_PUBLIC_CONTRACT_INFO_API_HOST](#contract-info-api) | Required for the address verification flow |
 | [NEXT_PUBLIC_ADMIN_SERVICE_API_HOST](#admin-service-api) | Required for the address verification flow |
 
@@ -742,7 +743,7 @@ This feature is **enabled by default**. To switch it off pass `NEXT_PUBLIC_ADVAN
 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_API_DOCS_TABS | `Array<TabId>` | Controls which tabs appear on the API documentation page. Possible values for `TabId` are `rest_api`, `eth_rpc_api`, `rpc_api`, and `graphql_api`. **Note** that this variable has a default value, so the feature is enabled by default. Pass an empty array to disable it. On chains supported by the Blockscout Pro API the page is not rendered unless this variable is set, and the "API" navigation item links to the Blockscout developer portal instead. | - | `['rest_api','eth_rpc_api','rpc_api','graphql_api']` | `[]` | v2.3.x+ |
+| NEXT_PUBLIC_API_DOCS_TABS | `Array<TabId>` | Controls which tabs appear on the API documentation page. Possible values for `TabId` are `rest_api`, `eth_rpc_api`, `rpc_api`, and `graphql_api`. **Note** that this variable has a default value, so the feature is enabled by default. Pass an empty array to disable it. On chains supported by the Blockscout API the page is not rendered unless this variable is set, and the "API" navigation item links to the Blockscout developer portal instead. | - | `['rest_api','eth_rpc_api','rpc_api','graphql_api']` | `[]` | v2.3.x+ |
 | NEXT_PUBLIC_API_DOCS_ALERT_MESSAGE | `string` | Used for displaying custom alerts on the API documentation page. Could be a regular string or HTML code. Deprecated — no longer has any effect and will be removed in the next release. | - | - | `Hello world! 🤪` | v2.7.0+ |
 
 **Dependencies**
@@ -795,6 +796,18 @@ This feature allows users to view tokens that have been bridged from other EVM c
 | short_title | `string` | Bridge short title for displaying in the tags | Required | - | `OMNI` |
 
 &nbsp;
+
+### Bubblemaps
+
+Embeds the [Bubblemaps](https://bubblemaps.io) holder map as a "Bubblemaps" sub-tab of the "Holders" tab on the ERC-20 token page.
+
+| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
+| --- | --- | --- | --- | --- | --- | --- |
+| NEXT_PUBLIC_BUBBLEMAPS_CHAIN_SLUG | `string` | Bubblemaps chain identifier of the network, see the [supported chains](https://docs.bubblemaps.io/iframe/quickstart) | Required | - | `eth` | v2.13.0+ |
+| NEXT_PUBLIC_BUBBLEMAPS_PARTNER_ID | `string` | Bubblemaps partner ID issued for the explorer's domains | Required | - | `demo` | v2.13.0+ |
+
+&nbsp;
+
 ### Chain variants
 
 #### Beacon chain
@@ -840,32 +853,6 @@ For Ton Application Chains, this feature enables additional views, such as a lis
 | Variable | Compulsoriness |
 | --- | --- |
 | [NEXT_PUBLIC_TAC_OPERATION_LIFECYCLE_API_HOST](#tac-operation-lifecycle-api) | Required |
-
-#### ZetaChain
-
-ZetaChain cross-chain transaction (CCTX) pages and views on ZetaChain instances.
-
-| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
-| --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL | `string` | URL of configuration file (`.json` format only) which contains chains info for the supported chains. See [below](#zetachain-supported-chain-configuration-properties) for available properties. | - | - | `https://example.com/zetachain_chains_config.json` | v2.3.2+ |
-| NEXT_PUBLIC_ZETACHAIN_EXTERNAL_SEARCH_CONFIG | `Array<{ regex: string; template: string }>` | List of objects with regex, template and name fields to build redirect links for external searches. The first matching regex will be used to generate the URL from the provided hash. | - | - | `'[{"regex":"^0x[0-9a-fA-F]{64}$","template":"https://example.com/cosmos/tx/{hash}","name":"Cosmos SDK style transaction"}]'` | v2.4.0+ |
-
-**Dependencies**
-
-| Variable | Compulsoriness |
-| --- | --- |
-| [NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST](#zetachain-service-api) | Required |
-
-#### ZetaChain supported chain configuration properties
-
-| Property | Type | Description | Compulsoriness | Example value |
-| --- | --- | --- | --- | --- |
-| chain_id | `string` | Id of the chain | Required | `'11155111'` |
-| chain_name | `string` | Displayed name of the chain | Required | `'Sepolia Testnet'` |
-| chain_logo | `string` | Chain logo URL. Image should be at least 40x40 px | - | `'https://example.com/logo.svg'` |
-| instance_url | `string` | Base URL of the blockscout explorer for the chain | - | `'https://eth-sepolia.blockscout.com/'` |
-| address_url_template | `string` | Address url template on external explorer. `{hash}` will be replaced with the address hash | - | `'https://external.explorer.com/address/{hash}'` |
-| tx_url_template | `string` | Transaction url template on external explorer. `{hash}` will be replaced with the transaction hash | - | `'https://external.explorer.com/tx/{hash}'` |
 
 &nbsp;
 
@@ -954,14 +941,6 @@ If the feature is enabled, a single button or a dropdown (if more than 1 item is
 
 &nbsp;
 
-### External transactions
-
-| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
-| --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG | `{ chain_name: string; chain_logo_url: string; explorer_url_template: string; }` | Configuration of the external transactions links that should be added to the transaction details. | - | - | `{ chain_name: 'ethereum', chain_logo_url: 'https://example.com/logo.png', explorer_url_template: 'https://explorer.com/tx/{hash}' }` | v1.38.0+ |
-
-&nbsp;
-
 ### Flashblocks
 
 Real-time feed of sub-second pre-confirmation blocks, shown as a tab on the blocks page. The same feature backs two stacks. On **OP Stack** chains the blocks are streamed from the endpoint below, and the chain's own name for them is set with `NEXT_PUBLIC_FLASHBLOCKS_NAME`: the newer **Subblocks** name (the default) or the legacy **Flashblocks** name. Chains are split between the two and both run the same wire protocol, so only the labels differ. On **MegaETH** they are called **mini-blocks** and are streamed from the MegaETH RPC endpoint (see [MegaETH](#megaeth)). The `FLASHBLOCKS` variable name is retained across both.
@@ -1025,7 +1004,7 @@ Show the page with aggregate metrics for the most popular contracts.
 | NEXT_PUBLIC_MARKETPLACE_FEATURED_APP | `string` | ID of the featured application to be displayed on the banner on the Marketplace page | - | - | `uniswap` | v1.29.0+ |
 | NEXT_PUBLIC_MARKETPLACE_BANNER_CONTENT_URL | `string` | URL of the banner HTML content | - | - | `https://example.com/banner` | v1.29.0+ |
 | NEXT_PUBLIC_MARKETPLACE_BANNER_LINK_URL | `string` | URL of the page the banner leads to | - | - | `https://example.com` | v1.29.0+ |
-| NEXT_PUBLIC_MARKETPLACE_GRAPH_LINKS_URL | `string` | URL of the file (`.json` format only) which contains the list of The Graph links to be displayed on the Marketplace page | - | - | `https://example.com/graph_links.json` | v1.36.0+ |
+| NEXT_PUBLIC_MARKETPLACE_GRAPH_LINKS_URL | `string` | URL of the file (`.json` format only) which contains The Graph links to be displayed on the Marketplace page: an object that maps a dapp id to the list of its links, each with a `title` and a `url`, e.g. `{"aave":[{"title":"Aave V3","url":"https://example.com"}]}` | - | - | `https://example.com/graph_links.json` | v1.36.0+ |
 | NEXT_PUBLIC_MARKETPLACE_ESSENTIAL_DAPPS_CONFIG | `EssentialDappsConfig`, see details [below](#essential-dapps-configuration-properties) | Configuration of the essential dapps to be displayed on the Marketplace page | - | - | `{'swap': {'chains': ['1', '10', '100', '11155111'], 'fee': '0.004', 'integrator': 'blockscout'}}` | v2.4.0+ |
 | NEXT_PUBLIC_MARKETPLACE_ESSENTIAL_DAPPS_AD_ENABLED | `boolean` | The flag enables ad in essential dapps. *Feature is enabled by default; pass `false` to disable it.* | - | `true` | `false` | v2.5.0+ |
 | NEXT_PUBLIC_MARKETPLACE_TITLES | `{ entity_name?: string; menu_item?: string; title?: string; subtitle_essential_dapps?: string; subtitle_list?: string }` | Used to override default titles of the Marketplace and dapps | - | `{ 'entity_name': 'Dapp', 'menu_item': 'Dapps', 'title': 'Dappscout', 'subtitle_essential_dapps': 'Essential dapps', 'subtitle_list': 'Explore dapps' }` | `{ 'entity_name': 'App', 'menu_item': 'Apps', 'title': 'Marketplace', 'subtitle_essential_dapps': 'Essential apps', 'subtitle_list': 'Explore apps' }` | v2.5.0+ |
@@ -1117,6 +1096,19 @@ This feature enables the application to act as an explorer of multiple blockchai
 
 &nbsp;
 
+### Multichain portfolio
+
+Shows an address's assets across all chains of a cluster on the address page of a single-chain explorer. The feature has no variable of its own: it is enabled when the Multichain Aggregator API is configured and the [Multichain explorer](#multichain-explorer) is not enabled.
+
+**Dependencies**
+
+| Variable | Compulsoriness |
+| --- | --- |
+| [NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST](#multichain-aggregator-api) | Required |
+| [NEXT_PUBLIC_MULTICHAIN_CLUSTER](#multichain-aggregator-api) | Required |
+
+&nbsp;
+
 ### Name services
 
 Resolve and display human-readable names for blockchain addresses. Supports BENS-style protocols and the Clusters.xyz universal name service.
@@ -1157,7 +1149,6 @@ Enables Blockscout Merits / rewards program. Requires the [Account](#account) an
 | NEXT_PUBLIC_ROLLUP_LAYER_NUMBER | `number` | Layer number of the rollup | - | `2` | `3` | v2.7.0+ |
 | NEXT_PUBLIC_ROLLUP_STAGE_INDEX | `1 \| 2` | Reflects the maturity and decentralization level of the chain based on [L2BEAT's framework](https://medium.com/l2beat/introducing-stages-a-framework-to-evaluate-rollups-maturity-d290bb22befe). The label will be added to the sidebar according to the provided stage index. Not applicable for testnets. | - | - | `1` | v2.1.0+ |
 | NEXT_PUBLIC_FAULT_PROOF_ENABLED | `boolean` | Set to `true` for chains with fault proof system enabled (Optimistic stack only) | - | - | `true` | v1.31.0+ |
-| NEXT_PUBLIC_INTEROP_ENABLED | `boolean` | Enables "Interop messages" page (Optimistic stack only) | - | `false` | `true` | v1.39.0+ |
 | NEXT_PUBLIC_ROLLUP_HOMEPAGE_SHOW_LATEST_BLOCKS | `boolean` | Set to `true` to display "Latest blocks" widget instead of "Latest batches" on the home page | - | - | `true` | v1.36.0+ |
 | NEXT_PUBLIC_ROLLUP_OUTPUT_ROOTS_ENABLED | `boolean` | Enables "Output roots" page (Optimistic stack only) | - | `false` | `true` | v1.37.0+ |
 | NEXT_PUBLIC_ROLLUP_DA_CELESTIA_NAMESPACE | `string` | Hex-string for creating a link to the transaction batch on the [Celenium explorer](https://celenium.io). "0x"-format and 60 symbol length. Available only for Arbitrum roll-ups. | - | - | `0x00000000000000000000000000000000000000ca1de12a9905be97beaf` | v1.38.0+ |
@@ -1304,8 +1295,9 @@ To obtain the variable values, please refer to the [reCAPTCHA documentation](htt
 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_POSTHOG_API_KEY | `string` | Project API key for [PostHog](https://posthog.com/) product analytics | Required | - | `<your-secret>` | upcoming |
-| NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES | `string` | JSON-like string with a subset of the [posthog-js config](https://posthog.com/docs/libraries/js/config) merged over the app defaults | - | - | `{"disable_session_recording": false}` | upcoming |
+| NEXT_PUBLIC_POSTHOG_API_KEY | `string` | Project API key for [PostHog](https://posthog.com/) product analytics | Required | - | `<your-secret>` | v2.12.0+ |
+| NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES | `string` | JSON-like string with a subset of the [posthog-js config](https://posthog.com/docs/libraries/js/config) merged over the app defaults | - | - | `{"disable_session_recording": false}` | v2.12.0+ |
+| NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED | `boolean` | Set to `true` to send client-side errors to PostHog error tracking | - | `false` | `true` | upcoming |
 
 &nbsp;
 
@@ -1354,8 +1346,8 @@ Integrates [Usercentrics](https://usercentrics.com/) as the Consent Management P
 
 &nbsp;
 
-### Pro API support
+### Blockscout API support
 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
-| NEXT_PUBLIC_PRO_API_SUPPORTED | `boolean` | Indicates whether the current chain is supported by Blockscout Pro API. **This variable is automatically set during container startup**; manual configuration is typically not needed. | - | - | `true` | v2.9.0+ |
+| NEXT_PUBLIC_PRO_API_SUPPORTED | `boolean` | Indicates whether the current chain is supported by Blockscout API. **This variable is automatically set during container startup**; manual configuration is typically not needed. | - | - | `true` | v2.9.0+ |

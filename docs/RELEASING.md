@@ -18,6 +18,7 @@ the notes and the backports depend on.
 | resume after a pick stopped on a conflict | resolve, `git cherry-pick --continue`, re-run the same command |
 | see what a phase would do | the same command with `--dry-run` |
 | preview the notes of a tag | `pnpm release notes <tag>` |
+| see what an alpha adds to the previous one | `pnpm release prs vX.Y.Z-alpha.N` |
 | know what a release shipped, or which release shipped a PR | the `vX.Y.Z` label on the PR: `is:pr label:vX.Y.Z` |
 | check my PR before CI does | `pnpm release check-pr <number>` |
 
@@ -41,7 +42,8 @@ stateDiagram-v2
     note right of OnStaging
         each prepare and alpha picks the
         merged backport PRs, then releases
-        "upcoming" in the ENV docs
+        "upcoming" in the ENV docs;
+        the first alpha publishes the pre-release
     end note
     note right of Released
         final tag, release marked latest,
@@ -54,8 +56,10 @@ squash commit, except the docs commits `prepare` and `alpha` make, which `publis
 same way. This is what lets the notes and the labels tell a backport from new work: a branch commit is
 resolved to its PR through its `(cherry picked from commit …)` trailer, then the `(#N)` in its subject.
 
-Each release keeps one GitHub pre-release from `prepare` to `publish`, re-pointed to every alpha. A line
-cannot have two open at once: publish the current one before preparing the next patch.
+Each release keeps one GitHub pre-release from `prepare` to `publish`, re-pointed to every alpha: a draft
+until the first alpha publishes it, so that the staging roll-up request can link to it. A line cannot have
+two open at once: publish the current one before preparing the next patch. Its notes are regenerated from
+the PRs at every phase; a wrong line is fixed on the PR (title, labels, body), not on the release page.
 
 A tag is refused, by the CLI before pushing and by CI before the image is built, when `docs/ENVS.md` or
 `docs/DEPRECATED_ENVS.md` still says `upcoming`, or when its notes list a PR another release already shipped.
@@ -67,18 +71,11 @@ Rules for PR authors, enforced by the PR check on every non-draft PR:
 - The body keeps every heading of `docs/PULL_REQUEST_TEMPLATE.md` and none of its placeholder text. The
   "Environment variables" and "Minimum API version" sections are copied into the release notes as written.
 - The PR carries labels of exactly one category from the table below. Several labels of one category are
-  fine; labels of two categories are not. `dependencies` is only for a PR whose sole purpose is a package
-  bump and never shares a PR with another category. `chore` is the catch-all.
+  fine; labels of two categories are not.
 - A PR labeled `release` is exempt from both rules.
 
-Labels the release workflow reads or writes:
-
-| Label | Meaning |
-| --- | --- |
-| `backport` | Set by hand on a merged PR: ship it in the release being prepared. The next `prepare` or `alpha` picks it. Replaced by the version label when the PR is released; a PR that was never picked keeps it. When two releases are open, the PR goes to whichever picks it first. |
-| `pre-release` | Set by `pre-release.yml` on the PRs an alpha shipped and the issues they close; removed by `release.yml` at the final release. |
-| `vX.Y.Z` | Set by `release.yml` on every PR the final tag shipped and the issues they close. A PR carrying any version label is never relabeled and never listed in another release's notes, so a backport appears only in the notes of the patch that shipped it. |
-| `release` | A PR of the release mechanics rather than a change to ship; the PR check skips it. |
+What `backport`, `pre-release`, `vX.Y.Z` and `release` mean, and who sets them, is in
+[ISSUE_LABELS.md](./ISSUE_LABELS.md#release-mechanics).
 
 ## Release-notes sections
 
@@ -87,11 +84,12 @@ The section a PR lands in comes from its category label. The source of truth is
 
 | Section | Labels |
 | --- | --- |
-| New Features | `feature`, `enhancement`, `client feature` |
+| New Features | `feature`, `client feature` |
+| Enhancements | `enhancement` |
 | Bug Fixes | `bug` |
+| Design Updates | `design` |
 | Performance Improvements | `performance` |
 | Dependencies Updates | `dependencies` |
-| Design Updates | `design` |
 | DX & Tooling | `refactoring`, `tech`, `devops` |
 | Other Changes | `chore` |
 

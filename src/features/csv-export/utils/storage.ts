@@ -16,6 +16,7 @@ export const itemSchema = v.object({
     v.literal('address_token_transfers'),
     v.literal('address_logs'),
     v.literal('token_holders'),
+    v.literal('token_transfers'),
     v.literal('address_epoch_rewards'),
     v.literal('advanced_filters'),
   ]),

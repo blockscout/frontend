@@ -1,7 +1,12 @@
 {
     "exclude": [
         // These have two licenses (MIT and Apache-2.0), which are not correctly recognized by license-report-check.
+        "@helia/http",
         "@helia/verified-fetch",
-        "posthog-js"
+        "helia",
+        "multiformats",
+        "posthog-js",
+        // The organisation's own home repo, installed from GitHub by commit: it is not on the registry, so no license is found.
+        "frontend-home"
     ]
 }

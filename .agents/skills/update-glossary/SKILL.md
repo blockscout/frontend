@@ -5,6 +5,9 @@ description: Add a new term, update an existing definition, or remove an outdate
 
 # Update the project glossary
 
+> **Frozen copy.** This skill has moved to the home repo, `blockscout/frontend-home`, where it is
+> `.agents/skills/update-glossary/`. Edit it there, not here: see [Frozen copies](../../README.md#frozen-copies).
+
 `.agents/GLOSSARY.md` is the **ubiquitous-language** reference for the Blockscout
 frontend. It exists to disambiguate easily-confused terms and explain
 non-obvious names. It is **not** a feature index, a config reference, or a
@@ -27,8 +30,7 @@ A term earns a row **only if at least one is true**:
 1. It has a non-obvious meaning a reader will likely misread (acronyms,
    codenames, chain-specific words like `Epoch`, `Kettle`, `Operation`).
 2. It is easily confused with another term in this codebase (e.g.
-   `Block Reward` vs `Rewards`, `Connect Wallet` vs `Web3 Wallet`,
-   `CCTX` vs `Interchain Indexer`).
+   `Block Reward` vs `Rewards`, `Connect Wallet` vs `Web3 Wallet`).
 3. It has etymology worth recording (acronym expansion, original product
    name, why it was renamed).
 4. It establishes scope a reader can't recover by grepping (e.g. `Account`

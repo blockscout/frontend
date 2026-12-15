@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -20,7 +19,7 @@ import Contract from 'src/slices/contract/pages/details/Contract';
 import { CONTRACT_TAB_IDS } from 'src/slices/contract/utils/tabs';
 import TokenTransfer from 'src/slices/token-transfer/pages/token/TokenTransfer';
 import useTokenQuery from 'src/slices/token/hooks/useTokenQuery';
-import TokenHolders from 'src/slices/token/pages/details/holders/TokenHolders';
+import TokenHolders, { TOKEN_HOLDERS_TAB_IDS } from 'src/slices/token/pages/details/holders/TokenHolders';
 import TokenDetails from 'src/slices/token/pages/details/info/TokenDetails';
 import TokenInventory from 'src/slices/token/pages/details/inventory/TokenInventory';
 import TokenMultiplierHistory from 'src/slices/token/pages/details/multiplier-history/TokenMultiplierHistory';
@@ -37,11 +36,12 @@ import config from 'src/config';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import useEtherscanRedirects from 'src/shared/router/useEtherscanRedirects';
+import { useRouter } from 'src/shared/router/useRouter';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 
-export type TokenTabs = 'token_transfers' | 'holders' | 'inventory' | 'multiplier_history';
+export type TokenTabs = 'token_transfers' | 'holders' | 'holders_bubblemaps' | 'inventory' | 'multiplier_history';
 
 const TokenPageContent = () => {
   const [ totalSupplySocket, setTotalSupplySocket ] = React.useState<number>();
@@ -188,6 +188,7 @@ const TokenPageContent = () => {
       title: 'Holders',
       count: holdersCount,
       component: <TokenHolders token={ tokenQuery.data } isLoading={ isMainDataLoading }/>,
+      subTabs: TOKEN_HOLDERS_TAB_IDS,
     },
     hasMultiplierHistoryTab ? {
       id: 'multiplier_history',

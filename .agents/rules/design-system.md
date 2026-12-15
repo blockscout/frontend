@@ -79,6 +79,28 @@ Available `radii` tokens: `none`, `sm` (4px), `base` (8px), `md` (12px), `lg` (1
 
 Available `shadows` tokens: `size.xs`, `size.sm`, `size.base`, `size.md`, `size.lg`, `size.xl`, `size.2xl`, `action_bar`, `dark-lg`.
 
+## Styling components
+
+Use Chakra's style props and conditional styles where possible. Reach for the `css` prop only when there is
+no other way: a selector Chakra has no prop for, styling an external module's markup, or a non-literal value
+such as a recipe slot object (`css={ styles.cell }`).
+
+```tsx
+// BAD
+<Text css={{ contain: 'inline-size' }}>Label</Text>
+
+// GOOD
+<Text contain="inline-size">Label</Text>
+<Box css={{
+  '&::-webkit-scrollbar': {
+    display: 'none',
+  },
+  '& > .external-module-classname': {
+    bg: 'white',
+  },
+}}>...</Box>
+```
+
 ## Text styles
 
 Do not set `fontSize` or `lineHeight` directly. Apply the appropriate `textStyle` token instead — it encodes both properties together along with `fontWeight` and `fontFamily`.
@@ -112,6 +134,28 @@ For a regular text block, the `text.` prefix can be omitted.
 Do not override the default spacing of **internal parts** of compound components (e.g. adding custom padding to `DialogHeader` inside a `Dialog`, or to a `MenuList` item). The root component itself may be spaced freely; its sub-parts may not.
 
 This rule applies to all components from `src/toolkit/chakra/`.
+
+## Loading state
+
+All elements that hold placeholder API data should display skeletons while the actual data is loading.
+
+For plain text nodes or layout boxes, use the `Skeleton` component as a wrapper.
+
+A toolkit component that takes its own loading prop renders its own skeleton. Pass the `loading` prop; do not wrap the
+component in a `Skeleton`. On `Button` and `IconButton` it is `loadingSkeleton`, because their `loading` is the busy
+spinner of a pending action. `Avatar` has no skeleton of its own: its `loading` is the image's `lazy` / `eager`
+attribute, so its placeholder is a `Skeleton` wrapper.
+
+```tsx
+// BAD
+<Skeleton loading={ isLoading }>
+  <Alert status="warning">Custom RPC</Alert>
+</Skeleton>
+
+// GOOD
+<Alert status="warning" loading={ isLoading }>Custom RPC</Alert>
+<IconButton loadingSkeleton={ isLoading }>...</IconButton>
+```
 
 ## Duplicated style props
 

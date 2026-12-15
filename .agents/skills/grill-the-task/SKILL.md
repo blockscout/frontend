@@ -21,7 +21,8 @@ instance an endpoint is deployed on (staging or production?), a linked doc is in
 can't be found in the codebase. Ask to unblock the lookup rather than guessing or silently skipping a source.
 Gather, in roughly this order:
 
-1. **The issue** — `gh issue view <n> --repo blockscout/frontend --comments` (needs `gh`; follow the
+1. **The issue** — `gh issue view <n> --repo blockscout/frontend --json
+   number,title,body,author,labels,state,assignees,comments,url` (needs `gh`; follow the
    `check-github-cli` skill if unsure). Read every linked resource that is accessible: other issues, docs
    pages, Notion pages (via the Notion MCP tools, if connected).
 2. **The codebase** — what already exists: similar pages/features to mirror, relevant `service:name`
@@ -29,10 +30,10 @@ Gather, in roughly this order:
 3. **The API** — for every endpoint the issue names, fetch a real sample response (the `resolve-api-url`
    skill resolves instance URLs; then `curl`). Note pagination/sorting/filtering params and whether the API
    is production-deployed or staging-only.
-4. **Figma mockups** — via the Figma MCP tools, **enumerate-only**: list screens/frames, their elements,
-   columns, states, and record a node link per screen. Do **not** extract visual/styling details — appearance
-   stays with the mockups and the `[human]` style leaves (see `.agents/delegation.md`). If the Figma
-   MCP is not connected, have the developer describe the mockups instead.
+4. **Figma mockups** — enumerate the Figma links the task carries: one node link per screen and per
+   state, hidden layers ignored. Record the links for the spec's UI inventory. List the icons and other
+   visual assets the mockups show that the repo lacks, and ask the developer to save them into the repo
+   (icons in `src/sprite/icons/`).
 
 Then run two mechanical cross-checks; every mismatch becomes an open question for the backend owner or PM:
 
@@ -68,10 +69,19 @@ of them, and marching through all six regardless is how a five-minute task turns
    **which upcoming backend release ships the required API changes** (so the frontend release notes can
    reference it) — usually a question for the backend owner.
 4. **UI inventory** — routes, navigation entry points (where do users find this?), cross-links to existing
-   entity pages. Behavioral states and mobile behavior are standard — don't ask.
+   entity pages. Behavioral states and mobile behavior are standard — don't ask; the executor skills'
+   own inputs are `to-tickets`' to collect.
 5. **Analytics & links** — custom Mixpanel events **only** if there's a new interactive element worth
    tracking (page views are auto-wired); UTM query params on any hardcoded links to Blockscout or partner
    products.
+
+**The demo question is asked on every task**, because `none` is a decision and the land step reads it:
+which preset(s) the demo deploys on. What an answer may hold — the preset list, the two-entry cap and the
+`(review-2)` mark — is [`../deploy-demo/demo-entries.md`](../deploy-demo/demo-entries.md); offer those
+options and recommend one from the task: a chain-type feature → that chain's preset; multichain →
+`multichain`; generic UI → `staging`; nothing to deploy (agent instructions, tooling, CI) → `none`. A
+specced task records the answer in the spec header's `Demo` row (`to-spec`); a small task keeps it in
+session for `create-pr` Mode C's deploy offer.
 
 Testing is **not** an interview domain — the capability boundary in `.agents/delegation.md` settles it.
 Neither is human verification: which acceptance criteria are `(human)` follows the standing rule in "The

@@ -28,6 +28,7 @@ on:
             - arbitrum_sepolia
             - arc_testnet
             - base
+            - bera_bepolia
             - blackfort_testnet
             - celo
             - celo_sepolia
@@ -35,13 +36,13 @@ on:
             - eth
             - eth_sepolia
             - filecoin
+            - fuse
             - gnosis
             - gnosis_chiado
             - hpp
             - immutable
             - mega_eth
             - multichain
-            - neon_devnet
             - numine
             - optimism
             - optimism_sepolia
@@ -55,8 +56,6 @@ on:
             - staging_multichain
             - tac
             - tac_spb
-            - zetachain
-            - zetachain_testnet
             - zilliqa
             - zksync
             # presets:end

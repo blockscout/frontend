@@ -4,7 +4,7 @@ import { chakra, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
 import type { CsvExportType } from '../../types/client';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import ChainIcon from 'src/shared/external-chains/ChainIcon';
 
@@ -38,6 +38,18 @@ const CsvExportDialogDescription = ({ type, params, chainInfo, recordsLimit }: P
         { chainInfoElement }
         <span> to CSV file. </span>
         <span>Limited to the top { limitText } holders by amount held.</span>
+      </Text>
+    );
+  }
+
+  if (type === 'token_transfers') {
+    return (
+      <Text as="div">
+        <span>Export token transfers for token </span>
+        { params?.token_name && <chakra.span fontWeight="700">{ params.token_name }</chakra.span> }
+        { chainInfoElement }
+        <span> to CSV file. </span>
+        <span>Limited to the last { limitText } token transfers.</span>
       </Text>
     );
   }

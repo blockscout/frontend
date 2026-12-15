@@ -1,8 +1,8 @@
 /* eslint-disable no-console -- CLI subcommand, console output is the interface */
+import { parseArgs } from 'frontend-home/cli';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseArgs } from '../../cli/flags';
 import { checkPr } from '../check-pr';
 import { repoRoot } from '../git';
 import { fetchPullRequest } from '../github';
@@ -11,7 +11,7 @@ const USAGE = 'Usage: pnpm release check-pr <number>';
 const TEMPLATE_PATH = 'docs/PULL_REQUEST_TEMPLATE.md';
 
 export function parsePrNumber(args: ReadonlyArray<string>): number {
-  const { rest } = parseArgs(args, new Map(), {}, { kind: 'reject', usage: USAGE });
+  const { rest } = parseArgs<object>(args, new Map(), {}, { kind: 'reject', usage: USAGE });
   if (rest.length !== 1 || !/^[1-9]\d*$/.test(rest[0])) {
     throw new Error(USAGE);
   }

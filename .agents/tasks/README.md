@@ -33,10 +33,19 @@ Each step names the skill that runs it; the session model — what runs where, a
 4. **Answers** — when colleagues reply, read the threads and fold each decision into `questions.md`. When an
    answer changes the work, realise it through `to-tickets` — a new sibling ticket, or an edit to the
    affected ticket if it isn't implemented yet, retargeting `Blocked by` edges.
+   - **Outer-loop context** — a decision made where no session was listening (the weekly, a thread, a
+     document) lands in the task's `inbox.md` as a pending section; `debrief-meeting` writes the weekly's.
+     `process-task-inbox` folds each pending section into questions, spec and tickets. `to-tickets`
+     and the implementing skills below refuse to start while a section is pending.
 5. **Implement** — run `implement-ticket <NN>` repeatedly, **one ticket per run**.
-6. **Land** — `finalize-task` prunes `tickets/`, `progress.md`, `questions.md` and any `md`-mode review file
-   (only `spec.md` survives), then hands off to `create-pr` to push, write the real description, and flip
-   the draft to ready for review.
+   - *Or* — [`implement-task`](../skills/implement-task/SKILL.md) runs steps 5 and 6 from one orchestrator
+     session.
+6. **Land** — [`finalize-task`](../skills/finalize-task/SKILL.md) runs five handoffs in order: 
+  - it prunes the task folder down to `spec.md`; 
+  - [`create-pr`](../skills/create-pr/SKILL.md) pushes, writes the real description and flips the draft to ready; 
+  - [`review-loop`](../skills/review-loop/SKILL.md) reviews, resolves and fixes CI round by round until the review 
+  is cleared and CI is green, pausing only on a `needs-human` finding; 
+  - [`deploy-demo`](../skills/deploy-demo/SKILL.md) deploys the spec header's `Demo` entries.
 
 ## Supporting files
 

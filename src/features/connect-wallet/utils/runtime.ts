@@ -3,7 +3,7 @@
 import type { AppKitNetwork } from '@reown/appkit/networks';
 import type { createAppKit } from '@reown/appkit/react';
 import type { Config } from 'wagmi';
-import type { disconnect, signMessage, switchChain } from 'wagmi/actions';
+import type { disconnect, getAccount, signMessage, switchChain } from 'wagmi/actions';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
@@ -11,18 +11,6 @@ import { getFeaturePayload } from 'src/config/utils/features';
 import colors from 'src/toolkit/theme/foundations/colors';
 import { BODY_TYPEFACE } from 'src/toolkit/theme/foundations/typography';
 import zIndex from 'src/toolkit/theme/foundations/zIndex';
-
-// The Runtime is the lazy owner of the wallet chunks: it dynamically imports `wagmi-config` (pulling in
-// wagmi + viem + the reown adapter), builds the AppKit singleton in reown mode, and exposes the imperative
-// actions the header button needs before it lives under a provider (open modal, disconnect). Nothing here
-// loads until `getWeb3Runtime()` / `ensureLoaded()` is called, so first paint never waits for these chunks.
-//
-// Hydration and reconnection are NOT done here — `<Web3Provider>` mounts a native `<WagmiProvider ssr:false>`
-// around the app with the `config` this returns, and wagmi's own `<Hydrate>` restores the persisted state
-// and reconnects. This module only prepares the config + AppKit and hands them over.
-//
-// A load failure resolves to a disabled runtime: the Bridge flips to disconnected and every action rejects
-// with `Web3RuntimeUnavailableError`, matching the "wallet unavailable, page still works" goal.
 
 type AppKit = ReturnType<typeof createAppKit>;
 
@@ -46,7 +34,25 @@ export interface Web3Runtime {
   // the wagmi/actions subset the boot-time consumers call imperatively before they live under a provider
   disconnect: (parameters?: Parameters<typeof disconnect>[1]) => ReturnType<typeof disconnect>;
   signMessage: (parameters: Parameters<typeof signMessage>[1]) => ReturnType<typeof signMessage>;
-  switchChain: (parameters: Parameters<typeof switchChain>[1]) => ReturnType<typeof switchChain>;
+  // sends no request when the wallet is already on the chain
+  switchChain: (parameters: SwitchChainParameters) => Promise<void>;
+}
+
+type SwitchChainParameters = Parameters<typeof switchChain>[1];
+
+interface ChainActions {
+  readonly getAccount: typeof getAccount;
+  readonly switchChain: typeof switchChain;
+}
+
+// wagmi sends `wallet_switchEthereumChain` even when the wallet is already on the chain, and MetaMask's popup
+// fails when that request lands right after the switch the connect itself asked for (#3926).
+async function switchChainUnlessActive(actions: ChainActions, wagmiConfig: Config, parameters: SwitchChainParameters): Promise<void> {
+  const connector = parameters.connector ?? actions.getAccount(wagmiConfig).connector;
+  const activeChainId = await connector?.getChainId();
+  if (activeChainId !== parameters.chainId) {
+    await actions.switchChain(wagmiConfig, parameters);
+  }
 }
 
 const feature = config.features.connectWallet;
@@ -112,8 +118,7 @@ async function loadRuntime(): Promise<Web3Runtime> {
         });
 
         // Wait for AppKit to register its connectors before `<WagmiProvider>` mounts and reconnects: an
-        // unready AppKit lets wagmi's reconnect read a not-yet-registered connector and throw. Once ready,
-        // the provider's native hydrate/reconnect flows through fully-registered connectors.
+        // unready AppKit lets wagmi's reconnect read a not-yet-registered connector and throw.
         await appKit.ready();
       } catch {}
     }
@@ -130,7 +135,7 @@ async function loadRuntime(): Promise<Web3Runtime> {
       },
       disconnect: (parameters) => actions.disconnect(wagmiConfig, parameters),
       signMessage: (parameters) => actions.signMessage(wagmiConfig, parameters),
-      switchChain: (parameters) => actions.switchChain(wagmiConfig, parameters),
+      switchChain: (parameters) => switchChainUnlessActive(actions, wagmiConfig, parameters),
     };
   } catch {
     return DISABLED_RUNTIME;
@@ -144,10 +149,8 @@ const loadListeners = new Set<(runtime: Web3Runtime) => void>();
 // and applied once the modal is available — otherwise the modal would open in a stale theme.
 let desiredThemeMode: 'light' | 'dark' | undefined;
 
-/**
- * Load (once) and return the wallet runtime. Single-flight: concurrent and repeated calls share one load.
- * Never rejects — a chunk-load failure resolves to the disabled runtime.
- */
+// The first call loads the wallet chunks, and concurrent or later calls share that load. Never rejects: a
+// failed load resolves to a runtime with `isReady: false`, whose actions reject.
 export function getWeb3Runtime(): Promise<Web3Runtime> {
   if (!runtimePromise) {
     runtimePromise = loadRuntime().then((runtime) => {
@@ -165,11 +168,8 @@ export function getWeb3Runtime(): Promise<Web3Runtime> {
   return runtimePromise;
 }
 
-/**
- * Observe the runtime load without triggering it — `<Web3Provider>` uses this to mount the native
- * `<WagmiProvider>` whenever any caller (eager reconnect, connect click, a wallet route) starts the load.
- * Fires immediately if the runtime is already loaded. Does NOT start the load itself.
- */
+// Does not start the load. Calls `cb` once: right away when the runtime has already loaded, otherwise when
+// the load resolves.
 export function subscribeRuntimeLoaded(cb: (runtime: Web3Runtime) => void): () => void {
   if (loadedRuntime) {
     cb(loadedRuntime);
@@ -181,19 +181,13 @@ export function subscribeRuntimeLoaded(cb: (runtime: Web3Runtime) => void): () =
   };
 }
 
-/** Alias used by route-eager and interaction paths. Triggers the load and resolves when ready. */
 export const ensureLoaded = getWeb3Runtime;
 
-/** The already-loaded runtime, or undefined if the load has not resolved yet. */
 export function getLoadedRuntime(): Web3Runtime | undefined {
   return loadedRuntime;
 }
 
-/**
- * Sync the AppKit modal's theme with the app color mode without forcing the runtime to load (that would
- * defeat the deferral just to set a theme): record the mode and only touch AppKit if already loaded; the
- * load path applies the recorded mode on resolve. No-op without an AppKit instance.
- */
+// Does not start the load: the mode is kept and applied once the runtime loads.
 export function applyThemeMode(mode: 'light' | 'dark'): void {
   desiredThemeMode = mode;
   loadedRuntime?.setThemeMode(mode);

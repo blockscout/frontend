@@ -3,8 +3,11 @@ import React from 'react';
 
 import type { ColumnsIds } from '../types/client';
 
+import * as statsMock from 'src/slices/chain/stats/mocks';
+
 import { test, expect } from 'playwright/lib';
 
+import { POPULAR_TOKENS_COUNT } from '../utils/consts';
 import FilterByColumn from './FilterByColumn';
 
 const columns: Array<ColumnsIds> = [
@@ -42,8 +45,9 @@ for (const column of columns) {
     await mockApiResponse('core:tokens', {
       items: [],
       next_page_params: null,
-    });
+    }, { queryParams: { items_count: POPULAR_TOKENS_COUNT } });
     await mockApiResponse('core:advanced_filter_methods', [], { queryParams: { q: '' } });
+    await mockApiResponse('core:stats', { ...statsMock.base, coin_image: null });
     await render(
       <FilterByColumn
         filters={ filters }

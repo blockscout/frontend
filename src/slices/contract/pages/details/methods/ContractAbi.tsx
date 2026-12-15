@@ -2,12 +2,13 @@
 
 import { Box, Flex } from '@chakra-ui/react';
 import { range } from 'es-toolkit';
-import { route } from 'nextjs-routes';
 import React from 'react';
 
 import type { SmartContractMethod } from './types';
 
 import Web3Boundary from 'src/features/connect-wallet/components/Web3Boundary';
+
+import { route } from 'src/shared/router/routes';
 
 import { AccordionRoot } from 'src/toolkit/chakra/accordion';
 import { Link } from 'src/toolkit/chakra/link';
@@ -102,10 +103,6 @@ const ContractAbiContent = ({ abi, addressHash, sourceAddress, tab, visibleItems
   );
 };
 
-// Both read and write calls go through wagmi hooks (`useFormSubmit` → public/wallet client), so the
-// methods form lives inside a wallet island: the runtime loads lazily and provides the wagmi config to
-// just this subtree. Reads matter even when the wallet feature is disabled, so the island also carries
-// the read tab through its public client.
 const ContractAbi = (props: Props) => (
   <Web3Boundary fallback={ <ContentLoader w="fit-content"/> }>
     <ContractAbiContent { ...props }/>

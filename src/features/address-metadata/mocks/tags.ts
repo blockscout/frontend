@@ -144,6 +144,20 @@ export const hiddenProtocolTagWithMeta: AddressMetadataTagApi = {
   },
 };
 
+export const serviceTagWithMeta: AddressMetadataTagApi = {
+  slug: 'buy-on-goose-portal',
+  name: 'Goose portal whitelist',
+  tagType: 'service',
+  ordinal: 0,
+  meta: {
+    appActionButtonText: 'Buy on Goose portal',
+    appLogoURL: 'https://localhost:3100/icon.svg',
+    appMarketplaceURL: 'https://portal.goose.io/swap?chainId={chainId}&token={address}',
+    bgColor: '#8656EF',
+    textColor: '#FFFFFF',
+  },
+};
+
 export function generateAddressMetadataInfo(addressHash: string, tag: AddressMetadataTagApi): AddressMetadataInfo {
   return {
     addresses: {

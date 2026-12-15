@@ -1,11 +1,11 @@
 /* eslint-disable no-console -- this is a CLI whose entire job is to drive playwright and print to stdout */
-import { spawnSync } from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 import dotenv from 'dotenv';
+import type { FlagSpec } from 'frontend-home/cli';
+import { getChangedFiles, parseArgs as parseFlags, resolveBaseCommit } from 'frontend-home/cli';
 import fs from 'fs';
+import path from 'path';
 
-import type { FlagSpec } from '../cli/flags';
-import { parseArgs as parseFlags } from '../cli/flags';
-import { getChangedFiles, resolveBaseCommit } from '../code-complexity/select/diff';
 import {
   DEFAULT_BASE_REF,
   ENV_FILE,
@@ -43,7 +43,8 @@ const USAGE = `Usage:
   test:pw --docker [...]
       Run the same command inside the Playwright image matching the installed @playwright/test, with
       the Linux node_modules_linux mounted over node_modules — how CI-matching screenshots are made
-      on a Mac. Docker gets a terminal only when stdin is one.
+      on a Mac. From a linked git worktree the main repository's .git is mounted too, read-only, so
+      --changed resolves its base inside the container. Docker gets a terminal only when stdin is one.
 
   test:pw --docker-deps
       Install the Linux dependencies into node_modules_linux (once, before the first --docker run).
@@ -110,7 +111,19 @@ export interface Runtime {
   readonly readFile: (file: string) => string;
   readonly fileExists: (file: string) => boolean;
   readonly changes: (baseRef: string) => BranchChanges;
+  readonly gitCommonDir: () => string | null;
   readonly isTTY: boolean;
+}
+
+// git prints the common dir relative to cwd for the main checkout (`.git`) and absolute for a linked
+// worktree; outside a repository there is nothing to mount.
+function resolveGitCommonDir(cwd: string): string | null {
+  try {
+    const out = execFileSync('git', [ 'rev-parse', '--git-common-dir' ], { cwd, encoding: 'utf8', stdio: 'pipe' });
+    return path.resolve(cwd, out.trim());
+  } catch {
+    return null;
+  }
 }
 
 const DEFAULT_RUNTIME: Runtime = {
@@ -125,6 +138,7 @@ const DEFAULT_RUNTIME: Runtime = {
     const baseCommit = resolveBaseCommit(baseRef, process.cwd());
     return { baseCommit, changedFiles: getChangedFiles(baseCommit, process.cwd()) };
   },
+  gitCommonDir: () => resolveGitCommonDir(process.cwd()),
   isTTY: process.stdin.isTTY === true,
 };
 
@@ -152,7 +166,8 @@ function runInDocker(argv: ReadonlyArray<string>, options: CliOptions, runtime: 
     console.error('Linux dependencies are missing. Install them with: pnpm test:pw --docker-deps');
     return 1;
   }
-  return runtime.spawn({ ...buildDockerCommand(argv.filter((arg) => arg !== DOCKER_FLAG), dockerOptions), env });
+  const innerArgs = argv.filter((arg) => arg !== DOCKER_FLAG);
+  return runtime.spawn({ ...buildDockerCommand(innerArgs, dockerOptions, runtime.gitCommonDir()), env });
 }
 
 // A variable already in the shell wins over the file's value, as it did under dotenv-cli.
@@ -175,9 +190,8 @@ export function selectionArgs(options: CliOptions, runtime: Runtime): Array<stri
   return [ `--only-changed=${ baseCommit }` ];
 }
 
-// The three children in order: the envs script, the sprite, then Playwright itself. The sprite and
-// Playwright run under the pw app env; the envs script does not, so envs.js keeps the app env the
-// file declares.
+// The sprite and Playwright run under the pw app env; the envs script does not, so envs.js keeps
+// the app env the file declares.
 export function buildSteps(options: CliOptions, env: ProcessEnv, extraPlaywrightArgs: ReadonlyArray<string>): Array<Step> {
   const spriteEnv = { ...env, NEXT_PUBLIC_APP_ENV: SPRITE_APP_ENV };
   return [
@@ -200,9 +214,8 @@ export function run(argv: ReadonlyArray<string>, runtime: Runtime = DEFAULT_RUNT
   /* eslint-disable-next-line no-restricted-properties -- a Node CLI forwarding its own shell env to the children it spawns */
   const env = loadEnvFile(runtime, process.env);
 
-  // Playwright's own CT build cache invalidation has been reliable, so the unconditional delete is
-  // off; re-enable it if a stale CT build is ever observed.
-  // fs.rmSync(PLAYWRIGHT_CACHE_DIR, { recursive: true, force: true });
+  // PLAYWRIGHT_CACHE_DIR is not cleared: Playwright's own CT build cache invalidation has been
+  // reliable. Clear it here if a stale CT build is ever observed.
 
   for (const step of buildSteps(options, env, extraPlaywrightArgs)) {
     const status = runtime.spawn(step);
@@ -212,9 +225,8 @@ export function run(argv: ReadonlyArray<string>, runtime: Runtime = DEFAULT_RUNT
 }
 
 // run.sh always executes the compiled entry point, so that path is what marks this module as the
-// process entry. The guard exists so index.spec.ts can import the module without starting a run —
-// under vitest the entry is vitest's own binary.
-const CLI_ENTRY_PATH = 'playwright/dist/playwright/index.js';
+// process entry.
+const CLI_ENTRY_PATH = 'playwright/dist/index.js';
 
 function isProcessEntryPoint(): boolean {
   const entry = process.argv[1]?.replace(/\\/g, '/');

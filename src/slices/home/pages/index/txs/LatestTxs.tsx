@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { Box, Flex, Text } from '@chakra-ui/react';
-import { route } from 'nextjs-routes';
 import React from 'react';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
@@ -11,15 +10,13 @@ import { AddressHighlightProvider } from 'src/slices/address/contexts/address-hi
 import useNewTxsSocket from 'src/slices/tx/hooks/useTxsSocketTypeAll';
 import { TX } from 'src/slices/tx/stubs/tx';
 
-import config from 'src/config';
+import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { TableBody, TableContainerScrollable, TableRoot } from 'src/toolkit/chakra/table';
 
 import LatestTxsDegraded from './LatestTxsDegraded';
 import LatestTxsItem, { LATEST_TXS_TABLE_MIN_WIDTH } from './LatestTxsItem';
-
-const zetachainFeature = config.features.zetachain;
 
 const LatestTxs = () => {
   const txsCount = 5;
@@ -36,7 +33,7 @@ const LatestTxs = () => {
   }
 
   if (data) {
-    const txsUrl = route({ pathname: `/txs`, query: zetachainFeature.isEnabled ? { tab: 'evm' } : undefined });
+    const txsUrl = route({ pathname: `/txs` });
     return (
       <>
         <AddressHighlightProvider>

@@ -4,28 +4,27 @@ import type { Configuration } from 'rollbar';
 
 import config from 'src/config';
 
+import { buildClientPayload, rewriteAppHostInFrames } from './source-maps';
 import { isIgnoredExceptionClass } from './utils';
 
-/**
- * Rollbar options for the error-page instance in `src/pages/_error.tsx`. It reports the explicit error
- * handed to `getInitialProps`, plus server-side uncaught exceptions — `captureUncaught` is on there
- * because those page-crash errors surface nowhere else, and the server has none of the third-party
- * `window` noise the browser instance has to filter. It is gated to the server: this module also loads
- * in the browser on a client-side error-page navigation, where an uncaught handler would bypass the
- * queue's own-bundle origin gate and recapture the very noise we drop. `captureUnhandledRejections`
- * stays off, and the shared `isIgnoredExceptionClass` check drops the same DOM / Abort classes the
- * browser instance drops.
- */
 export function buildServerConfig(accessToken: string): Configuration {
+  const isServer = typeof window === 'undefined';
+
   return {
     accessToken,
-    environment: config.services.rollbar.environment,
+    environment: config.app.environment,
     payload: {
-      code_version: config.services.rollbar.codeVersion,
-      app_instance: config.services.rollbar.instance,
+      code_version: config.app.codeVersion,
+      app_instance: config.app.instance,
+      // This config also runs in the browser on a client-side error page, and only there the frames are
+      // browser chunks that have source maps.
+      ...(isServer ? {} : { client: buildClientPayload(config.app.codeVersion) }),
     },
+    transform: (payload) => rewriteAppHostInFrames(payload, config.app.host),
     checkIgnore: (_isUncaught, _args, item) => isIgnoredExceptionClass(item),
-    captureUncaught: typeof window === 'undefined',
+    // On the server an uncaught page crash surfaces nowhere else. In the browser a global handler would
+    // bypass the queue's own-bundle origin gate.
+    captureUncaught: isServer,
     captureUnhandledRejections: false,
   };
 }

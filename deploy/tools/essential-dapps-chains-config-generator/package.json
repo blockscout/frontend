@@ -9,13 +9,12 @@
     "dev": "./dev.sh"
   },
   "dependencies": {
-    "es-toolkit": "1.39.10",
-    "viem": "2.38.6"
+    "es-toolkit": "1.53.2",
+    "viem": "2.58.10"
   },
   "devDependencies": {
-    "@types/node": "24.13.4",
+    "@types/node": "24.19.4",
     "dotenv-cli": "10.0.0",
-    "typescript": "7.0.2",
-    "vite": "6.4.3"
+    "vite": "8.4.1"
   }
 }

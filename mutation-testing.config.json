@@ -1,0 +1,32 @@
+{
+  "budgetMinutes": 15,
+  "timeoutMs": 60000,
+  "dryRunTimeoutMinutes": 15,
+  "vitestConfig": "tools/mutation-testing/vitest.config.ts",
+  "ignorePatterns": [
+    "**",
+    "!/src/**",
+    "!/tools/**",
+    "!/deploy/scripts/make_envs_script.sh",
+    "!/deploy/tools/assets-downloader/**",
+    "!/deploy/tools/envs-validator/**",
+    "!/docs/BUILD-TIME_ENVS.md",
+    "!/docs/DEPRECATED_ENVS.md",
+    "!/docs/ENVS.md",
+    "!/docs/PULL_REQUEST_TEMPLATE.md",
+    "!/docs/RELEASING.md",
+    "!/vitest/**",
+    "!/decs.d.ts",
+    "!/global.d.ts",
+    "!/next-types.d.ts",
+    "!/package.json",
+    "!/pnpm-workspace.yaml",
+    "!/reset.d.ts",
+    "!/tsconfig.json",
+    "!/vitest.config.ts",
+    "**/node_modules",
+    "**/node_modules_linux",
+    "**/dist",
+    "**/*.pw.tsx"
+  ]
+}

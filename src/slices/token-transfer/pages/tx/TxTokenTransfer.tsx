@@ -1,36 +1,45 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { useRouter } from 'next/router';
+import { HStack } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 import type { TokenType } from 'src/slices/token/types/api';
 
-import { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
+import ActionBar, { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TokenTransferFilter from 'src/slices/token-transfer/components/TokenTransferFilter';
+import { useTokenTransferColumns } from 'src/slices/token-transfer/hooks/useTokenTransferColumns';
 import { getTokenTransfersStub } from 'src/slices/token-transfer/stubs';
 import { getTokenFilterValue } from 'src/slices/token/utils/list-utils';
 import TxPendingAlert from 'src/slices/tx/components/TxPendingAlert';
 import TxSocketAlert from 'src/slices/tx/components/TxSocketAlert';
 import type { TxQuery } from 'src/slices/tx/hooks/useTxQuery';
 
+import { hasActiveColumnFilters } from 'src/features/cross-chain-txs/components/filters/utils';
 import useTxCrossChainTransfersQuery from 'src/features/cross-chain-txs/hooks/useTxCrossChainTransfersQuery';
 import TxTokenTransferCrossChain from 'src/features/cross-chain-txs/pages/tx/TxTokenTransferCrossChain';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import useIsInitialLoading from 'src/shared/hooks/useIsInitialLoading';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import ColumnsButton from 'src/shared/lists/columns/ColumnsButton';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
+import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 
 import TxTokenTransferLocal from './TxTokenTransferLocal';
 
 const NO_TYPES: Array<TokenType> = [];
+
+const LOCAL_TAB_RIGHT_SLOT_PROPS = {
+  display: 'flex',
+  widthAllocation: 'available' as const,
+};
 
 interface Props {
   txQuery: TxQuery;
@@ -45,7 +54,7 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
   const tab = getQueryParamString(router.query.tab);
 
   const areQueriesEnabled = !txQuery.isPlaceholderData && Boolean(txQuery.data?.status && txQuery.data?.hash);
-  const chainConfig = multichainContext?.chain?.app_config ?? config;
+  const chainConfig = useChainConfig();
 
   const localQuery = useApiPaginatedQuery({
     resourceName: 'core:tx_token_transfers',
@@ -61,6 +70,7 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
     () => getTokenFilterValue(typeParam, multichainContext?.chain?.app_config) || NO_TYPES,
     [ typeParam, multichainContext?.chain?.app_config ],
   );
+  const columnsState = useTokenTransferColumns('tx', { typeFilter, chainConfig: multichainContext?.chain?.app_config });
 
   const crossChainQuery = useTxCrossChainTransfersQuery({
     hash: String(txQuery.data?.hash),
@@ -69,7 +79,7 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
 
   const hasCrossChainTab =
     chainConfig.features.crossChainTxs.isEnabled &&
-    Boolean(!crossChainQuery.isPlaceholderData && crossChainQuery.data?.items.length) &&
+    (Boolean(!crossChainQuery.isPlaceholderData && crossChainQuery.data?.items.length) || hasActiveColumnFilters(crossChainQuery.filters)) &&
     !noCrossChain;
   const isLocalTab = tab === 'token_transfers' || (tab !== 'token_transfers_cross_chain' && !hasCrossChainTab);
   const isTabsLoading = useIsInitialLoading(
@@ -87,6 +97,7 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
           tokenTransferFilter={ tokenTransferFilter }
           tokenTransferQuery={ localQuery }
           numActiveFilters={ typeFilter.length }
+          columnsState={ columnsState }
         />
       ),
     },
@@ -99,6 +110,11 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
           crossChainQuery={ crossChainQuery }
           isLoading={ isTabsLoading }
           tableTop={ ACTION_BAR_HEIGHT_DESKTOP }
+          actionBar={ isMobile && crossChainQuery.pagination.isVisible && (
+            <ActionBar>
+              <Pagination ml="auto" { ...crossChainQuery.pagination }/>
+            </ActionBar>
+          ) }
         />
       ),
     },
@@ -111,12 +127,10 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
 
   const rightSlotProps = React.useMemo(() => {
     if (tabs.length === 1) {
-      return { ml: 0 };
+      return { ...LOCAL_TAB_RIGHT_SLOT_PROPS, ml: 0 };
     }
     if (isLocalTab) {
-      return {
-        ml: 6,
-      };
+      return { ...LOCAL_TAB_RIGHT_SLOT_PROPS, ml: 6 };
     }
   }, [ isLocalTab, tabs.length ]);
 
@@ -140,16 +154,31 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
       }
       return (
         <>
-          <TokenTransferFilter
-            defaultTypeFilters={ typeFilter }
-            onTypeFilterChange={ handleTypeFilterChange }
-            appliedFiltersNum={ typeFilter.length }
-            isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
-            chainConfig={ multichainContext?.chain?.app_config }
-          />
+          <HStack gap={{ base: 2, lg: 3 }}>
+            <TokenTransferFilter
+              defaultTypeFilters={ typeFilter }
+              onTypeFilterChange={ handleTypeFilterChange }
+              appliedFiltersNum={ typeFilter.length }
+              isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
+              chainConfig={ multichainContext?.chain?.app_config }
+            />
+            <ColumnsButton
+              tableColumns={ columnsState.selectableColumns }
+              columns={ columnsState.checkedColumns }
+              onChange={ columnsState.onColumnsChange }
+              onOrderChange={ columnsState.onColumnsReorder }
+              selected={ columnsState.isCustomized }
+              onReset={ columnsState.onColumnsReset }
+              isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
+            />
+          </HStack>
           <Pagination ml="auto" { ...localQuery.pagination }/>
         </>
       );
+    }
+
+    if (isMobile) {
+      return null;
     }
 
     return (

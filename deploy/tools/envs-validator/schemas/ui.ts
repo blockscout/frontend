@@ -8,7 +8,7 @@ import { NETWORK_GROUPS } from 'src/shell/top-bar/chain-menu/types';
 import type { FeaturedNetwork } from 'src/shell/top-bar/chain-menu/types';
 import type { AddressFormat } from 'src/slices/address/types/config';
 import { ADDRESS_FORMATS, ADDRESS_VIEWS_IDS, IDENTICON_TYPES } from 'src/slices/address/types/config';
-import { BLOCK_FIELDS_IDS } from 'src/slices/block/types/config';
+import { BLOCK_FIELDS_IDS, BLOCK_VIEWS_IDS } from 'src/slices/block/types/config';
 import type { ContractCodeIde } from 'src/slices/contract/types/config';
 import { SMART_CONTRACT_EXTRA_VERIFICATION_METHODS } from 'src/slices/contract/types/config';
 import type { HeroBannerButtonState, HeroBannerSearchBorderColorState } from 'src/slices/home/types/config';
@@ -16,12 +16,13 @@ import { CHAIN_INDICATOR_IDS, HOME_STATS_WIDGET_IDS } from 'src/slices/home/type
 import type { NftMarketplaceItem } from 'src/slices/token/types/client';
 import { TX_ADDITIONAL_FIELDS_IDS, TX_FIELDS_IDS, TX_VIEWS_IDS } from 'src/slices/tx/types/config';
 
-import type { ColorThemeId } from 'src/shell/top-bar/settings/color-theme/config';
-import { COLOR_THEME_IDS } from 'src/shell/top-bar/settings/color-theme/config';
+import type { ColorThemeId } from 'src/shell/top-bar/settings/fields/color-theme/config';
+import { COLOR_THEME_IDS, COLOR_THEMES, SYSTEM_COLOR_THEME_ID, coversBothColorModes } from 'src/shell/top-bar/settings/fields/color-theme/config';
 
 import * as regexp from 'src/toolkit/utils/regexp';
 
-import { companionRule, envBoolean, envJson, envUrl, requiredIf, requires } from '../utils';
+import { companionRule, envBoolean, envHtmlList, envJson, envJsonFile, envUrl, requiredIf, requires } from '../utils';
+import { colorThemeOverridesSchema } from './colorThemeOverrides';
 
 const requiredString = () => v.pipe(v.string(), v.nonEmpty());
 const requiredUrl = () => v.pipe(v.string(), v.nonEmpty(), v.url());
@@ -40,7 +41,7 @@ const heroBannerSearchBorderColorSchema: v.GenericSchema<HeroBannerSearchBorderC
   _filled: colorPair(),
 });
 
-const heroBannerSchema = v.object({
+export const heroBannerSchema = v.object({
   background: colorPair(),
   text_color: colorPair(),
   border: colorPair(),
@@ -86,6 +87,8 @@ const featuredNetworkSchema: v.GenericSchema<FeaturedNetwork> = v.object({
   invertIconInDarkMode: v.optional(v.boolean()),
 });
 
+export const featuredNetworksFileSchema = v.array(featuredNetworkSchema);
+
 const navItemExternalSchema = v.object({
   text: requiredString(),
   url: requiredUrl(),
@@ -117,7 +120,7 @@ const hasItems = (value: unknown) => Array.isArray(value) && value.length > 0;
 
 export const navigationSchema = v.pipe(
   v.object({
-    NEXT_PUBLIC_FEATURED_NETWORKS: v.optional(envJson(v.array(featuredNetworkSchema))),
+    NEXT_PUBLIC_FEATURED_NETWORKS: v.optional(envJsonFile(featuredNetworksFileSchema)),
     NEXT_PUBLIC_FEATURED_NETWORKS_ALL_LINK: v.optional(envUrl()),
     NEXT_PUBLIC_FEATURED_NETWORKS_MODE: v.optional(v.picklist([ 'tabs', 'list' ])),
     NEXT_PUBLIC_OTHER_LINKS: v.optional(envJson(v.array(navItemExternalSchema))),
@@ -150,8 +153,10 @@ const footerLinkGroupSchema: v.GenericSchema<CustomLinksGroup> = v.object({
   links: v.array(footerLinkSchema),
 });
 
+export const footerLinksFileSchema = v.array(footerLinkGroupSchema);
+
 export const footerSchema = v.object({
-  NEXT_PUBLIC_FOOTER_LINKS: v.optional(envJson(v.array(footerLinkGroupSchema))),
+  NEXT_PUBLIC_FOOTER_LINKS: v.optional(envJsonFile(footerLinksFileSchema)),
 });
 
 const fontFamilySchema = v.object({
@@ -164,10 +169,10 @@ export const miscSchema = v.pipe(
     NEXT_PUBLIC_HIDE_INDEXING_ALERT_BLOCKS: v.optional(envBoolean()),
     NEXT_PUBLIC_HIDE_INDEXING_ALERT_INT_TXS: v.optional(envBoolean()),
     NEXT_PUBLIC_HIDE_NATIVE_COIN_PRICE: v.optional(envBoolean()),
-    NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: v.optional(v.union([ envJson(v.array(v.string())), v.string() ])),
+    NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: v.optional(envHtmlList()),
     NEXT_PUBLIC_COLOR_THEMES: v.optional(envJson(v.array(v.picklist(COLOR_THEME_IDS)))),
     NEXT_PUBLIC_COLOR_THEME_DEFAULT: v.optional(v.picklist(COLOR_THEME_IDS)),
-    NEXT_PUBLIC_COLOR_THEME_OVERRIDES: v.optional(envJson(v.record(v.string(), v.unknown()))),
+    NEXT_PUBLIC_COLOR_THEME_OVERRIDES: v.optional(envJson(colorThemeOverridesSchema)),
     NEXT_PUBLIC_FONT_FAMILY_HEADING: v.optional(envJson(fontFamilySchema)),
     NEXT_PUBLIC_FONT_FAMILY_BODY: v.optional(envJson(fontFamilySchema)),
     NEXT_PUBLIC_MAX_CONTENT_WIDTH_ENABLED: v.optional(envBoolean()),
@@ -180,6 +185,19 @@ export const miscSchema = v.pipe(
       return !defaultTheme || !themes?.length || themes.includes(defaultTheme);
     },
     'NEXT_PUBLIC_COLOR_THEME_DEFAULT must be one of the themes listed in NEXT_PUBLIC_COLOR_THEMES',
+  ),
+  companionRule(
+    [ 'NEXT_PUBLIC_COLOR_THEME_DEFAULT', 'NEXT_PUBLIC_COLOR_THEMES' ],
+    (input) => {
+      const defaultTheme = input.NEXT_PUBLIC_COLOR_THEME_DEFAULT as ColorThemeId | undefined;
+      const themes = input.NEXT_PUBLIC_COLOR_THEMES as Array<ColorThemeId> | undefined;
+      const usesSystemTheme = defaultTheme === SYSTEM_COLOR_THEME_ID || Boolean(themes?.includes(SYSTEM_COLOR_THEME_ID));
+      if (!usesSystemTheme || !themes?.length) {
+        return true;
+      }
+      return coversBothColorModes(COLOR_THEMES.filter((theme) => themes.includes(theme.id)));
+    },
+    'The system color theme requires NEXT_PUBLIC_COLOR_THEMES to list at least one light and one dark theme',
   ),
 );
 
@@ -217,6 +235,7 @@ const hasBech32Format = (value: unknown) => Array.isArray(value) && (value as Ar
 export const viewsSchema = v.pipe(
   v.object({
     NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS: v.optional(envJson(v.array(v.picklist(BLOCK_FIELDS_IDS)))),
+    NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(BLOCK_VIEWS_IDS)))),
     NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED: v.optional(envBoolean()),
     NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: v.optional(v.picklist(IDENTICON_TYPES)),
     NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: v.optional(envJson(v.array(v.picklist(ADDRESS_FORMATS)))),

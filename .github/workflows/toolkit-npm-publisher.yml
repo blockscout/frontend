@@ -29,7 +29,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
 
       # Also it will setup .npmrc file to publish to npm
       - name: Setup node
@@ -38,10 +38,6 @@ jobs:
           node-version: '24.21.0'
           registry-url: 'https://registry.npmjs.org'
           cache: 'pnpm'
-
-      # Ensure npm 12.4.1 is installed
-      - name: Update npm
-        run: npm install -g npm@12.4.1
 
       - name: Update package version
         run: |
@@ -52,7 +48,10 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm --filter @blockscout/ui-toolkit build
-    
+
+      - name: Check the imports of the built declarations resolve
+        run: pnpm lint:toolkit-declarations
+
       - name: Publish to NPM registry
         run: |
           cd ./src/toolkit/package

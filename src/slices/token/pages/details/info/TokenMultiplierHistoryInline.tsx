@@ -3,6 +3,8 @@
 import { Box, Grid, GridItem, Text } from '@chakra-ui/react';
 import React from 'react';
 
+import type { schemas } from '@blockscout/api-types';
+
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
@@ -16,6 +18,7 @@ import { useMultichainContext } from 'src/features/multichain/context';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import { generateListStub } from 'src/shared/pagination/utils';
 import { route } from 'src/shared/router/routes';
 
@@ -29,6 +32,8 @@ interface Props {
   hash: string;
   changesCount: number;
 }
+
+const getBaseKey = (item: schemas['TokenUIMultiplierChange']): string => `${ item.block_number }-${ item.log_index }`;
 
 const TokenMultiplierHistoryInline = ({ hash, changesCount }: Props) => {
   const multichainContext = useMultichainContext();
@@ -56,7 +61,8 @@ const TokenMultiplierHistoryInline = ({ hash, changesCount }: Props) => {
     query: { hash, tab: 'multiplier_history' },
   }, { chain: multichainContext?.chain });
 
-  const items = query.data?.items.slice(0, INLINE_HISTORY_MAX_ITEMS);
+  const items = React.useMemo(() => query.data?.items.slice(0, INLINE_HISTORY_MAX_ITEMS), [ query.data ]);
+  const keys = useUniqueKeys(items, getBaseKey);
   const isLoading = query.isPlaceholderData;
   const statuses = items ? getUiMultiplierChangeStatuses(items, 1) : [];
 
@@ -76,7 +82,7 @@ const TokenMultiplierHistoryInline = ({ hash, changesCount }: Props) => {
         overflowX={{ base: 'scroll', lg: 'unset' }}
       >
         <Grid
-          gridTemplateColumns="120px 100px 140px 170px 80px"
+          gridTemplateColumns="120px 100px 180px 170px 80px"
           alignItems="center"
           textStyle="sm"
           bgColor={{ _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' }}
@@ -99,7 +105,7 @@ const TokenMultiplierHistoryInline = ({ hash, changesCount }: Props) => {
           { items.map((item, index) => {
             const status = statuses[index];
             return (
-              <React.Fragment key={ `${ item.block_number }-${ item.log_index }` + (isLoading ? String(index) : '') }>
+              <React.Fragment key={ keys[index] }>
                 { item.transaction_hash ? (
                   <TxEntity
                     hash={ item.transaction_hash }

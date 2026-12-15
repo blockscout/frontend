@@ -32,7 +32,6 @@ declare module "nextjs-routes" {
     | StaticRoute<"/api/metrics">
     | StaticRoute<"/api/monitoring/invalid-api-schema">
     | StaticRoute<"/api/proxy">
-    | DynamicRoute<"/api/tokens/[hash]/instances/[id]/media-type", { "hash": string; "id": string }>
     | StaticRoute<"/apps">
     | DynamicRoute<"/apps/[id]", { "id": string }>
     | DynamicRoute<"/apps/[id]/info", { "id": string }>
@@ -46,7 +45,6 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/block/countdown/[height]", { "height": string }>
     | StaticRoute<"/blocks">
     | DynamicRoute<"/bridge/[bridgeId]/cross-chain-tx/[id]", { "bridgeId": string; "id": string }>
-    | DynamicRoute<"/cc/tx/[hash]", { "hash": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/accounts/label/[slug]", { "chain_slug_or_id": string; "slug": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/advanced-filter", { "chain_slug_or_id": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/block/[height_or_hash]", { "chain_slug_or_id": string; "height_or_hash": string }>
@@ -56,6 +54,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/chain/[chain_slug_or_id]/token/[hash]", { "chain_slug_or_id": string; "hash": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/token/[hash]/instance/[id]", { "chain_slug_or_id": string; "hash": string; "id": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/tx/[hash]", { "chain_slug_or_id": string; "hash": string }>
+    | DynamicRoute<"/chain/[chain_slug_or_id]/tx/[hash]/receipt", { "chain_slug_or_id": string; "hash": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/visualize/sol2uml", { "chain_slug_or_id": string }>
     | StaticRoute<"/chakra">
     | StaticRoute<"/contract-verification">
@@ -69,7 +68,6 @@ declare module "nextjs-routes" {
     | StaticRoute<"/hot-contracts">
     | StaticRoute<"/ictt-users">
     | StaticRoute<"/internal-txs">
-    | StaticRoute<"/interop-messages">
     | StaticRoute<"/login">
     | StaticRoute<"/name-services">
     | DynamicRoute<"/name-services/clusters/[name]", { "name": string }>
@@ -91,6 +89,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/token/[hash]/instance/[id]", { "hash": string; "id": string }>
     | StaticRoute<"/tokens">
     | DynamicRoute<"/tx/[hash]", { "hash": string }>
+    | DynamicRoute<"/tx/[hash]/receipt", { "hash": string }>
     | StaticRoute<"/txn-withdrawals">
     | StaticRoute<"/txs">
     | DynamicRoute<"/txs/kettle/[hash]", { "hash": string }>

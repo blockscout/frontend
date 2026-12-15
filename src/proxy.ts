@@ -16,8 +16,14 @@ const shouldUseCspNonce =
   (adsTextFeature.isEnabled && adsTextFeature.provider === 'sevio');
 
 export async function proxy(req: NextRequest) {
-  const isPageRequest = req.headers.get('accept')?.includes('text/html');
   const start = Date.now();
+
+  const nodeApiPathCaseResponse = middlewares.nodeApiPathCase(req);
+  if (nodeApiPathCaseResponse) {
+    return nodeApiPathCaseResponse;
+  }
+
+  const isPageRequest = req.headers.get('accept')?.includes('text/html');
 
   if (!isPageRequest) {
     return;
@@ -52,12 +58,6 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-/**
- * Configure which routes should pass through the proxy.
- */
 export const config = {
   matcher: [ '/', '/:notunderscore((?!_next).+)' ],
-  // matcher: [
-  //   '/((?!.*\\.|api\\/|node-api\\/).*)', // exclude all static + api + node-api routes
-  // ],
 };

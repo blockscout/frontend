@@ -9,8 +9,9 @@ import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import NftMedia from 'src/slices/token/components/nft-media/NftMedia';
 import TokenNftMarketplaces from 'src/slices/token/pages/details/info/TokenNftMarketplaces';
 
+import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import DetailedInfoSponsoredItem from 'src/shared/detailed-info/DetailedInfoSponsoredItem';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
@@ -100,7 +101,7 @@ const TokenInstanceDetails = ({ data, token, isLoading }: Props) => {
       >
         <TokenInstanceMetadataInfo data={ data } isLoading={ isLoading }/>
         <DetailedInfo.ItemDivider/>
-        <DetailedInfoSponsoredItem isLoading={ isLoading }/>
+        <AdBannerDetailedInfoItem isLoading={ isLoading }/>
       </DetailedInfo.Container>
     </>
   );

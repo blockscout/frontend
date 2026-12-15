@@ -1,33 +1,43 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box, HStack } from '@chakra-ui/react';
-import { useRouter } from 'next/router';
+import { Box } from '@chakra-ui/react';
 import React from 'react';
 
-import type { PaginationParams } from 'src/shared/pagination/types';
-
-import AddressTokenBalances from 'src/slices/token/pages/address/AddressTokenBalances';
 import AddressFungibleTokens from 'src/slices/token/pages/address/fungible/AddressFungibleTokens';
-import AddressFungibleTokensFilter from 'src/slices/token/pages/address/fungible/AddressFungibleTokensFilter';
-import AddressNftDisplayTypeRadio from 'src/slices/token/pages/address/nfts/AddressNftDisplayTypeRadio';
+import AddressFungibleTokensNetWorth from 'src/slices/token/pages/address/fungible/AddressFungibleTokensNetWorth';
 import AddressNfts from 'src/slices/token/pages/address/nfts/AddressNfts';
 import AddressNftsCollections from 'src/slices/token/pages/address/nfts/AddressNftsCollections';
-import AddressNftTypeFilter from 'src/slices/token/pages/address/nfts/AddressNftTypeFilter';
 import useAddressFungibleTokensQuery from 'src/slices/token/pages/address/useAddressFungibleTokensQuery';
 import useAddressNftQuery from 'src/slices/token/pages/address/useAddressNftQuery';
-import { FUNGIBLE_TOKEN_TYPES } from 'src/slices/token/pages/address/utils';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import AddressMultichainPortfolio from 'src/features/multichain-portfolio/pages/address/AddressMultichainPortfolio';
+
+import config from 'src/config';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
-import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
+import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 
+const hasMultichainPortfolio = config.features.multichainPortfolio.isEnabled;
+
+const FUNGIBLE_TAB_ID = 'tokens_erc20';
+const NFT_TAB_ID = 'tokens_nfts';
+const MULTICHAIN_PORTFOLIO_TAB_ID = 'tokens_multichain';
+
+export const ADDRESS_TOKENS_TAB_IDS = [
+  ...(hasMultichainPortfolio ? [ MULTICHAIN_PORTFOLIO_TAB_ID ] : []),
+  FUNGIBLE_TAB_ID,
+  NFT_TAB_ID,
+  'tokens_nfts_collection',
+  'tokens_nfts_list',
+];
+
+// The bare `tokens` id opens the first sub-tab, which is the portfolio when the feature is on.
+const FUNGIBLE_TAB_IDS = hasMultichainPortfolio ? [ FUNGIBLE_TAB_ID ] : [ 'tokens', FUNGIBLE_TAB_ID ];
+
 const TAB_LIST_PROPS = {
-  mb: 0,
-  pt: 6,
-  pb: 3,
+  mb: 3,
 };
 
 interface Props {
@@ -37,7 +47,6 @@ interface Props {
 
 const AddressTokens = ({ shouldRender = true, isQueryEnabled = true }: Props) => {
   const router = useRouter();
-  const isMobile = useIsMobile();
   const isMounted = useIsMounted();
 
   const scrollRef = React.useRef<HTMLDivElement>(null);
@@ -48,78 +57,72 @@ const AddressTokens = ({ shouldRender = true, isQueryEnabled = true }: Props) =>
   const { query: fungibleTokensQuery, tokenTypes: fungibleTokenTypes, onTokenTypesChange: handleFungibleTokenTypesChange } = useAddressFungibleTokensQuery({
     addressHash: hash,
     scrollRef,
-    enabled: isQueryEnabled && (tab === 'tokens' || tab === 'tokens_erc20'),
+    enabled: isQueryEnabled && FUNGIBLE_TAB_IDS.includes(tab),
   });
 
   const { nftsQuery, collectionsQuery, displayType: nftDisplayType, tokenTypes: nftTokenTypes, onDisplayTypeChange, onTokenTypesChange } = useAddressNftQuery({
     scrollRef,
-    enabled: isQueryEnabled && tab === 'tokens_nfts',
+    enabled: isQueryEnabled && tab === NFT_TAB_ID,
     addressHash: hash,
   });
+
+  const nftDisplayTypeSwitch = React.useMemo(() => ({ value: nftDisplayType, onChange: onDisplayTypeChange }), [ nftDisplayType, onDisplayTypeChange ]);
 
   if (!isMounted || !shouldRender) {
     return null;
   }
 
-  const hasActiveFilters = Boolean(nftTokenTypes?.length);
-
   const tabs = [
+    hasMultichainPortfolio && {
+      id: MULTICHAIN_PORTFOLIO_TAB_ID,
+      title: 'Multichain portfolio',
+      component: <AddressMultichainPortfolio/>,
+    },
     {
-      id: 'tokens_erc20',
+      id: FUNGIBLE_TAB_ID,
       title: 'Tokens',
       component: (
-        <AddressFungibleTokens
-          items={ fungibleTokensQuery.data?.items }
-          isLoading={ fungibleTokensQuery.isInitialLoading }
-          isTransitioning={ fungibleTokensQuery.isTransitioning }
-          pagination={ fungibleTokensQuery.pagination }
-          isError={ fungibleTokensQuery.isError }
-          tokenTypes={ fungibleTokenTypes }
-          onTokenTypesChange={ handleFungibleTokenTypesChange }
-          resetKey={ fungibleTokensQuery.queryHash }
-        />
+        <>
+          <Box mb={ 6 }>
+            <AddressFungibleTokensNetWorth addressHash={ hash }/>
+          </Box>
+          <AddressFungibleTokens
+            items={ fungibleTokensQuery.data?.items }
+            isLoading={ fungibleTokensQuery.isInitialLoading }
+            isTransitioning={ fungibleTokensQuery.isTransitioning }
+            pagination={ fungibleTokensQuery.pagination }
+            isError={ fungibleTokensQuery.isError }
+            tokenTypes={ fungibleTokenTypes }
+            onTokenTypesChange={ handleFungibleTokenTypesChange }
+            resetKey={ fungibleTokensQuery.queryHash }
+          />
+        </>
       ),
     },
     {
-      id: 'tokens_nfts',
+      id: NFT_TAB_ID,
       title: 'NFTs',
-      component: nftDisplayType === 'list' ?
-        <AddressNfts tokensQuery={ nftsQuery } tokenTypes={ nftTokenTypes } onTokenTypesChange={ onTokenTypesChange }/> :
-        <AddressNftsCollections collectionsQuery={ collectionsQuery } address={ hash } tokenTypes={ nftTokenTypes } onTokenTypesChange={ onTokenTypesChange }/>,
+      component: nftDisplayType === 'list' ? (
+        <AddressNfts
+          tokensQuery={ nftsQuery }
+          tokenTypes={ nftTokenTypes }
+          onTokenTypesChange={ onTokenTypesChange }
+          displayTypeSwitch={ nftDisplayTypeSwitch }
+        />
+      ) : (
+        <AddressNftsCollections
+          collectionsQuery={ collectionsQuery }
+          address={ hash }
+          tokenTypes={ nftTokenTypes }
+          onTokenTypesChange={ onTokenTypesChange }
+          displayTypeSwitch={ nftDisplayTypeSwitch }
+        />
+      ),
     },
-  ];
-
-  let pagination: PaginationParams | undefined;
-
-  if (tab === 'tokens_nfts') {
-    pagination = nftDisplayType === 'list' ? nftsQuery.pagination : collectionsQuery.pagination;
-  } else {
-    pagination = fungibleTokensQuery.pagination;
-  }
-
-  const hasNftData =
-    Boolean(!nftsQuery.isInitialLoading && nftsQuery.data?.items.length) ||
-    Boolean(!collectionsQuery.isInitialLoading && collectionsQuery.data?.items.length);
-
-  const isNftTab = tab !== 'tokens' && tab !== 'tokens_erc20';
-  const hasFungibleTokenFilter = !isNftTab && (!isMobile || !pagination.isVisible) && FUNGIBLE_TOKEN_TYPES.length > 1;
-
-  const rightSlot = (
-    <>
-      <HStack gap={ 3 }>
-        { isNftTab && (hasNftData || hasActiveFilters) &&
-          <AddressNftDisplayTypeRadio value={ nftDisplayType } onChange={ onDisplayTypeChange }/> }
-        { isNftTab && (hasNftData || hasActiveFilters) && !(isMobile && pagination.isVisible) &&
-          <AddressNftTypeFilter value={ nftTokenTypes } onChange={ onTokenTypesChange }/> }
-        { hasFungibleTokenFilter && <AddressFungibleTokensFilter value={ fungibleTokenTypes } onChange={ handleFungibleTokenTypesChange }/> }
-      </HStack>
-      { pagination.isVisible && !isMobile && <Pagination { ...pagination }/> }
-    </>
-  );
+  ].filter(Boolean);
 
   return (
     <>
-      <AddressTokenBalances/>
       { /* should stay before tabs to scroll up with pagination */ }
       <Box ref={ scrollRef }></Box>
       <RoutedTabs
@@ -127,18 +130,6 @@ const AddressTokens = ({ shouldRender = true, isQueryEnabled = true }: Props) =>
         variant="secondary"
         size="sm"
         listProps={ TAB_LIST_PROPS }
-        rightSlot={ rightSlot }
-        rightSlotProps={
-          ((tab === 'tokens_nfts' && !isMobile) || hasFungibleTokenFilter) ?
-            {
-              display: 'flex',
-              justifyContent: 'space-between',
-              ml: hasFungibleTokenFilter && isMobile ? 'auto' : 8,
-              widthAllocation: hasFungibleTokenFilter && isMobile ? 'fixed' : 'available',
-            } :
-            {}
-        }
-        stickyEnabled
       />
     </>
   );

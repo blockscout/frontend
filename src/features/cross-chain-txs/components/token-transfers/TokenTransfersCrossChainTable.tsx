@@ -4,14 +4,19 @@ import { Flex } from '@chakra-ui/react';
 import React from 'react';
 
 import type { InterchainTransfer } from '@blockscout/interchain-indexer-types';
+import type { CrossChainFilters } from 'src/features/cross-chain-txs/types/api';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
+import type { CrossChainFilterColumn } from '../filters/CrossChainFilterByColumn';
+import CrossChainFilterByColumn from '../filters/CrossChainFilterByColumn';
+import type { CrossChainFilterChangeHandler } from '../filters/utils';
 import TokenTransfersCrossChainTableItem from './TokenTransfersCrossChainTableItem';
 import { getItemKey } from './utils';
 
@@ -21,26 +26,51 @@ interface Props {
   top?: number;
   currentAddress?: string;
   resetKey?: string;
+  filters?: CrossChainFilters;
+  onFilterChange?: CrossChainFilterChangeHandler;
 }
 
-const TokenTransfersCrossChainTable = ({ data, isLoading, top, currentAddress, resetKey }: Props) => {
+const TokenTransfersCrossChainTable = ({ data, isLoading, top, currentAddress, resetKey, filters, onFilterChange }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(data, getItemKey);
+
+  const renderFilter = (column: CrossChainFilterColumn) => {
+    if (!filters || !onFilterChange) {
+      return null;
+    }
+
+    return <CrossChainFilterByColumn column={ column } filters={ filters } onFilterChange={ onFilterChange } isLoading={ isLoading }/>;
+  };
 
   return (
     <AddressHighlightProvider>
-      <TableRoot tableLayout="auto" minW="1000px">
+      <TableRoot tableLayout="auto" minW="1100px">
         <TableHeaderSticky top={ top }>
           <TableRow>
-            <TableColumnHeader w={ currentAddress ? '86px' : '42px' }/>
+            <TableColumnHeader w={ currentAddress ? '60px' : '42px' }/>
             <TableColumnHeader>Source token</TableColumnHeader>
             <TableColumnHeader>Target token</TableColumnHeader>
-            <TableColumnHeader>Source tx</TableColumnHeader>
-            <TableColumnHeader>Dest tx</TableColumnHeader>
-            <TableColumnHeader>Protocol</TableColumnHeader>
-            <TableColumnHeader>Message</TableColumnHeader>
+            <TableColumnHeader>
+              <Flex alignItems="center" columnGap={ 1 }>
+                Source tx
+                { renderFilter('source') }
+              </Flex>
+            </TableColumnHeader>
+            <TableColumnHeader>
+              <Flex alignItems="center" columnGap={ 1 }>
+                Dest tx
+                { renderFilter('destination') }
+              </Flex>
+            </TableColumnHeader>
+            <TableColumnHeader>
+              <Flex alignItems="center" columnGap={ 1 }>
+                Protocol
+                { renderFilter('protocol') }
+              </Flex>
+            </TableColumnHeader>
             <TableColumnHeader>
               <Flex alignItems="center" flexWrap="nowrap">
-                Timestamp
+                Message
                 <TimeFormatToggle/>
               </Flex>
             </TableColumnHeader>
@@ -49,7 +79,7 @@ const TokenTransfersCrossChainTable = ({ data, isLoading, top, currentAddress, r
         <TableBody>
           { data.slice(0, renderedItemsNum).map((item, index) => (
             <TokenTransfersCrossChainTableItem
-              key={ getItemKey(item, isLoading ? index : undefined) }
+              key={ keys[index] }
               data={ item }
               isLoading={ isLoading }
               currentAddress={ currentAddress }

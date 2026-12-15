@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { useClickAway } from '@uidotdev/usehooks';
-import { useRouter } from 'next/router';
-import type { Route } from 'nextjs-routes';
-import { route } from 'nextjs-routes';
 import type { FormEvent } from 'react';
 import React from 'react';
 
@@ -13,6 +10,9 @@ import useSearchWithClusters from 'src/features/name-services/clusters/hooks/use
 
 import * as analytics from 'src/shared/analytics';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { route } from 'src/shared/router/routes';
+import type { Route } from 'src/shared/router/routes';
+import { useRouter } from 'src/shared/router/useRouter';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { PopoverBody, PopoverContent, PopoverFooter, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
@@ -36,7 +36,7 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
 
   const recentSearchKeywords = getRecentSearchKeywords();
 
-  const { searchTerm, debouncedSearchTerm, handleSearchTermChange, query, zetaChainCCTXQuery, externalSearchItem } = useSearchWithClusters();
+  const { searchTerm, debouncedSearchTerm, handleSearchTermChange, query } = useSearchWithClusters();
 
   const navigateToResults = React.useCallback((redirect: boolean) => {
     if (searchTerm) {
@@ -48,7 +48,7 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
         'Result URL': url,
       });
       saveToRecentKeywords(searchTerm);
-      router.push(resultRoute, undefined, { shallow: true });
+      router.push(resultRoute, { shallow: true });
     }
   }, [ searchTerm, router ]);
 
@@ -119,10 +119,7 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ router.asPath?.split('?')?.[0] ]);
 
-  const showAllResultsLink = searchTerm.trim().length > 0 && (
-    (query.data && query.data.length >= 50) ||
-    (zetaChainCCTXQuery.data && zetaChainCCTXQuery.data?.items.length > 10)
-  );
+  const showAllResultsLink = searchTerm.trim().length > 0 && query.data && query.data.length >= 50;
 
   return (
     <>
@@ -174,8 +171,6 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
                 query={ query }
                 searchTerm={ debouncedSearchTerm }
                 onItemClick={ handleItemClick }
-                zetaChainCCTXQuery={ zetaChainCCTXQuery }
-                externalSearchItem={ externalSearchItem }
               />
             ) }
           </PopoverBody>

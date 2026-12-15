@@ -5,10 +5,12 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "vite build --logLevel error",
-    "validate": "node ./dist/index.js"
+    "build:json-configs": "vite build --mode json-configs --logLevel error",
+    "validate": "node ./dist/index.js",
+    "validate:json-configs": "node ./dist/json-configs-cli.js"
   },
   "devDependencies": {
-    "vite": "6.4.3",
-    "valibot": "1.2.0"
+    "vite": "8.4.1",
+    "valibot": "1.6.0"
   }
 }

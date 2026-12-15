@@ -6,11 +6,12 @@ import type { schemas } from '@blockscout/api-types';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -26,11 +27,14 @@ type Props = {
   resetKey?: string;
 };
 
+const getBaseKey = (item: schemas['UserOperationInList']): string => item.hash;
+
 const UserOpsTable = ({ items, isLoading, top, showTx, showSender, resetKey }: Props) => {
   const multichainContext = useMultichainContext();
   const chainData = multichainContext?.chain;
-  const chainConfig = (multichainContext?.chain.app_config || config);
+  const chainConfig = useChainConfig();
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(items, getBaseKey);
 
   const statsQuery = useStatsQuery({ enabled: !isLoading });
 
@@ -57,7 +61,7 @@ const UserOpsTable = ({ items, isLoading, top, showTx, showSender, resetKey }: P
           { items.slice(0, renderedItemsNum).map((item, index) => {
             return (
               <UserOpsTableItem
-                key={ item.hash + (isLoading ? String(index) : '') }
+                key={ keys[index] }
                 item={ item }
                 isLoading={ isLoading }
                 showSender={ showSender }

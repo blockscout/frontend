@@ -4,7 +4,7 @@ import { Box } from '@chakra-ui/react';
 import type React from 'react';
 
 import type { AllowanceType } from '../types';
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 import type { PaginationParams } from 'src/shared/pagination/types';
 
 import ActionBar, { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';

@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { WalletType } from 'src/features/web3-wallet/types/config';
+import type { TokenTransferSurface } from 'src/slices/token-transfer/types/client';
 
-import type { ColorThemeId } from 'src/shell/top-bar/settings/color-theme/config';
+import type { ColorThemeId } from 'src/shell/top-bar/settings/fields/color-theme/config';
 
 import type { AppActionSource } from 'src/features/address-metadata/utils/build-app-action-url';
 
@@ -30,6 +31,8 @@ export enum EventTypes {
   PROMO_BANNER = 'Promo banner',
   APP_FEEDBACK = 'App feedback',
   ADDRESS_WIDGET = 'Address widget',
+  TABLE_COLUMNS = 'Table columns',
+  RPC_NODE = 'RPC node',
 }
 
 /* eslint-disable  @stylistic/indent */
@@ -78,7 +81,7 @@ Type extends EventTypes.LOGIN ? (
     Source: 'Email';
   } | {
     Action: 'Success';
-    Source: 'Email' | 'Wallet' | 'Dynamic';
+    Source: 'Email' | 'Wallet';
   }
 ) :
 Type extends EventTypes.ACCOUNT_LINK_INFO ? {
@@ -182,6 +185,18 @@ Type extends EventTypes.APP_FEEDBACK ? {
 } :
 Type extends EventTypes.ADDRESS_WIDGET ? {
   Name: string;
+} :
+Type extends EventTypes.TABLE_COLUMNS ? ({
+  Table: 'Token transfers';
+  Surface: TokenTransferSurface;
+} | {
+  Table: 'Advanced filter';
+}) & {
+  Column: string;
+  State: 'On' | 'Off' | 'Reset' | 'Moved up' | 'Moved down';
+} :
+Type extends EventTypes.RPC_NODE ? {
+  Action: 'Set' | 'Reset' | 'Connect' | 'Disconnect';
 } :
 undefined;
 /* eslint-enable  @stylistic/indent */

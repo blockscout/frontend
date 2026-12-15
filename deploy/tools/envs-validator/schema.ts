@@ -2,21 +2,20 @@
 
 import * as v from 'valibot';
 
-import type { TxExternalTxsConfig } from 'src/features/external-txs/types/client';
 import type { GasRefuelProviderConfig } from 'src/features/get-gas-button/types/client';
 import { PROVIDERS as TX_INTERPRETATION_PROVIDERS } from 'src/features/tx-interpretation/common/types/config';
 import { VALIDATORS_CHAIN_TYPE } from 'src/features/validators/types/config';
 import { SUPPORTED_WALLETS } from 'src/features/web3-wallet/types/config';
 import { GAS_UNITS } from 'src/slices/gas/types/config';
 
-import apisSchema from './schemas/apis';
+import apisSchema, { multichainAggregatorApiSchema } from './schemas/apis';
 import { appSchema, buildTimeSchema, proxySchema } from './schemas/app';
 import chainSchema from './schemas/chain';
 import * as featuresSchemas from './schemas/features';
 import metaSchema from './schemas/meta';
 import servicesSchema from './schemas/services';
 import * as uiSchemas from './schemas/ui';
-import { composeSchemas, envBoolean, envJson, envUrl, requires } from './utils';
+import { composeSchemas, envBoolean, envHtml, envJson, envUrl, requires } from './utils';
 
 type AddressProfileAPIConfig = {
   api_url_template: string;
@@ -39,12 +38,6 @@ const addressProfileAPIConfigSchema: v.GenericSchema<AddressProfileAPIConfig> = 
   tag_icon: v.optional(v.string()),
   tag_bg_color: v.optional(v.string()),
   tag_text_color: v.optional(v.string()),
-});
-
-const txExternalTxsConfigSchema: v.GenericSchema<TxExternalTxsConfig> = v.object({
-  chain_name: v.pipe(v.string(), v.nonEmpty()),
-  chain_logo_url: v.pipe(v.string(), v.nonEmpty()),
-  explorer_url_template: v.pipe(v.string(), v.nonEmpty()),
 });
 
 const usercentricsConfigSchema = v.object({
@@ -72,7 +65,6 @@ const singleVariableFeaturesSchema = v.pipe(
     NEXT_PUBLIC_XSTAR_SCORE_URL: v.optional(envUrl()),
     NEXT_PUBLIC_GAME_BADGE_CLAIM_LINK: v.optional(envUrl()),
     NEXT_PUBLIC_PUZZLE_GAME_BADGE_CLAIM_LINK: v.optional(envUrl()),
-    NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG: v.optional(envJson(txExternalTxsConfigSchema)),
     NEXT_PUBLIC_HOT_CONTRACTS_ENABLED: v.optional(envBoolean()),
     NEXT_PUBLIC_USERCENTRICS_CONFIG: v.optional(envJson(usercentricsConfigSchema)),
     NEXT_PUBLIC_USERCENTRICS_DRAFT: v.optional(envBoolean()),
@@ -83,7 +75,7 @@ const singleVariableFeaturesSchema = v.pipe(
 
 const miscSchema = v.object({
   NEXT_PUBLIC_PRO_API_SUPPORTED: v.optional(envBoolean()),
-  NEXT_PUBLIC_API_KEYS_ALERT_MESSAGE: v.optional(v.string()),
+  NEXT_PUBLIC_API_KEYS_ALERT_MESSAGE: v.optional(envHtml()),
   NEXT_PUBLIC_API_DOCS_ALERT_MESSAGE: v.optional(v.string()),
 });
 
@@ -94,6 +86,7 @@ const schema = composeSchemas([
   singleVariableFeaturesSchema,
   miscSchema,
   apisSchema,
+  multichainAggregatorApiSchema,
   chainSchema,
   metaSchema,
   uiSchemas.homepageSchema,
@@ -107,6 +100,7 @@ const schema = composeSchemas([
   featuresSchemas.apiDocsSchema,
   featuresSchemas.beaconChainSchema,
   featuresSchemas.bridgedTokensSchema,
+  featuresSchemas.bubblemapsSchema,
   featuresSchemas.crossChainTxsSchema,
   featuresSchemas.defiDropdownSchema,
   featuresSchemas.flashblocksSchema,
@@ -118,7 +112,6 @@ const schema = composeSchemas([
   featuresSchemas.rollupSchema,
   featuresSchemas.tacSchema,
   featuresSchemas.userOpsSchema,
-  featuresSchemas.zetaChainSchema,
   servicesSchema,
 ]);
 

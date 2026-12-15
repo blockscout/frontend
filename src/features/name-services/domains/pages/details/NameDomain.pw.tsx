@@ -20,7 +20,6 @@ test('details tab', async({ render, mockTextAd, mockApiResponse, mockAssetRespon
     { hooksConfig: {
       router: {
         query: { name: ensDomainMock.ensDomainA.name },
-        isReady: true,
       },
     } },
   );
@@ -38,6 +37,10 @@ test('history tab', async({ render, mockTextAd, mockApiResponse, mockAssetRespon
       ensDomainEventsMock.ensDomainEventA,
       ensDomainEventsMock.ensDomainEventB,
     ],
+    next_page_params: {
+      page_token: '1',
+      page_size: 50,
+    },
   }, {
     pathParams: { name: ensDomainMock.ensDomainA.name },
     queryParams: { protocol_id: 'ens' },
@@ -48,7 +51,6 @@ test('history tab', async({ render, mockTextAd, mockApiResponse, mockAssetRespon
     { hooksConfig: {
       router: {
         query: { name: ensDomainMock.ensDomainA.name, tab: 'history' },
-        isReady: true,
       },
     } },
   );

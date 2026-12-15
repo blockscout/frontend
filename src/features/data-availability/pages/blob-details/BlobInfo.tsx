@@ -7,8 +7,9 @@ import type { Blob } from 'src/features/data-availability/types/api';
 
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 
+import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import DetailedInfoSponsoredItem from 'src/shared/detailed-info/DetailedInfoSponsoredItem';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
 import { Alert } from 'src/toolkit/chakra/alert';
@@ -98,7 +99,7 @@ const BlobInfo = ({ data, isLoading }: Props) => {
         </>
       ) }
 
-      <DetailedInfoSponsoredItem isLoading={ isLoading }/>
+      <AdBannerDetailedInfoItem isLoading={ isLoading }/>
 
       { data.blob_data && (
         <BlobData data={ data.blob_data } hash={ data.hash } isLoading={ isLoading }/>

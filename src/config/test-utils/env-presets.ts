@@ -2,11 +2,7 @@
 
 /* eslint-disable max-len */
 
-// Curated env bundles for exercising feature-config branches in tests.
-// Shared by the Playwright `mockEnvs` fixture (playwright/fixtures/mockEnvs.ts) and the
-// Vitest `withEnvs` utility (vitest/utils/mockEnvs.ts) so both test layers speak the same
-// env vocabulary. Keep this module dependency-free (plain data) — it must not import
-// src/config, which both consumers re-evaluate with these values applied.
+// Keep this module plain data: it must not import src/config, which is re-evaluated with these envs applied.
 
 export const ENVS_MAP: Record<string, Array<[string, string]>> = {
   optimisticRollup: [
@@ -46,11 +42,18 @@ export const ENVS_MAP: Record<string, Array<[string, string]>> = {
   xStarScore: [
     [ 'NEXT_PUBLIC_XSTAR_SCORE_URL', 'https://localhost:3115' ],
   ],
+  bubblemaps: [
+    [ 'NEXT_PUBLIC_BUBBLEMAPS_CHAIN_SLUG', 'eth' ],
+    [ 'NEXT_PUBLIC_BUBBLEMAPS_PARTNER_ID', 'demo' ],
+  ],
   hasContractAuditReports: [
     [ 'NEXT_PUBLIC_HAS_CONTRACT_AUDIT_REPORTS', 'true' ],
   ],
   blockHiddenFields: [
     [ 'NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS', '["burnt_fees", "total_reward", "nonce"]' ],
+  ],
+  blockHiddenViews: [
+    [ 'NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS', '["reorgs", "uncles"]' ],
   ],
   stabilityEnvs: [
     [ 'NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS', '["top_accounts"]' ],
@@ -87,20 +90,11 @@ export const ENVS_MAP: Record<string, Array<[string, string]>> = {
     [ 'NEXT_PUBLIC_REWARDS_SERVICE_API_HOST', 'http://localhost:3009' ],
   ],
   addressBech32Format: [
-    [ 'NEXT_PUBLIC_ADDRESS_FORMAT', '["bech32","base16"]' ],
+    [ 'NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT', '["bech32","base16"]' ],
     [ 'NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX', 'tom' ],
   ],
-  externalTxs: [
-    [ 'NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG', '{"chain_name": "Solana", "chain_logo_url": "http://example.url", "explorer_url_template": "https://scan.io/tx/{hash}"}' ],
-  ],
-  interop: [
-    [ 'NEXT_PUBLIC_ROLLUP_TYPE', 'optimistic' ],
-    [ 'NEXT_PUBLIC_ROLLUP_PARENT_CHAIN', '{"baseUrl":"https://localhost:3101"}' ],
-    [ 'NEXT_PUBLIC_ROLLUP_L2_WITHDRAWAL_URL', 'https://localhost:3102' ],
-    [ 'NEXT_PUBLIC_INTEROP_ENABLED', 'true' ],
-  ],
   tac: [
-    [ 'NEXT_PUBLIC_TAC_OPERATION_LIFECYCLE_API_HOST', 'http://localhost:3100' ],
+    [ 'NEXT_PUBLIC_TAC_OPERATION_LIFECYCLE_API_HOST', 'http://localhost:3010' ],
     [ 'NEXT_PUBLIC_TAC_TON_EXPLORER_URL', 'https://testnet.tonviewer.com' ],
   ],
   celo: [
@@ -114,11 +108,6 @@ export const ENVS_MAP: Record<string, Array<[string, string]>> = {
   ],
   clusters: [
     [ 'NEXT_PUBLIC_CLUSTERS_API_HOST', 'https://api.clusters.xyz' ],
-  ],
-  zetaChain: [
-    [ 'NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST', 'http://localhost:3111' ],
-    [ 'NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL', 'http://localhost:3000/zeta-config.json' ],
-    [ 'NEXT_PUBLIC_ZETACHAIN_EXTERNAL_SEARCH_CONFIG', '[{"regex":"^0x[0-9a-fA-F]{64}$","template":"https://example.com/tx/{hash}","name":"Cosmos SDK style transaction"}]' ],
   ],
   navigationPromoBannerText: [
     [ 'NEXT_PUBLIC_NAVIGATION_PROMO_BANNER_CONFIG', '{"img_url": "http://localhost:3000/image.svg", "text": "Try the DUCK!", "bg_color": {"light": "rgb(150, 211, 255)", "dark": "rgb(68, 51, 122)"}, "text_color": {"light": "rgb(69, 69, 69)", "dark": "rgb(233, 216, 253)"}, "link_url": "https://example.com"}' ],

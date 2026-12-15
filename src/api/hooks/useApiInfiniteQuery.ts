@@ -15,7 +15,7 @@ type TPageParam<R extends PaginatedResourceName> = ApiFetchParams<R>['queryParam
 export interface Params<R extends PaginatedResourceName> {
   resourceName: R;
   // eslint-disable-next-line max-len
-  queryOptions?: Omit<UseInfiniteQueryOptions<TQueryData<R>, TError, InfiniteData<TQueryData<R>>, TQueryData<R>, QueryKey, TPageParam<R>>, 'queryKey' | 'queryFn' | 'getNextPageParam' | 'initialPageParam'>;
+  queryOptions?: Omit<UseInfiniteQueryOptions<TQueryData<R>, TError, InfiniteData<TQueryData<R>>, QueryKey, TPageParam<R>>, 'queryKey' | 'queryFn' | 'getNextPageParam' | 'initialPageParam'>;
   pathParams?: ApiFetchParams<R>['pathParams'];
   queryParams?: Record<string, string | Array<string> | number | boolean | undefined | null>;
 }

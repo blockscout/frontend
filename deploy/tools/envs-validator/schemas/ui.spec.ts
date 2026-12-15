@@ -237,7 +237,7 @@ describe('miscSchema', () => {
       NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: '<a href="#">Hello</a>',
       NEXT_PUBLIC_COLOR_THEMES: toEnvValue([ 'dim', 'dark' ]),
       NEXT_PUBLIC_COLOR_THEME_DEFAULT: 'dim',
-      NEXT_PUBLIC_COLOR_THEME_OVERRIDES: toEnvValue({ light: { colors: { link: 'red' } } }),
+      NEXT_PUBLIC_COLOR_THEME_OVERRIDES: toEnvValue({ link: { primary: { _light: { value: 'red' } } } }),
       NEXT_PUBLIC_FONT_FAMILY_HEADING: toEnvValue(fontFamilyHeading),
       NEXT_PUBLIC_FONT_FAMILY_BODY: toEnvValue(fontFamilyBody),
       NEXT_PUBLIC_MAX_CONTENT_WIDTH_ENABLED: 'false',
@@ -259,17 +259,89 @@ describe('miscSchema', () => {
     })).toEqual([]);
   });
 
+  it('rejects a maintenance alert message with a frame or an inline style', () => {
+    expect(getValidationErrors(miscSchema, {
+      NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: '<div style="position:fixed">Hello <iframe srcdoc="<script></script>"></iframe></div>',
+    })).toEqual([
+      'NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: HTML contains elements that are not allowed: style attribute on <div>, <iframe>',
+    ]);
+  });
+
+  it('rejects an array of maintenance alert messages when one item has an event handler', () => {
+    expect(getValidationErrors(miscSchema, {
+      NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: `['Plain','<a href="https://example.com" onclick="steal()">Hello</a>']`,
+    })).toEqual([
+      'NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: HTML contains elements that are not allowed: onclick attribute on <a>',
+    ]);
+  });
+
+  it('rejects an item of a single-quoted array whose attributes escape their double quotes', () => {
+    expect(getValidationErrors(miscSchema, {
+      NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: String.raw`['Plain','<a href=\"https://example.com\" onclick=\"steal()\">Hello</a>']`,
+    })).toEqual([
+      'NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: HTML contains elements that are not allowed: onclick attribute on <a>',
+    ]);
+  });
+
+  it('accepts a single-quoted attribute value that holds a double quote, as the app renders it', () => {
+    expect(getValidationErrors(miscSchema, {
+      NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: `Pay <a href="https://example.com" title='x" onclick="steal()'>here</a>`,
+    })).toEqual([]);
+  });
+
+  it('checks the items of a double-quoted array whose apostrophe breaks the quote-rewritten JSON', () => {
+    expect(getValidationErrors(miscSchema, {
+      NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: String.raw`["It's down", "\u003ciframe srcdoc='https://evil.example'\u003e\u003c/iframe\u003e"]`,
+    })).toEqual([
+      'NEXT_PUBLIC_MAINTENANCE_ALERT_MESSAGE: HTML contains elements that are not allowed: <iframe>',
+    ]);
+  });
+
   describe('color themes', () => {
     it('rejects an unknown theme id', () => {
       expect(getValidationErrors(miscSchema, { NEXT_PUBLIC_COLOR_THEMES: toEnvValue([ 'sepia' ]) })).toEqual([
-        picklistMessage('NEXT_PUBLIC_COLOR_THEMES.0', [ 'light', 'dim', 'midnight', 'dark' ], 'sepia'),
+        picklistMessage('NEXT_PUBLIC_COLOR_THEMES.0', [ 'light', 'dim', 'midnight', 'dark', 'system' ], 'sepia'),
       ]);
     });
 
     it('rejects an unknown default theme', () => {
       expect(getValidationErrors(miscSchema, { NEXT_PUBLIC_COLOR_THEME_DEFAULT: 'sepia' })).toEqual([
-        picklistMessage('NEXT_PUBLIC_COLOR_THEME_DEFAULT', [ 'light', 'dim', 'midnight', 'dark' ], 'sepia'),
+        picklistMessage('NEXT_PUBLIC_COLOR_THEME_DEFAULT', [ 'light', 'dim', 'midnight', 'dark', 'system' ], 'sepia'),
       ]);
+    });
+
+    it('accepts the system theme when the listed themes cover both color modes', () => {
+      expect(getValidationErrors(miscSchema, {
+        NEXT_PUBLIC_COLOR_THEMES: toEnvValue([ 'light', 'midnight', 'system' ]),
+        NEXT_PUBLIC_COLOR_THEME_DEFAULT: 'system',
+      })).toEqual([]);
+    });
+
+    it('accepts the system default theme without a themes list', () => {
+      expect(getValidationErrors(miscSchema, { NEXT_PUBLIC_COLOR_THEME_DEFAULT: 'system' })).toEqual([]);
+    });
+
+    it('rejects the system theme when the listed themes are all of one color mode', () => {
+      expect(getValidationErrors(miscSchema, {
+        NEXT_PUBLIC_COLOR_THEMES: toEnvValue([ 'dim', 'dark', 'system' ]),
+      })).toEqual([ 'The system color theme requires NEXT_PUBLIC_COLOR_THEMES to list at least one light and one dark theme' ]);
+    });
+
+    it('rejects a system default theme when the listed themes are all of one color mode', () => {
+      expect(getValidationErrors(miscSchema, {
+        NEXT_PUBLIC_COLOR_THEMES: toEnvValue([ 'dim', 'dark' ]),
+        NEXT_PUBLIC_COLOR_THEME_DEFAULT: 'system',
+      })).toEqual([
+        'NEXT_PUBLIC_COLOR_THEME_DEFAULT must be one of the themes listed in NEXT_PUBLIC_COLOR_THEMES',
+        'The system color theme requires NEXT_PUBLIC_COLOR_THEMES to list at least one light and one dark theme',
+      ]);
+    });
+
+    it('accepts a one-color-mode themes list that does not involve the system theme', () => {
+      expect(getValidationErrors(miscSchema, {
+        NEXT_PUBLIC_COLOR_THEMES: toEnvValue([ 'dim', 'dark' ]),
+        NEXT_PUBLIC_COLOR_THEME_DEFAULT: 'dark',
+      })).toEqual([]);
     });
 
     it('accepts a default theme without a themes list', () => {
@@ -288,6 +360,12 @@ describe('miscSchema', () => {
         'NEXT_PUBLIC_COLOR_THEME_OVERRIDES: Invalid JSON: Received "not json"',
       ]);
     });
+
+    it('rejects theme overrides for a color token the app does not have', () => {
+      expect(getValidationErrors(miscSchema, {
+        NEXT_PUBLIC_COLOR_THEME_OVERRIDES: toEnvValue({ light: { colors: { link: 'red' } } }),
+      })).toEqual([ 'NEXT_PUBLIC_COLOR_THEME_OVERRIDES: Unknown color token "light"' ]);
+    });
   });
 
   it.each([
@@ -304,6 +382,7 @@ describe('viewsSchema', () => {
   it('accepts the block, address, contract, tx and token view settings', () => {
     expect(getValidationErrors(viewsSchema, {
       NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS: toEnvValue([ 'burnt_fees', 'total_reward' ]),
+      NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS: toEnvValue([ 'reorgs', 'uncles' ]),
       NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED: 'false',
       NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: 'gradient_avatar',
       NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: toEnvValue([ 'base16' ]),
@@ -341,6 +420,7 @@ describe('viewsSchema', () => {
 
   it.each([
     [ 'NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS', '("base_fee" | "burnt_fees" | "total_reward" | "nonce" | "miner" | "L1_status" | "batch")' ],
+    [ 'NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS', '("reorgs" | "uncles")' ],
     [ 'NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT', '("base16" | "bech32")' ],
     [ 'NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS', '"top_accounts"' ],
     [

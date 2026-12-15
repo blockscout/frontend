@@ -17,41 +17,54 @@ interface Params {
   isLocalTime: boolean;
 }
 
+function getPeriodText(params: Record<string, string>, isLocalTime: boolean): string {
+  if (!params.from_period || !params.to_period) {
+    return '';
+  }
+
+  const formatPeriod = (isoString: string) =>
+    (isLocalTime ? dayjs(isoString) : dayjs(isoString).utc()).format(PERIOD_FILE_NAME_FORMAT);
+
+  return `from_${ formatPeriod(params.from_period) }_to_${ formatPeriod(params.to_period) }${ isLocalTime ? '' : '_UTC' }`;
+}
+
 export default function getFileName({ type, params, chainConfig, isLocalTime }: Params): string {
   const chainText = chainConfig?.chain.name ? `${ chainConfig.chain.name.replace(' ', '_').toLowerCase() }` : '';
 
-  if (type === 'token_holders') {
-    return [
-      chainText,
-      'token_holders',
-      params.hash,
-    ].filter(Boolean).join('_') + '.csv';
+  switch (type) {
+    case 'token_transfers':
+      return [
+        chainText,
+        'token_transfers',
+        params.hash,
+        getPeriodText(params, isLocalTime),
+      ].filter(Boolean).join('_') + '.csv';
+
+    case 'token_holders':
+      return [
+        chainText,
+        'token_holders',
+        params.hash,
+      ].filter(Boolean).join('_') + '.csv';
+
+    case 'address_txs':
+    case 'address_internal_txs':
+    case 'address_token_transfers':
+    case 'address_logs':
+    case 'address_epoch_rewards':
+      return [
+        chainText,
+        getPrefixByFilter(params?.filter_type, params?.filter_value),
+        type,
+        params.hash,
+        getPeriodText(params, isLocalTime),
+      ].filter(Boolean).join('_') + '.csv';
+
+    case 'advanced_filters':
+      return [
+        chainText,
+        'filtered_txs',
+        dayjs().format('YYYY-MM-DD-HH-mm-ss'),
+      ].filter(Boolean).join('_') + '.csv';
   }
-
-  if (type.startsWith('address_')) {
-    const formatPeriod = (isoString: string) =>
-      (isLocalTime ? dayjs(isoString) : dayjs(isoString).utc()).format(PERIOD_FILE_NAME_FORMAT);
-    const dateText = params.from_period && params.to_period ?
-      `from_${ formatPeriod(params.from_period) }_to_${ formatPeriod(params.to_period) }${ isLocalTime ? '' : '_UTC' }` :
-      '';
-    const entityPrefix = getPrefixByFilter(params?.filter_type, params?.filter_value);
-
-    return [
-      chainText,
-      entityPrefix,
-      type,
-      params.hash,
-      dateText,
-    ].filter(Boolean).join('_') + '.csv';
-  }
-
-  if (type === 'advanced_filters') {
-    return [
-      chainText,
-      'filtered_txs',
-      dayjs().format('YYYY-MM-DD-HH-mm-ss'),
-    ].filter(Boolean).join('_') + '.csv';
-  }
-
-  return 'data.csv';
 }

@@ -96,18 +96,18 @@ describe('checkPr', () => {
 
   it('reports a missing category label, listing the allowed ones', () => {
     expect(checkPr(FILLED_BODY, [ 'QA' ], TEMPLATE)).toEqual([
-      'No category label; add one of: feature, enhancement, client feature, bug, performance, dependencies, design, refactoring, tech, devops, chore',
+      'No category label; add one of: feature, client feature, enhancement, bug, design, performance, dependencies, refactoring, tech, devops, chore',
     ]);
   });
 
   it('reports labels from more than one category, grouped by category', () => {
-    expect(checkPr(FILLED_BODY, [ 'chore', 'bug', 'enhancement', 'feature' ], TEMPLATE)).toEqual([
-      'More than one category: New Features (enhancement, feature); Bug Fixes (bug); Other Changes (chore). Keep labels of one category only',
+    expect(checkPr(FILLED_BODY, [ 'chore', 'bug', 'client feature', 'feature' ], TEMPLATE)).toEqual([
+      'More than one category: New Features (client feature, feature); Bug Fixes (bug); Other Changes (chore). Keep labels of one category only',
     ]);
   });
 
   it('passes several labels of the same category', () => {
-    expect(checkPr(FILLED_BODY, [ 'feature', 'enhancement' ], TEMPLATE)).toEqual([]);
+    expect(checkPr(FILLED_BODY, [ 'feature', 'client feature' ], TEMPLATE)).toEqual([]);
     expect(checkPr(FILLED_BODY, [ 'tech', 'devops', 'refactoring' ], TEMPLATE)).toEqual([]);
   });
 
@@ -128,5 +128,29 @@ describe('checkPr', () => {
   it('exempts a PR labeled release from every rule', () => {
     expect(checkPr('', [ 'release' ], TEMPLATE)).toEqual([]);
     expect(checkPr(TEMPLATE, [ 'release', 'bug', 'chore' ], TEMPLATE)).toEqual([]);
+  });
+});
+
+interface RenovatePrConfig {
+  readonly prBodyTemplate: string;
+  readonly labels: ReadonlyArray<string>;
+}
+
+describe('a Renovate pull request', () => {
+  const template = fs.readFileSync(path.resolve(__dirname, '../../docs/PULL_REQUEST_TEMPLATE.md'), 'utf8');
+  const renovate = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../.github/renovate.json'), 'utf8')) as RenovatePrConfig;
+
+  it('passes the check as Renovate opens it', () => {
+    const body = renovate.prBodyTemplate.replace(/\{\{\{(\w+)\}\}\}/g, (_, section: string) => `Renovate's ${ section } section.\n\n`);
+
+    expect(checkPr(body, renovate.labels, template)).toEqual([]);
+  });
+
+  it('keeps every template heading ahead of the release notes, which Renovate cuts from a body past the length limit', () => {
+    const releaseNotesAt = renovate.prBodyTemplate.indexOf('{{{changelogs}}}');
+    const headingsAt = parseTemplate(template).map(({ heading }) => renovate.prBodyTemplate.indexOf(heading));
+
+    expect(releaseNotesAt).toBeGreaterThan(0);
+    expect(headingsAt.every((index) => index >= 0 && index < releaseNotesAt)).toBe(true);
   });
 });

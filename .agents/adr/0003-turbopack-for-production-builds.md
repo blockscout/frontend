@@ -21,7 +21,7 @@ Two things stay on webpack, because they depend on the webpack pipeline specific
 | `pnpm prod:preset <alias>` | Turbopack | matches the image |
 | `pnpm dev`, `pnpm dev:preset`, `pnpm dev:local` | Turbopack | default |
 | `pnpm build:analyze` | webpack | `@next/bundle-analyzer` is a webpack plugin |
-| `pnpm prod:preset <alias> --profile` | webpack | `--profile`'s `react-dom/profiling` alias is guaranteed on webpack, undocumented on Turbopack (see `tools/profiling/CONTEXT.md`) |
+| `pnpm prod:preset <alias> --profile` | webpack | `--profile`'s `react-dom/profiling` alias is guaranteed on webpack, undocumented on Turbopack (see `tools/profiling/CONTEXT.md`). *Since moved to Turbopack: Next 16.4 honours the alias, and the webpack build stopped compiling.* |
 
 `next.config.js` keeps both the `turbopack` and `webpack()` sections — the webpack section is still
 live for the two exceptions above, and the two must stay in sync.
@@ -72,9 +72,10 @@ bundles in less than half the wall-clock (the type-check phase is bundler-agnost
   only. The compiler-API path (this flag `false`) checks against `lib/typescript.js`, which the alias
   does provide, so type-checking runs normally. Without it the build aborts claiming `typescript` is
   missing — on **both** bundlers, since the check runs before bundling.
+  *Superseded by [0004](0004-typescript-7-side-by-side.md): the flag is gone, Next's check is off.*
 - **Dev and production are on the same bundler again.** 0001's "a production-only bug can't be caught
   in dev" caveat is lifted for the default path — though the two webpack exceptions (`build:analyze`,
-  `--profile`) still exercise a second pipeline.
+  `--profile`) still exercise a second pipeline. *`--profile` has since moved to Turbopack (see the table).*
 - **The `@react-native-async-storage/async-storage` fallback** that 0001 added to `resolve.fallback`
   only applies to the webpack section. Turbopack silently tolerates that optional import, so no
   Turbopack-side equivalent is needed.
@@ -96,3 +97,4 @@ bundles in less than half the wall-clock (the type-check phase is bundler-agnost
 - The `useTypeScriptCli: false` workaround exists because Next's CLI type-check path does not
   recognize the `@typescript/typescript6` alias's `bin/tsc6`. If a later Next release accepts the
   native compiler's binary (or the alias ships a `bin/tsc`), the flag can be dropped.
+  *Superseded by [0004](0004-typescript-7-side-by-side.md).*

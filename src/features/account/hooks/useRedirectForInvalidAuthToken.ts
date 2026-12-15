@@ -4,11 +4,9 @@ import React from 'react';
 
 import useProfileQuery from 'src/features/account/hooks/useProfileQuery';
 
-import { useRollbar } from 'src/services/rollbar';
 import * as cookies from 'src/shared/storage/cookies';
 
 export default function useRedirectForInvalidAuthToken() {
-  const rollbar = useRollbar();
   const profileQuery = useProfileQuery();
   const errorStatus = profileQuery.error?.status;
 
@@ -21,5 +19,5 @@ export default function useRedirectForInvalidAuthToken() {
         window.location.assign('/');
       }
     }
-  }, [ errorStatus, rollbar ]);
+  }, [ errorStatus ]);
 }

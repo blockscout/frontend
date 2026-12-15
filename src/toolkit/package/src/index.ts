@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-// Export Chakra components
 export * from '../../chakra/accordion';
 export * from '../../chakra/alert';
 export * from '../../chakra/avatar';
@@ -43,57 +42,6 @@ export * from '../../chakra/time-picker';
 export * from '../../chakra/toaster';
 export * from '../../chakra/tooltip';
 
-// FIXME (maybe): not sure if we need to re-export the rest of the Chakra components
-// export {
-//   AspectRatio,
-//   Box,
-//   Center,
-//   Circle,
-//   ClientOnly,
-//   Code,
-//   ColorPicker,
-//   ColorSwatch,
-//   Fieldset,
-//   Flex,
-//   For,
-//   FormatNumber,
-//   FormatByte,
-//   Grid,
-//   GridItem,
-//   Group,
-//   HStack,
-//   Icon,
-//   LinkBox,
-//   LinkOverlay,
-//   List,
-//   ListItem,
-//   LocaleProvider,
-//   Portal,
-//   Presence,
-//   Progress,
-//   QrCode,
-//   SegmentGroup,
-//   Separator,
-//   Show,
-//   Slider,
-//   Spinner,
-//   StackSeparator,
-//   Stat,
-//   Status,
-//   Text,
-//   Theme,
-//   VisuallyHidden,
-//   VStack,
-//   Wrap,
-
-//   useBreakpointValue,
-//   useCheckboxGroup,
-//   useToken,
-
-//   chakra,
-//   createListCollection,
-// } from '@chakra-ui/react';
-
 // Export theme
 export { default as theme } from '../../theme/theme';
 export { customConfig as themeConfig } from '../../theme/theme';
@@ -125,6 +73,12 @@ export * as file from '../../utils/file';
 export * from '../../utils/url';
 export * from '../../utils/isBrowser';
 export * from '../../utils/texts';
+
+// Export router
+export * from '../../router/context';
+export * from '../../router/defaults';
+export * from '../../router/format-url';
+export type * from '../../router/types';
 
 // Export hooks
 export { useClipboard } from '../../hooks/useClipboard';

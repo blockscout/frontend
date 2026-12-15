@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { uniqBy } from 'es-toolkit';
-import { useRouter } from 'next/router';
 import React from 'react';
 
 import type { ChainStatsChart, ChainStatsPayload, ChainStatsSection, StatsIntervalIds } from '../types/client';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
@@ -13,6 +12,7 @@ import { CROSS_CHAIN_TXS_SECTIONS } from 'src/features/cross-chain-txs/utils/cha
 
 import config from 'src/config';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
+import { useRouter } from 'src/shared/router/useRouter';
 
 import { CHAIN_STATS_CHARTS } from '../stubs/charts';
 
@@ -74,7 +74,7 @@ export default function useChainStats({ chain }: Props = {}) {
       if (chartName) {
         setInitialFilterQuery(chartName);
         setFilterQuery(chartName);
-        router.replace({ pathname: '/stats' }, undefined, { scroll: false });
+        router.replace({ pathname: '/stats' }, { scroll: false });
       }
     }
   // run only when data is loaded

@@ -7,6 +7,13 @@ alwaysApply: false
 ---
 # TypeScript Usage
 
+> **Frozen copy.** The general part of this rule has moved to the home repo, `blockscout/frontend-home`,
+> where it is `.agents/rules/typescript.md`. Edit it there, not here: see
+> [Frozen copies](../README.md#frozen-copies).
+
+What this repo adds to the rule or does differently is in `./typescript-local.md`, which wins where the
+two disagree.
+
 ## "any" inside generic function
 
 When building generic functions, you may need to use any inside the function body.
@@ -68,9 +75,7 @@ function process(value: unknown) {
 
 ## Default exports
 
-**React components are exported as default** — that is the established convention here (the overwhelming
-majority of `.tsx` files in `src/` do this), and Next.js requires it for `src/pages/` files. The only
-exception is the `src/toolkit/` where we follow Chakra UI convention of named exports for components.
+**React components are exported as default.**
 
 ```tsx
 // GOOD
@@ -206,13 +211,11 @@ interface C extends A, B {
 
 ## JSDoc
 
-JSDoc is a comment. Same rule as [Comments](./code-quality.md#comments): omit it unless it explains *why*. Never restate the name or types. If a JSDoc block already earned its place, `@link` is fine for same-file references.
+Do not write JSDoc (`/** */`). Which comments are allowed, and in what form: [Comments](./code-quality.md#comments).
 
 ## Naming conventions
 
-Casing is enforced by `@typescript-eslint/naming-convention`. The one convention it does *not* check:
-prefix type parameters with `T` (e.g. `TKey`, `TValue`). File naming lives in
-`.agents/rules/architecture.md`.
+Prefix type parameters with `T` (e.g. `TKey`, `TValue`).
 
 ```ts
 type RecordOfArrays<TItem> = Record<string, TItem[]>;
@@ -366,13 +369,13 @@ const el = ref.current as unknown as HTMLInputElement;
 
 ## Window globals
 
-Never access third-party globals via `(window as any)`. Declare the property inside the existing `declare global { interface Window { ... } }` block in `global.d.ts`:
+Never access third-party globals via `(window as any)`. Declare the property inside the `declare global { interface Window { ... } }` block of the project's global declaration file:
 
 ```ts
 // BAD
 const analytics = (window as any).analytics;
 
-// GOOD — in global.d.ts
+// GOOD — in the global declaration file
 declare global {
   interface Window {
     analytics: SegmentAnalytics.AnalyticsJS;
@@ -383,9 +386,135 @@ declare global {
 
 ## Module type declarations
 
-Use `decs.d.ts` exclusively for untyped third-party module declarations. Do not put other type definitions there.
+Declare untyped third-party modules in one declaration file kept for that purpose. Do not put other type definitions there.
 
 ```ts
-// decs.d.ts
 declare module 'some-untyped-package';
+```
+
+## Generic type utilities
+
+A generic type utility comes from [`type-fest`](https://github.com/sindresorhus/type-fest): `SetOptional`,
+`DistributedOmit`, `Simplify`, `PartialDeep`, `NonEmptyTuple` and the rest. Add the package as a dependency
+at its first use in a repository. Don't define a type it already has.
+
+A built-in comes first where it does the job: `Exclude<T, undefined>`, `NonNullable<T>`.
+
+## Constructive modeling
+
+Build the type from parts that are all legal instead of restricting a loose type with runtime checks.
+
+Non-empty, via a variadic tuple, which `NonEmptyTuple` is:
+
+```ts
+import type { NonEmptyTuple } from 'type-fest';
+
+// BAD: Array<T> plus a length check every caller must repeat
+function pickWinner(entries: Array<string>): string {
+  if (entries.length === 0) throw new Error("no entries");
+  return entries[Math.floor(Math.random() * entries.length)];
+}
+
+// GOOD: an empty value of the type can't exist
+function pickWinner(entries: NonEmptyTuple<string>): string {
+  return entries[Math.floor(Math.random() * entries.length)];
+}
+```
+
+Where a plain `Array<T>` arrives, narrow once with a guard. The fact then travels in the type:
+
+```ts
+const isNonEmpty = <T>(arr: ReadonlyArray<T>): arr is NonEmptyTuple<T> => arr.length > 0;
+```
+
+Even length, as pairs. `type-fest` has no such type, so it is defined where it is used:
+
+```ts
+type Pairs<T> = Array<[T, T]>;
+const entities: Pairs<string> = [ [ 'foo', 'bar' ] ];
+```
+
+A time range, as start plus duration:
+
+```ts
+// BAD: a comment holds the invariant
+type TimeRange = { start: Date; end: Date }; // start <= end
+
+// GOOD: one field to validate at the boundary instead of a relation between two; derive end when needed
+type TimeRange = { start: Date; durationMs: number };
+```
+
+`durationMs` still admits a negative number; the gain is that the invariant is a single field checked once where the value is built, not `start <= end` re-checked wherever both are read. Pick the representation that leaves the fewest bad states, then expose the reading you need on top (`pairs.flat()`, a `rangeEnd()` helper).
+
+## Simplest total type
+
+Don't strengthen everything. Keep `Array<T>` when every operation on it is total:
+
+```ts
+const sum = (xs: Array<number>) => xs.reduce((a, b) => a + b, 0); // [] is 0, fine
+```
+
+Strengthen when the loose type forces a lie at a use site. The tells are `!`, `arr[0] as T`, and a "should never happen" throw:
+
+```ts
+// BAD: partiality smuggled past the compiler
+function newestSession(sessions: Array<Session>): Session {
+  return sessions.at(0)!;
+}
+
+// GOOD: strengthen the input; the assertion disappears
+function newestSession(sessions: NonEmptyTuple<Session>): Session {
+  return sessions[0];
+}
+```
+
+Weakening the result to `Session | undefined` is the other total signature.
+
+## Narrowing hierarchy
+
+From best to last-resort:
+
+1. **Discriminated union switch / if.** Compiler narrows automatically.
+2. **`in` operator.** `"key" in obj` narrows to variants containing that key.
+3. **`typeof` / `instanceof`.** For primitives and class instances.
+4. **User-defined type guard.** When the above aren't enough.
+5. **`as` cast.**
+
+```ts
+function area(s: Shape): number {
+  if ("radius" in s) return Math.PI * s.radius ** 2; // narrowed to circle
+  return s.width * s.height; // narrowed to rect
+}
+```
+
+## Type guards
+
+A guard is for a claim the compiler can't check from the shape alone (see the narrowing hierarchy above; a discriminant needs no guard). It must actually verify the claim. A lying guard is worse than `as`.
+
+```ts
+// A string's shape says nothing about its content; the guard checks it.
+const isHex = (s: string): s is `0x${string}` => s.startsWith("0x");
+
+// BAD: claims the full shape, checks one key
+const isUser = (v: unknown): v is User => typeof v === "object" && v !== null && "id" in v;
+```
+
+## Schema-derived types
+
+When an API response type already defines a shape, derive from it instead of duplicating it. Reach for `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited`, `typeof` before writing a new interface.
+
+```ts
+// BAD. Duplicate shape, drifts when the schema changes.
+type BlockTimeStats = {
+  average_block_time?: { value: string; units?: string };
+};
+function renderBlockTime(s: BlockTimeStats) {
+  /* ... */
+}
+
+// GOOD. Derive from the type that already exists.
+import type { StatsResponse } from './api/types';
+function renderBlockTime(s: Pick<StatsResponse, 'average_block_time'>) {
+  /* ... */
+}
 ```

@@ -16,7 +16,7 @@ import getFilterValuesFromQuery from 'src/shared/router/get-filter-values-from-q
 import * as cookies from 'src/shared/storage/cookies';
 
 const getTokenFilterValue: (type: string | Array<string> | undefined) => Array<NftTokenType> | undefined =
-(getFilterValuesFromQuery<NftTokenType>).bind(null, NFT_TOKEN_TYPE_IDS);
+  (getFilterValuesFromQuery<NftTokenType>).bind(null, NFT_TOKEN_TYPE_IDS);
 
 const NO_TYPES: Array<NftTokenType> = [];
 

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { Flex } from '@chakra-ui/react';
-import { useRouter } from 'next/router';
 import React from 'react';
 
 import type { MetadataTag as TMetadataTag } from 'src/features/address-metadata/components/tag/types';
@@ -32,6 +31,7 @@ import isCustomAppError from 'src/shared/errors/is-custom-app-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import useEtherscanRedirects from 'src/shared/router/useEtherscanRedirects';
+import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 
@@ -43,7 +43,6 @@ import TxState from './state/TxState';
 import TxSubHeading from './TxSubHeading';
 
 const txInterpretation = config.features.txInterpretation;
-const rollupFeature = config.features.rollup;
 
 const TransactionPageContent = () => {
   const router = useRouter();
@@ -110,15 +109,6 @@ const TransactionPageContent = () => {
 
   const txTags: Array<TMetadataTag> = data?.transaction_tag ?
     [ { slug: data.transaction_tag, name: data.transaction_tag, tagType: 'private_tag' as const, ordinal: 1 } ] : [];
-
-  if (rollupFeature.isEnabled && rollupFeature.interopEnabled && data?.op_interop_messages && data.op_interop_messages.length > 0) {
-    if (data.op_interop_messages.some(message => message.init_chain !== undefined)) {
-      txTags.push({ slug: 'relay_tx', name: 'Relay tx', tagType: 'custom' as const, ordinal: 0 });
-    }
-    if (data.op_interop_messages.some(message => message.relay_chain !== undefined)) {
-      txTags.push({ slug: 'init_tx', name: 'Source tx', tagType: 'custom' as const, ordinal: 0 });
-    }
-  }
 
   if (data?.transaction_types?.includes('sponsored_transaction')) {
     txTags.push({ slug: 'sponsored', name: 'Sponsored', tagType: 'custom' as const, ordinal: 0 });

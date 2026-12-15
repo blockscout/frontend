@@ -1,12 +1,11 @@
 import type { ApiResource } from '../resources/types';
+import type { ApiName } from '../types';
 import type { ExternalChainExtended } from 'src/shared/external-chains/types';
 
-// eslint-disable-next-line boundaries/element-types -- the spec needs a real multichain fixture; the api → features ban targets runtime code
-import { chainA } from 'src/features/multichain/mocks/chains';
-
 import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+import { chainA } from 'src/shared/external-chains/mocks';
 
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import withEnvs from 'vitest/utils/mockEnvs';
 
 import type { ResourceName } from '../resources';
@@ -110,6 +109,34 @@ describe('scope filter derivation', () => {
     );
   });
 
+  test('a user bridge_ids value replaces the deployment bridges', async() => {
+    const url = await buildUrlWithEnvs(MULTICHAIN_ENVS, 'interchainIndexer:messages', {
+      queryParams: { bridge_ids: '3' },
+    });
+
+    expect(url).toBe(`${ INTERCHAIN_HOST }/api/v1/interchain/messages?bridge_ids=3&include_unindexed_chains=false`);
+  });
+
+  test('an empty user bridge_ids falls back to the deployment bridges', async() => {
+    const url = await buildUrlWithEnvs(MULTICHAIN_ENVS, 'interchainIndexer:messages', {
+      queryParams: { bridge_ids: '' },
+    });
+
+    expect(url).toBe(
+      `${ INTERCHAIN_HOST }/api/v1/interchain/messages?bridge_ids=${ BRIDGE_IDS_ENCODED }&include_unindexed_chains=false`,
+    );
+  });
+
+  test('user chain filters pass through untouched next to the profile', async() => {
+    const url = await buildUrlWithEnvs(CROSS_CHAIN_ENVS, 'interchainIndexer:transfers', {
+      queryParams: { src_chain_ids: '100', dst_chain_ids: '1' },
+    });
+
+    expect(url).toBe(
+      `${ INTERCHAIN_HOST }/api/v1/interchain/transfers?src_chain_ids=100&dst_chain_ids=1&home_chain_id=1&include_unindexed_chains=false`,
+    );
+  });
+
   test('a resource declaring bridge_ids only never sends home_chain_id', async() => {
     const url = await buildUrlWithEnvs(CROSS_CHAIN_ENVS, 'interchainIndexer:chains');
 
@@ -121,8 +148,9 @@ describe('scope filter derivation', () => {
 
 const INTERCHAIN_RESOURCES = Object.entries(RESOURCES.interchainIndexer) as Array<[ string, ApiResource ]>;
 
-// message details deliberately takes no profile, so a link to it resolves even for a row the lists hide
-const UNSCOPED_BY_DESIGN = [ 'message' ];
+// message details deliberately takes no profile, so a link to it resolves even for a row the lists hide;
+// the bridges directory is narrowed to the deployment scope client-side, where bridge names are needed
+const UNSCOPED_BY_DESIGN = [ 'message', 'bridges' ];
 
 const KNOWN_SCOPE_FILTERS = Object.keys(SCOPE_FILTER_RESOLVERS.interchainIndexer ?? {});
 
@@ -181,55 +209,27 @@ describe('every declared scope filter reaches the URL of every registered resour
   });
 });
 
+// no registered resource declares a filter like these (the registry checks above forbid it), so the
+// declared list a resource would carry goes to the resolver directly
 describe('a declared scope filter with no resolver for its own service', () => {
-  const FIXTURE_RESOURCE_NAME = 'scope_filter_fixture';
   const MISSPELLED_FILTER = 'bridge_id';
 
-  const FIXTURE_RESOURCES = {
-    interchainIndexer: {
-      path: '/api/v1/interchain/fixture',
-      scopeFilters: [ 'home_chain_id', MISSPELLED_FILTER ],
-    },
-    core: {
-      path: '/api/v2/fixture',
-      scopeFilters: [ 'home_chain_id', 'bridge_ids', 'include_unindexed_chains' ],
-    },
-  } satisfies Record<string, ApiResource>;
-
-  type FixtureApiName = keyof typeof FIXTURE_RESOURCES;
-
-  function buildUrlForFixtureResource(envs: Array<[ string, string ]>, apiName: FixtureApiName) {
+  function resolveWithEnvs(envs: Array<[ string, string ]>, apiName: ApiName, scopeFilters: Array<string>) {
     return withEnvs(envs, async() => {
-      vi.doMock('../resources', async() => {
-        const actual = await vi.importActual<{ RESOURCES: typeof RESOURCES }>('../resources');
-
-        return {
-          ...actual,
-          RESOURCES: {
-            ...actual.RESOURCES,
-            [apiName]: { ...actual.RESOURCES[apiName], [FIXTURE_RESOURCE_NAME]: FIXTURE_RESOURCES[apiName] },
-          },
-        };
-      });
-
-      try {
-        const buildUrl = await importBuildUrl();
-        return buildUrl(`${ apiName }:${ FIXTURE_RESOURCE_NAME }` as ResourceName);
-      } finally {
-        vi.doUnmock('../resources');
-      }
+      const { resolveScopeFilters } = await import('./scope-filters');
+      return resolveScopeFilters(apiName, scopeFilters, undefined, undefined);
     });
   }
 
-  test('is left out of the query string instead of failing the request', async() => {
-    const url = await buildUrlForFixtureResource(CROSS_CHAIN_ENVS, 'interchainIndexer');
+  test('is left out instead of failing the request', async() => {
+    const filters = await resolveWithEnvs(CROSS_CHAIN_ENVS, 'interchainIndexer', [ 'home_chain_id', MISSPELLED_FILTER ]);
 
-    expect(url).toBe(`${ INTERCHAIN_HOST }/api/v1/interchain/fixture?home_chain_id=${ DEPLOYMENT_CHAIN_ID }`);
+    expect(filters).toEqual({ home_chain_id: DEPLOYMENT_CHAIN_ID });
   });
 
   test('does not inherit the interchain resolver of the same name', async() => {
-    const url = await buildUrlForFixtureResource(CROSS_CHAIN_ENVS, 'core');
+    const filters = await resolveWithEnvs(CROSS_CHAIN_ENVS, 'core', [ 'home_chain_id', 'bridge_ids', 'include_unindexed_chains' ]);
 
-    expect(Object.fromEntries(new URL(url).searchParams)).toEqual({});
+    expect(filters).toEqual({});
   });
 });

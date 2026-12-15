@@ -13,6 +13,7 @@ One folder per specced task, under `.agents/tasks/`:
   spec.md                       task spec — the durable statement of intent
   progress.md                   one checkbox per ticket
   questions.md                  open questions, each with a stable id (Q01)
+  inbox.md                      optional — decisions from outside any session, one section per source
   review.md                     optional — an md-mode review of the whole branch
   tickets/
     NN-<slug>/
@@ -32,11 +33,12 @@ lets a skill infer the task from the branch with no arguments.
 
 | File | Mutability | Holds | Written / mutated by |
 | --- | --- | --- | --- |
-| `spec.md` | **immutable** once created | Context & goal, Functional Requirements (the whole-task review contract), Data & API, UI inventory, Out of scope. Header is static identity. | `to-spec` creates it. Edited in place only for a rare genuine requirement change. |
-| `progress.md` | mutable | One checkbox per ticket: `- [ ] NN → tickets/NN-<slug>/`. No titles, edges, or content. | `to-tickets` creates it and appends a line per ticket; `implement-ticket` checks the box. |
-| `questions.md` | mutable | Every open question, each with a stable id (`Q01`): owner, Slack permalink, status, answer. | `to-spec` creates it; answers folded in later by a plain edit. |
-| `tickets/NN-<slug>/spec.md` | mutable until fully implemented, then **frozen** | What to build, Acceptance criteria (with `(human)` tags), Skill inputs (grouped by skill), Leaf worklist. Header: `Blocked by` (`T<NN>` ticket + `Q<NN>` question blockers). | `to-tickets` creates it; `implement-ticket` checks its leaf boxes as it works them. |
-| `tickets/NN-<slug>/brief.md` | informal | Deferred-ticket marker. Goal, known context, the blocking unknowns and who owns each. | `to-tickets` when it can't scope the ticket; or dropped in by the developer. |
+| `spec.md` | **immutable** once created | Context & goal, Functional Requirements (the whole-task review contract), Data & API, UI inventory, Out of scope. Header is static identity. | `to-spec` creates it. Edited in place only for a rare genuine requirement change: by hand, by `process-task-inbox`, or by `implement-ticket` once the developer confirms a spec deviation. |
+| `progress.md` | mutable | One checkbox per ticket: `- [ ] NN → tickets/NN-<slug>/`. No titles, edges, or content. | `to-tickets` creates it and appends a line per ticket; `process-task-inbox` appends a line per brief; `implement-ticket` checks the box. |
+| `questions.md` | mutable | Every open question, each with a stable id (`Q01`): owner, Slack permalink, status, answer. | `to-spec` creates it; answers folded in later by a plain edit, or by `process-task-inbox` from an inbox section, which also adds a question an inbox decision raises. |
+| `inbox.md` | mutable | One section per outer-loop source (a meeting, a thread, a document): its link, a `pending` / `folded` status, and the decisions with deep links into the source. Shape: `.agents/skills/debrief-meeting/inbox-section-template.md`. | `debrief-meeting` appends a section, uncommitted; any future source skill does the same. `process-task-inbox` folds a section into the other files and flips it to `folded`. |
+| `tickets/NN-<slug>/spec.md` | mutable until fully implemented, then **frozen** | What to build, Acceptance criteria (with `(human)` tags), Skill inputs (grouped by skill), Leaf worklist. Header: `Blocked by` (`T<NN>` ticket + `Q<NN>` question blockers). | `to-tickets` creates it; `process-task-inbox` edits it while unfrozen; `implement-ticket` checks its leaf boxes as it works them, and its criteria boxes: an agent-checkable one once verified, a `(human)` one once the developer confirms it. |
+| `tickets/NN-<slug>/brief.md` | informal | Deferred-ticket marker. Goal, known context, the blocking unknowns and who owns each. | `to-tickets` when it can't scope the ticket; `process-task-inbox` for new work an inbox decision brings; or dropped in by the developer. |
 | `tickets/NN-<slug>/{research,notes}.md` | optional | Research / prototype notes; implementation findings kept as PR evidence. | session / developer. |
 | `review.md` (task or ticket level) | mutable | An `md`-mode review: one thread per finding — claim, fix, status, replies. `review-<tag>.md` where several reviewers ran at once. | `review-changes` in `md` mode writes it; `resolve-review` appends the replies. Pruned at land like the rest. |
 

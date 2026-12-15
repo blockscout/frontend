@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { chakra, Flex, GridItem } from '@chakra-ui/react';
-import { route } from 'nextjs-routes';
 import React from 'react';
 
 import type { InterchainTransfer } from '@blockscout/interchain-indexer-types';
@@ -9,8 +8,10 @@ import type { InterchainTransfer } from '@blockscout/interchain-indexer-types';
 import AddressEntityInterchain from 'src/slices/address/components/entity/AddressEntityInterchain';
 import AddressFromToIcon from 'src/slices/address/components/from-to/AddressFromToIcon';
 
+import TokenValueInterchain from 'src/features/cross-chain-txs/components/TokenValueInterchain';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import TokenValueInterchain from 'src/shared/values/entity/TokenValueInterchain';
+import { route } from 'src/shared/router/routes';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Link } from 'src/toolkit/chakra/link';

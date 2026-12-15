@@ -45,11 +45,12 @@
     "@emotion/react": ">=11.14.0",
     "@internationalized/date": ">=3.12.2",
     "@uidotdev/usehooks": ">=2.4.1",
+    "bignumber.js": ">=9.3.1",
     "d3": ">=7.9.0",
+    "d3-sankey": ">=0.12.3",
     "dayjs": ">=1.11.21",
     "dom-to-image": ">=2.6.0",
     "es-toolkit": ">=1.39.10",
-    "next": ">=16.2.6",
     "next-themes": ">=0.4.4",
     "react": ">=18.3.1",
     "react-dom": ">=18.3.1",
@@ -57,21 +58,25 @@
   },
   "devDependencies": {
     "@svgr/plugin-jsx": "8.1.0",
-    "@types/node": "24.13.4",
-    "@types/react": "18.3.12",
-    "@types/react-dom": "18.3.1",
+    "@types/node": "24.19.4",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
     "@typescript/native": "npm:typescript@7.0.2",
-    "@vitejs/plugin-react": "4.3.4",
+    "@vitejs/plugin-react": "6.3.1",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "6.4.3",
+    "vite": "8.4.1",
     "vite-plugin-dts": "4.5.4",
-    "vite-plugin-svgr": "4.5.0",
-    "vite-tsconfig-paths": "5.1.4"
+    "vite-plugin-svgr": "5.2.0"
   },
   "engines": {
     "node": ">=24.21.0"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/d3-sankey": "^0.12.5",
+    "type-fest": "^6.0.1"
   }
 }

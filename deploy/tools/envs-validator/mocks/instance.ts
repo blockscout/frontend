@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { StatsApiResourceNameRefetchInterval } from 'src/features/chain-stats/types/config';
-import type { TxExternalTxsConfig } from 'src/features/external-txs/types/client';
 import type { GasRefuelProviderConfig } from 'src/features/get-gas-button/types/client';
 import type { MultichainProviderConfig } from 'src/features/multichain-button/types/client';
 import type { HeroBannerConfig } from 'src/slices/home/types/config';
@@ -49,12 +48,6 @@ const statsRefetchInterval: Record<StatsApiResourceNameRefetchInterval, number> 
   'stats:pages_main': 10_000,
 };
 
-export const txExternalTxsConfig: TxExternalTxsConfig = {
-  chain_name: 'Ethereum',
-  chain_logo_url: 'https://example.com/logo.png',
-  explorer_url_template: 'https://example.com/tx/{hash}',
-};
-
 export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_API_HOST: 'blockscout.com',
   NEXT_PUBLIC_APP_HOST: 'localhost',
@@ -72,6 +65,7 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_MIXPANEL_CONFIG_OVERRIDES: toEnvValue({ record_sessions_percent: 0.5, record_heatmap_data: true }),
   NEXT_PUBLIC_POSTHOG_API_KEY: 'xxx',
   NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: toEnvValue({ disable_session_recording: false }),
+  NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: 'true',
   NEXT_PUBLIC_GROWTH_BOOK_CLIENT_KEY: 'xxx',
   NEXT_PUBLIC_AD_TEXT_PROVIDER: 'sevio',
   NEXT_PUBLIC_AD_BANNER_PROVIDER: 'slise',
@@ -144,6 +138,7 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_VIEWS_ADDRESS_NATIVE_TOKEN_ADDRESS: '0x471EcE3750Da237f93B8E339c536989b8978a438',
   NEXT_PUBLIC_VIEWS_CONTRACT_EXTRA_VERIFICATION_METHODS: toEnvValue([ 'solidity-hardhat', 'solidity-foundry' ]),
   NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS: toEnvValue([ 'burnt_fees', 'total_reward' ]),
+  NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS: toEnvValue([ 'reorgs', 'uncles' ]),
   NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED: 'false',
   NEXT_PUBLIC_VIEWS_NFT_MARKETPLACES: toEnvValue(nftMarketplaces),
   NEXT_PUBLIC_VIEWS_TX_ADDITIONAL_FIELDS: toEnvValue([ 'fee_per_gas', 'set_max_gas_limit' ]),
@@ -155,6 +150,8 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_VALIDATORS_CHAIN_TYPE: 'stability',
   NEXT_PUBLIC_DEFI_DROPDOWN_ITEMS: toEnvValue(deFiDropdownItems),
   NEXT_PUBLIC_DEFI_DROPDOWN_BUTTON_TEXT: toEnvValue(deFiDropdownButtonText),
+  NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST: 'https://example.com',
+  NEXT_PUBLIC_MULTICHAIN_CLUSTER: 'test',
   NEXT_PUBLIC_MULTICHAIN_BALANCE_PROVIDER_CONFIG: toEnvValue(multichainBalanceProviders),
   NEXT_PUBLIC_GAS_REFUEL_PROVIDER_CONFIG: toEnvValue(gasRefuelProvider),
   NEXT_PUBLIC_REWARDS_SERVICE_API_HOST: 'https://example.com',
