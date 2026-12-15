@@ -16,13 +16,14 @@ const shouldUseCspNonce =
   (adsTextFeature.isEnabled && adsTextFeature.provider === 'sevio');
 
 export async function proxy(req: NextRequest) {
+  const start = Date.now();
+
   const nodeApiPathCaseResponse = middlewares.nodeApiPathCase(req);
   if (nodeApiPathCaseResponse) {
     return nodeApiPathCaseResponse;
   }
 
   const isPageRequest = req.headers.get('accept')?.includes('text/html');
-  const start = Date.now();
 
   if (!isPageRequest) {
     return;
