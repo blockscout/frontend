@@ -10,7 +10,9 @@ const createStore = () => {
   const invalidApiSchema = new promClient.Counter({
     name: 'invalid_api_schema',
     help: 'Number of invalid external API schema events',
-    labelNames: [ 'resource', 'url' ] as const,
+    // The endpoint that feeds this counter is public, so every label must come from a fixed set:
+    // a free-form label such as the request URL would let any caller add series without bound.
+    labelNames: [ 'resource' ] as const,
     registers: [ registry ],
   });
 
