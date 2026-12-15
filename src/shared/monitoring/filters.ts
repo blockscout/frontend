@@ -90,17 +90,19 @@ const IGNORED_MESSAGES = [
   'Cannot add property revert, object is not extensible',
 ].map((message) => message.toLowerCase());
 
-function isBot(userAgent: string | undefined): boolean {
+function userAgentIncludesAny(userAgent: string | undefined, patterns: ReadonlyArray<string>): boolean {
   if (!userAgent) return false;
 
   const lowerCasedUserAgent = userAgent.toLowerCase();
-  return BOT_PATTERNS.some((pattern) => lowerCasedUserAgent.includes(pattern.toLowerCase()));
+  return patterns.some((pattern) => lowerCasedUserAgent.includes(pattern.toLowerCase()));
+}
+
+function isBot(userAgent: string | undefined): boolean {
+  return userAgentIncludesAny(userAgent, BOT_PATTERNS);
 }
 
 function isHeadlessBrowser(userAgent: string | undefined): boolean {
-  if (!userAgent) return false;
-
-  return HEADLESS_BROWSER_PATTERNS.some((pattern) => userAgent.includes(pattern));
+  return userAgentIncludesAny(userAgent, HEADLESS_BROWSER_PATTERNS);
 }
 
 function isNextJsChunkError(pageUrl: string | undefined): boolean {
