@@ -4,7 +4,8 @@ import React from 'react';
 import * as v from 'valibot';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
-import buildUrl from 'src/api/utils/build-url';
+
+import reportInvalidApiSchema from 'src/shared/monitoring/report-invalid-api-schema';
 
 import { SOLIDITY_SCAN_REPORT } from '../stubs';
 import { SolidityScanSchema } from '../utils/schema';
@@ -39,13 +40,7 @@ export default function useFetchReport({ hash }: Params) {
 
   React.useEffect(() => {
     if (errorMessage === ERROR_NAME) {
-      fetch('/node-api/monitoring/invalid-api-schema', {
-        method: 'POST',
-        body: JSON.stringify({
-          resource: RESOURCE_NAME,
-          url: buildUrl(RESOURCE_NAME, { hash }, undefined, true),
-        }),
-      });
+      reportInvalidApiSchema(RESOURCE_NAME);
     }
   }, [ errorMessage, hash ]);
 

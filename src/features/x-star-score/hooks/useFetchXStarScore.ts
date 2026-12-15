@@ -4,9 +4,9 @@ import React from 'react';
 import * as v from 'valibot';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
-import buildUrl from 'src/api/utils/build-url';
 
 import config from 'src/config';
+import reportInvalidApiSchema from 'src/shared/monitoring/report-invalid-api-schema';
 
 interface Params {
   hash: string;
@@ -40,13 +40,7 @@ export default function useFetchXStarScore({ hash }: Params) {
 
   React.useEffect(() => {
     if (errorMessage === ERROR_NAME) {
-      fetch('/node-api/monitoring/invalid-api-schema', {
-        method: 'POST',
-        body: JSON.stringify({
-          resource: RESOURCE_NAME,
-          url: buildUrl(RESOURCE_NAME, { hash }, undefined, true),
-        }),
-      });
+      reportInvalidApiSchema(RESOURCE_NAME);
     }
   }, [ errorMessage, hash ]);
 
