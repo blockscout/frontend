@@ -114,7 +114,9 @@ test('verified with multiple sources', async({ render, page, mockApiResponse, cr
   await page.getByRole('button', { name: 'View external libraries' }).click();
   await expect(section).toHaveScreenshot();
 
-  await page.getByRole('button', { name: 'Open source code in IDE' }).click();
+  // The open libraries popover closes a frame after pointerdown, and its layer takes down any popover opened before that.
+  // An instant click opens the IDE popover inside that frame; a real press is longer.
+  await page.getByRole('button', { name: 'Open source code in IDE' }).click({ delay: 50 });
   await expect(section).toHaveScreenshot();
 });
 
