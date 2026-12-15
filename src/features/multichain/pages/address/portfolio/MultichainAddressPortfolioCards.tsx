@@ -104,7 +104,7 @@ const MultichainAddressPortfolioCards = ({ isLoading, selectedChainId, onChange,
       cutLength={ cutLength }
       text={ text }
       triggerProps={ TRIGGER_PROPS }
-      defaultExpanded={ initialActiveIndex !== undefined ? initialActiveIndex > cutLength : undefined }
+      defaultExpanded={ initialActiveIndex !== undefined ? initialActiveIndex >= cutLength : undefined }
       flexDir="row"
       alignItems="center"
       gap={ 2 }
