@@ -7,7 +7,7 @@
 | PM | Nikita S. |
 | Designer | Tatyana |
 | Backend | Victor |
-| Minimum API version | Core API v12.2.0 (expected release of blockscout/blockscout#15175) |
+| Minimum API version | Core API v12.2.0 (ships blockscout/blockscout#15175) |
 | Slack channel | — |
 
 ## Context & goal
@@ -54,7 +54,8 @@ slide into the list as they arrive, newest first, and the counter line disappear
   Every transaction is pushed; a block is split into messages of at most 100 transactions (backend
   default), oldest first. Joining is rejected with `{ reason: "disabled" }` when the feed is off.
 - Capability: `core:config_backend` (exists) gains `transaction_broadcast_type` (`"count"` |
-  `"transaction"`), the signal for FR9. The field has to be in the published response types.
+  `"transaction"`), the signal for FR9. The field's type ships in `@blockscout/api-types` 12.2.0
+  (published); the repo's pin has to move to it.
 - Staging with the feed on: https://eth-sepolia.k8s-dev.blockscout.com.
 - RPC fallback: the home RPC data context already receives every block's transactions via the public
   client; FR8 is a change in how it retains them, not a new data source.
