@@ -41,9 +41,9 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@chakra-ui/react": ">=3.36.1",
+    "@chakra-ui/react": ">=3.38.0",
     "@emotion/react": ">=11.14.0",
-    "@internationalized/date": ">=3.12.2",
+    "@internationalized/date": ">=3.12.4",
     "@uidotdev/usehooks": ">=2.4.1",
     "bignumber.js": ">=9.3.1",
     "d3": ">=7.9.0",
