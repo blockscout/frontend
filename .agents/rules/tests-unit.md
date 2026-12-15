@@ -9,9 +9,7 @@ alwaysApply: false
 
 > **Frozen copy.** The general half of this rule, everything from Purpose down, has moved to the home repo,
 > `blockscout/frontend-home`, where it is `.agents/rules/tests-unit.md`. Edit it there, not here: see
-> [Frozen copies](../README.md#frozen-copies).
-
-The unit-test runner here is Vitest, and a test that renders in a browser is a Playwright one.
+> [Frozen copies](../README.md#frozen-copies). What this repo adds is `./tests-unit-local.md`.
 
 ## Purpose
 
