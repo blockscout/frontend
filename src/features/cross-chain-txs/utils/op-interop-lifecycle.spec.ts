@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { InterchainMessage } from '@blockscout/interchain-indexer-types';
+import { MessageStatus } from '@blockscout/interchain-indexer-types';
 
 import * as opInteropMock from 'src/features/cross-chain-txs/mocks/op-interop';
 
@@ -159,6 +160,20 @@ describe('buildOpInteropMessageLifecycle', () => {
       initiated: replacedSource,
       completed: relayWaitingForFinality,
     });
+  });
+
+  it('renders the active relay of an expired message from its own side', () => {
+    expect(build({ ...opInteropMock.completed, status: MessageStatus.MESSAGE_STATUS_EXPIRED }).completed).toStrictEqual(finalRelay);
+  });
+
+  it('hides the relay transaction and timestamp of a replaced relay even when the message still carries them', () => {
+    const message = {
+      ...opInteropMock.relayReplaced,
+      destination_transaction_hash: base.destination_transaction_hash,
+      receive_timestamp: base.receive_timestamp,
+    };
+
+    expect(build(message).completed).toStrictEqual({ ...replacedRelay, expiration: DEADLINE });
   });
 
   it('leaves out the transaction row of a source without a transaction hash', () => {
