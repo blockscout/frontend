@@ -58,6 +58,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/chain/[chain_slug_or_id]/visualize/sol2uml", { "chain_slug_or_id": string }>
     | StaticRoute<"/chakra">
     | StaticRoute<"/contract-verification">
+    | StaticRoute<"/cross-chain-users">
     | StaticRoute<"/deposits">
     | StaticRoute<"/dispute-games">
     | StaticRoute<"/ecosystems">
@@ -66,7 +67,6 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/essential-dapps/[id]", { "id": string }>
     | StaticRoute<"/gas-tracker">
     | StaticRoute<"/hot-contracts">
-    | StaticRoute<"/ictt-users">
     | StaticRoute<"/internal-txs">
     | StaticRoute<"/login">
     | StaticRoute<"/name-services">

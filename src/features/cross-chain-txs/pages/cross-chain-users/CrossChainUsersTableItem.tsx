@@ -14,7 +14,7 @@ interface Props {
   isLoading?: boolean;
 }
 
-const IcttUsersTableItem = ({ data, isLoading }: Props) => {
+const CrossChainUsersTableItem = ({ data, isLoading }: Props) => {
 
   const chainInfo = React.useMemo(() => {
     return {
@@ -41,4 +41,4 @@ const IcttUsersTableItem = ({ data, isLoading }: Props) => {
   );
 };
 
-export default React.memo(IcttUsersTableItem);
+export default React.memo(CrossChainUsersTableItem);

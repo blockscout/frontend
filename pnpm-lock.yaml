@@ -194,8 +194,8 @@ importers:
         specifier: 1.5.3
         version: 1.5.3
       '@blockscout/interchain-indexer-types':
-        specifier: 1.11.0
-        version: 1.11.0
+        specifier: 1.14.0
+        version: 1.14.0
       '@blockscout/multichain-aggregator-types':
         specifier: 2.1.8
         version: 2.1.8
@@ -1706,8 +1706,8 @@ packages:
   '@blockscout/contracts-info-types@1.5.3':
     resolution: {integrity: sha512-J+n4C+H9418r2xcIJLPEpK6WJnhJVRGZVaRzpUpXmcxBkIqzsKqfxBMddaDt5uQX8OnQJyZY3fSkfoGAAfBQaw==}
 
-  '@blockscout/interchain-indexer-types@1.11.0':
-    resolution: {integrity: sha512-vQvnAiqQJVJXmBGtRYeuz64Qlu+IgexSjkI+54VHldic0wIuxbgsgT3HWxYx4p2mZ3Yn/HpCKhcX9ijl2dWJQQ==}
+  '@blockscout/interchain-indexer-types@1.14.0':
+    resolution: {integrity: sha512-nkoXeQYB4YFAa2k+PHX1ZkmTSXpBgZObwRDwYDkFGDpb+ZTMHCG5HWICw116GfBdlnXN0w7w36y5Zc+B7ssBmg==}
 
   '@blockscout/multichain-aggregator-types@2.1.8':
     resolution: {integrity: sha512-j8dqb4h22FYQv3JdYa2pJp30P8YmLW556z/6u/JaT8rQyPylUY1oIZJ5944yhOtJsDUAgwzLsafFiPShTLgRog==}
@@ -14538,7 +14538,7 @@ snapshots:
 
   '@blockscout/contracts-info-types@1.5.3': {}
 
-  '@blockscout/interchain-indexer-types@1.11.0': {}
+  '@blockscout/interchain-indexer-types@1.14.0': {}
 
   '@blockscout/multichain-aggregator-types@2.1.8': {}
 

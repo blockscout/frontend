@@ -672,13 +672,13 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
     },
   },
-  '/ictt-users': {
+  '/cross-chain-users': {
     metadata: {
       title: {
-        'default': '%chain_name% ICTT users',
+        'default': '%chain_name% cross-chain users',
       },
       description: {
-        'default': 'Explore Interchain Token Transfer (ICTT) users and track cross-chain token activity.',
+        'default': 'Explore cross-chain users and track cross-chain token activity.',
       },
     },
     og: OG_ROOT_PAGE,

@@ -352,6 +352,11 @@ const DEPRECATED_ROUTES = [
     destination: '/name-services/domains/:name',
     permanent: true,
   },
+  {
+    source: '/ictt-users',
+    destination: '/cross-chain-users',
+    permanent: true,
+  },
 ];
 
 async function redirects() {
