@@ -12,19 +12,24 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 
-interface Props extends StackProps {}
+interface Props extends StackProps {
+  noLabel?: boolean;
+  isLoading?: boolean;
+  buttonAs?: 'div';
+}
 
-const TimeFormatToggle = (props: Props) => {
+const TimeFormatToggle = ({ noLabel, isLoading, buttonAs, ...props }: Props) => {
   const settings = useSettingsContext();
   const timeFormat = settings?.timeFormat || 'relative';
 
-  const handleClick = React.useCallback(() => {
+  const handleClick = React.useCallback((event: React.MouseEvent) => {
+    event.stopPropagation();
     settings?.toggleTimeFormat();
     analytics.logEvent(analytics.EventTypes.BUTTON_CLICK, { Content: 'Switch time format', Source: 'Table header' });
   }, [ settings ]);
 
   const text = (() => {
-    if (timeFormat === 'relative') {
+    if (timeFormat === 'relative' || noLabel) {
       return null;
     }
 
@@ -42,6 +47,8 @@ const TimeFormatToggle = (props: Props) => {
           selected={ timeFormat === 'absolute' }
           borderRadius="sm"
           verticalAlign="bottom"
+          loadingSkeleton={ isLoading }
+          as={ buttonAs }
         >
           <SpriteIcon name="clock-light" boxSize="14px"/>
         </IconButton>

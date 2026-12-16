@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { AccordionItemProps, AccordionRootProps, GridProps } from '@chakra-ui/react';
-import { Box, Spinner, HStack, Grid, GridItem } from '@chakra-ui/react';
+import type { AccordionItemProps, AccordionRootProps, GridProps, SystemStyleObject } from '@chakra-ui/react';
+import { Box, chakra, Spinner, HStack, Grid, GridItem, useAccordionStyles } from '@chakra-ui/react';
 import React from 'react';
 
 import type { StepStatus } from './types';
@@ -25,18 +25,22 @@ interface TriggerProps {
   isLast: boolean;
   isLoading?: boolean;
   isDisabled?: boolean;
+  endElement?: React.ReactNode;
 }
 
-export const Trigger = ({ status, text, isFirst, isLast, isLoading, isDisabled }: TriggerProps) => {
+export const Trigger = ({ status, text, isFirst, isLast, isLoading, isDisabled, endElement }: TriggerProps) => {
+  const accordionStyles = useAccordionStyles();
+
   const content = (() => {
     switch (status) {
       case 'pending': {
         return (
-          <HStack gap={ 2 }>
+          <HStack gap={ 2 } flexWrap="wrap">
             <Spinner size="md"/>
             <Box color="text.secondary">
               { text }
             </Box>
+            { endElement }
           </HStack>
         );
       }
@@ -55,52 +59,66 @@ export const Trigger = ({ status, text, isFirst, isLast, isLoading, isDisabled }
           }
         })();
         return (
-          <HStack gap={ 2 } color={ color }>
+          <HStack gap={ 2 } flexWrap="wrap" color={ color }>
             <SpriteIcon name={ icon } boxSize={ 5 } isLoading={ isLoading }/>
             <Skeleton loading={ isLoading }>
               { text }
             </Skeleton>
+            { endElement }
           </HStack>
         );
       }
     }
   })();
 
+  const connectorStyles: SystemStyleObject = {
+    position: 'relative',
+    pt: isFirst ? 0 : 1,
+    pb: 1,
+    _before: !isFirst ? {
+      position: 'absolute',
+      left: '9px',
+      bottom: 'calc(100% - 6px)',
+      width: '0',
+      height: '30px',
+      borderColor: 'border.divider',
+      borderLeftWidth: '2px',
+      content: '""',
+    } : undefined,
+    _after: !isLast ? {
+      position: 'absolute',
+      left: '9px',
+      top: 'calc(100% - 6px)',
+      width: '0',
+      height: '6px',
+      borderColor: 'border.divider',
+      borderLeftWidth: '2px',
+      content: '""',
+    } : undefined,
+  };
+
+  // a disabled button swallows the clicks of the controls inside it, so a step without content is a static row
+  if (isDisabled) {
+    return (
+      <chakra.div css={ [ accordionStyles.itemTrigger, connectorStyles, { cursor: 'default' } ] }>
+        { content }
+      </chakra.div>
+    );
+  }
+
   return (
     <AccordionItemTrigger
-      position="relative"
-      pt={ isFirst ? 0 : 1 }
-      pb={ 1 }
-      _before={ !isFirst ? {
-        position: 'absolute',
-        left: '9px',
-        bottom: 'calc(100% - 6px)',
-        width: '0',
-        height: '30px',
-        borderColor: 'border.divider',
-        borderLeftWidth: '2px',
-        content: '""',
-      } : undefined }
-      _after={ !isLast ? {
-        position: 'absolute',
-        left: '9px',
-        top: 'calc(100% - 6px)',
-        width: '0',
-        height: '6px',
-        borderColor: 'border.divider',
-        borderLeftWidth: '2px',
-        content: '""',
-      } : undefined }
+      css={ connectorStyles }
       _open={{
         _after: {
           height: { base: '14px', lg: '6px' },
         },
       }}
-      disabled={ isLoading || isDisabled }
-      noIndicator={ isLoading || isDisabled }
-      cursor={ isDisabled ? 'default' : 'pointer' }
+      disabled={ isLoading }
+      noIndicator={ isLoading }
+      cursor="pointer"
       _disabled={{
-        opacity: isDisabled ? 1 : 'control.disabled',
+        opacity: 'control.disabled',
       }}
     >
       { content }
@@ -150,15 +168,16 @@ export const ItemBody = (props: GridProps) => {
 
 interface ItemRowProps {
   label: string;
+  isLoading?: boolean;
   children: React.ReactNode;
 }
 
-export const ItemRow = ({ label, children }: ItemRowProps) => {
+export const ItemRow = ({ label, isLoading, children }: ItemRowProps) => {
   return (
     <>
-      <GridItem color="text.secondary" py="6px">
+      <Skeleton loading={ isLoading } color="text.secondary" py="6px">
         { label }
-      </GridItem>
+      </Skeleton>
       <GridItem>
         { children }
       </GridItem>

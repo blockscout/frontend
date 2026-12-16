@@ -208,7 +208,7 @@ describe('useNavItems', () => {
     it.each<[ string, Envs, Array<string> ]>([
       [ 'a multichain explorer', ENVS_MAP.multichain, [ 'Chain stats', 'Ecosystems', 'Gas tracker' ] ],
       [ 'a multichain explorer with cross-chain txs', [ ...ENVS_MAP.multichain, ...ENVS_MAP.crossChainTxs ], [ 'Chain stats', 'Ecosystems', 'Gas tracker' ] ],
-      [ 'a chain with cross-chain txs', ENVS_MAP.crossChainTxs, [ 'Chain stats', 'Gas tracker', 'ICTT users' ] ],
+      [ 'a chain with cross-chain txs', ENVS_MAP.crossChainTxs, [ 'Chain stats', 'Gas tracker', 'Cross-chain users' ] ],
     ])('lists the stats items of %s', async(_, envs, expected) => {
       const navItems = await loadNavItems(envs);
 
@@ -286,7 +286,10 @@ describe('useNavItems', () => {
       [ ENVS_MAP.beaconChain, { text: 'Withdrawals', nextRoute: { pathname: '/withdrawals' }, icon: 'navigation/withdrawals', isActive: false } ],
       [ ENVS_MAP.multichain, { text: 'Ecosystems', nextRoute: { pathname: '/ecosystems' }, icon: 'navigation/ecosystems', isActive: false } ],
       [ ENVS_MAP.multichain, { text: 'Verify contract', url: 'https://vera.blockscout.com' } ],
-      [ ENVS_MAP.crossChainTxs, { text: 'ICTT users', nextRoute: { pathname: '/ictt-users' }, icon: 'navigation/ictt_users', isActive: false } ],
+      [
+        ENVS_MAP.crossChainTxs,
+        { text: 'Cross-chain users', nextRoute: { pathname: '/cross-chain-users' }, icon: 'navigation/cross_chain_users', isActive: false },
+      ],
       [ ENVS_MAP.proApi, { text: 'API', url: 'https://dev.blockscout.com/?utm_source=blockscout&utm_medium=navigation', icon: 'navigation/api_docs' } ],
     ])('points "$1.text" at its page', async(envs, expected) => {
       const navItems = await loadNavItems(envs);
@@ -348,7 +351,7 @@ describe('useNavItems', () => {
       [ '/uptime', [ 'Charts & stats', 'Uptime' ], ALL_OPTIONAL_ITEMS ],
       [ '/hot-contracts', [ 'Charts & stats', 'Hot contracts' ], ALL_OPTIONAL_ITEMS ],
       [ '/gas-tracker', [ 'Charts & stats', 'Gas tracker' ] ],
-      [ '/ictt-users', [ 'Charts & stats', 'ICTT users' ], ENVS_MAP.crossChainTxs ],
+      [ '/cross-chain-users', [ 'Charts & stats', 'Cross-chain users' ], ENVS_MAP.crossChainTxs ],
       [ '/api-docs', [ 'API' ] ],
       [ '/api-docs', [], ENVS_MAP.proApi ],
       [ '/contract-verification', [ 'Other', 'Verify contract' ] ],

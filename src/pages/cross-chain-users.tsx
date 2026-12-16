@@ -5,12 +5,12 @@ import React from 'react';
 
 import PageNextJs from 'src/server/PageNextJs';
 
-import IcttUsers from 'src/features/cross-chain-txs/pages/ictt-users/IcttUsers';
+import CrossChainUsers from 'src/features/cross-chain-txs/pages/cross-chain-users/CrossChainUsers';
 
 const Page: NextPage = () => {
   return (
-    <PageNextJs pathname="/ictt-users">
-      <IcttUsers/>
+    <PageNextJs pathname="/cross-chain-users">
+      <CrossChainUsers/>
     </PageNextJs>
   );
 };
