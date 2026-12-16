@@ -8,7 +8,6 @@ import type { InterchainMessage } from '@blockscout/interchain-indexer-types';
 import BlockEntityInterchain from 'src/slices/block/components/entity/BlockEntityInterchain';
 import TxEntityInterchain from 'src/slices/tx/components/entity/TxEntityInterchain';
 
-import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import DetailedInfoTimestamp from 'src/shared/detailed-info/DetailedInfoTimestamp';
 import ChainLabel from 'src/shared/external-chains/ChainLabel';
@@ -119,12 +118,9 @@ interface ExpirationProps {
 
 const LifecycleStepExpiration = ({ deadline, isLoading }: ExpirationProps) => {
   return (
-    <HStack gap={ 2 } textStyle="sm" color="text.primary" fontWeight="normal">
+    <HStack gap={ 1 } textStyle="sm" color="text.primary" fontWeight="normal">
       <Skeleton loading={ isLoading }>Expires</Skeleton>
-      <HStack gap={ 1 }>
-        <TimeFormatToggle ml={ 0 } noLabel isLoading={ isLoading } buttonAs="div"/>
-        <TimeWithTooltip timestamp={ deadline } isLoading={ isLoading }/>
-      </HStack>
+      <TimeWithTooltip timestamp={ deadline } timeFormat="relative" isLoading={ isLoading }/>
     </HStack>
   );
 };
