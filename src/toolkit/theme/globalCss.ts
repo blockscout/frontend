@@ -9,7 +9,7 @@ import scrollbar from './globals/scrollbar';
 
 const webkitAutofillOverrides = {
   WebkitTextFillColor: 'var(--chakra-colors-input-fg)',
-  '-webkit-box-shadow': '0 0 0px 1000px var(--chakra-colors-input-bg) inset',
+  WebkitBoxShadow: '0 0 0px 1000px var(--chakra-colors-input-bg) inset',
   transition: 'background-color 5000s ease-in-out 0s',
 };
 

@@ -7,5 +7,5 @@
   "maxCognitiveBehavior": 20,
   "maxCrap": 80,
   "baseRef": "origin/main",
-  "coverage": { "vitestConfig": "tools/code-complexity/vitest.config.ts" }
+  "coverage": { "vitestConfig": "tools/code-complexity/vitest.config.mts" }
 }

@@ -9,6 +9,9 @@ import { getFeaturePayload } from 'src/config/utils/features';
 import detectWallet from '../utils/detect-wallet';
 import useDetectWalletEip6963 from './useDetectWalletEip6963';
 
+// A query function must not resolve to undefined: react-query logs an error for every such result.
+const NO_WALLET = { wallet: undefined, provider: undefined };
+
 export default function useProvider() {
   const feature = useChainConfig().features.web3Wallet;
   const wallets = getFeaturePayload(feature)?.wallets;
@@ -19,7 +22,7 @@ export default function useProvider() {
     queryKey: [ 'web3-wallet' ],
     queryFn: async() => {
       if (!feature.isEnabled || !wallets) {
-        return;
+        return NO_WALLET;
       }
 
       if (!('ethereum' in window && window.ethereum)) {
@@ -42,14 +45,14 @@ export default function useProvider() {
             shouldShimWeb3: true,
           });
         } else {
-          return;
+          return NO_WALLET;
         }
       }
 
       // have to check again in case provider was not set as window.ethereum in the previous step for MM in FF
       // and also it makes typescript happy
       if (!('ethereum' in window && window.ethereum)) {
-        return;
+        return NO_WALLET;
       }
 
       for (const wallet of wallets) {
@@ -65,9 +68,12 @@ export default function useProvider() {
           return detectedWallet;
         }
       }
+
+      return NO_WALLET;
     },
     enabled: Boolean(feature.isEnabled || !wallets),
-    refetchOnMount: false,
+    // A wallet can show up after detection ran: an EIP-6963 announce after the timeout, or a late window.ethereum.
+    refetchOnMount: ({ state }) => state.data === NO_WALLET ? 'always' : false,
     staleTime: Infinity,
   });
 }

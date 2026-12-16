@@ -15,7 +15,7 @@ What a good test is and what to mock is in `.agents/rules/tests-unit.md`, which 
 | A hook must see the URL it pushed, and `query` never changes. | the router `vitest/lib.tsx` mounts is frozen (`vitest/utils/mockRouter.ts`); the live one is `vitest/utils/routerStandIn.ts` |
 | A spec passes alone and fails in CI. | CI runs the files in random order. See the last constraint |
 | What does a `*.primed.spec.tsx` guard, and why? | `src/server/primedRequests/CONTEXT.md`. The existing specs are the pattern |
-| Where are the projects, the timeouts and the excluded paths set? | `vitest.config.ts` at the repo root |
+| Where are the projects, the timeouts and the excluded paths set? | `vitest.config.mts` at the repo root |
 
 ## Isolation
 

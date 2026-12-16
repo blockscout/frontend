@@ -2,7 +2,7 @@
   "budgetMinutes": 15,
   "timeoutMs": 60000,
   "dryRunTimeoutMinutes": 15,
-  "vitestConfig": "tools/mutation-testing/vitest.config.ts",
+  "vitestConfig": "tools/mutation-testing/vitest.config.mts",
   "ignorePatterns": [
     "**",
     "!/src/**",
@@ -23,7 +23,7 @@
     "!/pnpm-workspace.yaml",
     "!/reset.d.ts",
     "!/tsconfig.json",
-    "!/vitest.config.ts",
+    "!/vitest.config.mts",
     "**/node_modules",
     "**/node_modules_linux",
     "**/dist",

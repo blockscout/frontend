@@ -1,6 +1,6 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
 
-import baseConfig from '../../vitest.config';
+import baseConfig from '../../vitest.config.mjs';
 
 // Primed-request drift tests (src/server/primedRequests/CONTEXT.md) mount whole pages without
 // exercising behaviour, so every mutant they kill is killed incidentally — and they dominate the
