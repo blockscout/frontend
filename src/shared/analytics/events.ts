@@ -33,6 +33,7 @@ export enum EventTypes {
   ADDRESS_WIDGET = 'Address widget',
   TABLE_COLUMNS = 'Table columns',
   RPC_NODE = 'RPC node',
+  HOMEPAGE_TXS_REAL_TIME_FEED = 'Homepage txs real-time feed',
 }
 
 /* eslint-disable  @stylistic/indent */
@@ -197,6 +198,9 @@ Type extends EventTypes.TABLE_COLUMNS ? ({
 } :
 Type extends EventTypes.RPC_NODE ? {
   Action: 'Set' | 'Reset' | 'Connect' | 'Disconnect';
+} :
+Type extends EventTypes.HOMEPAGE_TXS_REAL_TIME_FEED ? {
+  Action: 'On' | 'Off';
 } :
 undefined;
 /* eslint-enable  @stylistic/indent */

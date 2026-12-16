@@ -20,7 +20,6 @@ export const withBlob: schemas['TransactionResponse'] = {
 
 export const itemWithBlob: schemas['Transaction'] = {
   ...withBlob,
-  op_interop_messages: undefined,
 };
 
 export const txBlobs: operations['TransactionController.blobs']['json'] = {

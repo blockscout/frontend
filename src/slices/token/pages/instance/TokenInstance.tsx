@@ -17,7 +17,7 @@ import TokenInstanceMetadataFetcher from 'src/slices/token/pages/instance/TokenI
 import TokenInstancePageTitle from 'src/slices/token/pages/instance/TokenInstancePageTitle';
 import {
   TOKEN_INSTANCE,
-  TOKEN_INFO_ERC_1155,
+  TOKEN_DETAIL_ERC_1155,
 } from 'src/slices/token/stubs';
 
 import TextAd from 'src/features/ads/text/components/TextAd';
@@ -38,7 +38,7 @@ const TokenInstanceContent = () => {
     pathParams: { hash },
     queryOptions: {
       enabled: Boolean(hash && id),
-      placeholderData: TOKEN_INFO_ERC_1155,
+      placeholderData: TOKEN_DETAIL_ERC_1155,
     },
   });
 

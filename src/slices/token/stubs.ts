@@ -49,6 +49,19 @@ export const TOKEN_INFO_ERC_404: schemas['Token'] = {
   type: 'ERC-404',
 };
 
+export const TOKEN_DETAIL_ERC_20: schemas['TokenDetailResponse'] = {
+  ...TOKEN_INFO_ERC_20,
+  burn_address_balances: null,
+  burned_supply: null,
+  calculated_circulating_supply: null,
+};
+
+export const TOKEN_DETAIL_ERC_1155: schemas['TokenDetailResponse'] = {
+  ...TOKEN_DETAIL_ERC_20,
+  circulating_market_cap: null,
+  type: 'ERC-1155',
+};
+
 export const TOKEN_COUNTERS: schemas['TokenCountersResponse'] = {
   token_holders_count: '123456',
   transfers_count: '123456',
@@ -70,12 +83,14 @@ export const TOKEN_HOLDER_ERC_20: schemas['TokenHolderResponse'] = {
   address: ADDRESS_PARAMS,
   value: '1021378038331138520',
   token_id: null,
+  is_burn_address: false,
 };
 
 export const TOKEN_HOLDER_ERC_1155: schemas['TokenHolderResponse'] = {
   address: ADDRESS_PARAMS,
   token_id: '12345',
   value: '1021378038331138520',
+  is_burn_address: false,
 };
 
 export const getTokenHoldersStub = (type?: TokenType | null | undefined, pagination: Record<string, unknown> | null = null):

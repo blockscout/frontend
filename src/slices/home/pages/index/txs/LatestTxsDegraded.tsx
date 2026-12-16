@@ -8,11 +8,13 @@ import type { schemas } from '@blockscout/api-types';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
 import { useHomeRpcDataContext } from 'src/slices/home/contexts/rpc-data-context';
+import { useHomeTxsRealTimeFeedContext } from 'src/slices/home/contexts/txs-real-time-feed-context';
 import { TX } from 'src/slices/tx/stubs/tx';
 
 import { isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
 
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
+import useInitialList from 'src/shared/lists/useInitialList';
 import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
@@ -29,7 +31,12 @@ interface Props {
 const getBaseKey = (tx: schemas['Transaction']): string => tx.hash;
 
 const LatestTxsDegraded = ({ maxNum }: Props) => {
-  const { txs, totalTxs, isError, isLoading, enable } = useHomeRpcDataContext();
+  const { txs, totalTxs, isError, isLoading, enable, setIsTxsRealTime } = useHomeRpcDataContext();
+  const { isOn: isRealTimeFeedOn } = useHomeTxsRealTimeFeedContext();
+
+  React.useEffect(() => {
+    setIsTxsRealTime(isRealTimeFeedOn);
+  }, [ isRealTimeFeedOn, setIsTxsRealTime ]);
 
   React.useEffect(() => {
     enable(true, 'latest-txs');
@@ -40,6 +47,12 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
 
   const items = React.useMemo(() => isLoading ? Array(maxNum).fill(TX) : txs.slice(0, maxNum), [ isLoading, maxNum, txs ]);
   const keys = useUniqueKeys(items, getBaseKey);
+
+  const initialList = useInitialList({
+    data: items,
+    idFn: getBaseKey,
+    enabled: !isLoading,
+  });
 
   if (isError || !isPublicClientAvailable) {
     return <LatestTxsFallback/>;
@@ -57,14 +70,15 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
       <AddressHighlightProvider>
         <Box mb={ 3 } textStyle="sm">
           <TableContainerScrollable>
-            <LatestTxsDegradedNewItems overflow={ overflow } url={ txsUrl } isLoading={ isLoading }/>
+            { !isRealTimeFeedOn && <LatestTxsDegradedNewItems overflow={ overflow } url={ txsUrl } isLoading={ isLoading }/> }
             <TableRoot minW={ LATEST_TXS_TABLE_MIN_WIDTH }>
-              <TableBody>
+              <TableBody { ...(isRealTimeFeedOn ? { borderTopWidth: '1px', borderColor: 'border.divider' } : {}) }>
                 { items.map(((tx, index) => (
                   <LatestTxsItem
                     key={ keys[index] }
                     tx={ tx }
                     isLoading={ isLoading }
+                    animation={ initialList.getAnimationProp(tx) }
                   />
                 ))) }
               </TableBody>

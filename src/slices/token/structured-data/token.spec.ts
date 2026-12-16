@@ -1,6 +1,7 @@
 import { it, expect, afterEach, vi, beforeEach } from 'vitest';
 
 import { tokenInfo as tokenInfoMock } from '../mocks/info';
+import { toTokenDetailModel } from '../utils/model';
 import generateTokenSchema from './token';
 
 beforeEach(() => {
@@ -17,7 +18,7 @@ it('generates correct schema', () => {
   const schema = generateTokenSchema({
     hash: '0x12345',
     apiData: {
-      ...tokenInfoMock,
+      ...toTokenDetailModel(tokenInfoMock),
       symbol_or_name: tokenInfoMock.symbol || tokenInfoMock.name || '',
       description: 'USDT is a stablecoin',
       projectName: 'Tether',

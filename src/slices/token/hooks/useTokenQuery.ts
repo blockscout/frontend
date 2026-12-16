@@ -4,7 +4,7 @@ import useApiQuery from 'src/api/hooks/useApiQuery';
 
 import { useAppContext } from 'src/shell/app/context';
 
-import { TOKEN_INFO_ERC_20 } from 'src/slices/token/stubs';
+import { TOKEN_DETAIL_ERC_20 } from 'src/slices/token/stubs';
 
 export default function useTokenQuery(hash: string) {
   const { apiData } = useAppContext<'/token/[hash]'>();
@@ -13,7 +13,7 @@ export default function useTokenQuery(hash: string) {
     pathParams: { hash },
     queryOptions: {
       enabled: Boolean(hash),
-      placeholderData: TOKEN_INFO_ERC_20,
+      placeholderData: TOKEN_DETAIL_ERC_20,
       initialData: apiData || undefined,
     },
   });

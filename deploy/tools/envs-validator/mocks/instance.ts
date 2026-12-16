@@ -100,6 +100,7 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_HOMEPAGE_CHARTS: toEnvValue([ 'daily_txs' ]),
   NEXT_PUBLIC_HOMEPAGE_STATS: toEnvValue([ 'total_blocks', 'average_block_time', 'total_txs', 'wallet_addresses', 'gas_tracker', 'current_epoch' ]),
   NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG: toEnvValue(heroBannerConfig),
+  NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED: 'on',
   NEXT_PUBLIC_HOT_CONTRACTS_ENABLED: 'true',
   NEXT_PUBLIC_GAS_TRACKER_ENABLED: 'true',
   NEXT_PUBLIC_GAS_TRACKER_UNITS: toEnvValue([ 'gwei' ]),

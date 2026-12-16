@@ -17,6 +17,8 @@ export const userOpsData: operations['Proxy.AccountAbstractionController.operati
       transaction_hash: '0x715fe1474ac7bea3d6f4a03b1c5b6d626675fb0b103be29f849af65e9f1f9c6a',
       entry_point: contract,
       entry_point_version: 'v0.6',
+      exchange_rate: null,
+      historic_exchange_rate: null,
     },
     {
       address: {
@@ -32,6 +34,8 @@ export const userOpsData: operations['Proxy.AccountAbstractionController.operati
       transaction_hash: '0x558d699e7cbc235461d48ed04b8c3892d598a4000f20851760d00dc3513c2e48',
       entry_point: contract,
       entry_point_version: 'v0.6',
+      exchange_rate: null,
+      historic_exchange_rate: null,
     },
     {
       address: {
@@ -47,6 +51,8 @@ export const userOpsData: operations['Proxy.AccountAbstractionController.operati
       transaction_hash: '0xc4c1c38680ec63139411aa2193275e8de44be15217c4256db9473bf0ea2b6264',
       entry_point: contract,
       entry_point_version: 'v0.6',
+      exchange_rate: null,
+      historic_exchange_rate: null,
     },
   ],
   next_page_params: {

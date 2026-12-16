@@ -7,6 +7,7 @@ import type { OnBlockParameter, Chain } from 'viem';
 import type { schemas } from '@blockscout/api-types';
 
 import { formatBlockListData } from 'src/slices/block/utils/format-rpc-data';
+import { prependTxsFeedBatch } from 'src/slices/home/utils/txs-real-time-feed';
 import { formatTxListRpcData } from 'src/slices/tx/utils/format-rpc-data';
 
 import { getPublicClient, isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
@@ -24,6 +25,7 @@ interface HomeRpcDataContext {
   isLoading: boolean;
   isEnabled: boolean;
   enable: (isEnabled: boolean, id: SubscriptionId) => void;
+  setIsTxsRealTime: (isRealTime: boolean) => void;
   subscriptions: Array<SubscriptionId>;
 }
 
@@ -38,6 +40,7 @@ export function HomeRpcDataContextProvider({ children }: { children: React.React
   const [ isLoaded, setIsLoaded ] = React.useState(false);
   const [ isError, setIsError ] = React.useState(false);
   const [ subscriptions, setSubscriptions ] = React.useState<Array<SubscriptionId>>([]);
+  const isTxsRealTimeRef = React.useRef(false);
 
   const isEnabled = isPublicClientAvailable && subscriptions.length > 0;
 
@@ -56,8 +59,13 @@ export function HomeRpcDataContextProvider({ children }: { children: React.React
       return;
     }
 
-    setTxs((prev) => prev.length < ITEMS_LIMIT ? [ ...prev, ...newTxs ].slice(0, ITEMS_LIMIT) : prev);
-    setTotalTxs((prev) => prev + newTxs.length);
+    if (isTxsRealTimeRef.current) {
+      setTxs((prev) => prependTxsFeedBatch(prev, newTxs, ITEMS_LIMIT));
+      setTotalTxs((prev) => Math.min(prev + newTxs.length, ITEMS_LIMIT));
+    } else {
+      setTxs((prev) => prev.length < ITEMS_LIMIT ? [ ...prev, ...newTxs ].slice(0, ITEMS_LIMIT) : prev);
+      setTotalTxs((prev) => prev + newTxs.length);
+    }
     setBlocks((prev) => [ newBlock, ...prev ].filter(Boolean).slice(0, ITEMS_LIMIT));
   }, []);
 
@@ -147,6 +155,16 @@ export function HomeRpcDataContextProvider({ children }: { children: React.React
     });
   }, []);
 
+  const setIsTxsRealTime = React.useCallback((isRealTime: boolean) => {
+    if (isTxsRealTimeRef.current === isRealTime) {
+      return;
+    }
+
+    isTxsRealTimeRef.current = isRealTime;
+    // Real-time mode holds the count at the list length, so the overflow restarts from zero when count mode resumes.
+    setTotalTxs((prev) => Math.min(prev, ITEMS_LIMIT));
+  }, []);
+
   const isLoading = !isError && !isLoaded;
 
   const value = React.useMemo(() => ({
@@ -157,8 +175,9 @@ export function HomeRpcDataContextProvider({ children }: { children: React.React
     isLoading,
     isEnabled,
     enable,
+    setIsTxsRealTime,
     subscriptions,
-  }), [ blocks, txs, totalTxs, isError, isLoading, isEnabled, enable, subscriptions ]);
+  }), [ blocks, txs, totalTxs, isError, isLoading, isEnabled, enable, setIsTxsRealTime, subscriptions ]);
 
   return (
     <HomeRpcDataContext.Provider value={ value }>

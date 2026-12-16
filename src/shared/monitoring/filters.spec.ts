@@ -61,6 +61,8 @@ describe('isIgnoredReport', () => {
 
     it.each([
       'Mozilla/5.0 (X11; Linux x86_64) headless Chrome/126.0.0.0',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 HeadlessChrome/159.0.0.0 Safari/537.36',
+      'Mozilla/5.0 PhantomJS/2.1.1',
       'Mozilla/5.0 phantomjs/2.1.1',
       'selenium/4.0',
       'puppeteer/22.0',

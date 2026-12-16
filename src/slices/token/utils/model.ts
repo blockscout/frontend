@@ -25,6 +25,15 @@ export function toTokenModel(fields: Partial<schemas['Token']>): schemas['Token'
   };
 }
 
+export function toTokenDetailModel(fields: Partial<schemas['TokenDetailResponse']>): schemas['TokenDetailResponse'] {
+  return {
+    ...toTokenModel(fields),
+    burn_address_balances: fields.burn_address_balances ?? null,
+    burned_supply: fields.burned_supply ?? null,
+    calculated_circulating_supply: fields.calculated_circulating_supply ?? null,
+  };
+}
+
 export function toTokenInstanceModel(fields: Partial<schemas['TokenInstance']>): schemas['TokenInstance'] {
   return {
     ...fields,

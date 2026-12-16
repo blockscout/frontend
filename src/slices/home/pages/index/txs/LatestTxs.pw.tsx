@@ -3,6 +3,7 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { HomeTxsRealTimeFeedContextProvider } from 'src/slices/home/contexts/txs-real-time-feed-context';
 import * as txMock from 'src/slices/tx/mocks/list';
 
 import * as socketServer from 'playwright/fixtures/socketServer';
@@ -22,8 +23,13 @@ test('default view +@dark-mode', async({ render, mockApiResponse }) => {
     txMock.withTokenTransfer,
     txMock.withWatchListNames,
   ]);
+  await mockApiResponse('core:config_backend', {});
 
-  const component = await render(<LatestTxs/>);
+  const component = await render(
+    <HomeTxsRealTimeFeedContextProvider>
+      <LatestTxs/>
+    </HomeTxsRealTimeFeedContextProvider>,
+  );
   await expect(component).toHaveScreenshot();
 });
 
@@ -48,10 +54,13 @@ test.describe('small desktop', () => {
         } as schemas['Address'],
       },
     ]);
+    await mockApiResponse('core:config_backend', {});
 
     const component = await render(
       <Box maxW="800px">
-        <LatestTxs/>
+        <HomeTxsRealTimeFeedContextProvider>
+          <LatestTxs/>
+        </HomeTxsRealTimeFeedContextProvider>
       </Box>,
     );
     await expect(component).toHaveScreenshot();
@@ -61,10 +70,13 @@ test.describe('small desktop', () => {
     await mockApiResponse('core:homepage_txs', [
       txMock.withWatchListNames,
     ]);
+    await mockApiResponse('core:config_backend', {});
 
     const component = await render(
       <Box maxW="800px">
-        <LatestTxs/>
+        <HomeTxsRealTimeFeedContextProvider>
+          <LatestTxs/>
+        </HomeTxsRealTimeFeedContextProvider>
       </Box>,
     );
     await expect(component).toHaveScreenshot();
@@ -87,8 +99,15 @@ test.describe('socket', () => {
       txMock.withContractCreation,
       txMock.withTokenTransfer,
     ]);
+    await mockApiResponse('core:config_backend', {});
 
-    const component = await render(<LatestTxs/>, { hooksConfig }, { withSocket: true });
+    const component = await render(
+      <HomeTxsRealTimeFeedContextProvider>
+        <LatestTxs/>
+      </HomeTxsRealTimeFeedContextProvider>,
+      { hooksConfig },
+      { withSocket: true },
+    );
     const socket = await createSocket();
     const channel = await socketServer.joinChannel(socket, 'transactions:new_transaction');
     socketServer.sendMessage(socket, channel, 'transaction', { transaction: 1 });

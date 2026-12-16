@@ -16,7 +16,7 @@ import {
 } from '../mocks/ui';
 import { toEnvValue } from '../test-utils';
 import { getValidationErrors } from '../utils';
-import { footerSchema, homepageSchema, miscSchema, navigationSchema, viewsSchema } from './ui';
+import { footerSchema, homepageSchema, homepageTxsSchema, miscSchema, navigationSchema, viewsSchema } from './ui';
 
 const nonBooleanMessage = (name: string) => `${ name }: Expected "true" or "false" but received "yes"`;
 const picklistMessage = (name: string, allowed: Array<string>, received: string) =>
@@ -96,6 +96,18 @@ describe('homepageSchema', () => {
         'NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG: Invalid JSON: Received "lightpink"',
       ]);
     });
+  });
+});
+
+describe('homepageTxsSchema', () => {
+  it.each([ 'off', 'on', 'hidden' ])('accepts the real-time feed mode %s', (mode) => {
+    expect(getValidationErrors(homepageTxsSchema, { NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED: mode })).toEqual([]);
+  });
+
+  it('rejects an unknown real-time feed mode', () => {
+    expect(getValidationErrors(homepageTxsSchema, { NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED: 'true' })).toEqual([
+      picklistMessage('NEXT_PUBLIC_HOMEPAGE_TXS_REAL_TIME_FEED', [ 'off', 'on', 'hidden' ], 'true'),
+    ]);
   });
 });
 

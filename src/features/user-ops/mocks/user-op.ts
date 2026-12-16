@@ -100,4 +100,6 @@ export const userOpData: schemas['UserOperation'] = {
   consensus: true,
   entry_point_version: 'v0.6',
   index: 0,
+  exchange_rate: null,
+  historic_exchange_rate: null,
 };

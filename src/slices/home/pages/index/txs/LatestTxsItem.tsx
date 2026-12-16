@@ -35,9 +35,10 @@ export const LATEST_TXS_TABLE_MIN_WIDTH = hasValueColumn ? '750px' : '700px';
 interface Props {
   tx: schemas['Transaction'];
   isLoading?: boolean;
+  animation?: string;
 };
 
-const LatestTxsItem = ({ tx, isLoading }: Props) => {
+const LatestTxsItem = ({ tx, isLoading, animation }: Props) => {
   const dataTo = tx.to ? tx.to : tx.created_contract;
 
   const protocolTag = getVisibleProtocolTags(tx.to?.metadata?.tags)[0];
@@ -51,7 +52,7 @@ const LatestTxsItem = ({ tx, isLoading }: Props) => {
   ].filter(Boolean).length;
 
   return (
-    <TableRow>
+    <TableRow animation={ animation }>
       <TableCell w="42px">
         <TxAdditionalInfo tx={ tx } isLoading={ isLoading } my="2px"/>
       </TableCell>
@@ -76,7 +77,7 @@ const LatestTxsItem = ({ tx, isLoading }: Props) => {
               isLoading={ isLoading }
               color="text.secondary"
               flexShrink={ 0 }
-              ml={ 2 }
+              minW="60px"
             />
           </HStack>
         </VStack>
