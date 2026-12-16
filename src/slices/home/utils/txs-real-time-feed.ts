@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import { uniqBy } from 'es-toolkit';
+
+import type { schemas } from '@blockscout/api-types';
 import type { HomeTxsRealTimeFeedMode } from 'src/slices/home/types/config';
 
 import type { ResourcePayload } from 'src/api/resources';
@@ -32,4 +35,15 @@ export function getTxsRealTimeFeedInitialState(cookieValue: string | undefined, 
   }
 
   return mode === 'on';
+}
+
+const getTxHash = (tx: schemas['Transaction']): string => tx.hash;
+
+export function prependTxsFeedBatch(
+  prevTxs: ReadonlyArray<schemas['Transaction']> | undefined,
+  oldestFirstBatch: ReadonlyArray<schemas['Transaction']>,
+  maxNum: number,
+): Array<schemas['Transaction']> {
+  const newestFirstBatch = [ ...oldestFirstBatch ].reverse();
+  return uniqBy([ ...newestFirstBatch, ...(prevTxs ?? []) ], getTxHash).slice(0, maxNum);
 }

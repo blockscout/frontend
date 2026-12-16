@@ -64,7 +64,7 @@ reason.
 | Monitoring provider registry | `src/shared/monitoring/queue.isolated.spec.ts` | The queue is driven with several fake providers, which the registry cannot supply while it lists one. The spec resets the registry around the module-level queue |
 | `next/script` | `AdbutlerBanner.isolated.spec.tsx` | It is a component rendered as JSX, so there is no method call to spy on. Replacing it needs a source change |
 | Specify publisher SDK | `SpecifyBanner.isolated.spec.tsx` | The SDK is a class instantiated inside the feature's client factory. Observing it means replacing the constructor |
-| `phoenix`, through `mockSocket` | `AddressTokenTransfers.isolated.spec.tsx` | The transport is replaced as a module by design |
+| `phoenix`, through `mockSocket` | `AddressTokenTransfers.isolated.spec.tsx`, `LatestTxs.isolated.spec.tsx` | The transport is replaced as a module by design |
 | `next/router`, `next/navigation` | `NextRouterProvider.isolated.spec.tsx` | The router adapter's own spec. The adapter is what wraps those modules |
 | `helia` | `useLoadImageViaIpfs.isolated.spec.ts` | The failure under test is the package throwing while it evaluates, which only a module mock produces |
 | Module singleton | `metrics.isolated.spec.ts` | A second, fresh instance of the module is the behaviour under test |
