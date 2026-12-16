@@ -51,7 +51,7 @@ Lifecycle of an OP interop message
    block hash. Without an explorer for the chain it is plain text.
 8. A replaced Initiated step keeps its Timestamp row. A replaced Completed step has no Timestamp row.
 9. While the status is Initiated, an expiration time is shown beside the Completed step: a relative time
-   ("Expires in 2h") with the usual toggle to an absolute date. It does not tick, has no urgency
+   ("Expires in 2h") with the absolute date in its tooltip, and no toggle. It does not tick, has no urgency
    colouring, and the page never switches the status to Expired by itself. A deadline already in the past
    reads as a time in the past. For every other status the expiration is hidden.
 10. An expired message whose relay was replaced shows "No relay recorded" on Completed, like one that was
@@ -62,6 +62,14 @@ All bridges
 11. Both lifecycle steps are expanded by default, for messages of every bridge.
 12. Apart from requirement 11 and the status tag, messages of other bridges keep their current lifecycle
     view.
+
+Cross-chain users page
+
+13. On every chain with cross-chain transactions, "ICTT users" reads "Cross-chain users": the navigation
+    item, the page title, the browser tab title and description, the column header, the sort options and
+    the empty state.
+14. The page moves from `/ictt-users` to `/cross-chain-users`. The old URL redirects to the new one
+    permanently.
 
 The above holds on desktop and mobile.
 
@@ -105,8 +113,10 @@ The above holds on desktop and mobile.
 - **Status tag on the other surfaces** — the cross-chain transactions list, the cross-chain token
   transfers list, the home page widget, the cross-chain messages on the transaction page. No mockup; the
   tag follows the legend of the node above.
-- No new routes or navigation entries. The one new cross-link is the replaced block number, to the block
-  page of the chain's explorer.
+- **Cross-chain users page** — `/cross-chain-users`, formerly `/ictt-users`: the renamed navigation
+  item, title, column, sort options and empty state. No mockup.
+- No new navigation entries. The one new cross-link is the replaced block number, to the block page of
+  the chain's explorer.
 - There is no mobile mockup; the existing lifecycle layout on mobile is kept.
 
 ## Implementation decisions
@@ -129,8 +139,8 @@ The above holds on desktop and mobile.
   line, as both sit in the step header row.
 - **The expiration time is computed at render** with the shared date and time components; no timer.
 - **Demo.** A `unichain_sepolia` preset is added to the dev server registry. The cross-chain envs for
-  bridge `1004` are committed to `.env.extra` for the demo deploys, as neither instance has the feature
-  configured.
+  bridge `1004` were committed to `.env.extra` for the demo deploys, as neither instance has the feature
+  configured, and removed after the demo.
 
 ## Out of scope
 
