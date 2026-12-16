@@ -42,8 +42,6 @@ const LatestTxs = () => {
     enabled: !isPlaceholderData,
   });
 
-  const isInitialListCaptured = initialList.list.length > 0;
-
   const feedSocket = useHomeTxsFeedSocket({
     maxNum: txsCount,
     isDisabled: !isRealTimeFeedOn || isPlaceholderData || isError,
@@ -86,7 +84,7 @@ const LatestTxs = () => {
                       key={ tx.hash + (isPlaceholderData ? index : '') }
                       tx={ tx }
                       isLoading={ isPlaceholderData }
-                      animation={ isInitialListCaptured ? initialList.getAnimationProp(tx) : undefined }
+                      animation={ initialList.getAnimationProp(tx) }
                     />
                   ))) }
                 </TableBody>

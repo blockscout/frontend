@@ -53,7 +53,6 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
     idFn: getBaseKey,
     enabled: !isLoading,
   });
-  const isInitialListCaptured = initialList.list.length > 0;
 
   if (isError || !isPublicClientAvailable) {
     return <LatestTxsFallback/>;
@@ -79,7 +78,7 @@ const LatestTxsDegraded = ({ maxNum }: Props) => {
                     key={ keys[index] }
                     tx={ tx }
                     isLoading={ isLoading }
-                    animation={ isInitialListCaptured ? initialList.getAnimationProp(tx) : undefined }
+                    animation={ initialList.getAnimationProp(tx) }
                   />
                 ))) }
               </TableBody>
