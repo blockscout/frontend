@@ -1,6 +1,5 @@
 import React from 'react';
 
-import * as statsMock from 'src/slices/chain/stats/mocks';
 import * as txMock from 'src/slices/tx/mocks/details';
 
 import { userOpData } from 'src/features/user-ops/mocks/user-op';
@@ -24,7 +23,6 @@ test.beforeEach(async({ mockEnvs, mockApiResponse }) => {
 test('base view', async({ render, mockTextAd, mockApiResponse }) => {
   await mockTextAd();
   await mockApiResponse('core:user_op', userOpData, { pathParams: { hash: userOpData.hash } });
-  await mockApiResponse('core:stats', { ...statsMock.base, coin_price: '2442.789' });
 
   const component = await render(<UserOp/>, { hooksConfig });
   await component.getByText('View details').click();
@@ -37,7 +35,6 @@ test.describe('mobile', () => {
   test('base view', async({ render, mockTextAd, mockApiResponse }) => {
     await mockTextAd();
     await mockApiResponse('core:user_op', userOpData, { pathParams: { hash: userOpData.hash } });
-    await mockApiResponse('core:stats', { ...statsMock.base, coin_price: '2442.789' });
 
     const component = await render(<UserOp/>, { hooksConfig });
     await component.getByText('View details').click();

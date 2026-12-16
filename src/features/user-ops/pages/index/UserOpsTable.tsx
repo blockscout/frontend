@@ -5,7 +5,6 @@ import React from 'react';
 import type { schemas } from '@blockscout/api-types';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
-import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
 import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
 import { useMultichainContext } from 'src/features/multichain/context';
@@ -36,8 +35,6 @@ const UserOpsTable = ({ items, isLoading, top, showTx, showSender, resetKey }: P
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
   const keys = useUniqueKeys(items, getBaseKey);
 
-  const statsQuery = useStatsQuery({ enabled: !isLoading });
-
   return (
     <AddressHighlightProvider>
       <TableRoot minW="1050px">
@@ -67,7 +64,6 @@ const UserOpsTable = ({ items, isLoading, top, showTx, showSender, resetKey }: P
                 showSender={ showSender }
                 showTx={ showTx }
                 chainData={ chainData }
-                exchangeRate={ statsQuery.isPlaceholderData ? undefined : statsQuery.data?.coin_price ?? undefined }
               />
             );
           }) }
