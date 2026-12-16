@@ -9,7 +9,6 @@ import { getRecentSearchKeywords, saveToRecentKeywords } from 'src/slices/search
 import useSearchWithClusters from 'src/features/name-services/clusters/hooks/useSearchWithClusters';
 
 import * as analytics from 'src/shared/analytics';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 import type { Route } from 'src/shared/router/routes';
 import { useRouter } from 'src/shared/router/useRouter';
@@ -17,6 +16,7 @@ import { useRouter } from 'src/shared/router/useRouter';
 import { Link } from 'src/toolkit/chakra/link';
 import { PopoverBody, PopoverContent, PopoverFooter, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import SearchBarBackdrop from './SearchBarBackdrop';
 import SearchBarInput from './SearchBarInput';

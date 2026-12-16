@@ -12,7 +12,6 @@ import { INTERCHAIN_MESSAGE } from 'src/features/cross-chain-txs/stubs/messages'
 import CsvExport from 'src/features/csv-export/components/CsvExport';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
@@ -21,6 +20,7 @@ import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import AddressTxsFilter from './AddressTxsFilter';
 import useAddressTxsQuery from './useAddressTxsQuery';

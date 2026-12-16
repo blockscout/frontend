@@ -35,7 +35,6 @@ import { useMultichainContext } from 'src/features/multichain/context';
 import ApiDegradationAlert from 'src/shared/api-degradation/ApiDegradationAlert';
 import throwOnAbsentParamError from 'src/shared/errors/throw-on-absent-param-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { routeParams } from 'src/shared/router/routes';
@@ -43,6 +42,7 @@ import { useRouter } from 'src/shared/router/useRouter';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const TAB_LIST_PROPS = {
   marginBottom: 0,

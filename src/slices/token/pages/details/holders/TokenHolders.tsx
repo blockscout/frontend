@@ -10,12 +10,12 @@ import BubblemapsMap from 'src/features/bubblemaps/components/BubblemapsMap';
 import CsvExport from 'src/features/csv-export/components/CsvExport';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TokenHoldersList from './TokenHoldersList';
 import { useTokenHoldersQuery } from './useTokenHoldersQuery';

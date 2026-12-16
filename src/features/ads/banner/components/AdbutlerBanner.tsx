@@ -7,8 +7,8 @@ import React from 'react';
 import type { BannerProps } from '../types/client';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { isBrowser } from 'src/toolkit/utils/isBrowser';
 
 import { connectAdbutler, placeAd, ADBUTLER_ACCOUNT } from '../utils/adbutler-script';

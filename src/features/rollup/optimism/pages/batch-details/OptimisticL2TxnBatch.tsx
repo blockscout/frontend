@@ -15,7 +15,6 @@ import TextAd from 'src/features/ads/text/components/TextAd';
 
 import throwOnAbsentParamError from 'src/shared/errors/throw-on-absent-param-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { generateListStub } from 'src/shared/pagination/utils';
@@ -23,6 +22,7 @@ import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import OptimisticL2TxnBatchDetails from './OptimisticL2TxnBatchDetails';
 import useBatchQuery from './useBatchQuery';

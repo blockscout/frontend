@@ -8,7 +8,6 @@ import type { CrossChainChainsStatsSorting, CrossChainChainsStatsSortingField, C
 import ActionBar from 'src/shell/page/action-bar/ActionBar';
 import PageTitle from 'src/shell/page/title/PageTitle';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
@@ -18,6 +17,7 @@ import getSortValueFromQuery from 'src/shared/sort/get-sort-value-from-query';
 import Sort from 'src/shared/sort/Sort';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { INTERCHAIN_STATS_CHAINS_ITEM } from '../../stubs/messages';
 import { CROSS_CHAIN_USERS_SORT_OPTIONS } from '../../utils/cross-chain-users-sort';

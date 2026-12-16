@@ -18,6 +18,7 @@ export interface SankeyChartWidgetProps extends Omit<ChartContentProps, 'childre
   description?: string;
   href?: string;
   chartUrl?: string;
+  fileNamePostfix?: string;
   containerProps?: FlexProps;
 }
 
@@ -28,6 +29,7 @@ export const SankeyChartWidget = ({
   isLoading,
   href,
   chartUrl,
+  fileNamePostfix,
   containerProps,
   ...rest
 }: SankeyChartWidgetProps) => {
@@ -50,6 +52,7 @@ export const SankeyChartWidget = ({
             description={ description }
             chartRef={ ref }
             chartUrl={ chartUrl }
+            fileNamePostfix={ fileNamePostfix }
           />
         </Box>
       </Flex>

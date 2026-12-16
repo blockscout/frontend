@@ -12,8 +12,9 @@ import NetworkAddToWallet from 'src/features/web3-wallet/components/NetworkAddTo
 import useProvider from 'src/features/web3-wallet/hooks/useProvider';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import * as cookies from 'src/shared/storage/cookies';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import NetworkMenu from './chain-menu/ChainMenu';
 import Settings from './settings/Settings';

@@ -6,7 +6,6 @@ import React from 'react';
 
 import type { ColumnVisibility, TableColumn } from './types';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button } from 'src/toolkit/chakra/button';
@@ -14,6 +13,7 @@ import { CheckboxGroup } from 'src/toolkit/chakra/checkbox';
 import { DrawerBody, DrawerCloseTrigger, DrawerContent, DrawerHeader, DrawerRoot, DrawerTitle, DrawerTrigger } from 'src/toolkit/chakra/drawer';
 import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import ColumnListStatic from './ColumnListStatic';
 

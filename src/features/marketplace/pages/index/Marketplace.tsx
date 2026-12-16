@@ -14,7 +14,6 @@ import useGraphLinks from 'src/features/marketplace/hooks/useGraphLinks';
 
 import config from 'src/config';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Sort from 'src/shared/sort/Sort';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 import type { IconName } from 'src/sprite/SpriteIcon';
@@ -25,6 +24,7 @@ import { Link } from 'src/toolkit/chakra/link';
 import { MenuContent, MenuItem, MenuRoot, MenuTrigger } from 'src/toolkit/chakra/menu';
 import AdaptiveTabs from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MarketplaceDisclaimerModal from '../../components/MarketplaceDisclaimerModal';
 import useMarketplace from '../../hooks/useMarketplace';

@@ -17,6 +17,7 @@ import type useRoutedChainSelect from 'src/features/multichain/hooks/useRoutedCh
 import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
 import ChainSelect, { isAllOption } from 'src/shared/external-chains/ChainSelect';
+import { useChartFileNamePostfix } from 'src/shared/stats/useChartFileNamePostfix';
 
 import type { OnValueChangeHandler } from 'src/toolkit/chakra/select';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -53,6 +54,7 @@ const ChainStatsDetailsCrossChainTxs = ({
   const ref = React.useRef<HTMLDivElement>(null);
 
   const chainsQuery = useApiQuery('interchainIndexer:chains');
+  const fileNamePostfix = useChartFileNamePostfix();
 
   const handleShare = React.useCallback(async() => {
     analytics.logEvent(analytics.EventTypes.PAGE_WIDGET, { Type: 'Share chart', Info: chart.id });
@@ -168,6 +170,7 @@ const ChainStatsDetailsCrossChainTxs = ({
             data={ data }
             title={ chart.title }
             description={ chart.description }
+            fileNamePostfix={ fileNamePostfix }
             isLoading={ isInitialLoading || isLoading }
             chartRef={ ref }
             chartUrl={ window.location.href }

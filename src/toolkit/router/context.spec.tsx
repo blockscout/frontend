@@ -10,7 +10,7 @@ import type { RouterContextValue, RouterLinkProps } from './types';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { Link } from '../chakra/link';
+import { Link, LinkOverlay } from '../chakra/link';
 import { Provider as ChakraProvider } from '../chakra/provider';
 import { RoutedTabs } from '../components/RoutedTabs/index';
 import { RouterProvider } from './context';
@@ -120,6 +120,40 @@ describe('toolkit router context', () => {
 
       expect(screen.queryByTestId('injected-link')).toBeNull();
       expect(screen.getByRole('link', { name: /Docs/ }).getAttribute('target')).toBe('_blank');
+    });
+
+    it('an external Link and LinkOverlay render the href returned by the injected transform', () => {
+      const transformExternalHref = (href: string) => href.replace('?utm_source=blockscout', '');
+
+      renderInChakra(
+        <RouterProvider value={ buildContextValue({ transformExternalHref }) }>
+          <Link href="https://example.com/?utm_source=blockscout" external>Docs</Link>
+          <LinkOverlay href="https://example.com/app?utm_source=blockscout" external>App</LinkOverlay>
+        </RouterProvider>,
+      );
+
+      expect(screen.getByRole('link', { name: /Docs/ }).getAttribute('href')).toBe('https://example.com/');
+      expect(screen.getByRole('link', { name: /App/ }).getAttribute('href')).toBe('https://example.com/app');
+    });
+
+    it('an internal Link is not passed through the external transform', () => {
+      renderInChakra(
+        <RouterProvider value={ buildContextValue({ transformExternalHref: () => 'https://example.com/replaced' }) }>
+          <Link href="/blocks">Blocks</Link>
+        </RouterProvider>,
+      );
+
+      expect(screen.getByTestId('injected-link').getAttribute('href')).toBe('/blocks');
+    });
+
+    it('an external Link keeps its href when no transform is injected', () => {
+      renderInChakra(
+        <RouterProvider value={ buildContextValue() }>
+          <Link href="https://example.com/?utm_source=blockscout" external>Docs</Link>
+        </RouterProvider>,
+      );
+
+      expect(screen.getByRole('link', { name: /Docs/ }).getAttribute('href')).toBe('https://example.com/?utm_source=blockscout');
     });
 
     it('RoutedTabs pushes a shallow tab change through the injected router', async() => {

@@ -15,13 +15,13 @@ import ContractAutoVerificationStatus from 'src/slices/contract/pages/details/co
 import useContractTabs from 'src/slices/contract/pages/details/useContractTabs';
 import { CONTRACT_TAB_IDS } from 'src/slices/contract/utils/tabs';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 import delay from 'src/shared/utils/delay';
 
 import type { Props as RoutedTabsProps } from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { SECOND } from 'src/toolkit/utils/consts';
 
 interface Props extends Pick<RoutedTabsProps, 'leftSlot' | 'leftSlotProps'> {

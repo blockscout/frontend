@@ -10,6 +10,7 @@ import type { LineChartAxesConfigFn } from 'src/toolkit/components/charts/line/t
 import { useSettingsContext } from 'src/shell/top-bar/settings/context';
 
 import { useChartsConfig } from 'src/shared/stats/line-chart-config';
+import { useChartFileNamePostfix } from 'src/shared/stats/useChartFileNamePostfix';
 import TagGroupSelect from 'src/shared/tags/select/TagGroupSelect';
 
 import { Heading } from 'src/toolkit/chakra/heading';
@@ -85,6 +86,7 @@ interface Props {
 const UptimeCharts = ({ historyData, isLoading }: Props) => {
   const [ interval, setInterval ] = React.useState<IntervalId>('3h');
   const chartsConfig = useChartsConfig();
+  const fileNamePostfix = useChartFileNamePostfix();
 
   const { isLocalTime } = useSettingsContext() ?? { isLocalTime: true };
 
@@ -243,6 +245,7 @@ const UptimeCharts = ({ historyData, isLoading }: Props) => {
             charts={ tpsCharts }
             isLoading={ isLoading }
             isError={ false }
+            fileNamePostfix={ fileNamePostfix }
             axesConfig={ axesConfig }
             noEmptyStateIcon
           />
@@ -253,6 +256,7 @@ const UptimeCharts = ({ historyData, isLoading }: Props) => {
             charts={ gasCharts }
             isLoading={ isLoading }
             isError={ false }
+            fileNamePostfix={ fileNamePostfix }
             axesConfig={ axesConfig }
             noEmptyStateIcon
           />
@@ -263,6 +267,7 @@ const UptimeCharts = ({ historyData, isLoading }: Props) => {
             charts={ blockIntervalCharts }
             isLoading={ isLoading }
             isError={ false }
+            fileNamePostfix={ fileNamePostfix }
             axesConfig={ axesConfig }
             noEmptyStateIcon
           />

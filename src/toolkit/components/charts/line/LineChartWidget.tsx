@@ -27,6 +27,7 @@ export interface LineChartWidgetProps extends FlexProps {
   chartUrl?: string;
   axesConfig?: LineChartAxesConfigFn;
   menuItems?: Array<ChartMenuItemId>;
+  fileNamePostfix?: string;
   noWatermark?: boolean;
   noEmptyStateIcon?: boolean;
 };
@@ -43,6 +44,7 @@ export const LineChartWidget = React.memo(({
   chartUrl,
   axesConfig,
   menuItems,
+  fileNamePostfix,
   noWatermark,
   noEmptyStateIcon,
   ...rest
@@ -101,6 +103,7 @@ export const LineChartWidget = React.memo(({
               items={ menuItems }
               title={ title }
               description={ description }
+              fileNamePostfix={ fileNamePostfix }
               chartUrl={ chartUrl }
               isLoading={ isLoading }
               chartRef={ ref }

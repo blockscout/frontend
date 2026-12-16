@@ -2,10 +2,10 @@
 
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'src/toolkit/chakra/tabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import type { SettingsModalTab, SettingsModalTabId } from './registry';
 

@@ -60,6 +60,17 @@ const ROUTER_FRAMEWORK_MODULES = [
 ];
 const ROUTER_FRAMEWORK_MODULE_NAMES = ROUTER_FRAMEWORK_MODULES.map((module) => module.name);
 
+const TOOLKIT_PACKAGED_FOLDERS = [ 'chakra', 'components', 'hooks', 'router', 'theme', 'utils' ];
+const TOOLKIT_PACKAGED_GLOBS = TOOLKIT_PACKAGED_FOLDERS.map((folder) => `src/toolkit/${ folder }/**`);
+const TOOLKIT_TEST_GLOBS = [ 'src/toolkit/**/*.pw.tsx', 'src/toolkit/**/*.spec.{ts,tsx}' ];
+
+// the published package carries whatever these folders import (src/toolkit/CONTEXT.md)
+const TOOLKIT_APP_MODULE_RESTRICTION = {
+  regex: `^(src/(?!toolkit/(${ TOOLKIT_PACKAGED_FOLDERS.join('|') })/|sprite/icons/)|configs/)`,
+  message: 'The packaged toolkit folders import only each other, declared packages and icon files from "src/sprite/icons". ' +
+    'Pass an application value in through a prop or a toolkit context instead.',
+};
+
 const ROUTER_FRAMEWORK_ALLOWED_FILES = [
   'src/shared/router/NextRouterProvider.tsx',
   'src/shared/router/routes.ts',
@@ -206,7 +217,7 @@ const APP_CONFIG_MODULE_GLOBS = [
 const APP_CONFIG_COMPANION_GLOBS = [ '**/types/config.ts', '**/mocks/config.ts' ];
 
 const APP_CONFIG_ELEMENTS = [
-  { type: 'app-config-envs', pattern: 'src/config/utils/envs.ts', mode: 'full' },
+  { type: 'app-config-envs', pattern: [ 'src/config/utils/envs.ts', 'src/toolkit/utils/envs.ts' ], mode: 'full' },
   { type: 'app-config-root', pattern: 'src/config/**', mode: 'full' },
   { type: 'app-config-module', pattern: APP_CONFIG_MODULE_GLOBS.map((glob) => glob.replace('**/config.ts', '**/!(types|mocks)/config.ts')), mode: 'full' },
   { type: 'app-config-spec', pattern: 'src/**/config.spec.ts', mode: 'full' },
@@ -595,7 +606,12 @@ export default tseslint.config(
             message: APP_CONFIG_ENVS_MESSAGE,
           },
           {
-            from: { type: [ 'app-config-module', 'app-config-root' ] },
+            from: { type: [ 'app-config-module', 'app-config-root', 'app-config-envs' ] },
+            allow: { to: { type: 'app-config-envs' } },
+          },
+          {
+            // the toolkit owns the env reader and reads its own theme variables with it (src/toolkit/CONTEXT.md)
+            from: { path: [ ...TOOLKIT_PACKAGED_GLOBS, 'src/toolkit/package/**' ] },
             allow: { to: { type: 'app-config-envs' } },
           },
         ],
@@ -831,8 +847,21 @@ export default tseslint.config(
       'src/toolkit/package/**',
     ],
     rules: {
-      // toolkit components import @chakra-ui/react directly; the package stays framework-neutral, so only the router ban applies
-      'no-restricted-imports': [ 'error', { paths: ROUTER_FRAMEWORK_MODULES } ],
+      // toolkit components import @chakra-ui/react directly; the package stays framework-neutral, so the router ban applies
+      'no-restricted-imports': [ 'error', { paths: ROUTER_FRAMEWORK_MODULES, patterns: [ TOOLKIT_APP_MODULE_RESTRICTION ] } ],
+    },
+  },
+  {
+    files: [
+      'src/toolkit/hooks/**',
+      'src/toolkit/theme/**',
+      'src/toolkit/utils/**',
+    ],
+    rules: {
+      'no-restricted-imports': [ 'error', {
+        paths: RESTRICTED_MODULES_WITH_VENDORS.paths,
+        patterns: [ ...RESTRICTED_MODULES_WITH_VENDORS.patterns, TOOLKIT_APP_MODULE_RESTRICTION ],
+      } ],
     },
   },
   {
@@ -842,6 +871,22 @@ export default tseslint.config(
         paths: RESTRICTED_MODULES_WITH_VENDORS.paths.filter((path) => !ROUTER_FRAMEWORK_MODULE_NAMES.includes(path.name)),
         patterns: RESTRICTED_MODULES_WITH_VENDORS.patterns,
       } ],
+    },
+  },
+  {
+    files: [ 'src/toolkit/router/**' ],
+    rules: {
+      'no-restricted-imports': [ 'error', {
+        paths: RESTRICTED_MODULES_WITH_VENDORS.paths.filter((path) => !ROUTER_FRAMEWORK_MODULE_NAMES.includes(path.name)),
+        patterns: [ ...RESTRICTED_MODULES_WITH_VENDORS.patterns, TOOLKIT_APP_MODULE_RESTRICTION ],
+      } ],
+    },
+  },
+  {
+    // a test is not bundled into the package, so it may reach the application for fixtures and helpers
+    files: TOOLKIT_TEST_GLOBS,
+    rules: {
+      'no-restricted-imports': [ 'error', { paths: ROUTER_FRAMEWORK_MODULES } ],
     },
   },
 

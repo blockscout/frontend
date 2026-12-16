@@ -7,14 +7,13 @@ import { type FieldError, type FieldErrorsImpl, type Merge } from 'react-hook-fo
 import type { FormFields, FormFieldTag } from '../types';
 import type { PublicTagType } from 'src/features/address-metadata/types/api';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import AddButton from 'src/toolkit/components/buttons/AddButton';
 import RemoveButton from 'src/toolkit/components/buttons/RemoveButton';
 import { FormFieldColor } from 'src/toolkit/components/forms/fields/FormFieldColor';
 import { FormFieldText } from 'src/toolkit/components/forms/fields/FormFieldText';
 import { FormFieldUrl } from 'src/toolkit/components/forms/fields/FormFieldUrl';
 import { colorValidator } from 'src/toolkit/components/forms/validators/color';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MetadataTag from '../../../components/tag/MetadataTag';
 import TagSubmitionFieldTagIcon from './TagSubmitionFieldTagIcon';

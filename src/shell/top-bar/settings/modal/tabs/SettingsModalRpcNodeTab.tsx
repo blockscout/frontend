@@ -3,7 +3,7 @@
 import { Text } from '@chakra-ui/react';
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import SettingsRpcNode from '../../fields/rpc-node/SettingsRpcNode';
 import SettingsSectionTitle from '../../parts/SettingsSectionTitle';

@@ -13,12 +13,12 @@ import TextAd from 'src/features/ads/text/components/TextAd';
 import { CELO_EPOCH } from 'src/features/chain-variants/celo/stubs/epoch';
 
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import { Tag } from 'src/toolkit/chakra/tag';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import EpochDetails from './EpochDetails';
 

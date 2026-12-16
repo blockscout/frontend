@@ -9,9 +9,9 @@ import type * as multichain from '@blockscout/multichain-aggregator-types';
 import multichainConfig from 'src/features/multichain/chains-config';
 
 import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import SearchResultItemAddress from './items/SearchResultItemAddress';
 import SearchResultItemBlock from './items/SearchResultItemBlock';

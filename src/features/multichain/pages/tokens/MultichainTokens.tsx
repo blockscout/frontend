@@ -18,7 +18,6 @@ import { useChainValue } from 'src/features/multichain/hooks/useChainValue';
 import { TOKEN } from 'src/features/multichain/stubs';
 
 import PopoverFilter from 'src/shared/filters/PopoverFilter';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { useDebouncedFilterChange } from 'src/shared/pagination/useDebouncedFilterChange';
@@ -26,6 +25,7 @@ import { generateListStub } from 'src/shared/pagination/utils';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const getChainIdFilterValue = (chainIds: Array<string>) => {
   return chainIds.includes('all') ? undefined : chainIds.filter(Boolean);

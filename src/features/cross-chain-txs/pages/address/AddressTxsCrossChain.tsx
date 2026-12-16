@@ -4,8 +4,9 @@ import React from 'react';
 
 import ActionBar from 'src/shell/page/action-bar/ActionBar';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TransactionsCrossChainContent from '../../components/txs/TransactionsCrossChainContent';
 import type { Props } from '../../components/txs/TransactionsCrossChainContent';

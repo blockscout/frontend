@@ -12,7 +12,6 @@ import TxPendingAlert from 'src/slices/tx/components/TxPendingAlert';
 import TxSocketAlert from 'src/slices/tx/components/TxSocketAlert';
 import type { TxQuery } from 'src/slices/tx/hooks/useTxQuery';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import compareBns from 'src/shared/numbers/compareBns';
 import Pagination from 'src/shared/pagination/Pagination';
@@ -21,6 +20,7 @@ import { default as getNextSortValueShared } from 'src/shared/sort/get-next-sort
 import Sort from 'src/shared/sort/Sort';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import InternalTxsZeroValueSwitch from '../../components/InternalTxsZeroValueSwitch';
 import { useInternalTxsPaginatedQuery } from '../../hooks/useInternalTxsPaginatedQuery';

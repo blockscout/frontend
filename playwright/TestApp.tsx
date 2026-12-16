@@ -103,7 +103,7 @@ const TestApp = ({ children, withSocket, appContext, marketplaceContext = defaul
 
   return (
     <RouterProvider value={ routerContext }>
-      <ChakraProvider>
+      <ChakraProvider defaultTheme={ config.shell.topBar.colorTheme.default?.colorMode }>
         <SpriteInjector/>
         <QueryClientProvider client={ queryClient }>
           <SocketProvider url={ withSocket ? `ws://${ config.app.host }:${ socketPort }` : undefined }>

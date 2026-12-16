@@ -9,6 +9,7 @@ import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 
 import config from 'src/config';
 import { useChartsConfig } from 'src/shared/stats/line-chart-config';
+import { useChartFileNamePostfix } from 'src/shared/stats/useChartFileNamePostfix';
 
 import { LineChartWidget } from 'src/toolkit/components/charts/line/LineChartWidget';
 
@@ -22,6 +23,7 @@ const AddressCoinBalanceChart = ({ addressHash }: Props) => {
     pathParams: { hash: addressHash },
   });
   const chartsConfig = useChartsConfig();
+  const fileNamePostfix = useChartFileNamePostfix();
 
   const charts = React.useMemo(() => {
     if (!data) {
@@ -46,6 +48,7 @@ const AddressCoinBalanceChart = ({ addressHash }: Props) => {
     <LineChartWidget
       isError={ isError }
       title="Balances"
+      fileNamePostfix={ fileNamePostfix }
       charts={ charts }
       isLoading={ isPending }
       h="300px"

@@ -10,12 +10,12 @@ import InternalTxsZeroValueSwitch from 'src/slices/internal-tx/components/Intern
 
 import CsvExport from 'src/features/csv-export/components/CsvExport';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import AddressTxsFilter from '../txs/AddressTxsFilter';
 import useAddressInternalTxsQuery from './useAddressInternalTxsQuery';

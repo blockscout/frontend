@@ -2,13 +2,14 @@
 
 import { defaultsDeep } from 'es-toolkit/compat';
 
-import config from 'src/config';
-
+import { getEnvValue, parseEnvJson } from '../../utils/envs';
 import { DEFAULT_THEME_COLORS, PALETTE_COLORS } from './colorsDefault';
+
+const themeOverrides = parseEnvJson<Record<string, unknown>>(getEnvValue('NEXT_PUBLIC_COLOR_THEME_OVERRIDES')) || {};
 
 const colors = {
   ...PALETTE_COLORS,
-  theme: defaultsDeep(config.shell.topBar.colorTheme.overrides, DEFAULT_THEME_COLORS),
+  theme: defaultsDeep(themeOverrides, DEFAULT_THEME_COLORS),
 };
 
 export default colors;

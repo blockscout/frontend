@@ -4,11 +4,10 @@ import React from 'react';
 
 import PageTitle from 'src/shell/page/title/PageTitle';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { useColorMode } from 'src/toolkit/chakra/color-mode';
 import { Switch } from 'src/toolkit/chakra/switch';
 import { TabsList, TabsRoot, TabsTrigger } from 'src/toolkit/chakra/tabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import AccordionsShowcase from './tabs/Accordion';
 import AlertShowcase from './tabs/Alert';

@@ -7,12 +7,11 @@ import React from 'react';
 
 import TextAd from 'src/features/ads/text/components/TextAd';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { Heading } from 'src/toolkit/chakra/heading';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   title: string;

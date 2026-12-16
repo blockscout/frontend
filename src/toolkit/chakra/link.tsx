@@ -6,10 +6,9 @@ import React from 'react';
 
 import type { RouterLinkProps, Url } from '../router/types';
 
-import stripUtmParams from 'src/shared/links/strip-utm-params';
 import ArrowIcon from 'src/sprite/icons/link_external.svg';
 
-import { useLink } from '../router/context';
+import { useExternalHref, useLink } from '../router/context';
 import { Skeleton } from './skeleton';
 
 export const LinkExternalIcon = ({ color, ...rest }: IconProps) => (
@@ -62,11 +61,9 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
     const RouterLink = useLink();
     const { chakra, router } = splitProps(props);
     const { external, loading, href, children, disabled, noIcon, iconColor, className, ...rest } = chakra;
+    const processedHref = useExternalHref(href);
 
     if (external) {
-      // Strip UTM parameters from external links if in private mode
-      const processedHref = typeof href === 'string' ? stripUtmParams(href) : href;
-
       return (
         <Skeleton loading={ loading } ref={ ref as React.ForwardedRef<HTMLDivElement> } asChild>
           <ChakraLink
@@ -112,11 +109,9 @@ export const LinkOverlay = React.forwardRef<HTMLAnchorElement, LinkProps>(
     const RouterLink = useLink();
     const { chakra, router } = splitProps(props);
     const { children, external, loading, href, noIcon, iconColor, ...rest } = chakra;
+    const processedHref = useExternalHref(href);
 
     if (external) {
-      // Strip UTM parameters from external links if in private mode
-      const processedHref = typeof href === 'string' ? stripUtmParams(href) : href;
-
       return (
         <ChakraLinkOverlay
           ref={ ref }

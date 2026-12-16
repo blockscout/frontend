@@ -12,7 +12,6 @@ import { AddressHighlightProvider } from 'src/slices/address/contexts/address-hi
 import { TOKEN_INSTANCE_ITEM } from 'src/slices/token/stubs';
 
 import ResetFilterButton from 'src/shared/filters/ResetFilterButton';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
@@ -20,6 +19,8 @@ import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { generateListStub } from 'src/shared/pagination/utils';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TokenInventoryItem from './TokenInventoryItem';
 

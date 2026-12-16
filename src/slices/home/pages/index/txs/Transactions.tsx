@@ -11,10 +11,10 @@ import { layerLabels } from 'src/features/rollup/common/utils/layer';
 import LatestOptimisticDeposits from 'src/features/rollup/optimism/pages/home/LatestOptimisticDeposits';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { Heading } from 'src/toolkit/chakra/heading';
 import AdaptiveTabs from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import LatestTxs from './LatestTxs';
 import LatestTxsRealTimeFeedSwitch from './LatestTxsRealTimeFeedSwitch';

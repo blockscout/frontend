@@ -8,10 +8,10 @@ import type { MetadataTag as TMetadataTag } from './types';
 import { isHiddenTag } from 'src/features/address-metadata/utils/is-hidden-tag';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { Badge } from 'src/toolkit/chakra/badge';
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MetadataTag from './MetadataTag';
 

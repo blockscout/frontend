@@ -22,7 +22,6 @@ import { BRIDGED_TOKENS_SORT_COLLECTION } from 'src/features/cross-chain-txs/uti
 
 import config from 'src/config';
 import PopoverFilter from 'src/shared/filters/PopoverFilter';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
@@ -30,6 +29,7 @@ import Sort from 'src/shared/sort/Sort';
 
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const bridgedTokensFeature = config.features.bridgedTokens;
 const crossChainTxsFeature = config.features.crossChainTxs;

@@ -2,10 +2,16 @@
 
 import type { ThemingConfig } from '@chakra-ui/react';
 
-import config from 'src/config';
+import { getEnvValue, parseEnvJson } from '../../utils/envs';
 
-export const BODY_TYPEFACE = config.misc.fonts.body?.name ?? 'Inter, InterFallback';
-export const HEADING_TYPEFACE = config.misc.fonts.heading?.name ?? 'Poppins';
+interface FontFamily {
+  readonly name?: string;
+}
+
+const readTypeface = (envName: string): string | undefined => parseEnvJson<FontFamily>(getEnvValue(envName))?.name;
+
+export const BODY_TYPEFACE = readTypeface('NEXT_PUBLIC_FONT_FAMILY_BODY') ?? 'Inter, InterFallback';
+export const HEADING_TYPEFACE = readTypeface('NEXT_PUBLIC_FONT_FAMILY_HEADING') ?? 'Poppins';
 
 export const fonts: Exclude<ThemingConfig['tokens'], undefined>['fonts'] = {
   heading: { value: `${ HEADING_TYPEFACE }, sans-serif` },

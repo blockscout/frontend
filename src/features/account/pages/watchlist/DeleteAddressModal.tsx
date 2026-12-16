@@ -9,7 +9,7 @@ import useApiFetch from 'src/api/hooks/useApiFetch';
 
 import DeleteModal from 'src/features/account/components/DeleteModal';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 type Props = {
   open: boolean;

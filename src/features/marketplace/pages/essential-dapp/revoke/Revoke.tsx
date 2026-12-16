@@ -14,7 +14,6 @@ import essentialDappsChainsConfig from 'src/features/marketplace/chains-config/e
 
 import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useQueryParams } from 'src/shared/router/useQueryParams';
 import { useRouter } from 'src/shared/router/useRouter';
@@ -23,6 +22,7 @@ import { Button } from 'src/toolkit/chakra/button';
 import { EmptyState } from 'src/toolkit/chakra/empty-state';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import AddressEntity from './components/AddressEntity';
 import ChainSelect from './components/ChainSelect';

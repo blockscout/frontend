@@ -13,7 +13,6 @@ import ChainUtilization from 'src/slices/chain/ChainUtilization';
 import ChainSelect from 'src/features/multichain/components/ChainSelect';
 import { useChainValue } from 'src/features/multichain/hooks/useChainValue';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { generateListStub } from 'src/shared/pagination/utils';
@@ -24,6 +23,7 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Link } from 'src/toolkit/chakra/link';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MultichainBlocksContent from './MultichainBlocksContent';
 

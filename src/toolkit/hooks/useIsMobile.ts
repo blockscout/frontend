@@ -4,7 +4,7 @@ import { useBreakpointValue } from '@chakra-ui/react';
 
 // The default behavior of useBreakpointValue was changed in the commit - https://github.com/chakra-ui/chakra-ui/commit/7f30a7b7eebae236b55fe639a202bbf354677143
 // So, with ssr = true during the initial render it will return base value, which breaks sizes calculated on mount
-// Since we don't use SSR in our project, the default value should be false
-export default function useIsMobile(ssr = false) {
+// The explorer does not render the breakpoint-dependent parts on the server, so the default is false
+export function useIsMobile(ssr = false): boolean | undefined {
   return useBreakpointValue({ base: true, lg: false }, { ssr });
 }

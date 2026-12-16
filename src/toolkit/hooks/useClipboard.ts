@@ -3,10 +3,9 @@
 import { useCopyToClipboard } from '@uidotdev/usehooks';
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { SECOND } from '../utils/consts';
 import { useDisclosure } from './useDisclosure';
+import { useIsMobile } from './useIsMobile';
 
 // NOTE: If you don't need the disclosure and the timeout features, please use the useCopyToClipboard hook directly
 export function useClipboard(text: string, timeout = SECOND) {
