@@ -247,8 +247,11 @@ describe('LatestTxsDegraded', () => {
     mockApiAndRpc({ api, rpc: FIRST_BLOCK_NODE });
 
     await renderWithSwitchOn();
-    await waitFor(() => expect(getRowHashes()).toHaveLength(5));
-    getRows().forEach((row) => expect(getCssText(row)).not.toContain('fade-in'));
+    // The rows are recorded as the initial ones a render after they first show, and carry the animation until then.
+    await waitFor(() => {
+      expect(getRowHashes()).toEqual(FIRST_BLOCK_HASHES.toReversed().slice(0, 5));
+      getRows().forEach((row) => expect(getCssText(row)).not.toContain('fade-in'));
+    });
 
     await pollNextBlock();
 
