@@ -15,13 +15,15 @@ interface Props {
 }
 
 const LatestTxsDegradedNewItems = ({ overflow, url, isLoading }: Props) => {
-  const [ num, setNum ] = useGradualIncrement(0);
+  const [ num, incrementNum ] = useGradualIncrement(0);
+  const countedOverflowRef = React.useRef(0);
 
   React.useEffect(() => {
-    if (!isLoading && overflow > 0) {
-      setNum(overflow);
+    if (!isLoading && overflow > countedOverflowRef.current) {
+      incrementNum(overflow - countedOverflowRef.current);
+      countedOverflowRef.current = overflow;
     }
-  }, [ isLoading, overflow, setNum ]);
+  }, [ isLoading, overflow, incrementNum ]);
 
   return (
     <SocketNewItemsNotice

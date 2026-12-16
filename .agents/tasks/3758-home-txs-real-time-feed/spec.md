@@ -41,7 +41,8 @@ slide into the list as they arrive, newest first, and the counter line disappear
 7. Toggle changes log an analytics event with the new state, through the shared analytics facade, so
    it reaches every enabled provider (Mixpanel, PostHog).
 8. The RPC-degraded variant of the widget supports the same toggle: when on, new transactions from each
-   polled block are prepended, keeping the five newest, and the overflow counter line is hidden.
+   polled block are prepended with the same fade-in animation, keeping the five newest, and the overflow
+   counter line is hidden.
 9. When the env is `off` or `on` but the backend does not broadcast transaction objects — the backend
    config's `transaction_broadcast_type` is not `transaction`, or the field is absent (older backend) —
    the toggle is hidden as if the env were `hidden`. Support is per-instance and off by default. While
