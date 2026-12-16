@@ -27,8 +27,10 @@ An application value reaches a toolkit component one of three ways:
 - **A prop**, when a few call sites own the value.
 - **The router context**, when every instance needs it.
 - **An env variable read in the toolkit**, only for a value the theme needs at module load, before any
-  provider exists(for example, the color overrides or the font families). The names are part of the package's contract, since other applications set them in its own
-  `window.__envs`.
+  provider exists (for example, the color overrides or the font families). One exception: the tooltip
+  reads `NEXT_PUBLIC_APP_INSTANCE` to stay open for Playwright screenshots, a name the env reader reads
+  anyway. The names are part of the package's contract, since other applications set them in their own
+  `window.__envs`. The list is in `package/README.md` ("Environment variables"); a new read adds its row.
 
 ## Types in the public declarations
 

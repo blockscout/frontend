@@ -2,11 +2,9 @@
 
 import type { ThemingConfig } from '@chakra-ui/react';
 
-import { getEnvValue, parseEnvJson } from '../../utils/envs';
+import type { FontFamily } from '../types';
 
-interface FontFamily {
-  readonly name?: string;
-}
+import { getEnvValue, parseEnvJson } from '../../utils/envs';
 
 const readTypeface = (envName: string): string | undefined => parseEnvJson<FontFamily>(getEnvValue(envName))?.name;
 

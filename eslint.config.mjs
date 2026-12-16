@@ -66,7 +66,7 @@ const TOOLKIT_TEST_GLOBS = [ 'src/toolkit/**/*.pw.tsx', 'src/toolkit/**/*.spec.{
 
 // the published package carries whatever these folders import (src/toolkit/CONTEXT.md)
 const TOOLKIT_APP_MODULE_RESTRICTION = {
-  regex: `^(src/(?!toolkit/(${ TOOLKIT_PACKAGED_FOLDERS.join('|') })/|sprite/icons/)|configs/)`,
+  regex: `^(src/(?!toolkit/(${ TOOLKIT_PACKAGED_FOLDERS.join('|') })/|sprite/icons/)|configs/|public/|playwright/|vitest/)`,
   message: 'The packaged toolkit folders import only each other, declared packages and icon files from "src/sprite/icons". ' +
     'Pass an application value in through a prop or a toolkit context instead.',
 };
@@ -610,7 +610,7 @@ export default tseslint.config(
             allow: { to: { type: 'app-config-envs' } },
           },
           {
-            // the toolkit owns the env reader and reads its own theme variables with it (src/toolkit/CONTEXT.md)
+            // the toolkit owns the env reader and reads its own theme variables with it, plus NEXT_PUBLIC_APP_INSTANCE in the tooltip (src/toolkit/CONTEXT.md)
             from: { path: [ ...TOOLKIT_PACKAGED_GLOBS, 'src/toolkit/package/**' ] },
             allow: { to: { type: 'app-config-envs' } },
           },
@@ -886,7 +886,7 @@ export default tseslint.config(
     // a test is not bundled into the package, so it may reach the application for fixtures and helpers
     files: TOOLKIT_TEST_GLOBS,
     rules: {
-      'no-restricted-imports': [ 'error', { paths: ROUTER_FRAMEWORK_MODULES } ],
+      'no-restricted-imports': [ 'error', RESTRICTED_MODULES ],
     },
   },
 

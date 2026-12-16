@@ -34,8 +34,9 @@ Three rules. ESLint enforces all of them (`eslint.config.mjs`), so a violation f
   export freely.
 - **Outside `src/`.** `playwright/`, `vitest/`, `deploy/` and `tools/` are not checked.
 - **The toolkit.** The reader itself lives in `src/toolkit/utils/envs.ts`, re-exported by
-  `src/config/utils/envs.ts`, and the packaged toolkit folders read their own theme variables with it. Which
-  variables and why: `src/toolkit/CONTEXT.md`.
+  `src/config/utils/envs.ts`, and the packaged toolkit folders read their own theme variables with it, plus
+  `NEXT_PUBLIC_APP_INSTANCE` in the tooltip. Why: `src/toolkit/CONTEXT.md`. Which variables:
+  `src/toolkit/package/README.md`.
 
 The Node env-validator constraint on these files (no React, browser APIs, or code from other slices and
 features) lives in `.agents/rules/architecture.md`.

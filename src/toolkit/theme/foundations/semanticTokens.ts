@@ -3,25 +3,12 @@
 import type { ThemingConfig } from '@chakra-ui/react';
 import { defaultsDeep } from 'es-toolkit/compat';
 
+import type { ColorModeValue, HeroBannerThemeConfig } from '../types';
+
 import { getEnvValue, parseEnvJson } from '../../utils/envs';
 import { SEMANTIC_TOKENS_DEFAULT } from './semanticTokensDefault';
 
-type ColorModeValue = ReadonlyArray<string | undefined>;
-
-interface HeroBannerButtonState {
-  readonly background?: ColorModeValue;
-  readonly text_color?: ColorModeValue;
-}
-
-interface HeroBannerConfig {
-  readonly button?: {
-    readonly _default?: HeroBannerButtonState;
-    readonly _hover?: HeroBannerButtonState;
-    readonly _selected?: HeroBannerButtonState;
-  };
-}
-
-const heroBannerButton = parseEnvJson<HeroBannerConfig>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG'))?.button;
+const heroBannerButton = parseEnvJson<HeroBannerThemeConfig>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG'))?.button;
 
 // A configured pair fills both modes, a single value serves both; anything undefined keeps the default.
 function modePair(values: ColorModeValue | undefined) {

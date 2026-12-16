@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import type { ColorThemeOverrides } from 'src/toolkit/theme/types';
+
 import {
   COLOR_THEMES,
   coversBothColorModes,
@@ -42,7 +44,7 @@ const config = Object.freeze({
   colorTheme: {
     themes: availableColorThemes,
     'default': defaultColorTheme,
-    overrides: parseEnvJson<Record<string, unknown>>(getEnvValue('NEXT_PUBLIC_COLOR_THEME_OVERRIDES')) || {},
+    overrides: parseEnvJson<ColorThemeOverrides>(getEnvValue('NEXT_PUBLIC_COLOR_THEME_OVERRIDES')) || {},
   },
 });
 

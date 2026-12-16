@@ -61,7 +61,7 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
     const RouterLink = useLink();
     const { chakra, router } = splitProps(props);
     const { external, loading, href, children, disabled, noIcon, iconColor, className, ...rest } = chakra;
-    const processedHref = useExternalHref(href);
+    const processedHref = useExternalHref(external ? href : undefined);
 
     if (external) {
       return (
@@ -109,7 +109,7 @@ export const LinkOverlay = React.forwardRef<HTMLAnchorElement, LinkProps>(
     const RouterLink = useLink();
     const { chakra, router } = splitProps(props);
     const { children, external, loading, href, noIcon, iconColor, ...rest } = chakra;
-    const processedHref = useExternalHref(href);
+    const processedHref = useExternalHref(external ? href : undefined);
 
     if (external) {
       return (
