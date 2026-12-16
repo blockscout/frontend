@@ -146,6 +146,16 @@ describe('toolkit router context', () => {
       expect(screen.getByTestId('injected-link').getAttribute('href')).toBe('/blocks');
     });
 
+    it('an external Link without an href renders no href, whatever the transform returns', () => {
+      renderInChakra(
+        <RouterProvider value={ buildContextValue({ transformExternalHref: () => 'https://example.com/replaced' }) }>
+          <Link external>Docs</Link>
+        </RouterProvider>,
+      );
+
+      expect(screen.getByText('Docs').closest('a')?.hasAttribute('href')).toBe(false);
+    });
+
     it('an external Link keeps its href when no transform is injected', () => {
       renderInChakra(
         <RouterProvider value={ buildContextValue() }>
