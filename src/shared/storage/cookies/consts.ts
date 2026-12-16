@@ -24,6 +24,7 @@ export enum NAMES {
   APP_PROFILE = 'app_profile',
   CUSTOM_RPC_URL = 'custom_rpc_url',
   CUSTOM_RPC_IN_USE = 'custom_rpc_in_use',
+  HOMEPAGE_TXS_REAL_TIME_FEED = 'homepage_txs_real_time_feed',
 }
 
 export const PRIVATE_MODE_DISALLOWED: ReadonlyArray<NAMES> = [

@@ -32,6 +32,7 @@ test.describe('default view', () => {
       txMock.withTokenTransfer,
     ]);
     await mockApiResponse('core:stats_charts_txs', dailyTxsMock.base);
+    await mockApiResponse('core:config_backend', {});
 
     component = await render(<Home/>);
   });
@@ -71,6 +72,7 @@ test.describe('mobile', () => {
       txMock.withTokenTransfer,
     ]);
     await mockApiResponse('core:stats_charts_txs', dailyTxsMock.base);
+    await mockApiResponse('core:config_backend', {});
 
     const component = await render(<Home/>);
 
@@ -96,6 +98,7 @@ test('degradation view', async({ render, mockApiResponse, mockRpcResponse, page 
   await mockApiResponse('core:homepage_blocks', null as never, { status: 500 });
   await mockApiResponse('core:homepage_txs', null as never, { status: 500 });
   await mockApiResponse('core:stats_charts_txs', null as never, { status: 500 });
+  await mockApiResponse('core:config_backend', {});
 
   await mockRpcResponse([
     {
@@ -143,6 +146,7 @@ test('error view', async({ render, mockApiResponse, mockRpcResponse, page }) => 
   await mockApiResponse('core:homepage_blocks', null as never, { status: 500 });
   await mockApiResponse('core:homepage_txs', null as never, { status: 500 });
   await mockApiResponse('core:stats_charts_txs', null as never, { status: 500 });
+  await mockApiResponse('core:config_backend', {});
   await mockRpcResponse([
     {
       Method: 'eth_getBlockByNumber',
