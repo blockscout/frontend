@@ -11,7 +11,6 @@ import type { ResourceError } from 'src/api/resources';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
-import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
 import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 
@@ -42,9 +41,7 @@ interface Props {
 
 const UserOpDetails = ({ query }: Props) => {
   const chainConfig = useChainConfig();
-  const { data, isPlaceholderData, isError, error } = query;
-
-  const statsQuery = useStatsQuery({ enabled: !isPlaceholderData && !isError });
+  const { data, isPlaceholderData: isLoading, isError, error } = query;
 
   if (isError) {
     if (error?.status === 400 || isCustomAppError(error)) {
@@ -57,8 +54,6 @@ const UserOpDetails = ({ query }: Props) => {
   if (!data) {
     return null;
   }
-
-  const isLoading = isPlaceholderData || statsQuery.isPlaceholderData;
 
   return (
     <DetailedInfo.Container
@@ -158,7 +153,9 @@ const UserOpDetails = ({ query }: Props) => {
           <DetailedInfoNativeCoinValue
             amount={ data.fee }
             loading={ isLoading }
-            exchangeRate={ statsQuery.data?.coin_price }
+            exchangeRate={ data.exchange_rate }
+            historicalExchangeRate={ data.historic_exchange_rate }
+            hasExchangeRateToggle
           />
         </>
       ) }

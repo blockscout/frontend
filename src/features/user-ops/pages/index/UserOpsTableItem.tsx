@@ -25,10 +25,9 @@ type Props = {
   showTx: boolean;
   showSender: boolean;
   chainData?: ClusterChainConfig;
-  exchangeRate?: string;
 };
 
-const UserOpsTableItem = ({ item, isLoading, showTx, showSender, chainData, exchangeRate }: Props) => {
+const UserOpsTableItem = ({ item, isLoading, showTx, showSender, chainData }: Props) => {
   const chainConfig = useChainConfig();
   return (
     <TableRow>
@@ -80,7 +79,14 @@ const UserOpsTableItem = ({ item, isLoading, showTx, showSender, chainData, exch
       </TableCell>
       { !chainConfig.slices.tx.hiddenFields?.tx_fee && (
         <TableCell verticalAlign="middle" isNumeric>
-          <NativeCoinValue amount={ item.fee } loading={ isLoading } exchangeRate={ exchangeRate } layout="vertical" noSymbol/>
+          <NativeCoinValue
+            amount={ item.fee }
+            loading={ isLoading }
+            exchangeRate={ item.exchange_rate }
+            historicalExchangeRate={ item.historic_exchange_rate }
+            layout="vertical"
+            noSymbol
+          />
         </TableCell>
       ) }
     </TableRow>
