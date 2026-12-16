@@ -27,7 +27,7 @@
     "routes:generate": "nextjs-routes",
     "lint:eslint": "./tools/eslint/run.sh",
     "lint:tsc": "tsc -p ./tsconfig.json",
-    "lint:cspell": "cspell .",
+    "lint:cspell": "cspell . --no-progress",
     "lint:doc-links": "doc-links",
     "lint:toolkit-declarations": "./tools/toolkit-declarations/run.sh",
     "lint:react-doctor": "./tools/react-doctor/run.sh",

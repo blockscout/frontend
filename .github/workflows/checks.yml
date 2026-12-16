@@ -65,7 +65,7 @@ jobs:
             run: pnpm lint:license:check
 
           - name: Check spelling
-            run: pnpm lint:cspell --no-progress
+            run: pnpm lint:cspell
 
           - name: Check agent doc references resolve
             run: pnpm lint:doc-links
