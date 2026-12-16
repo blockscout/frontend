@@ -44,10 +44,10 @@ function getStatsSubItems(pathname: Route['pathname']): Array<NavItem> {
       isActive: pathname.startsWith('/gas-tracker'),
     },
     config.features.crossChainTxs.isEnabled && !config.features.multichain.isEnabled && {
-      text: 'ICTT users',
-      nextRoute: { pathname: '/ictt-users' as const },
-      icon: 'navigation/ictt_users',
-      isActive: pathname.startsWith('/ictt-users'),
+      text: 'Cross-chain users',
+      nextRoute: { pathname: '/cross-chain-users' as const },
+      icon: 'navigation/cross_chain_users',
+      isActive: pathname.startsWith('/cross-chain-users'),
     },
   ].filter(Boolean);
 }

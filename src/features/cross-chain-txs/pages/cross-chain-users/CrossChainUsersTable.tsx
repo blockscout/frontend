@@ -14,8 +14,8 @@ import getNextSortValue from 'src/shared/sort/get-next-sort-value';
 
 import { TableBody, TableColumnHeader, TableColumnHeaderSortable, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
-import { ICTT_USERS_SORT_SEQUENCE } from '../../utils/ictt-sort';
-import IcttUsersTableItem from './IcttUsersTableItem';
+import { CROSS_CHAIN_USERS_SORT_SEQUENCE } from '../../utils/cross-chain-users-sort';
+import CrossChainUsersTableItem from './CrossChainUsersTableItem';
 
 interface Props {
   data: Array<StatsChainRow>;
@@ -27,12 +27,12 @@ interface Props {
 
 const getBaseKey = (item: StatsChainRow): string => String(item.id);
 
-const IcttUsersTable = ({ data, isLoading, sort, setSorting, resetKey }: Props) => {
+const CrossChainUsersTable = ({ data, isLoading, sort, setSorting, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: data, isEnabled: !isLoading, resetKey });
   const keys = useUniqueKeys(data, getBaseKey);
 
   const onSortToggle = React.useCallback((field: CrossChainChainsStatsSortingField) => {
-    const value = getNextSortValue<CrossChainChainsStatsSortingField, CrossChainChainsStatsSortingValue>(ICTT_USERS_SORT_SEQUENCE, field)(sort);
+    const value = getNextSortValue<CrossChainChainsStatsSortingField, CrossChainChainsStatsSortingValue>(CROSS_CHAIN_USERS_SORT_SEQUENCE, field)(sort);
     setSorting({ value: [ value ] });
   }, [ sort, setSorting ]);
 
@@ -49,13 +49,13 @@ const IcttUsersTable = ({ data, isLoading, sort, setSorting, resetKey }: Props) 
             onSortToggle={ onSortToggle }
             disabled={ isLoading }
           >
-            Number of unique ICTT users
+            Number of users
           </TableColumnHeaderSortable>
         </TableRow>
       </TableHeaderSticky>
       <TableBody>
         { data.slice(0, renderedItemsNum).map((item, index) => (
-          <IcttUsersTableItem
+          <CrossChainUsersTableItem
             key={ keys[index] }
             data={ item }
             isLoading={ isLoading }
@@ -67,4 +67,4 @@ const IcttUsersTable = ({ data, isLoading, sort, setSorting, resetKey }: Props) 
   );
 };
 
-export default React.memo(IcttUsersTable);
+export default React.memo(CrossChainUsersTable);

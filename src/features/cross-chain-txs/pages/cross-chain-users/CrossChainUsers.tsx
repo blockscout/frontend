@@ -20,14 +20,14 @@ import Sort from 'src/shared/sort/Sort';
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
 
 import { INTERCHAIN_STATS_CHAINS_ITEM } from '../../stubs/messages';
-import { ICTT_USERS_SORT_OPTIONS } from '../../utils/ictt-sort';
-import IcttUsersTable from './IcttUsersTable';
+import { CROSS_CHAIN_USERS_SORT_OPTIONS } from '../../utils/cross-chain-users-sort';
+import CrossChainUsersTable from './CrossChainUsersTable';
 
 const sortCollection = createListCollection({
-  items: ICTT_USERS_SORT_OPTIONS,
+  items: CROSS_CHAIN_USERS_SORT_OPTIONS,
 });
 
-const IcttUsers = () => {
+const CrossChainUsers = () => {
   const isMobile = useIsMobile();
 
   const { data, isInitialLoading, isTransitioning, isError, sorting, onSortingChange, pagination, queryHash } = useApiPaginatedQuery({
@@ -37,7 +37,7 @@ const IcttUsers = () => {
     },
   });
 
-  const sort = getSortValueFromQuery<CrossChainChainsStatsSortingValue>({ ...sorting }, ICTT_USERS_SORT_OPTIONS) ?? 'default';
+  const sort = getSortValueFromQuery<CrossChainChainsStatsSortingValue>({ ...sorting }, CROSS_CHAIN_USERS_SORT_OPTIONS) ?? 'default';
 
   const handleSortChange = React.useCallback(({ value }: { value: Array<string> }) => {
     onSortingChange(
@@ -50,7 +50,7 @@ const IcttUsers = () => {
   const actionBar = isMobile || pagination.isVisible ? (
     <ActionBar>
       <Sort
-        name="ictt_users_sorting"
+        name="cross_chain_users_sorting"
         defaultValue={ [ sort ] }
         collection={ sortCollection }
         onValueChange={ handleSortChange }
@@ -64,7 +64,7 @@ const IcttUsers = () => {
   return (
     <>
       <PageTitle
-        title="ICTT users"
+        title="Cross-chain users"
         withTextAd
         secondRow="Number of unique users per chain who sent and received cross-chain token transfers"
         secondRowProps={{ minH: 'auto' }}
@@ -72,16 +72,16 @@ const IcttUsers = () => {
       <DataList
         isError={ isError }
         itemsNum={ data?.items.length }
-        emptyText="There are no ICTT users."
+        emptyText="There are no cross-chain users."
         emptyStateProps={{
-          term: 'ICTT user',
+          term: 'cross-chain user',
         }}
         actionBar={ actionBar }
         isTransitioning={ isTransitioning }
       >
         { data?.items ? (
           <TableContainerScrollable>
-            <IcttUsersTable
+            <CrossChainUsersTable
               data={ data.items }
               sort={ sort }
               setSorting={ handleSortChange }
@@ -95,4 +95,4 @@ const IcttUsers = () => {
   );
 };
 
-export default React.memo(IcttUsers);
+export default React.memo(CrossChainUsers);

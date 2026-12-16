@@ -68,7 +68,7 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/operations': 'Operations',
   '/operation/[id]': 'Operation details',
   '/bridge/[bridgeId]/cross-chain-tx/[id]': 'Cross-chain transaction details',
-  '/ictt-users': 'ICTT users',
+  '/cross-chain-users': 'Cross-chain users',
 
   // multichain routes
   '/chain/[chain_slug_or_id]/accounts/label/[slug]': 'Chain addresses search by label',
