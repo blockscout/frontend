@@ -24,6 +24,12 @@ interface HomeTxsFeedSocket {
 export function useHomeTxsFeedSocket({ maxNum, isDisabled }: Params): HomeTxsFeedSocket {
   const queryClient = useQueryClient();
   const [ showErrorAlert, setShowErrorAlert ] = React.useState(false);
+  const [ prevIsDisabled, setPrevIsDisabled ] = React.useState(isDisabled);
+
+  if (isDisabled !== prevIsDisabled) {
+    setPrevIsDisabled(isDisabled);
+    setShowErrorAlert(false);
+  }
 
   const handleNewTxsMessage: SocketMessage.NewTxsFeed['handler'] = React.useCallback((payload) => {
     queryClient.setQueryData(
@@ -36,8 +42,13 @@ export function useHomeTxsFeedSocket({ maxNum, isDisabled }: Params): HomeTxsFee
     setShowErrorAlert(true);
   }, []);
 
+  const handleJoin = React.useCallback(() => {
+    setShowErrorAlert(false);
+  }, []);
+
   const channel = useSocketChannel({
     topic: 'transactions:new_transaction_feed',
+    onJoin: handleJoin,
     onSocketClose: handleSocketFailure,
     onSocketError: handleSocketFailure,
     isDisabled,

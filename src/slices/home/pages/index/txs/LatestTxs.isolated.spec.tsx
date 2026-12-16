@@ -12,9 +12,10 @@ import * as txMock from 'src/slices/tx/mocks/list';
 import * as cookies from 'src/shared/storage/cookies';
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, cleanup, fireEvent, waitFor } from 'vitest/lib';
+import type { MockResponse } from 'vitest-fetch-mock';
+import { act, render, screen, cleanup, fireEvent, waitFor } from 'vitest/lib';
 import { getCssText } from 'vitest/utils/cssText';
-import { MOCK_SOCKET_URL, sendSocketMessage } from 'vitest/utils/mockSocket';
+import { MOCK_SOCKET_URL, closeSocket, sendSocketMessage } from 'vitest/utils/mockSocket';
 
 vi.mock('phoenix', () => import('vitest/utils/mockSocket').then((m) => m.phoenixModule));
 
@@ -24,13 +25,14 @@ import LatestTxsRealTimeFeedSwitch from './LatestTxsRealTimeFeedSwitch';
 const COUNT_TOPIC = 'transactions:new_transaction';
 const FEED_TOPIC = 'transactions:new_transaction_feed';
 const SCANNING_NOTICE = 'scanning new transactions...';
+const SOCKET_ALERT = 'Live updates temporarily delayed';
 
 const CACHED_TXS = [ txMock.withContractCreation, txMock.withTokenTransfer ];
 const CACHED_HASHES = CACHED_TXS.map(({ hash }) => hash);
 const OLDER_FEED_TX = { ...txMock.base, hash: '0x1111111111111111111111111111111111111111111111111111111111111111' };
 const NEWER_FEED_TX = { ...txMock.base, hash: '0x2222222222222222222222222222222222222222222222222222222222222222' };
 
-const jsonResponse = (body: unknown) => ({ headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const jsonResponse = (body: unknown): MockResponse => ({ headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 beforeEach(() => {
   fetchMock.resetMocks();
@@ -59,7 +61,7 @@ function getRowHashes(): Array<string | undefined> {
   return getRows().map((row) => row.querySelector('a[href^="/tx/"]')?.getAttribute('href')?.replace('/tx/', ''));
 }
 
-async function renderWidget() {
+async function renderWidget(): Promise<void> {
   render(
     <SocketProvider url={ MOCK_SOCKET_URL }>
       <HomeTxsRealTimeFeedContextProvider>
@@ -72,15 +74,15 @@ async function renderWidget() {
   await screen.findByRole('checkbox', { name: 'Real-time feed', hidden: true });
 }
 
-function toggleSwitch() {
+function toggleSwitch(): void {
   fireEvent.click(screen.getByRole('checkbox', { name: 'Real-time feed', hidden: true }));
 }
 
-async function sendWhenSubscribed(topic: string, payload: { transaction: number } | { transactions: Array<schemas['Transaction']> }) {
+async function sendWhenSubscribed(topic: string, payload: { transaction: number } | { transactions: Array<schemas['Transaction']> }): Promise<void> {
   await waitFor(() => sendSocketMessage(topic, 'transaction', payload));
 }
 
-function sendFeedBatch(oldestFirstTxs: Array<schemas['Transaction']>) {
+function sendFeedBatch(oldestFirstTxs: Array<schemas['Transaction']>): Promise<void> {
   return sendWhenSubscribed(FEED_TOPIC, { transactions: oldestFirstTxs });
 }
 
@@ -136,5 +138,21 @@ describe('LatestTxs with the real-time feed switch', () => {
     expect(await screen.findByText(SCANNING_NOTICE)).toBeTruthy();
     expect(screen.queryByText('1 more transaction')).toBeNull();
     expect(getRowHashes()).toEqual([ NEWER_FEED_TX.hash, ...CACHED_HASHES ]);
+  });
+
+  it('drops the connection alert when the switch goes off and on again', async() => {
+    await renderWidget();
+    toggleSwitch();
+    await sendFeedBatch([ NEWER_FEED_TX ]);
+
+    act(() => closeSocket());
+    expect(await screen.findByText(SOCKET_ALERT)).toBeTruthy();
+
+    toggleSwitch();
+    await screen.findByText(SCANNING_NOTICE);
+    toggleSwitch();
+
+    await waitFor(() => expect(screen.queryByText(SCANNING_NOTICE)).toBeNull());
+    expect(screen.queryByText(SOCKET_ALERT)).toBeNull();
   });
 });

@@ -84,13 +84,23 @@ function createMockChannel(topic: string): MockChannel {
 let nextListenerRef = 0;
 const createListenerRef = () => String(nextListenerRef++);
 
+type CloseCallback = () => void;
+
+const closeCallbacks = new Map<string, CloseCallback>();
+
 class MockSocketClass {
   connect() {}
   disconnect() {}
   onOpen = createListenerRef;
-  onClose = createListenerRef;
+  onClose = (callback: CloseCallback): string => {
+    const ref = createListenerRef();
+    closeCallbacks.set(ref, callback);
+    return ref;
+  };
   onError = createListenerRef;
-  off() {}
+  off(refs: Array<string>) {
+    refs.forEach((ref) => closeCallbacks.delete(ref));
+  }
   channel = createMockChannel;
 }
 
@@ -110,4 +120,9 @@ export function sendSocketMessage(topic: string, event: string, payload: unknown
   }
 
   handlers.forEach((handler) => handler(payload));
+}
+
+// runs the close callbacks a dropped connection runs; they update React state, so wrap the call in `act`
+export function closeSocket(): void {
+  closeCallbacks.forEach((callback) => callback());
 }

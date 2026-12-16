@@ -58,7 +58,7 @@ const NEXT_BLOCK_NODE = {
   eth_getTransactionReceipt: { ...rpcTxReceipt, transactionHash: NEXT_BLOCK_HASHES[1], status: '0x0' },
 };
 
-const api = (url: string) => {
+const api = (url: string): { body: string } | undefined => {
   if (new URL(url).pathname.endsWith('/config/backend')) {
     return { body: JSON.stringify({ transaction_broadcast_type: 'transaction' }) };
   }
@@ -95,7 +95,7 @@ function getSwitch(): HTMLInputElement {
   return screen.getByRole<HTMLInputElement>('checkbox', { name: 'Real-time feed', hidden: true });
 }
 
-async function renderWithSwitchOn() {
+async function renderWithSwitchOn(): Promise<void> {
   cookies.set(cookies.NAMES.HOMEPAGE_TXS_REAL_TIME_FEED, 'true');
   const renderTree = (isWidgetMounted: boolean) => (
     <Providers>
@@ -106,7 +106,8 @@ async function renderWithSwitchOn() {
 
   // The degraded widget mounts after the list request fails, so the backend config is in before the first block.
   const { rerender } = render(renderTree(false));
-  await waitFor(() => expect(getSwitch().checked).toBe(true));
+  await waitFor(() => expect(getSwitch().closest('[data-loading]')).toBeNull());
+  expect(getSwitch().checked).toBe(true);
   rerender(renderTree(true));
 }
 
@@ -117,7 +118,7 @@ function waitForCounterToSettle(): Promise<void> {
   });
 }
 
-async function pollNextBlock() {
+async function pollNextBlock(): Promise<void> {
   mockApiAndRpc({ api, rpc: NEXT_BLOCK_NODE });
   await vi.advanceTimersByTimeAsync(BLOCK_POLLING_INTERVAL);
 }
