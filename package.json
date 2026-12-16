@@ -229,7 +229,7 @@
     "ws": "8.23.1"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": "eslint --cache --fix"
+    "*.{js,jsx,mjs,ts,mts,tsx}": "eslint --cache --fix"
   },
   "packageManager": "pnpm@12.4.2"
 }

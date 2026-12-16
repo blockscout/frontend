@@ -778,7 +778,7 @@ export default tseslint.config(
       'deploy/tools/**',
       'src/proxy.ts',
       'instrumentation*.ts',
-      '*.config.ts',
+      '*.config.{ts,mts}',
       '*.config.js',
       'tools/smoke/playwright.config.ts',
     ],
@@ -878,7 +878,7 @@ export default tseslint.config(
 
   {
     plugins: { stryker: { rules: { 'well-formed-disable': strykerDisableRule } } },
-    files: [ '**/*.{ts,tsx,mjs,js,cjs}' ],
+    files: [ '**/*.{ts,mts,tsx,mjs,js,cjs}' ],
     rules: {
       'stryker/well-formed-disable': 'error',
     },

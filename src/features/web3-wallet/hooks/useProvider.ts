@@ -72,7 +72,8 @@ export default function useProvider() {
       return NO_WALLET;
     },
     enabled: Boolean(feature.isEnabled || !wallets),
-    refetchOnMount: false,
+    // A wallet can show up after detection ran: an EIP-6963 announce after the timeout, or a late window.ethereum.
+    refetchOnMount: ({ state }) => state.data === NO_WALLET ? 'always' : false,
     staleTime: Infinity,
   });
 }
