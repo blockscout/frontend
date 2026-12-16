@@ -52,7 +52,7 @@ const EssentialDappsList = () => {
         '&::-webkit-scrollbar': { /* Chromiums */
           display: 'none',
         },
-        '-ms-overflow-style': 'none', /* IE and Edge */
+        msOverflowStyle: 'none', /* IE and Edge */
         scrollbarWidth: 'none', /* Firefox */
       }}
     >

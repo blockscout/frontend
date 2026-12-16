@@ -151,7 +151,7 @@ const RevokeContent = () => {
             h="32px"
             overflowX="auto"
             css={{
-              '-ms-overflow-style': 'none',
+              msOverflowStyle: 'none',
               scrollbarWidth: 'none',
               '&::-webkit-scrollbar': {
                 display: 'none',
