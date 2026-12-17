@@ -3,9 +3,8 @@
 import type { SystemStyleObject } from '@chakra-ui/react';
 import React from 'react';
 
-import { getColorModeValue } from 'src/slices/home/utils/color-mode-value';
-
 import config from 'src/config';
+import { getColorModeValue } from 'src/shared/utils/color-mode-value';
 
 import type { ButtonProps } from 'src/toolkit/chakra/button';
 import { Button } from 'src/toolkit/chakra/button';

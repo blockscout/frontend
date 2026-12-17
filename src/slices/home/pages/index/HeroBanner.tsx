@@ -13,6 +13,7 @@ import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import RewardsButton from 'src/features/rewards/components/RewardsButton';
 
 import config from 'src/config';
+import { getColorModeValue } from 'src/shared/utils/color-mode-value';
 
 import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
@@ -27,34 +28,9 @@ const HeroBanner = () => {
 
   const isMobile = useIsMobile();
 
-  const background = {
-    _light:
-      config.slices.home.heroBanner?.background?.[0] ||
-      BACKGROUND_DEFAULT,
-    _dark:
-      config.slices.home.heroBanner?.background?.[1] ||
-      config.slices.home.heroBanner?.background?.[0] ||
-      BACKGROUND_DEFAULT,
-  };
-
-  const textColor = {
-    _light:
-      // light mode
-      config.slices.home.heroBanner?.text_color?.[0] ||
-      TEXT_COLOR_DEFAULT,
-    // dark mode
-    _dark:
-      config.slices.home.heroBanner?.text_color?.[1] ||
-      config.slices.home.heroBanner?.text_color?.[0] ||
-      TEXT_COLOR_DEFAULT,
-  };
-
-  const border = {
-    _light:
-      config.slices.home.heroBanner?.border?.[0] || BORDER_DEFAULT,
-    _dark:
-      config.slices.home.heroBanner?.border?.[1] || config.slices.home.heroBanner?.border?.[0] || BORDER_DEFAULT,
-  };
+  const background = getColorModeValue(config.slices.home.heroBanner?.background, BACKGROUND_DEFAULT);
+  const textColor = getColorModeValue(config.slices.home.heroBanner?.text_color, TEXT_COLOR_DEFAULT);
+  const border = getColorModeValue(config.slices.home.heroBanner?.border, BORDER_DEFAULT);
 
   const text = (() => {
     if (config.slices.home.heroBanner?.text) {
