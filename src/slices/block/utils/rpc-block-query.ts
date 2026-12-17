@@ -6,7 +6,7 @@ import { getPublicClient } from 'src/features/connect-wallet/utils/public-client
 
 export type RpcBlockWithTxs = GetBlockReturnType<Chain, true, 'latest'>;
 
-// Every RPC fallback of the block page reads the block under this key, so the node is asked once per block.
+// Read the RPC block with `fetchRpcBlock` only under this key, so that all readers of one block share a single request.
 export function getRpcBlockQueryKey(heightOrHash: string): Array<unknown> {
   return [ 'RPC', 'block', { heightOrHash } ];
 }

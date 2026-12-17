@@ -7,6 +7,7 @@ import type { schemas } from '@blockscout/api-types';
 import { toAddressModel } from 'src/slices/address/utils/model';
 import { BLOB_TX_TYPE_HEX } from 'src/slices/tx/utils/format-rpc-data';
 
+import config from 'src/config';
 import hexToDecimal from 'src/shared/data/transformers/hex-to-decimal';
 import dayjs from 'src/shared/date-and-time/dayjs';
 
@@ -55,9 +56,12 @@ export function formatBlockDetailsData(block: RpcBlock | null): schemas['BlockRe
   return {
     ...getBaseBlockData(block),
     rewards: [],
-    // a node before the blob fork has neither of the two header fields
-    blob_gas_used: block.blobGasUsed?.toString() ?? null,
-    excess_blob_gas: block.excessBlobGas?.toString() ?? null,
+    // OP-stack headers carry the blob gas fields too, as zeros or with another meaning, so only a DA chain reads them
+    ...(config.features.dataAvailability.isEnabled ? {
+      // a node before the blob fork has neither of the two header fields
+      blob_gas_used: block.blobGasUsed?.toString() ?? null,
+      excess_blob_gas: block.excessBlobGas?.toString() ?? null,
+    } : {}),
     blob_transactions_count: getBlobTxsCount(block),
   };
 }

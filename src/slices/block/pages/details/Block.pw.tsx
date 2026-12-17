@@ -22,8 +22,9 @@ test.beforeEach(async({ mockTextAd }) => {
   await mockTextAd();
 });
 
-test('degradation view, details tab', async({ render, mockApiResponse, mockRpcResponse, page }) => {
+test('degradation view, details tab', async({ render, mockApiResponse, mockRpcResponse, mockEnvs, page }) => {
   test.slow();
+  await mockEnvs(ENVS_MAP.dataAvailability);
   await mockApiResponse('core:block', null as never, { pathParams: { height_or_hash: height }, status: 500 });
   await mockRpcResponse([
     {

@@ -2,8 +2,9 @@
 
 import type { BlockQuery } from 'src/slices/block/hooks/useBlockQuery';
 import { rpcBlockWithTxsInfo } from 'src/slices/block/mocks/rpc';
-import { rpcTx } from 'src/slices/tx/mocks/rpc';
 import { TX_HASH, TX_ITEM } from 'src/slices/tx/stubs/tx';
+
+import { rpcBlobTx } from 'src/features/data-availability/mocks/rpc';
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { renderHook, cleanup, waitFor } from 'vitest/lib';
@@ -15,19 +16,10 @@ import useBlockBlobTxsQuery from './useBlockBlobTxsQuery';
 const BLOCK_HEIGHT = '100';
 const API_RESPONSE = { items: [ TX_ITEM ], next_page_params: null };
 
-const RPC_BLOB_TX = {
-  ...rpcTx,
-  type: '0x3',
-  maxFeePerGas: '0x793b22f4',
-  maxPriorityFeePerGas: '0x1',
-  maxFeePerBlobGas: '0x3b9aca00',
-  blobVersionedHashes: [ '0x01795fdc3d8cfea93ce6cf2962fa747d315193003f23dc20fa992b6f3408d16f' ],
-};
-
 const RPC_BLOCK_WITH_BLOBS = {
   ...rpcBlockWithTxsInfo,
   number: '0x64',
-  transactions: [ ...rpcBlockWithTxsInfo.transactions, RPC_BLOB_TX ],
+  transactions: [ ...rpcBlockWithTxsInfo.transactions, rpcBlobTx ],
 };
 
 const apiBlockQuery = { isPlaceholderData: false, isDegradedData: false, data: { blob_transactions_count: 1 } } as BlockQuery;

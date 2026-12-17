@@ -3,7 +3,10 @@ import { GET_TRANSACTION } from 'src/slices/tx/stubs/rpc';
 
 import { blobTx as BLOB_TX } from 'src/features/data-availability/mocks/rpc';
 
+import { ENVS_MAP } from 'src/config/test-utils/env-presets';
+
 import { describe, it, expect } from 'vitest';
+import withEnvs from 'vitest/utils/mockEnvs';
 
 import { addBlockBlobGasPrice, formatBlockDetailsData, formatBlockTxsData } from './format-rpc-data';
 import type { RpcBlockWithTxs } from './rpc-block-query';
@@ -16,13 +19,23 @@ const BLOCK_WITH_BLOBS: RpcBlockWithTxs = {
 };
 
 describe('formatBlockDetailsData', () => {
-  it('carries the blob gas figures of the header and counts the blob transactions', () => {
+  it('carries the blob gas figures of the header and counts the blob transactions', async() => {
+    await withEnvs(ENVS_MAP.dataAvailability, async() => {
+      const { formatBlockDetailsData: format } = await import('./format-rpc-data');
+      const result = format(BLOCK_WITH_BLOBS);
+
+      expect(result?.blob_gas_used).toBe('393216');
+      expect(result?.excess_blob_gas).toBe('79429632');
+      expect(result?.blob_transactions_count).toBe(2);
+      expect(result?.transactions_count).toBe(3);
+    });
+  });
+
+  it('leaves out the blob gas figures of the header on a chain without data availability', () => {
     const result = formatBlockDetailsData(BLOCK_WITH_BLOBS);
 
-    expect(result?.blob_gas_used).toBe('393216');
-    expect(result?.excess_blob_gas).toBe('79429632');
-    expect(result?.blob_transactions_count).toBe(2);
-    expect(result?.transactions_count).toBe(3);
+    expect(result?.blob_gas_used).toBeUndefined();
+    expect(result?.excess_blob_gas).toBeUndefined();
   });
 
   it('counts no blob transactions in a block that lists only transaction hashes', () => {
@@ -36,18 +49,19 @@ describe('formatBlockDetailsData', () => {
 
 describe('addBlockBlobGasPrice', () => {
   const block = formatBlockDetailsData(BLOCK_WITH_BLOBS);
+  const blockWithBlobGas = block && { ...block, blob_gas_used: '393216', excess_blob_gas: '79429632' };
 
   it('adds the blob gas price and the blob fees burnt at that price', () => {
-    const result = block && addBlockBlobGasPrice(block, '21518435987');
+    const result = blockWithBlobGas && addBlockBlobGasPrice(blockWithBlobGas, '21518435987');
 
     expect(result?.blob_gas_price).toBe('21518435987');
     expect(result?.burnt_blob_fees).toBe('8461393325064192');
   });
 
   it('leaves the block untouched while the price is unknown', () => {
-    const result = block && addBlockBlobGasPrice(block, null);
+    const result = blockWithBlobGas && addBlockBlobGasPrice(blockWithBlobGas, null);
 
-    expect(result).toBe(block);
+    expect(result).toBe(blockWithBlobGas);
     expect(result?.blob_gas_price).toBeUndefined();
     expect(result?.burnt_blob_fees).toBeUndefined();
   });

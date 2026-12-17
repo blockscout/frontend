@@ -36,4 +36,18 @@ describe('formatTxDetailsRpcData', () => {
     expect(result?.burnt_blob_fee).toBeUndefined();
     expect(result?.transaction_types).toEqual([]);
   });
+
+  it('burns the block base fee for every unit of gas the transaction used', () => {
+    const block = { timestamp: null, baseFeePerGas: BigInt(7) };
+    const result = formatTxDetailsRpcData({ tx: BLOB_TX, receipt: BLOB_TX_RECEIPT, confirmations: null, block });
+
+    expect(result?.transaction_burnt_fee).toBe('147000');
+  });
+
+  it('knows no burnt fee while the block base fee or the receipt is missing', () => {
+    const block = { timestamp: null, baseFeePerGas: BigInt(7) };
+
+    expect(formatTxDetailsRpcData({ tx: BLOB_TX, receipt: BLOB_TX_RECEIPT, confirmations: null, block: null })?.transaction_burnt_fee).toBeNull();
+    expect(formatTxDetailsRpcData({ tx: BLOB_TX, receipt: null, confirmations: null, block })?.transaction_burnt_fee).toBeNull();
+  });
 });

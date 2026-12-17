@@ -65,7 +65,7 @@ function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
       null,
     result: '',
     priority_fee: null,
-    transaction_burnt_fee: null,
+    transaction_burnt_fee: receipt && block?.baseFeePerGas ? (block.baseFeePerGas * receipt.gasUsed).toString() : null,
     revert_reason: null,
     decoded_input: null,
     has_error_in_internal_transactions: null,

@@ -1,9 +1,20 @@
 import type { Chain, GetTransactionReturnType, TransactionReceipt } from 'viem';
 
+import { rpcTx } from 'src/slices/tx/mocks/rpc';
+
 export const blobHashes = [
   '0x01795fdc3d8cfea93ce6cf2962fa747d315193003f23dc20fa992b6f3408d16f',
   '0x013092f712901a458d6a05f8e4624219e259cee8122892c5697f1aa4e1996e0b',
 ] as const;
+
+export const rpcBlobTx = {
+  ...rpcTx,
+  type: '0x3',
+  maxFeePerGas: '0x793b22f4',
+  maxPriorityFeePerGas: '0x1',
+  maxFeePerBlobGas: '0x3b9aca00',
+  blobVersionedHashes: [ blobHashes[0] ],
+};
 
 export const blobTx: GetTransactionReturnType<Chain, 'latest'> = {
   blockHash: '0x0b8d445463850a9a13d9ca9292e26b882184ec21317b499299c02f7e9199581c',
