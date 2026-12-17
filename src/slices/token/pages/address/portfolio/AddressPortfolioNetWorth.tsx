@@ -7,12 +7,12 @@ import React from 'react';
 import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import AddressMultichainButtons from 'src/features/multichain-button/pages/address/AddressMultichainButtons';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SimpleValue from 'src/shared/values/entity/SimpleValue';
 import { DEFAULT_ACCURACY_USD } from 'src/shared/values/entity/utils';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import type { TopToken } from './utils';
 import { formatPercentage, OTHERS_SYMBOL } from './utils';

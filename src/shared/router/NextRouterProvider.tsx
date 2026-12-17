@@ -8,6 +8,8 @@ import React from 'react';
 
 import type { Router, RouterContextValue, RouterLinkProps, Url } from 'src/toolkit/router/types';
 
+import stripUtmParams from 'src/shared/links/strip-utm-params';
+
 import { RouterProvider } from 'src/toolkit/router/context';
 
 // `nextjs-routes` narrows the Next `href` / `url` arguments to the generated route union; the toolkit contract
@@ -44,7 +46,12 @@ const NextRouterProvider = ({ children }: Props) => {
   const router = useNextRouter();
   const pathname = usePathname();
 
-  const value = React.useMemo((): RouterContextValue => ({ Link: NextLink, router, pathname }), [ router, pathname ]);
+  const value = React.useMemo((): RouterContextValue => ({
+    Link: NextLink,
+    router,
+    pathname,
+    transformExternalHref: stripUtmParams,
+  }), [ router, pathname ]);
 
   return <RouterProvider value={ value }>{ children }</RouterProvider>;
 };

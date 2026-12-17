@@ -4,10 +4,11 @@ import { Tooltip as ChakraTooltip, Portal } from '@chakra-ui/react';
 import { useClickAway } from '@uidotdev/usehooks';
 import * as React from 'react';
 
-import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useLazyActivation } from '../hooks/useLazyActivation';
+import { getEnvValue } from '../utils/envs';
+
+const IS_PLAYWRIGHT = getEnvValue('NEXT_PUBLIC_APP_INSTANCE') === 'pw';
 
 export interface TooltipProps extends ChakraTooltip.RootProps {
   selected?: boolean;
@@ -171,7 +172,7 @@ const TooltipImpl = (props: TooltipImplProps) => {
       openDelay={ openDelay }
       // FIXME: chakra closes tooltip too fast, so Playwright is not able to make a screenshot of its content
       // so we need to increase the close delay in Playwright environment
-      closeDelay={ config.app.isPw ? 10_000 : closeDelay }
+      closeDelay={ IS_PLAYWRIGHT ? 10_000 : closeDelay }
       open={ open }
       onOpenChange={ handleOpenChange }
       closeOnClick={ false }

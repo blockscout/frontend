@@ -16,7 +16,6 @@ import AdvancedFilterLink from 'src/features/advanced-filter/components/Advanced
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import useIsInitialLoading from 'src/shared/hooks/useIsInitialLoading';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { generateListStub } from 'src/shared/pagination/utils';
@@ -25,6 +24,7 @@ import { useRouter } from 'src/shared/router/useRouter';
 
 import type { RoutedTabsProps } from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TxsWithFrontendSorting from './TxsWithFrontendSorting';
 

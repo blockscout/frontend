@@ -16,7 +16,6 @@ import ReCaptcha from 'src/services/re-captcha/ReCaptcha';
 import useReCaptcha from 'src/services/re-captcha/useReCaptcha';
 import getErrorObj from 'src/shared/errors/get-error-obj';
 import getErrorObjPayload from 'src/shared/errors/get-error-obj-payload';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import { Button } from 'src/toolkit/chakra/button';
@@ -25,6 +24,7 @@ import { FormFieldEmail } from 'src/toolkit/components/forms/fields/FormFieldEma
 import { FormFieldText } from 'src/toolkit/components/forms/fields/FormFieldText';
 import { FormFieldUrl } from 'src/toolkit/components/forms/fields/FormFieldUrl';
 import { Hint } from 'src/toolkit/components/Hint/Hint';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TagSubmitionFieldAddresses from './fields/TagSubmitionFieldAddresses';
 import TagSubmitionFieldTags from './fields/TagSubmitionFieldTags';

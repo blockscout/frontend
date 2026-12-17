@@ -7,6 +7,8 @@ import rollup from 'src/features/rollup/common/config';
 
 import { getEnvValue, getExternalAssetFilePath, parseEnvJson } from 'src/config/utils/envs';
 
+import toolkitEnvsConfig from 'src/toolkit/theme/envsConfig';
+
 const homePageStats: Array<HomeStatsWidgetId> = (() => {
   const parsedValue = parseEnvJson<Array<HomeStatsWidgetId>>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_STATS'));
 
@@ -31,7 +33,7 @@ const txsRealTimeFeed: HomeTxsRealTimeFeedMode = (() => {
 const config = Object.freeze({
   charts: parseEnvJson<Array<ChainIndicatorId>>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_CHARTS')) || [],
   stats: homePageStats,
-  heroBanner: parseEnvJson<HeroBannerConfig>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG')),
+  heroBanner: toolkitEnvsConfig.heroBanner as HeroBannerConfig | null,
   highlights: getExternalAssetFilePath('NEXT_PUBLIC_HOMEPAGE_HIGHLIGHTS_CONFIG'),
   txsRealTimeFeed,
 });

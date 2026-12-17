@@ -11,13 +11,13 @@ import VerifiedContractsCounters from 'src/slices/contract/pages/index/VerifiedC
 import VerifiedContractsFilter from 'src/slices/contract/pages/index/VerifiedContractsFilter';
 import VerifiedContractsTable from 'src/slices/contract/pages/index/VerifiedContractsTable';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import Sort from 'src/shared/sort/Sort';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { SORT_OPTIONS } from './sort';
 

@@ -4,12 +4,12 @@ import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import useIsInitialLoading from 'src/shared/hooks/useIsInitialLoading';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { IconButton } from 'src/toolkit/chakra/icon-button';
 import type { SelectRootProps } from 'src/toolkit/chakra/select';
 import { SelectContent, SelectItem, SelectRoot, SelectControl, SelectValueText } from 'src/toolkit/chakra/select';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 export interface Props extends SelectRootProps {
   isLoading?: boolean;

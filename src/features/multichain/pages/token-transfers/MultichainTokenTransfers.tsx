@@ -20,7 +20,6 @@ import { useChainValue } from 'src/features/multichain/hooks/useChainValue';
 
 import config from 'src/config';
 import PopoverFilter from 'src/shared/filters/PopoverFilter';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import ColumnsButton from 'src/shared/lists/columns/ColumnsButton';
 import Pagination from 'src/shared/pagination/Pagination';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
@@ -28,6 +27,7 @@ import { useRouter } from 'src/shared/router/useRouter';
 
 import { EmptyState } from 'src/toolkit/chakra/empty-state';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MultichainTokenTransfersLocal from './MultichainTokenTransfersLocal';
 

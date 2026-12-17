@@ -7,7 +7,6 @@ import type { SmartContractExternalLibrary } from 'src/slices/contract/types/api
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Alert } from 'src/toolkit/chakra/alert';
@@ -17,6 +16,7 @@ import { Heading } from 'src/toolkit/chakra/heading';
 import { PopoverRoot, PopoverBody, PopoverContent, PopoverTrigger } from 'src/toolkit/chakra/popover';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { apos } from 'src/toolkit/utils/htmlEntities';
 
 interface Props {

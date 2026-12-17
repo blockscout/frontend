@@ -6,7 +6,6 @@ import React from 'react';
 import ActionBar from 'src/shell/page/action-bar/ActionBar';
 import PageTitle from 'src/shell/page/title/PageTitle';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
@@ -16,6 +15,7 @@ import getQueryParamString from 'src/shared/router/get-query-param-string';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { TAC_OPERATION } from '../../stubs';
 import TacOperationsTable from './TacOperationsTable';

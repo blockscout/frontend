@@ -2,6 +2,10 @@
 
 import type { ColorModeValue } from 'src/config/types';
 
+import type { HeroBannerThemeConfig } from 'src/toolkit/theme/envsConfig';
+
+export type { HeroBannerButtonState } from 'src/toolkit/theme/envsConfig';
+
 export const CHAIN_INDICATOR_IDS = [ 'daily_txs', 'daily_operational_txs', 'coin_price', 'secondary_coin_price', 'market_cap', 'tvl' ] as const;
 export type ChainIndicatorId = typeof CHAIN_INDICATOR_IDS[number];
 
@@ -22,11 +26,6 @@ export type HomeStatsWidgetId = typeof HOME_STATS_WIDGET_IDS[number];
 export const HOME_TXS_REAL_TIME_FEED_MODES = [ 'off', 'on', 'hidden' ] as const;
 export type HomeTxsRealTimeFeedMode = typeof HOME_TXS_REAL_TIME_FEED_MODES[number];
 
-export interface HeroBannerButtonState {
-  background?: ColorModeValue;
-  text_color?: ColorModeValue;
-}
-
 export interface HeroBannerSearchBorderColorState {
   _empty?: ColorModeValue;
   _hover?: ColorModeValue;
@@ -34,15 +33,10 @@ export interface HeroBannerSearchBorderColorState {
   _filled?: ColorModeValue;
 }
 
-export interface HeroBannerConfig {
+export interface HeroBannerConfig extends HeroBannerThemeConfig {
   background?: ColorModeValue;
   text_color?: ColorModeValue;
   border?: ColorModeValue;
-  button?: {
-    _default?: HeroBannerButtonState;
-    _hover?: HeroBannerButtonState;
-    _selected?: HeroBannerButtonState;
-  };
   search?: {
     background?: ColorModeValue;
     border_width?: ColorModeValue;

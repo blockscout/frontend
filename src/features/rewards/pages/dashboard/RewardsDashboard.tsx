@@ -11,13 +11,13 @@ import { useRewardsContext } from 'src/features/rewards/context';
 import useStreakBadges from 'src/features/rewards/hooks/useStreakBadges';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { Alert } from 'src/toolkit/chakra/alert';
 import { Button } from 'src/toolkit/chakra/button';
 import { Link } from 'src/toolkit/chakra/link';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { apos } from 'src/toolkit/utils/htmlEntities';
 
 import DailyRewardClaimButton from './DailyRewardClaimButton';

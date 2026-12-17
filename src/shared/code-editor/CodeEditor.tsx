@@ -11,11 +11,11 @@ import type { File, Monaco } from './types';
 import type { SmartContractExternalLibrary } from 'src/slices/contract/types/api';
 
 import ErrorBoundary from 'src/shared/errors/ErrorBoundary';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 import isMetaKey from 'src/shared/utils/is-meta-key';
 
 import { useColorMode } from 'src/toolkit/chakra/color-mode';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import CodeEditorBreadcrumbs from './CodeEditorBreadcrumbs';
 import CodeEditorLoading from './CodeEditorLoading';

@@ -16,13 +16,13 @@ import ChainSelect from 'src/features/multichain/components/ChainSelect';
 import { MultichainProvider } from 'src/features/multichain/context';
 import { useChainValue } from 'src/features/multichain/hooks/useChainValue';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import Sort from 'src/shared/sort/Sort';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const sortCollection = createListCollection({
   items: SORT_OPTIONS,

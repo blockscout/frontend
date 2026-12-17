@@ -12,9 +12,10 @@ import CeloEpochStatus from 'src/features/chain-variants/celo/components/CeloEpo
 
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoTimestamp from 'src/shared/detailed-info/DetailedInfoTimestamp';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import TokenValue from 'src/shared/values/entity/TokenValue';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import EpochElectionRewards from './election-rewards/EpochElectionRewards';
 

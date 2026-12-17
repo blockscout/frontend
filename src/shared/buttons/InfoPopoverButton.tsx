@@ -2,12 +2,12 @@
 
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button } from 'src/toolkit/chakra/button';
 import { DialogRoot, DialogContent, DialogTrigger, DialogHeader } from 'src/toolkit/chakra/dialog';
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   children: React.ReactNode;

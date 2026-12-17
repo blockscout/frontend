@@ -14,7 +14,6 @@ import useFetchTokens from 'src/slices/token/pages/address/useFetchTokens';
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import * as analytics from 'src/shared/analytics';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { route } from 'src/shared/router/routes';
 import { useRouter } from 'src/shared/router/useRouter';
@@ -24,6 +23,7 @@ import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TokenSelectDesktop from './TokenSelectDesktop';
 import TokenSelectMobile from './TokenSelectMobile';

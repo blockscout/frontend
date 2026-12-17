@@ -8,11 +8,11 @@ import InternalTxsTable from 'src/slices/internal-tx/components/InternalTxsTable
 import InternalTxsZeroValueSwitch from 'src/slices/internal-tx/components/InternalTxsZeroValueSwitch';
 import type { InternalTxsPaginatedQueryResult } from 'src/slices/internal-tx/hooks/useInternalTxsPaginatedQuery';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   query: InternalTxsPaginatedQueryResult<'core:block_internal_txs'>;

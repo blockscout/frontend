@@ -11,11 +11,11 @@ import { getUserHandle } from 'src/features/account/utils/user-handle';
 import useWeb3AccountWithDomain from 'src/features/connect-wallet/hooks/useAccountWithDomain';
 import { useMarketplaceContext } from 'src/features/marketplace/context';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button } from 'src/toolkit/chakra/button';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { shortenString } from 'src/toolkit/utils/texts';
 
 import UserIdenticon from '../UserIdenticon';

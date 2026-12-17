@@ -19,6 +19,8 @@ import { CsvExportContextProvider } from 'src/features/csv-export/utils/context'
 import { MarketplaceContext } from 'src/features/marketplace/context';
 import { RewardsContextProvider } from 'src/features/rewards/context';
 
+import config from 'src/config';
+import stripUtmParams from 'src/shared/links/strip-utm-params';
 import { NextLink } from 'src/shared/router/NextRouterProvider';
 
 import { Provider as ChakraProvider } from 'src/toolkit/chakra/provider';
@@ -74,7 +76,7 @@ const toPathname = (asPath: string): string => new URL(asPath, 'http://localhost
 const TestApp = ({ children, socketUrl, router }: TestAppProps) => {
   const routerContext = React.useMemo((): RouterContextValue => {
     const value = { ...buildRouterMock('/', '/'), ...router };
-    return { Link: NextLink, router: value, pathname: toPathname(value.asPath) };
+    return { Link: NextLink, router: value, pathname: toPathname(value.asPath), transformExternalHref: stripUtmParams };
   }, [ router ]);
 
   const [ queryClient ] = React.useState(() => new QueryClient({
@@ -88,7 +90,7 @@ const TestApp = ({ children, socketUrl, router }: TestAppProps) => {
 
   return (
     <RouterProvider value={ routerContext }>
-      <ChakraProvider>
+      <ChakraProvider defaultTheme={ config.shell.topBar.colorTheme.default?.colorMode }>
         <QueryClientProvider client={ queryClient }>
           <SocketProvider url={ socketUrl }>
             <AppContextProvider pageProps={ PAGE_PROPS }>

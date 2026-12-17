@@ -17,7 +17,7 @@ Three rules. ESLint enforces all of them (`eslint.config.mjs`), so a violation f
 2. **Only `src/config` is imported.** App code reads `config.<section>.<name>` (the sections:
    `.agents/rules/env-vars.md`). It never imports the module itself.
 3. **Only config modules read envs.** `src/config/utils/envs.ts` is importable from a `config.ts` or
-   `src/config/**`, nowhere else, and the raw `window.__envs` map is read inside that file only. A value
+   `src/config/**`, nowhere else, and the raw `window.__envs` map is read by the one reader only. A value
    read elsewhere is untyped, unvalidated and invisible to the aggregator. It can also differ between the
    browser and Node. A util that called `getEnvValue` directly read one value in the browser and another
    under Node, and broke an unrelated test suite in a way that showed up only as a visual diff.
@@ -33,6 +33,12 @@ Three rules. ESLint enforces all of them (`eslint.config.mjs`), so a violation f
 - **Companions.** `<feature>/types/config.ts` and `<feature>/mocks/config.ts` are not config modules and
   export freely.
 - **Outside `src/`.** `playwright/`, `vitest/`, `deploy/` and `tools/` are not checked.
+- **The toolkit.** The reader itself lives in `src/toolkit/utils/envs.ts`, re-exported by
+  `src/config/utils/envs.ts`, and the packaged toolkit folders read their own theme variables with it, plus
+  `NEXT_PUBLIC_APP_INSTANCE` in the tooltip. Why: `src/toolkit/CONTEXT.md`. Which variables:
+  `src/toolkit/package/README.md`. The theme variables are parsed once, in `src/toolkit/theme/envsConfig.ts`;
+  a config module that needs one takes the parsed value from there rather than parsing it again, so the two
+  readings cannot drift.
 
 The Node env-validator constraint on these files (no React, browser APIs, or code from other slices and
 features) lives in `.agents/rules/architecture.md`.

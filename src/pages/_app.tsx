@@ -142,7 +142,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
     <NextRouterProvider>
       <PageMetadata pathname={ router.pathname as Route['pathname'] } query={ pageProps.query } apiData={ pageProps.apiData }/>
       <SpriteInjector/>
-      <ChakraProvider>
+      <ChakraProvider defaultTheme={ config.shell.topBar.colorTheme.default?.colorMode }>
         <MonitoringRoot>
           <AppErrorBoundary
             { ...ERROR_SCREEN_STYLES }

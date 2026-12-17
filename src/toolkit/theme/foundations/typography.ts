@@ -2,10 +2,10 @@
 
 import type { ThemingConfig } from '@chakra-ui/react';
 
-import config from 'src/config';
+import envsConfig from '../envsConfig';
 
-export const BODY_TYPEFACE = config.misc.fonts.body?.name ?? 'Inter, InterFallback';
-export const HEADING_TYPEFACE = config.misc.fonts.heading?.name ?? 'Poppins';
+export const BODY_TYPEFACE = envsConfig.fonts.body?.name ?? 'Inter, InterFallback';
+export const HEADING_TYPEFACE = envsConfig.fonts.heading?.name ?? 'Poppins';
 
 export const fonts: Exclude<ThemingConfig['tokens'], undefined>['fonts'] = {
   heading: { value: `${ HEADING_TYPEFACE }, sans-serif` },

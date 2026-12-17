@@ -16,7 +16,7 @@ import ChainSelect from 'src/features/multichain/components/ChainSelect';
 import { MultichainProvider } from 'src/features/multichain/context';
 import useRoutedChainSelect from 'src/features/multichain/hooks/useRoutedChainSelect';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import getAvailableChainIds from './get-available-chain-ids';
 

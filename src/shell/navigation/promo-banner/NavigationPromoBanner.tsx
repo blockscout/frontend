@@ -4,10 +4,10 @@ import { Flex, Box, useBreakpointValue, chakra } from '@chakra-ui/react';
 import React, { useCallback, useState, useEffect } from 'react';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import NavigationPromoBannerContent from './NavigationPromoBannerContent';
 

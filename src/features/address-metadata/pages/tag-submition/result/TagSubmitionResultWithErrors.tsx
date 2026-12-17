@@ -8,11 +8,11 @@ import type { FormSubmitResultGrouped } from '../types';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 
 import { Button } from 'src/toolkit/chakra/button';
 import { Link } from 'src/toolkit/chakra/link';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MetadataTag from '../../../components/tag/MetadataTag';
 interface Props {

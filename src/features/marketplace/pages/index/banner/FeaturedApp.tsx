@@ -7,7 +7,6 @@ import React, { useCallback } from 'react';
 import type { MarketplaceDapp } from '@blockscout/admin-rs-types';
 
 import * as analytics from 'src/shared/analytics';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 
 import { useColorModeValue } from 'src/toolkit/chakra/color-mode';
@@ -16,6 +15,7 @@ import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { Image } from 'src/toolkit/chakra/image';
 import { Link, LinkBox } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import FavoriteIcon from '../FavoriteIcon';
 import MarketplaceAppCardLink from '../MarketplaceAppCardLink';

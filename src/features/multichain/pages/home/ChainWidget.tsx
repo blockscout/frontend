@@ -12,7 +12,6 @@ import useAddChainClick from 'src/features/web3-wallet/hooks/useAddChainClick';
 import useProvider from 'src/features/web3-wallet/hooks/useProvider';
 
 import ChainIcon from 'src/shared/external-chains/ChainIcon';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -21,6 +20,7 @@ import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { LinkBox, LinkOverlay } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   data: ClusterChainConfig;

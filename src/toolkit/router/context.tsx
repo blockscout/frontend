@@ -22,3 +22,9 @@ export const useRouterContext = (): RouterContextValue => React.useContext(Route
 export const useRouter = (): Router => useRouterContext().router;
 
 export const useLink = (): RouterLinkComponent => useRouterContext().Link;
+
+export const useExternalHref = (href: string | undefined): string | undefined => {
+  const { transformExternalHref } = useRouterContext();
+
+  return href !== undefined && transformExternalHref ? transformExternalHref(href) : href;
+};

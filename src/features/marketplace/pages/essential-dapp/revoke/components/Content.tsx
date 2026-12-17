@@ -8,7 +8,6 @@ import type { PaginationParams } from 'src/shared/pagination/types';
 
 import TokenLogoPlaceholder from 'src/slices/token/components/icon/TokenIconPlaceholder';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 
 import { Badge } from 'src/toolkit/chakra/badge';
@@ -17,6 +16,7 @@ import { Image } from 'src/toolkit/chakra/image';
 import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { APPROVALS_PAGE_SIZE, APPROVALS_STICKY_SUMMARY_BOTTOM_PADDING } from '../constants';
 import type useApprovalsQuery from '../hooks/useApprovalsQuery';

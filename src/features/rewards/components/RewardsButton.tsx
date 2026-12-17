@@ -5,13 +5,13 @@ import React, { useCallback } from 'react';
 
 import { useRewardsContext } from 'src/features/rewards/context';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import type { ButtonProps } from 'src/toolkit/chakra/button';
 import { Button } from 'src/toolkit/chakra/button';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 type Props = {
   size?: ButtonProps['size'];

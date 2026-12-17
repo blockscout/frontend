@@ -47,7 +47,7 @@ class MyDocument extends Document {
           { /* Color mode script: without children the provider renders only its inline script, which sets the theme */ }
           { /* class on <html> before the first paint. The copy rendered by the app provider sits after the global styles */ }
           { /* in <body>, and Firefox paints the page white before reaching it. */ }
-          <ColorModeProvider/>
+          <ColorModeProvider defaultTheme={ config.shell.topBar.colorTheme.default?.colorMode }/>
 
           { /* Early-fetch primer: fire the page's first-render API requests before the JS bundle boots */ }
           { primerScript && <script dangerouslySetInnerHTML={{ __html: primerScript }}/> }

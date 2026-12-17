@@ -171,6 +171,19 @@ function AppRouterProvider({ children }: { children: React.ReactNode }) {
 }
 ```
 
+### 5. Environment variables
+
+The toolkit reads these variables from `window.__envs` in the browser and `process.env` on the server, when
+the module loads. Set them before the toolkit is imported; all are optional.
+
+| Variable | Read by |
+| --- | --- |
+| `NEXT_PUBLIC_COLOR_THEME_OVERRIDES` | the theme colors |
+| `NEXT_PUBLIC_FONT_FAMILY_BODY` | the body typeface |
+| `NEXT_PUBLIC_FONT_FAMILY_HEADING` | the heading typeface |
+| `NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG` | the hero button colors (its `button` field) |
+| `NEXT_PUBLIC_APP_INSTANCE` | `pw` marks a Playwright run: the tooltip stays open longer, and `localStorage` overrides the other variables |
+
 ## Development
 
 ### Local Development

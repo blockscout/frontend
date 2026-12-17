@@ -15,11 +15,10 @@ import SearchResultsInput from 'src/slices/search/pages/search-results/SearchRes
 import ChainSelect from 'src/features/multichain/components/ChainSelect';
 import useRoutedChainSelect from 'src/features/multichain/hooks/useRoutedChainSelect';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import SearchResultTabContent from './SearchResultTabContent';
 import useSearchQuery from './useSearchQuery';

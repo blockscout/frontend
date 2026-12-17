@@ -3,13 +3,11 @@
 import type { ThemingConfig } from '@chakra-ui/react';
 import { defaultsDeep } from 'es-toolkit/compat';
 
-import type { ColorModeValue } from 'src/config/types';
-
-import config from 'src/config';
-
+import type { ColorModeValue } from '../envsConfig';
+import envsConfig from '../envsConfig';
 import { SEMANTIC_TOKENS_DEFAULT } from './semanticTokensDefault';
 
-const heroBannerButton = config.slices.home.heroBanner?.button;
+const heroBannerButton = envsConfig.heroBanner?.button;
 
 // A configured pair fills both modes, a single value serves both; anything undefined keeps the default.
 function modePair(values: ColorModeValue | undefined) {

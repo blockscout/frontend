@@ -3,9 +3,9 @@
 import { Box, Table as ChakraTable, Icon } from '@chakra-ui/react';
 import * as React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import ArrowIcon from 'src/sprite/icons/arrows/east.svg';
 
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useIsSticky } from '../hooks/useIsSticky';
 import { Link } from './link';
 

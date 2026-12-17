@@ -11,7 +11,8 @@ import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import LatestArbitrumL2Batches from 'src/features/rollup/arbitrum/pages/home/LatestArbitrumL2Batches';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import LatestBlocks from './blocks/LatestBlocks';
 import ChainIndicators from './charts/ChainIndicators';

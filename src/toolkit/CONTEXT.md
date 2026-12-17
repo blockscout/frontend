@@ -16,6 +16,24 @@ When publishing or versioning, target `src/toolkit/package/package.json` —
 not any other `package.json` in the repo, and not the toolkit folder root
 (it has no manifest).
 
+## No application modules in the packaged folders
+
+The packaged folders import only each other, the packages in the manifest and icon files from
+`src/sprite/icons/`. Whatever else they import is bundled into the published package and runs in the
+consumer's application. Tests and `pages/design-system/` are exempt, because neither is bundled.
+
+An application value reaches a toolkit component one of three ways:
+
+- **A prop**, when a few call sites own the value.
+- **The router context**, when every instance needs it.
+- **An env variable read in the toolkit**, only for a value the theme needs at module load, before any
+  provider exists (for example, the color overrides or the font families). One exception: the tooltip
+  reads `NEXT_PUBLIC_APP_INSTANCE` to stay open for Playwright screenshots, a name the env reader reads
+  anyway. The names are part of the package's contract, since other applications set them in their own
+  `window.__envs`. The list is in `package/README.md` ("Environment variables"); a new read adds its row.
+  The theme's variables are parsed in `theme/envsConfig.ts`, and the app config takes the same objects
+  from there, so the theme must not mutate them.
+
 ## Types in the public declarations
 
 Every import in the built declarations must resolve for a consumer: a relative path to a file inside

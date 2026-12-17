@@ -10,9 +10,9 @@ import essentialDappsChainsConfig from 'src/features/marketplace/chains-config/e
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const feature = getFeaturePayload(config.features.marketplace);
 const dappConfig = feature?.essentialDapps?.multisend;

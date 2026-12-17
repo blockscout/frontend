@@ -14,11 +14,11 @@ import RewardsButton from 'src/features/rewards/components/RewardsButton';
 
 import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { BackToButton } from 'src/toolkit/components/buttons/BackToButton';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { makePrettyLink } from 'src/toolkit/utils/url';
 
 import Rating from '../../components/rating/MarketplaceRating';

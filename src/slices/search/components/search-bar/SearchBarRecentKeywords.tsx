@@ -7,11 +7,10 @@ import { clearRecentSearchKeywords, getRecentSearchKeywords, removeRecentSearchK
 
 import TextAd from 'src/features/ads/text/components/TextAd';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { Link } from 'src/toolkit/chakra/link';
 import { ClearButton } from 'src/toolkit/components/buttons/ClearButton';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 type Props = {
   onClick: (kw: string) => void;

@@ -15,13 +15,13 @@ import { getWatchAssetDecimals } from 'src/features/web3-wallet/utils/get-watch-
 
 import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { toaster } from 'src/toolkit/chakra/toaster';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 function getRequestParams(token: schemas['Token'] | AggregatedTokenInfo, tokenId?: string): WatchAssetParams | undefined {
   switch (token.type) {

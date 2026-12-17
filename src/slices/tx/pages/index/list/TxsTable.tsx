@@ -14,12 +14,12 @@ import { useMultichainContext } from 'src/features/multichain/context';
 import type { TxsTranslationQuery } from 'src/features/tx-interpretation/noves/hooks/useDescribeTxs';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useInitialList from 'src/shared/lists/useInitialList';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableColumnHeaderSortable, TableHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TxsSocketNotice from './socket/TxsSocketNotice';
 import TxsTableItem from './TxsTableItem';

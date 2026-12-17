@@ -14,13 +14,13 @@ import { BLOCK_ITEM } from 'src/slices/block/stubs/list';
 import Flashblocks from 'src/features/flashblocks/pages/index/Flashblocks';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
 import { generateListStub } from 'src/shared/pagination/utils';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const flashblocksFeature = config.features.flashblocks;
 const hiddenViews = config.slices.block.hiddenViews;
