@@ -44,8 +44,12 @@ function feeHistoryBlockParams(): Array<unknown> {
   return rpcCallParams('eth_feeHistory').map(([ , blockNumber ]) => blockNumber);
 }
 
+function blockRequestsCount(blockTag: string): number {
+  return rpcCallParams('eth_getBlockByNumber').filter(([ tag ]) => tag === blockTag).length;
+}
+
 function latestBlockRequestsCount(): number {
-  return rpcCallParams('eth_getBlockByNumber').filter(([ blockTag ]) => blockTag === 'latest').length;
+  return blockRequestsCount('latest');
 }
 
 // withEnvs resets the module registry, so the stand-in must come from the same graph as the hook under test
@@ -108,7 +112,7 @@ describe('useBlockQuery', () => {
     });
   });
 
-  it('asks the node for the blob gas price of a block once, however many readers mount later', async() => {
+  it('asks the node for a block and its blob gas price once, however many readers mount later', async() => {
     await withEnvs(ENVS_MAP.dataAvailability, async() => {
       const { routerStandIn: freshRouterStandIn, useBlockQuery: freshUseBlockQuery } = await loadModules();
       mockApiAndRpc({
@@ -134,11 +138,21 @@ describe('useBlockQuery', () => {
 
       hasLaterReader = true;
       rerender();
-      // the later reader refetches the latest block on mount, and would refetch the fee history in the same pass
+      // the later reader refetches the latest block on mount, and would refetch the block and its fee history in the same pass
       await waitFor(() => expect(latestBlockRequestsCount()).toBeGreaterThan(latestBlockRequestsBefore));
 
+      expect(blockRequestsCount('0x64')).toBe(1);
       expect(feeHistoryBlockParams()).toEqual([ '0x64' ]);
     });
+  });
+
+  it('shows the API error at once when the node cannot be asked for the block', async() => {
+    mockApiAndRpc({ api: () => API_NOT_FOUND, rpc: { eth_getBlockByNumber: RPC_BLOCK_WITH_BLOBS } });
+
+    const { result } = renderHook(() => useBlockQuery({ heightOrHash: 'not-a-block' }), { wrapper: routerStandIn.appWrapper });
+    await waitFor(() => expect(result.current.isError && !result.current.isDegradedData).toBe(true));
+
+    expect(result.current.data).toBeUndefined();
   });
 
   it('serves the RPC block without the blob gas price when the node has no fee history', async() => {
