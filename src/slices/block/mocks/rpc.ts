@@ -1,4 +1,4 @@
-import type { RpcBlock } from 'viem';
+import type { RpcBlock, RpcFeeHistory } from 'viem';
 
 export const rpcBlockBase: RpcBlock = {
   difficulty: '0x37fcc04bef8',
@@ -32,6 +32,14 @@ export const rpcBlockBase: RpcBlock = {
     { address: '0xb9d7934878b5fb9610b3fe8a5e441e8fad7e293f', amount: '0x12128cd', index: '0x3216bbb', validatorIndex: '0x4dca3' },
     { address: '0xb9d7934878b5fb9610b3fe8a5e441e8fad7e293f', amount: '0x12027dd', index: '0x3216bbc', validatorIndex: '0x4dca4' },
   ],
+};
+
+export const rpcFeeHistory: RpcFeeHistory = {
+  oldestBlock: '0x1869f',
+  baseFeePerGas: [ '0xeb8bd78', '0xe95de5c' ],
+  gasUsedRatio: [ 0.5 ],
+  baseFeePerBlobGas: [ '0xcad9d3', '0xd35e43' ],
+  blobGasUsedRatio: [ 0.5 ],
 };
 
 export const rpcBlockWithTxsInfo: RpcBlock = {

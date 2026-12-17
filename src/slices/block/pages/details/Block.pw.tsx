@@ -22,8 +22,9 @@ test.beforeEach(async({ mockTextAd }) => {
   await mockTextAd();
 });
 
-test('degradation view, details tab', async({ render, mockApiResponse, mockRpcResponse, page }) => {
+test('degradation view, details tab', async({ render, mockApiResponse, mockRpcResponse, mockEnvs, page }) => {
   test.slow();
+  await mockEnvs(ENVS_MAP.dataAvailability);
   await mockApiResponse('core:block', null as never, { pathParams: { height_or_hash: height }, status: 500 });
   await mockRpcResponse([
     {
@@ -36,8 +37,13 @@ test('degradation view, details tab', async({ render, mockApiResponse, mockRpcRe
     },
     {
       Method: 'eth_getBlockByNumber',
-      Parameters: [ numberToHex(Number(height)), false ],
+      Parameters: [ numberToHex(Number(height)), true ],
       ReturnType: rpcMock.rpcBlockBase,
+    },
+    {
+      Method: 'eth_feeHistory',
+      Parameters: [ '0x1', rpcMock.rpcBlockBase.number as `0x${ string }`, [] ],
+      ReturnType: rpcMock.rpcFeeHistory,
     },
   ]);
 
@@ -101,7 +107,7 @@ test('degradation view, withdrawals tab', async({ render, mockApiResponse, mockR
     },
     {
       Method: 'eth_getBlockByNumber',
-      Parameters: [ numberToHex(Number(height)), false ],
+      Parameters: [ numberToHex(Number(height)), true ],
       ReturnType: rpcMock.rpcBlockBase,
     },
   ]);

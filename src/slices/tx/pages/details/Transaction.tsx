@@ -96,10 +96,10 @@ const TransactionPageContent = () => {
         undefined,
     ];
 
-    // the RPC node knows nothing beyond the details, so every other tab waits for the API to catch up
+    // the RPC node knows nothing beyond the details and the blob hashes, so every other tab waits for the API to catch up
     return allTabs
       .filter(Boolean)
-      .map((tab) => tab.id === 'index' || !isDegradedData ?
+      .map((tab) => tab.id === 'index' || tab.id === 'blobs' || !isDegradedData ?
         tab :
         { ...tab, component: <ApiDegradationAlert isLoading={ txQuery.isPlaceholderData }/> },
       );

@@ -4,6 +4,7 @@ import React from 'react';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
+import TxApiDegradationAlert from 'src/slices/tx/components/TxApiDegradationAlert';
 import TxPendingAlert from 'src/slices/tx/components/TxPendingAlert';
 import TxSocketAlert from 'src/slices/tx/components/TxSocketAlert';
 import type { TxQuery } from 'src/slices/tx/hooks/useTxQuery';
@@ -15,23 +16,52 @@ import DataList from 'src/shared/lists/DataList';
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
 
 import TxBlobsTable from './TxBlobsTable';
+import type { TxBlobsTableItemData } from './TxBlobsTableItem';
 
 interface Props {
   txQuery: TxQuery;
 }
 
 const TxBlobs = ({ txQuery }: Props) => {
-  const { data, isPlaceholderData, isError } = useApiQuery('core:tx_blobs', {
+  const { isDegradedData } = txQuery;
+
+  const apiQuery = useApiQuery('core:tx_blobs', {
     pathParams: { hash: txQuery.data?.hash },
     queryOptions: {
-      enabled: !txQuery.isPlaceholderData && Boolean(txQuery.data?.hash) && Boolean(txQuery.data?.status),
+      enabled: !isDegradedData && !txQuery.isPlaceholderData && Boolean(txQuery.data?.hash) && Boolean(txQuery.data?.status),
       placeholderData: { items: Array(3).fill(TX_BLOB) },
     },
   });
 
+  const blobHashes = txQuery.data?.blob_versioned_hashes;
+  const rpcItems = React.useMemo(() => {
+    return blobHashes?.map((hash): TxBlobsTableItemData => ({ hash, blob_data: null }));
+  }, [ blobHashes ]);
+
+  if (isDegradedData) {
+    return (
+      <>
+        <TxApiDegradationAlert txQuery={ txQuery } mb={{ base: 3, lg: 6 }}/>
+        <DataList
+          isError={ false }
+          itemsNum={ rpcItems?.length }
+          emptyText="There are no blobs for this transaction."
+        >
+          { rpcItems ? (
+            <TableContainerScrollable>
+              <TxBlobsTable data={ rpcItems } isLoading={ txQuery.isPlaceholderData } noLink/>
+            </TableContainerScrollable>
+          ) : null }
+        </DataList>
+      </>
+    );
+  }
+
   if (!txQuery.isPending && !txQuery.isPlaceholderData && !txQuery.isError && !txQuery.data.status) {
     return txQuery.socketStatus ? <TxSocketAlert status={ txQuery.socketStatus }/> : <TxPendingAlert/>;
   }
+
+  const { data, isPlaceholderData, isError } = apiQuery;
 
   const content = data?.items ? (
     <TableContainerScrollable>

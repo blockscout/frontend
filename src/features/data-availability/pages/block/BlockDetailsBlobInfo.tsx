@@ -23,12 +23,8 @@ interface Props {
 
 const BlockDetailsBlobInfo = ({ data }: Props) => {
   const currencyUnits = useCurrencyUnits();
-  if (
-    !data.blob_gas_price ||
-    !data.blob_gas_used ||
-    !data.burnt_blob_fees ||
-    !data.excess_blob_gas
-  ) {
+  // the gas price and the burnt fees may be missing when the block comes from the RPC node
+  if (!data.blob_gas_used || !data.excess_blob_gas) {
     return null;
   }
 

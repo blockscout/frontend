@@ -2,22 +2,22 @@
 
 import React from 'react';
 
-import type { schemas } from '@blockscout/api-types';
-
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
+import type { TxBlobsTableItemData } from './TxBlobsTableItem';
 import TxBlobsTableItem from './TxBlobsTableItem';
 
 interface Props {
-  data: Array<schemas['BlobResponse']>;
+  data: Array<TxBlobsTableItemData>;
   isLoading?: boolean;
+  noLink?: boolean;
 }
 
-const getBaseKey = (item: schemas['BlobResponse']): string => item.hash;
+const getBaseKey = (item: TxBlobsTableItemData): string => item.hash;
 
-const TxBlobsTable = ({ data, isLoading }: Props) => {
+const TxBlobsTable = ({ data, isLoading, noLink }: Props) => {
   const keys = useUniqueKeys(data, getBaseKey);
 
   return (
@@ -31,7 +31,7 @@ const TxBlobsTable = ({ data, isLoading }: Props) => {
       </TableHeaderSticky>
       <TableBody>
         { data.map((item, index) => (
-          <TxBlobsTableItem key={ keys[index] } data={ item } isLoading={ isLoading }/>
+          <TxBlobsTableItem key={ keys[index] } data={ item } isLoading={ isLoading } noLink={ noLink }/>
         )) }
       </TableBody>
     </TableRoot>

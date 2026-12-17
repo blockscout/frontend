@@ -16,6 +16,12 @@ interface Params {
   block: { timestamp: bigint | null; baseFeePerGas: bigint | null | undefined } | null;
 }
 
+const BLOB_TX_TYPE_HEX = '0x3';
+
+export function isBlobTx(tx: { readonly typeHex: string | null }): boolean {
+  return tx.typeHex === BLOB_TX_TYPE_HEX;
+}
+
 function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
   const status = (() => {
     if (!receipt) {
@@ -26,8 +32,15 @@ function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
   })();
 
   const gasPrice = receipt?.effectiveGasPrice ?? tx.gasPrice;
+  const blobGasUsed = receipt?.blobGasUsed;
+  const blobGasPrice = receipt?.blobGasPrice;
 
   return {
+    blob_versioned_hashes: tx.blobVersionedHashes ? [ ...tx.blobVersionedHashes ] : undefined,
+    max_fee_per_blob_gas: tx.maxFeePerBlobGas?.toString(),
+    blob_gas_used: blobGasUsed?.toString(),
+    blob_gas_price: blobGasPrice?.toString(),
+    burnt_blob_fee: blobGasUsed !== undefined && blobGasPrice !== undefined ? (blobGasUsed * blobGasPrice).toString() : undefined,
     from: toAddressModel({ hash: tx.from as string }),
     to: tx.to ? toAddressModel({ hash: tx.to as string }) : null,
     hash: tx.hash as string,
@@ -56,7 +69,7 @@ function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
       null,
     result: '',
     priority_fee: null,
-    transaction_burnt_fee: null,
+    transaction_burnt_fee: receipt && block?.baseFeePerGas ? (block.baseFeePerGas * receipt.gasUsed).toString() : null,
     revert_reason: null,
     decoded_input: null,
     has_error_in_internal_transactions: null,
@@ -65,7 +78,7 @@ function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
     exchange_rate: null,
     historic_exchange_rate: null,
     method: null,
-    transaction_types: [],
+    transaction_types: isBlobTx(tx) ? [ 'blob_transaction' as const ] : [],
     transaction_tag: null,
     authorization_list: [],
     fhe_operations_count: 0,
