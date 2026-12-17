@@ -16,7 +16,11 @@ interface Params {
   block: { timestamp: bigint | null; baseFeePerGas: bigint | null | undefined } | null;
 }
 
-export const BLOB_TX_TYPE_HEX = '0x3';
+const BLOB_TX_TYPE_HEX = '0x3';
+
+export function isBlobTx(tx: { readonly typeHex: string | null }): boolean {
+  return tx.typeHex === BLOB_TX_TYPE_HEX;
+}
 
 function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
   const status = (() => {
@@ -74,7 +78,7 @@ function getBaseTxData({ tx, receipt, confirmations, block }: Params) {
     exchange_rate: null,
     historic_exchange_rate: null,
     method: null,
-    transaction_types: tx.typeHex === BLOB_TX_TYPE_HEX ? [ 'blob_transaction' as const ] : [],
+    transaction_types: isBlobTx(tx) ? [ 'blob_transaction' as const ] : [],
     transaction_tag: null,
     authorization_list: [],
     fhe_operations_count: 0,

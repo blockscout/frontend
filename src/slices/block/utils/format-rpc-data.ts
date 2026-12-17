@@ -5,15 +5,15 @@ import type { Chain, GetBlockReturnType } from 'viem';
 import type { schemas } from '@blockscout/api-types';
 
 import { toAddressModel } from 'src/slices/address/utils/model';
-import { BLOB_TX_TYPE_HEX } from 'src/slices/tx/utils/format-rpc-data';
+import { isBlobTx } from 'src/slices/tx/utils/format-rpc-data';
 
 import config from 'src/config';
 import hexToDecimal from 'src/shared/data/transformers/hex-to-decimal';
 import dayjs from 'src/shared/date-and-time/dayjs';
 
-type RpcBlock = GetBlockReturnType<Chain, boolean, 'latest'>;
+type ParsedRpcBlock = GetBlockReturnType<Chain, boolean, 'latest'>;
 
-function getBaseBlockData(block: RpcBlock) {
+function getBaseBlockData(block: ParsedRpcBlock) {
   return {
     height: Number(block.number),
     timestamp: dayjs.unix(Number(block.timestamp)).format(),
@@ -44,12 +44,12 @@ function getBaseBlockData(block: RpcBlock) {
   };
 }
 
-function getBlobTxsCount(block: RpcBlock): number {
+function getBlobTxsCount(block: ParsedRpcBlock): number {
   // Stryker disable next-line ConditionalExpression: a bare hash string has no typeHex, so the check only narrows the type
-  return block.transactions.filter((tx) => typeof tx !== 'string' && tx.typeHex === BLOB_TX_TYPE_HEX).length;
+  return block.transactions.filter((tx) => typeof tx !== 'string' && isBlobTx(tx)).length;
 }
 
-export function formatBlockDetailsData(block: RpcBlock | null): schemas['BlockResponse'] | null {
+export function formatBlockDetailsData(block: ParsedRpcBlock | null): schemas['BlockResponse'] | null {
   if (!block) {
     return null;
   }
@@ -79,7 +79,7 @@ export function addBlockBlobGasPrice(block: schemas['BlockResponse'], blobGasPri
   };
 }
 
-export function formatBlockListData(block: RpcBlock | null): schemas['Block'] | null {
+export function formatBlockListData(block: ParsedRpcBlock | null): schemas['Block'] | null {
   if (!block) {
     return null;
   }
@@ -89,7 +89,7 @@ export function formatBlockListData(block: RpcBlock | null): schemas['Block'] | 
   };
 }
 
-export function formatBlockTxsData(block: RpcBlock): Array<schemas['Transaction']> {
+export function formatBlockTxsData(block: ParsedRpcBlock): Array<schemas['Transaction']> {
   return block.transactions
     .map((tx) => {
       if (typeof tx === 'string') {
@@ -132,7 +132,7 @@ export function formatBlockTxsData(block: RpcBlock): Array<schemas['Transaction'
         exchange_rate: null,
         historic_exchange_rate: null,
         method: null,
-        transaction_types: tx.typeHex === BLOB_TX_TYPE_HEX ? [ 'blob_transaction' ] : [],
+        transaction_types: isBlobTx(tx) ? [ 'blob_transaction' ] : [],
         transaction_tag: null,
         authorization_list: [],
         fhe_operations_count: 0,

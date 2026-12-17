@@ -12,12 +12,12 @@ import TxBlobsTableItem from './TxBlobsTableItem';
 interface Props {
   data: Array<TxBlobsTableItemData>;
   isLoading?: boolean;
-  noLinks?: boolean;
+  noLink?: boolean;
 }
 
 const getBaseKey = (item: TxBlobsTableItemData): string => item.hash;
 
-const TxBlobsTable = ({ data, isLoading, noLinks }: Props) => {
+const TxBlobsTable = ({ data, isLoading, noLink }: Props) => {
   const keys = useUniqueKeys(data, getBaseKey);
 
   return (
@@ -31,7 +31,7 @@ const TxBlobsTable = ({ data, isLoading, noLinks }: Props) => {
       </TableHeaderSticky>
       <TableBody>
         { data.map((item, index) => (
-          <TxBlobsTableItem key={ keys[index] } data={ item } isLoading={ isLoading } noLink={ noLinks }/>
+          <TxBlobsTableItem key={ keys[index] } data={ item } isLoading={ isLoading } noLink={ noLink }/>
         )) }
       </TableBody>
     </TableRoot>

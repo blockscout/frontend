@@ -118,7 +118,7 @@ export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
   const rpcData = React.useMemo(() => {
     return rpcQuery.data ? addBlockBlobGasPrice(rpcQuery.data, blobGasPriceQuery.data) : rpcQuery.data;
   }, [ rpcQuery.data, blobGasPriceQuery.data ]);
-  const isRpcPlaceholderData = rpcQuery.isPlaceholderData || blobGasPriceQuery.isFetching;
+  const isRpcPlaceholderData = rpcQuery.isPlaceholderData || blobGasPriceQuery.isLoading;
   const query = isRpcQuery ?
     { ...rpcQuery, data: rpcData, isPlaceholderData: isRpcPlaceholderData } as UseQueryResult<schemas['BlockResponse'], ResourceError<{ status: number }>> :
     apiQuery;
