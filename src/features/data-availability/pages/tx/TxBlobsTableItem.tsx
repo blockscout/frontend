@@ -10,18 +10,24 @@ import BlobEntity from 'src/features/data-availability/components/entity/BlobEnt
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { TableCell, TableRow } from 'src/toolkit/chakra/table';
 
-interface Props {
-  data: schemas['BlobResponse'];
-  isLoading?: boolean;
+// the generated `BlobResponse` declares `blob_data` as a string, but the API sends null until the blob is fetched
+export interface TxBlobsTableItemData extends Pick<schemas['BlobResponse'], 'hash'> {
+  readonly blob_data: string | null;
 }
 
-const TxBlobsTableItem = ({ data, isLoading }: Props) => {
+interface Props {
+  data: TxBlobsTableItemData;
+  isLoading?: boolean;
+  noLink?: boolean;
+}
+
+const TxBlobsTableItem = ({ data, isLoading, noLink }: Props) => {
   const size = data.blob_data ? data.blob_data.replace('0x', '').length / 2 : '-';
 
   return (
     <TableRow alignItems="top">
       <TableCell>
-        <BlobEntity hash={ data.hash } noIcon isLoading={ isLoading }/>
+        <BlobEntity hash={ data.hash } noIcon noLink={ noLink } isLoading={ isLoading }/>
       </TableCell>
       <TableCell verticalAlign="middle">
         { data.blob_data ? <BlobDataType isLoading={ isLoading } data={ data.blob_data }/> : '-' }

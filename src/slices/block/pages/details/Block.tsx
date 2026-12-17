@@ -115,7 +115,10 @@ const BlockPageContent = () => {
         id: 'blob_txs',
         title: 'Blob txns',
         component: (
-          <TxsWithFrontendSorting query={ blockBlobTxsQuery } showBlockInfo={ false }/>
+          <>
+            { blockBlobTxsQuery.isDegradedData && <ApiDegradationAlert isLoading={ blockBlobTxsQuery.isPlaceholderData } mb={{ base: 3, lg: 6 }}/> }
+            <TxsWithFrontendSorting query={ blockBlobTxsQuery } showBlockInfo={ false }/>
+          </>
         ),
       } : null,
     beaconChainFeature.isEnabled && !beaconChainFeature.withdrawalsOnly && Boolean(blockQuery.data?.beacon_deposits_count) ?

@@ -3,7 +3,6 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
-import type { Chain, GetBlockReturnType } from 'viem';
 
 import type { schemas } from '@blockscout/api-types';
 
@@ -12,14 +11,14 @@ import { retry } from 'src/api/hooks/useQueryClientConfig';
 import type { ResourceError } from 'src/api/resources';
 
 import { BLOCK } from 'src/slices/block/stubs/details';
-import { GET_BLOCK } from 'src/slices/block/stubs/rpc';
-import { formatBlockDetailsData } from 'src/slices/block/utils/format-rpc-data';
+import { GET_BLOCK_WITH_TRANSACTIONS } from 'src/slices/block/stubs/rpc';
+import { addBlockBlobGasPrice, formatBlockDetailsData } from 'src/slices/block/utils/format-rpc-data';
+import type { RpcBlockWithTxs } from 'src/slices/block/utils/rpc-block-query';
+import { fetchRpcBlock, getRpcBlockQueryKey } from 'src/slices/block/utils/rpc-block-query';
 
 import { getPublicClient, isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
 
 import { SECOND } from 'src/toolkit/utils/consts';
-
-type RpcResponseType = GetBlockReturnType<Chain, false, 'latest'> | null;
 
 export type BlockQuery = UseQueryResult<schemas['BlockResponse'], ResourceError<{ status: number }>> & {
   isDegradedData: boolean;
@@ -64,22 +63,34 @@ export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
     enabled: isPublicClientAvailable && (apiQuery.isError || apiQuery.errorUpdateCount > 0),
   });
 
-  const rpcQuery = useQuery<RpcResponseType, unknown, schemas['BlockResponse'] | null>({
-    queryKey: [ 'RPC', 'block', { heightOrHash } ],
-    queryFn: async() => {
-      const publicClient = await getPublicClient();
-      if (!publicClient) {
-        return null;
-      }
-
-      const blockParams = heightOrHash.startsWith('0x') ? { blockHash: heightOrHash as `0x${ string }` } : { blockNumber: BigInt(heightOrHash) };
-      return publicClient.getBlock(blockParams).catch(() => null);
-    },
+  const rpcQuery = useQuery<RpcBlockWithTxs | null, unknown, schemas['BlockResponse'] | null>({
+    queryKey: getRpcBlockQueryKey(heightOrHash),
+    queryFn: () => fetchRpcBlock(heightOrHash),
     select: (block) => {
       return formatBlockDetailsData(block);
     },
-    placeholderData: GET_BLOCK,
+    placeholderData: GET_BLOCK_WITH_TRANSACTIONS,
     enabled: !latestBlockQuery.isPending,
+    retry: false,
+    refetchOnMount: false,
+  });
+
+  const rpcBlockHeight = rpcQuery.data?.height;
+  const hasRpcBlobData = Boolean(rpcQuery.data?.blob_gas_used);
+
+  // the block header has no blob gas price, and deriving it from the excess blob gas needs fork-specific constants
+  const blobGasPriceQuery = useQuery({
+    queryKey: [ 'RPC', 'block_blob_gas_price', { heightOrHash } ],
+    queryFn: async() => {
+      const publicClient = await getPublicClient();
+      if (!publicClient || rpcBlockHeight === undefined) {
+        return null;
+      }
+
+      const feeHistory = await publicClient.getFeeHistory({ blockCount: 1, blockNumber: BigInt(rpcBlockHeight), rewardPercentiles: [] });
+      return feeHistory.baseFeePerBlobGas?.[0]?.toString() ?? null;
+    },
+    enabled: !latestBlockQuery.isPending && !rpcQuery.isPlaceholderData && hasRpcBlobData,
     retry: false,
     refetchOnMount: false,
   });
@@ -103,7 +114,12 @@ export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
   }, [ rpcQuery.data, rpcQuery.isPlaceholderData ]);
 
   const isRpcQuery = Boolean(isPublicClientAvailable && (apiQuery.isError || apiQuery.isPlaceholderData) && apiQuery.errorUpdateCount > 0 && rpcQuery.data);
-  const query = isRpcQuery ? rpcQuery as UseQueryResult<schemas['BlockResponse'], ResourceError<{ status: number }>> : apiQuery;
+  const rpcData = React.useMemo(() => {
+    return rpcQuery.data ? addBlockBlobGasPrice(rpcQuery.data, blobGasPriceQuery.data) : rpcQuery.data;
+  }, [ rpcQuery.data, blobGasPriceQuery.data ]);
+  const query = isRpcQuery ?
+    { ...rpcQuery, data: rpcData } as UseQueryResult<schemas['BlockResponse'], ResourceError<{ status: number }>> :
+    apiQuery;
 
   return {
     ...query,

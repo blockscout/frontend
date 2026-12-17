@@ -36,8 +36,13 @@ test('degradation view, details tab', async({ render, mockApiResponse, mockRpcRe
     },
     {
       Method: 'eth_getBlockByNumber',
-      Parameters: [ numberToHex(Number(height)), false ],
+      Parameters: [ numberToHex(Number(height)), true ],
       ReturnType: rpcMock.rpcBlockBase,
+    },
+    {
+      Method: 'eth_feeHistory',
+      Parameters: [ '0x1', rpcMock.rpcBlockBase.number as `0x${ string }`, [] ],
+      ReturnType: rpcMock.rpcFeeHistory,
     },
   ]);
 
@@ -101,7 +106,7 @@ test('degradation view, withdrawals tab', async({ render, mockApiResponse, mockR
     },
     {
       Method: 'eth_getBlockByNumber',
-      Parameters: [ numberToHex(Number(height)), false ],
+      Parameters: [ numberToHex(Number(height)), true ],
       ReturnType: rpcMock.rpcBlockBase,
     },
   ]);

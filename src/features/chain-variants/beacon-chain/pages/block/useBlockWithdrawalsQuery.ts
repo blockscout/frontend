@@ -3,7 +3,6 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { hashKey, useQuery } from '@tanstack/react-query';
 import React from 'react';
-import type { Chain, GetBlockReturnType } from 'viem';
 
 import type { operations } from '@blockscout/api-types';
 
@@ -12,9 +11,11 @@ import type { ResourceError } from 'src/api/resources';
 
 import { toAddressModel } from 'src/slices/address/utils/model';
 import type { BlockQuery } from 'src/slices/block/hooks/useBlockQuery';
-import { GET_BLOCK } from 'src/slices/block/stubs/rpc';
+import { GET_BLOCK_WITH_TRANSACTIONS } from 'src/slices/block/stubs/rpc';
+import type { RpcBlockWithTxs } from 'src/slices/block/utils/rpc-block-query';
+import { fetchRpcBlock, getRpcBlockQueryKey } from 'src/slices/block/utils/rpc-block-query';
 
-import { getPublicClient, isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
+import { isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
 
 import config from 'src/config';
 import hexToDecimal from 'src/shared/data/transformers/hex-to-decimal';
@@ -25,8 +26,6 @@ import { generateListStub, emptyPagination } from 'src/shared/pagination/utils';
 import { SECOND } from 'src/toolkit/utils/consts';
 
 import { WITHDRAWAL } from '../../stubs/withdrawals';
-
-type RpcResponseType = GetBlockReturnType<Chain, false, 'latest'> | null;
 
 export type BlockWithdrawalsQuery = ApiPaginatedQueryResult<'core:block_withdrawals'> & {
   isDegradedData: boolean;
@@ -67,18 +66,10 @@ export default function useBlockWithdrawalsQuery({ heightOrHash, blockQuery, tab
     },
   });
 
-  const rpcQueryKey = [ 'RPC', 'block', { heightOrHash } ];
-  const rpcQuery = useQuery<RpcResponseType, unknown, operations['BlockController.withdrawals']['json'] | null>({
+  const rpcQueryKey = getRpcBlockQueryKey(heightOrHash);
+  const rpcQuery = useQuery<RpcBlockWithTxs | null, unknown, operations['BlockController.withdrawals']['json'] | null>({
     queryKey: rpcQueryKey,
-    queryFn: async() => {
-      const publicClient = await getPublicClient();
-      if (!publicClient) {
-        return null;
-      }
-
-      const blockParams = heightOrHash.startsWith('0x') ? { blockHash: heightOrHash as `0x${ string }` } : { blockNumber: BigInt(heightOrHash) };
-      return publicClient.getBlock(blockParams).catch(() => null);
-    },
+    queryFn: () => fetchRpcBlock(heightOrHash),
     select: (block) => {
       if (!block) {
         return null;
@@ -98,7 +89,7 @@ export default function useBlockWithdrawalsQuery({ heightOrHash, blockQuery, tab
         next_page_params: null,
       };
     },
-    placeholderData: GET_BLOCK,
+    placeholderData: GET_BLOCK_WITH_TRANSACTIONS,
     enabled:
       isPublicClientAvailable &&
       tab === 'withdrawals' &&
