@@ -70,4 +70,11 @@ authTest('customization +@dark-mode', async({ render, page, mockEnvs, mockApiRes
     mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
+
+  await component.getByRole('button', { name: 'tom' }).hover();
+
+  await expect(component).toHaveScreenshot({
+    mask: [ page.locator(pwConfig.adsBannerSelector) ],
+    maskColor: pwConfig.maskColor,
+  });
 });

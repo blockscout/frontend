@@ -81,7 +81,6 @@ const UserProfileMobile = () => {
         <DrawerTrigger>
           <UserProfileButton
             profileQuery={ profileQuery }
-            variant="header"
             onClick={ handleProfileButtonClick }
           />
         </DrawerTrigger>

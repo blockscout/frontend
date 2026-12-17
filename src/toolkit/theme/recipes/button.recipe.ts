@@ -176,33 +176,6 @@ export const recipe = defineRecipe({
           },
         },
       },
-      hero: {
-        bg: 'button.hero.bg',
-        color: 'button.hero.fg',
-        _loading: {
-          opacity: 1,
-          '& .chakra-spinner': {
-            borderColor: 'button.hero.fg',
-            borderBottomColor: 'spinner.track',
-            borderInlineStartColor: 'spinner.track',
-          },
-        },
-        _hover: {
-          bg: 'button.hero.bg.hover',
-          color: 'button.hero.fg.hover',
-        },
-        _selected: {
-          bg: 'button.hero.bg.selected',
-          color: 'button.hero.fg.selected',
-          _hover: {
-            bg: 'button.hero.bg.selected',
-            color: 'hover',
-          },
-          _expanded: {
-            color: 'hover',
-          },
-        },
-      },
       segmented: {
         bg: 'transparent',
         color: 'button.segmented.fg',
