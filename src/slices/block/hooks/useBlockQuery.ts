@@ -83,6 +83,7 @@ export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
     queryKey: [ 'RPC', 'block_blob_gas_price', { heightOrHash } ],
     queryFn: async() => {
       const publicClient = await getPublicClient();
+      // Stryker disable next-line ConditionalExpression,LogicalOperator: enabled only after the node returned the block, so client and height exist
       if (!publicClient || rpcBlockHeight === undefined) {
         return null;
       }
@@ -90,7 +91,7 @@ export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
       const feeHistory = await publicClient.getFeeHistory({ blockCount: 1, blockNumber: BigInt(rpcBlockHeight), rewardPercentiles: [] });
       return feeHistory.baseFeePerBlobGas?.[0]?.toString() ?? null;
     },
-    enabled: !latestBlockQuery.isPending && !rpcQuery.isPlaceholderData && hasRpcBlobData,
+    enabled: !rpcQuery.isPlaceholderData && hasRpcBlobData,
     retry: false,
     refetchOnMount: false,
   });

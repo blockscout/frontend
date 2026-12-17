@@ -75,6 +75,27 @@ describe('formatBlockTxsData', () => {
     expect(result.map((tx) => tx.type)).toEqual([ 2, 3, 3 ]);
   });
 
+  it('carries the gas prices of the transaction and the base fee of the block', () => {
+    const [ tx ] = formatBlockTxsData(BLOCK_WITH_BLOBS);
+
+    expect(tx.base_fee_per_gas).toBe('11');
+    expect(tx.max_fee_per_gas).toBe('14');
+    expect(tx.max_priority_fee_per_gas).toBe('2');
+    expect(tx.gas_price).toBeNull();
+    expect(tx.token_transfers_overflow).toBe(false);
+    expect(tx.is_pending_update).toBe(false);
+  });
+
+  it('knows none of the fee-market prices of a legacy transaction in a block before the base fee', () => {
+    const legacyTx = { ...GET_TRANSACTION, gasPrice: BigInt(9), maxFeePerGas: undefined, maxPriorityFeePerGas: undefined };
+    const [ tx ] = formatBlockTxsData({ ...BLOCK_WITH_BLOBS, baseFeePerGas: null, transactions: [ legacyTx ] } as RpcBlockWithTxs);
+
+    expect(tx.gas_price).toBe('9');
+    expect(tx.base_fee_per_gas).toBeNull();
+    expect(tx.max_fee_per_gas).toBeNull();
+    expect(tx.max_priority_fee_per_gas).toBeNull();
+  });
+
   it('skips the transactions the node returned as bare hashes', () => {
     expect(formatBlockTxsData(GET_BLOCK)).toEqual([]);
   });

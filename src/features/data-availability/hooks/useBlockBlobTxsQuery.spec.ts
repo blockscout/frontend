@@ -66,6 +66,28 @@ describe('useBlockBlobTxsQuery', () => {
     expect(apiRequests()).toEqual([]);
   });
 
+  it('asks the API nothing while another tab is active or the block is still loading', async() => {
+    mockApiAndRpc({ api: () => ({ body: JSON.stringify(API_RESPONSE) }) });
+    const loadingBlockQuery = { ...apiBlockQuery, isPlaceholderData: true } as BlockQuery;
+
+    renderHook(
+      () => useBlockBlobTxsQuery({ heightOrHash: BLOCK_HEIGHT, blockQuery: apiBlockQuery, tab: 'index' }),
+      { wrapper: routerStandIn.appWrapper },
+    );
+    renderHook(
+      () => useBlockBlobTxsQuery({ heightOrHash: BLOCK_HEIGHT, blockQuery: loadingBlockQuery, tab: 'blob_txs' }),
+      { wrapper: routerStandIn.appWrapper },
+    );
+    // the one reader on the active tab with a loaded block marks the moment the other two would have asked too
+    const { result } = renderHook(
+      () => useBlockBlobTxsQuery({ heightOrHash: BLOCK_HEIGHT, blockQuery: apiBlockQuery, tab: 'blob_txs' }),
+      { wrapper: routerStandIn.appWrapper },
+    );
+    await waitFor(() => expect(result.current.isPlaceholderData).toBe(false));
+
+    expect(apiRequests()).toHaveLength(1);
+  });
+
   it('requests nothing while another tab is active', async() => {
     mockApiAndRpc({ api: () => undefined, rpc: { eth_getBlockByNumber: RPC_BLOCK_WITH_BLOBS } });
 

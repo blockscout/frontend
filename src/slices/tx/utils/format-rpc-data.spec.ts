@@ -28,6 +28,14 @@ describe('formatTxDetailsRpcData', () => {
     expect(result?.burnt_blob_fee).toBeUndefined();
   });
 
+  it('knows no blob fee while the receipt lacks either blob gas figure', () => {
+    const withoutPrice = { ...BLOB_TX_RECEIPT, blobGasPrice: undefined };
+    const withoutGasUsed = { ...BLOB_TX_RECEIPT, blobGasUsed: undefined };
+
+    expect(formatTxDetailsRpcData({ tx: BLOB_TX, receipt: withoutPrice, confirmations: null, block: null })?.burnt_blob_fee).toBeUndefined();
+    expect(formatTxDetailsRpcData({ tx: BLOB_TX, receipt: withoutGasUsed, confirmations: null, block: null })?.burnt_blob_fee).toBeUndefined();
+  });
+
   it('reports no blob data for a regular transaction', () => {
     const result = formatTxDetailsRpcData({ tx: GET_TRANSACTION, receipt: GET_TRANSACTION_RECEIPT, confirmations: null, block: null });
 

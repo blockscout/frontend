@@ -45,6 +45,7 @@ function getBaseBlockData(block: RpcBlock) {
 }
 
 function getBlobTxsCount(block: RpcBlock): number {
+  // Stryker disable next-line ConditionalExpression: a bare hash string has no typeHex, so the check only narrows the type
   return block.transactions.filter((tx) => typeof tx !== 'string' && tx.typeHex === BLOB_TX_TYPE_HEX).length;
 }
 
