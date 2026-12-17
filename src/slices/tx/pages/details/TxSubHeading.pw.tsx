@@ -47,6 +47,16 @@ test('transaction with a tag', async({ render }) => {
   await expect(component).toHaveScreenshot();
 });
 
+test('keeps the receipt next to the actions menu without alternative explorers', async({ render, mockEnvs }) => {
+  await mockEnvs([ [ 'NEXT_PUBLIC_NETWORK_EXPLORERS', '' ] ]);
+  const component = await render(<TxSubHeading hash={ hash } hasTag={ false } txQuery={ txQuery }/>, { hooksConfig });
+
+  const actionsMenuBox = await component.getByRole('button', { name: 'Add private tag' }).boundingBox();
+  const receiptBox = await component.getByRole('link', { name: 'Receipt' }).boundingBox();
+  const gap = (receiptBox?.x ?? 0) - ((actionsMenuBox?.x ?? 0) + (actionsMenuBox?.width ?? 0));
+  expect(gap).toBeLessThan(16);
+});
+
 test.describe('blockscout provider', () => {
   test.beforeEach(async({ mockEnvs }) => {
     await mockEnvs(ENVS_MAP.txInterpretation);
