@@ -156,7 +156,6 @@ const TxSubHeading = ({ hash, hasTag, txQuery }: Props) => {
       { content }
       <Flex
         alignItems="center"
-        justifyContent={{ base: 'start', lg: 'space-between' }}
         flexGrow={ 1 }
         gap={ 2 }
         mt={{ base: 3, lg: 0 }}
