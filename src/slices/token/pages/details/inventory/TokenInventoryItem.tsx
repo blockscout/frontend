@@ -10,11 +10,11 @@ import NftMedia from 'src/slices/token/components/nft-media/NftMedia';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   item: schemas['TokenInstanceInTokenInstancesList'];

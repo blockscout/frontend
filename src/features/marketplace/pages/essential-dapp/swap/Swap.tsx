@@ -10,10 +10,10 @@ import essentialDappsChainsConfig from 'src/features/marketplace/chains-config/e
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { useColorMode } from 'src/toolkit/chakra/color-mode';
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { BODY_TYPEFACE } from 'src/toolkit/theme/foundations/typography';
 
 import { SWAP_WIDGET_MIN_HEIGHT } from './consts';

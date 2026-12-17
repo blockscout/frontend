@@ -7,6 +7,7 @@ import type { StatsIntervalIds } from '../types/client';
 
 import { route, type Route } from 'src/shared/router/routes';
 import { useChartsConfig } from 'src/shared/stats/line-chart-config';
+import { useChartFileNamePostfix } from 'src/shared/stats/useChartFileNamePostfix';
 
 import { ChartResolution } from 'src/toolkit/components/charts';
 import { LineChartWidget } from 'src/toolkit/components/charts/line/LineChartWidget';
@@ -44,6 +45,7 @@ const ChartWidgetContainer = ({
   }, [ query.isError, onLoadingError ]);
 
   const chartsConfig = useChartsConfig();
+  const fileNamePostfix = useChartFileNamePostfix();
 
   const data = query.data?.data;
   const units = query.data?.info?.units;
@@ -76,6 +78,7 @@ const ChartWidgetContainer = ({
       className={ className }
       href={ href ? route(href) : undefined }
       chartUrl={ getChartUrl(href) }
+      fileNamePostfix={ fileNamePostfix }
       noEmptyStateIcon
     />
   );

@@ -5,8 +5,6 @@ import { useCopyToClipboard } from '@uidotdev/usehooks';
 import domToImage from 'dom-to-image';
 import React from 'react';
 
-import { useMultichainContext } from 'src/features/multichain/context';
-
 import CopyIcon from 'src/sprite/icons/copy.svg';
 import DotsIcon from 'src/sprite/icons/dots.svg';
 import CsvIcon from 'src/sprite/icons/files/csv.svg';
@@ -34,6 +32,7 @@ export type ChartMenuItemId = (typeof CHART_MENU_ITEMS_IDS)[number];
 export interface ChartMenuProps {
   title: string;
   description?: string;
+  fileNamePostfix?: string;
   items?: Array<ChartMenuItemId>;
   csvData: Array<Array<string>>;
   chartUrl?: string;
@@ -46,6 +45,7 @@ export interface ChartMenuProps {
 export const ChartMenu = ({
   title,
   description,
+  fileNamePostfix = '',
   items = CHART_MENU_ITEMS_IDS,
   csvData,
   chartUrl,
@@ -57,11 +57,6 @@ export const ChartMenu = ({
 
   const [ , copyToClipboard ] = useCopyToClipboard();
   const pngBackgroundColor = useColorModeValue('white', 'black');
-  const multichainContext = useMultichainContext();
-
-  const chainPostfix = React.useMemo(() => {
-    return multichainContext?.chain.name ? ` on ${ multichainContext.chain.name }` : '';
-  }, [ multichainContext?.chain.name ]);
 
   // TS thinks window.navigator.share can't be undefined, but it can
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -102,18 +97,18 @@ export const ChartMenu = ({
           })
           .then((dataUrl) => {
             const link = document.createElement('a');
-            link.download = `${ title }${ chainPostfix } (Blockscout chart).png`;
+            link.download = `${ title }${ fileNamePostfix } (Blockscout chart).png`;
             link.href = dataUrl;
             link.click();
             link.remove();
           });
       }
     }, 100);
-  }, [ pngBackgroundColor, title, chainPostfix, chartRef ]);
+  }, [ pngBackgroundColor, title, fileNamePostfix, chartRef ]);
 
   const handleSaveCsvClick = React.useCallback(() => {
-    saveAsCsv(csvData, `${ title }${ chainPostfix } (Blockscout stats)`);
-  }, [ csvData, title, chainPostfix ]);
+    saveAsCsv(csvData, `${ title }${ fileNamePostfix } (Blockscout stats)`);
+  }, [ csvData, title, fileNamePostfix ]);
 
   return (
     <MenuRoot>

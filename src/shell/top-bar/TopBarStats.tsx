@@ -13,11 +13,11 @@ import GetGasButton from 'src/features/get-gas-button/components/GetGasButton';
 
 import config from 'src/config';
 import dayjs from 'src/shared/date-and-time/dayjs';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import TextSeparator from 'src/shared/texts/TextSeparator';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const TopBarStats = () => {
   const currencyUnits = useCurrencyUnits();

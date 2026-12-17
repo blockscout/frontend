@@ -20,10 +20,9 @@ import SearchBarSuggestApp from 'src/features/marketplace/components/SearchBarSu
 import useMarketplaceApps from 'src/features/marketplace/hooks/useMarketplaceApps';
 import multichainConfig from 'src/features/multichain/chains-config';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import AdaptiveTabs from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import * as regexp from 'src/toolkit/utils/regexp';
 
 import SearchBarSuggestBlockCountdown from './SearchBarSuggestBlockCountdown';

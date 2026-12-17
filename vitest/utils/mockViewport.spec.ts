@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { describe, expect, it } from 'vitest';
 import { renderHook, wrapper } from 'vitest/lib';

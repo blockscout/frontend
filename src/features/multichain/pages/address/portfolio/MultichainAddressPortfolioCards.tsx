@@ -10,10 +10,10 @@ import type * as multichain from '@blockscout/multichain-aggregator-types';
 import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
 import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
 import { clusterConfig } from 'src/shared/external-chains/cluster-config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { CollapsibleList } from 'src/toolkit/chakra/collapsible';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MultichainAddressPortfolioCard from './MultichainAddressPortfolioCard';
 

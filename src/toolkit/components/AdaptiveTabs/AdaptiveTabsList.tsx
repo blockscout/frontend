@@ -6,11 +6,10 @@ import React from 'react';
 
 import type { TabItemRegular } from './types';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { Skeleton } from '../../chakra/skeleton';
 import type { TabsProps, TabsTriggerProps } from '../../chakra/tabs';
 import { TabsCounter, TabsList, TabsTrigger } from '../../chakra/tabs';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { useIsSticky } from '../../hooks/useIsSticky';
 import AdaptiveTabsMenu from './AdaptiveTabsMenu';
 import useAdaptiveTabs from './useAdaptiveTabs';

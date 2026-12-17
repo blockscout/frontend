@@ -8,10 +8,9 @@ import SearchBarInput from 'src/slices/search/components/search-bar/SearchBarInp
 import SearchBarRecentKeywords from 'src/slices/search/components/search-bar/SearchBarRecentKeywords';
 import { getRecentSearchKeywords } from 'src/slices/search/utils/recent-search-keywords';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 type Props = {
   searchTerm: string;

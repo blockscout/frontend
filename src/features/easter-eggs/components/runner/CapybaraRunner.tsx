@@ -6,11 +6,11 @@ import Script from 'next/script';
 import React from 'react';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { Button } from 'src/toolkit/chakra/button';
 import { Heading } from 'src/toolkit/chakra/heading';
 import { Link } from 'src/toolkit/chakra/link';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 const easterEggsFeature = config.features.easterEggs;
 
 const CapybaraRunner = () => {

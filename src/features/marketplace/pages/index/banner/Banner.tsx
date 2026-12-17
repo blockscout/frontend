@@ -10,7 +10,8 @@ import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import { apps as appsMock } from 'src/features/marketplace/mocks/dapps';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import FeaturedApp from './FeaturedApp';
 import IframeBanner from './IframeBanner';

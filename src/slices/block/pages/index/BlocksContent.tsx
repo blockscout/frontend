@@ -18,7 +18,6 @@ import ChainUtilization from 'src/slices/chain/ChainUtilization';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import type { ApiPaginatedQueryResult } from 'src/shared/pagination/useApiPaginatedQuery';
@@ -27,6 +26,7 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Link } from 'src/toolkit/chakra/link';
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const OVERLOAD_COUNT = 75;
 const TABS_HEIGHT = 88;

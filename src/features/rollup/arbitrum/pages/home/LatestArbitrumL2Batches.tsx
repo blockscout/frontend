@@ -13,12 +13,12 @@ import useSocketMessage from 'src/api/socket/useSocketMessage';
 
 import LatestBlocksFallback from 'src/slices/home/pages/index/blocks/LatestBlocksFallback';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import useInitialList from 'src/shared/lists/useInitialList';
 import { route } from 'src/shared/router/routes';
 
 import { Heading } from 'src/toolkit/chakra/heading';
 import { Link } from 'src/toolkit/chakra/link';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { ARBITRUM_L2_TXN_BATCHES_ITEM } from '../../stubs';
 import LatestBatchItem from './LatestBatchItem';

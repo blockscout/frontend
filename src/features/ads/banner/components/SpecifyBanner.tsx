@@ -7,9 +7,8 @@ import React from 'react';
 
 import type { BannerProps } from '../types/client';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { Image } from 'src/toolkit/chakra/image';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import {
   DESKTOP_BANNER_HEIGHT,

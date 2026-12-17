@@ -24,6 +24,7 @@ const LineChartMenu = ({
   charts,
   title,
   description,
+  fileNamePostfix,
   isLoading,
   chartRef,
   chartUrl,
@@ -55,6 +56,7 @@ const LineChartMenu = ({
       <ChartMenu
         title={ title }
         description={ description }
+        fileNamePostfix={ fileNamePostfix }
         items={ items }
         csvData={ csvData }
         chartUrl={ chartUrl }

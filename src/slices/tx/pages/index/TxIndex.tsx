@@ -4,7 +4,7 @@ import React from 'react';
 
 import PageTitle from 'src/shell/page/title/PageTitle';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TxsTabs from './list/TxsTabs';
 import TxsStats from './stats/TxsStats';

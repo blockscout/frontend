@@ -12,7 +12,6 @@ import { USER_ACTIVITY } from 'src/features/rewards/stubs';
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
 import dayjs from 'src/shared/date-and-time/dayjs';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -22,6 +21,7 @@ import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Hint } from 'src/toolkit/components/Hint/Hint';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { mdash } from 'src/toolkit/utils/htmlEntities';
 
 import MeritsIcon from '../../../components/MeritsIcon';

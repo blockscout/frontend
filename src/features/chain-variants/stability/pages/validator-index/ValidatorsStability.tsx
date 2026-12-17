@@ -16,7 +16,6 @@ import PageTitle from 'src/shell/page/title/PageTitle';
 import { VALIDATOR_STABILITY } from 'src/features/chain-variants/stability/stubs/validators';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
@@ -27,6 +26,7 @@ import getSortValueFromQuery from 'src/shared/sort/get-sort-value-from-query';
 import Sort from 'src/shared/sort/Sort';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { VALIDATORS_STABILITY_SORT_OPTIONS } from './utils';
 import ValidatorsCounters from './ValidatorsCounters';

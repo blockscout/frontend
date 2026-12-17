@@ -14,6 +14,7 @@ import useRoutedChainSelect from 'src/features/multichain/hooks/useRoutedChainSe
 
 import * as analytics from 'src/shared/analytics';
 import { useChartsConfig } from 'src/shared/stats/line-chart-config';
+import { useChartFileNamePostfix } from 'src/shared/stats/useChartFileNamePostfix';
 
 import type { OnValueChangeHandler, SelectOption } from 'src/toolkit/chakra/select';
 import { Select } from 'src/toolkit/chakra/select';
@@ -57,6 +58,7 @@ const ChainStatsDetailsLineChart = ({
   const chartsConfig = useChartsConfig();
   const chainSelect = useRoutedChainSelect();
   const multichainContext = useMultichainContext();
+  const fileNamePostfix = useChartFileNamePostfix();
 
   const { zoomRange, handleZoom, handleZoomReset: onZoomReset } = useLineChartZoom();
 
@@ -135,6 +137,7 @@ const ChainStatsDetailsLineChart = ({
               charts={ charts }
               title={ info?.title || '' }
               description={ info?.description || '' }
+              fileNamePostfix={ fileNamePostfix }
               isLoading={ isInitialLoading || isLoading }
               chartRef={ ref }
               resolution={ resolution }

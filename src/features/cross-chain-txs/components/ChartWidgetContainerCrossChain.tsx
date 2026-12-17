@@ -8,6 +8,7 @@ import { getChartUrl } from 'src/features/chain-stats/utils/chart';
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import { route } from 'src/shared/router/routes';
+import { useChartFileNamePostfix } from 'src/shared/stats/useChartFileNamePostfix';
 
 import { SankeyChartWidget } from 'src/toolkit/components/charts/sankey/SankeyChartWidget';
 
@@ -22,6 +23,7 @@ const ChartWidgetContainerCrossChain = ({ id, interval, isLoading, onLoadingErro
 
   const chainData = useMultichainContext()?.chain;
   const query = useCrossChainChartQuery({ id, interval, enabled: !isLoading, chainData });
+  const fileNamePostfix = useChartFileNamePostfix();
 
   React.useEffect(() => {
     if (query.isError) {
@@ -38,6 +40,7 @@ const ChartWidgetContainerCrossChain = ({ id, interval, isLoading, onLoadingErro
       isError={ query.isError }
       href={ href ? route(href) : undefined }
       chartUrl={ getChartUrl(href) }
+      fileNamePostfix={ fileNamePostfix }
       containerProps={{ minH: '230px', className }}
       noEmptyStateIcon
     />

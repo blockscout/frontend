@@ -9,8 +9,8 @@ import type { BannerProps } from '../types/client';
 import { useAppContext } from 'src/shell/app/context';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 import { isBrowser } from 'src/toolkit/utils/isBrowser';
 
 import {

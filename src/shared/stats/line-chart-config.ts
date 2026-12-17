@@ -3,10 +3,9 @@
 import { useToken } from '@chakra-ui/react';
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-
 import { useColorModeValue } from 'src/toolkit/chakra/color-mode';
 import type { LineChartConfig } from 'src/toolkit/components/charts/line';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 export function useChartsConfig(): Array<LineChartConfig> {
   const lineColor = useDefaultLineColor();

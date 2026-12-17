@@ -3,7 +3,7 @@
 import { VStack } from '@chakra-ui/react';
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import SettingsColorTheme from '../../fields/color-theme/SettingsColorTheme';
 import SettingsIdentIcon from '../../fields/ident-icon/SettingsIdentIcon';

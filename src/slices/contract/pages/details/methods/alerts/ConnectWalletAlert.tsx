@@ -8,13 +8,13 @@ import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import useWeb3Wallet from 'src/features/connect-wallet/hooks/useWallet';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Alert } from 'src/toolkit/chakra/alert';
 import { Button } from 'src/toolkit/chakra/button';
 import { IconButton } from 'src/toolkit/chakra/icon-button';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   isLoading?: boolean;

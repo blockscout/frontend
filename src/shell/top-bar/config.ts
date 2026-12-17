@@ -10,6 +10,8 @@ import {
 
 import { getExternalAssetFilePath, getEnvValue, parseEnvJson } from 'src/config/utils/envs';
 
+import toolkitEnvsConfig from 'src/toolkit/theme/envsConfig';
+
 const availableColorThemes = (() => {
   const envValue = parseEnvJson<Array<ColorThemeId>>(getEnvValue('NEXT_PUBLIC_COLOR_THEMES'));
   const listedThemes = Array.isArray(envValue) ? COLOR_THEMES.filter((theme) => envValue.includes(theme.id)) : [];
@@ -42,7 +44,7 @@ const config = Object.freeze({
   colorTheme: {
     themes: availableColorThemes,
     'default': defaultColorTheme,
-    overrides: parseEnvJson<Record<string, unknown>>(getEnvValue('NEXT_PUBLIC_COLOR_THEME_OVERRIDES')) || {},
+    overrides: toolkitEnvsConfig.colorThemeOverrides,
   },
 });
 

@@ -5,7 +5,6 @@ import React from 'react';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import usePreventFocusAfterModalClosing from 'src/shared/hooks/usePreventFocusAfterModalClosing';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -13,6 +12,7 @@ import type { ButtonProps } from 'src/toolkit/chakra/button';
 import { Button } from 'src/toolkit/chakra/button';
 import { PopoverTrigger } from 'src/toolkit/chakra/popover';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props extends ButtonProps {
   rating?: number;

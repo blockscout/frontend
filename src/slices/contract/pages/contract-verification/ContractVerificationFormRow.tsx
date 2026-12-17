@@ -3,7 +3,7 @@
 import { chakra, GridItem } from '@chakra-ui/react';
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 interface Props {
   children: [React.JSX.Element, React.JSX.Element | null] | (React.JSX.Element | null);

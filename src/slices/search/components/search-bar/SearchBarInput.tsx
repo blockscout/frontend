@@ -6,12 +6,12 @@ import React from 'react';
 import type { ChangeEvent, FormEvent, FocusEvent } from 'react';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Input } from 'src/toolkit/chakra/input';
 import { InputGroup } from 'src/toolkit/chakra/input-group';
 import { ClearButton } from 'src/toolkit/components/buttons/ClearButton';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 const nameServicesFeature = config.features.nameServices;
 

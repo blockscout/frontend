@@ -10,8 +10,9 @@ import ActionBar from 'src/shell/page/action-bar/ActionBar';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import type { TNftDisplayType } from '../useAddressNftQuery';
 import AddressNftDisplayTypeRadio from './AddressNftDisplayTypeRadio';

@@ -5,10 +5,10 @@ import { useMutation } from '@tanstack/react-query';
 import React, { useCallback, useState } from 'react';
 
 import FormSubmitAlert from 'src/shared/forms/FormSubmitAlert';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import { Button } from 'src/toolkit/chakra/button';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogRoot } from 'src/toolkit/chakra/dialog';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 type Props = {
   open: boolean;

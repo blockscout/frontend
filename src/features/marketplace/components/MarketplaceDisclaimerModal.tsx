@@ -3,12 +3,12 @@
 import { Text } from '@chakra-ui/react';
 import React from 'react';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { route } from 'src/shared/router/routes';
 
 import { Button } from 'src/toolkit/chakra/button';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogRoot } from 'src/toolkit/chakra/dialog';
 import { Link } from 'src/toolkit/chakra/link';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import { setDisclaimerShown } from '../utils/disclaimer-modal';
 

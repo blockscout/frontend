@@ -41,4 +41,5 @@ export interface RouterContextValue {
   readonly Link: RouterLinkComponent;
   readonly router: Router;
   readonly pathname: string | null;
+  readonly transformExternalHref?: (href: string) => string;
 }

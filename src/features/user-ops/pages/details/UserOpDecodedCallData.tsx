@@ -8,7 +8,8 @@ import type { schemas } from '@blockscout/api-types';
 import LogDecodedInputData from 'src/slices/log/components/LogDecodedInputData';
 
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import UserOpCallDataSwitch from './UserOpCallDataSwitch';
 

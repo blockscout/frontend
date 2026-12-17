@@ -13,11 +13,11 @@ import { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
 import CsvExport from 'src/features/csv-export/components/CsvExport';
 import useDescribeTxs from 'src/features/tx-interpretation/noves/hooks/useDescribeTxs';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import getNextSortValue from 'src/shared/sort/get-next-sort-value';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import TxsHeaderMobile from './TxsHeaderMobile';
 import TxsTable from './TxsTable';

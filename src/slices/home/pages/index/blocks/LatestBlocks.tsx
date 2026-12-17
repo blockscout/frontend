@@ -12,12 +12,12 @@ import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
 import { useHomeDataContext } from 'src/slices/home/contexts/home-data-context';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import useInitialList from 'src/shared/lists/useInitialList';
 import { route } from 'src/shared/router/routes';
 
 import { Heading } from 'src/toolkit/chakra/heading';
 import { Link } from 'src/toolkit/chakra/link';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import LatestBlocksDegraded from './LatestBlocksDegraded';
 import LatestBlocksItem from './LatestBlocksItem';

@@ -6,12 +6,12 @@ import React from 'react';
 import type { ExternalChain } from 'src/shared/external-chains/types';
 
 import useIsInitialLoading from 'src/shared/hooks/useIsInitialLoading';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import type { OnValueChangeHandler, SelectOption, SelectProps, ViewMode } from 'src/toolkit/chakra/select';
 import { Select } from 'src/toolkit/chakra/select';
 import { FilterInput } from 'src/toolkit/components/filters/FilterInput';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import ChainIcon from './ChainIcon';
 

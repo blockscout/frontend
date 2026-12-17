@@ -12,7 +12,6 @@ import PageTitle from 'src/shell/page/title/PageTitle';
 
 import { CHAIN_METRICS } from 'src/features/multichain/stubs';
 
-import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
 import { useRouter } from 'src/shared/router/useRouter';
 import getSortParamsFromValue from 'src/shared/sort/get-sort-params-from-value';
@@ -20,6 +19,7 @@ import getSortValueFromQuery from 'src/shared/sort/get-sort-value-from-query';
 import Sort from 'src/shared/sort/Sort';
 
 import { TableContainerScrollable } from 'src/toolkit/chakra/table';
+import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import MultichainEcosystemsTable from './MultichainEcosystemsTable';
 import { SORT_OPTIONS } from './utils';

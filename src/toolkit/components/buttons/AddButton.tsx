@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import { Icon } from '@chakra-ui/react';
 import React from 'react';
 
-import SpriteIcon from 'src/sprite/SpriteIcon';
+import PlusIcon from 'src/sprite/icons/plus.svg';
 
-import type { IconButtonProps } from 'src/toolkit/chakra/icon-button';
-import { IconButton } from 'src/toolkit/chakra/icon-button';
+import type { IconButtonProps } from '../../chakra/icon-button';
+import { IconButton } from '../../chakra/icon-button';
 
 interface Props extends IconButtonProps {}
 
@@ -17,7 +18,7 @@ const AddButton = (props: Props) => {
       size="md"
       { ...props }
     >
-      <SpriteIcon name="plus"/>
+      <Icon><PlusIcon/></Icon>
     </IconButton>
   );
 };
