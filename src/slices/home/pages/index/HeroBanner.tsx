@@ -16,7 +16,9 @@ import config from 'src/config';
 
 import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
-export const BACKGROUND_DEFAULT =
+import HeroBannerButton from './HeroBannerButton';
+
+const BACKGROUND_DEFAULT =
   'radial-gradient(103.03% 103.03% at 0% 0%, rgba(183, 148, 244, 0.8) 0%, rgba(0, 163, 196, 0.8) 100%), var(--chakra-colors-blue-400)';
 const TEXT_COLOR_DEFAULT = 'white';
 const BORDER_DEFAULT = 'none';
@@ -85,8 +87,8 @@ const HeroBanner = () => {
           </Heading>
           { config.shell.navigation.layout === 'vertical' && (
             <Box display={{ base: 'none', lg: 'flex' }} gap={ 2 }>
-              { config.features.rewards.isEnabled && <RewardsButton variant="hero"/> }
-              <UserProfileDesktop buttonVariant="hero"/>
+              { config.features.rewards.isEnabled && <RewardsButton ButtonComponent={ HeroBannerButton }/> }
+              <UserProfileDesktop ButtonComponent={ HeroBannerButton }/>
             </Box>
           ) }
         </Flex>

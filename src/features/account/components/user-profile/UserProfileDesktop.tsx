@@ -7,17 +7,19 @@ import UserWalletDesktop from 'src/features/account/components/user-profile/wall
 
 import config from 'src/config';
 
+import type { Button } from 'src/toolkit/chakra/button';
+
 interface Props {
   buttonSize?: ButtonProps['size'];
-  buttonVariant?: ButtonProps['variant'];
+  ButtonComponent?: typeof Button;
 }
 
-const UserProfileDesktop = ({ buttonSize, buttonVariant = 'header' }: Props) => {
+const UserProfileDesktop = ({ buttonSize, ButtonComponent }: Props) => {
   if (config.features.account.isEnabled) {
-    return <UserProfileAuth0 buttonSize={ buttonSize } buttonVariant={ buttonVariant }/>;
+    return <UserProfileAuth0 buttonSize={ buttonSize } ButtonComponent={ ButtonComponent }/>;
   }
   if (config.features.connectWallet.isEnabled) {
-    return <UserWalletDesktop buttonSize={ buttonSize } buttonVariant={ buttonVariant }/>;
+    return <UserWalletDesktop buttonSize={ buttonSize } ButtonComponent={ ButtonComponent }/>;
   }
   return null;
 };

@@ -2,8 +2,6 @@
 
 import React from 'react';
 
-import { BACKGROUND_DEFAULT } from 'src/slices/home/pages/index/HeroBanner';
-
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button, ButtonGroupRadio } from 'src/toolkit/chakra/button';
@@ -170,32 +168,6 @@ const ButtonShowcase = () => {
             <PopoverRoot>
               <PopoverTrigger>
                 <Button variant="header" selected highlighted>Selected & highlighted</Button>
-              </PopoverTrigger>
-              <PopoverContent>
-                <PopoverBody>
-                  User profile menu content
-                </PopoverBody>
-              </PopoverContent>
-            </PopoverRoot>
-          </Sample>
-
-          <Sample label="variant: hero" p={ 6 } background={ BACKGROUND_DEFAULT }>
-            <Button variant="hero">Default</Button>
-            <Button variant="hero" data-hover>Hovered</Button>
-            <Button variant="hero" loading loadingText="Loading">Loading</Button>
-            <PopoverRoot>
-              <PopoverTrigger>
-                <Button variant="hero" selected>Selected</Button>
-              </PopoverTrigger>
-              <PopoverContent>
-                <PopoverBody>
-                  User profile menu content
-                </PopoverBody>
-              </PopoverContent>
-            </PopoverRoot>
-            <PopoverRoot>
-              <PopoverTrigger>
-                <Button variant="hero" selected expanded>Selected & expended</Button>
               </PopoverTrigger>
               <PopoverContent>
                 <PopoverBody>

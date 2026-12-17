@@ -15,10 +15,10 @@ import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 type Props = {
   size?: ButtonProps['size'];
-  variant?: ButtonProps['variant'];
+  ButtonComponent?: typeof Button;
 };
 
-const RewardsButton = ({ variant = 'header', size }: Props) => {
+const RewardsButton = ({ size, ButtonComponent = Button }: Props) => {
   const { isInitialized, isAuth, openLoginModal, dailyRewardQuery, balancesQuery } = useRewardsContext();
   const isMobile = useIsMobile();
   const isLoading = !isInitialized || dailyRewardQuery.isLoading || balancesQuery.isLoading;
@@ -33,8 +33,8 @@ const RewardsButton = ({ variant = 'header', size }: Props) => {
       openDelay={ 500 }
       disabled={ isMobile || isLoading || isAuth }
     >
-      <Button
-        variant={ variant }
+      <ButtonComponent
+        variant="header"
         selected={ !isLoading && isAuth }
         flexShrink={ 0 }
         as={ isAuth ? 'a' : 'button' }
@@ -50,7 +50,7 @@ const RewardsButton = ({ variant = 'header', size }: Props) => {
       >
         <SpriteIcon
           name={ dailyRewardQuery.data?.available ? 'merits_with_dot' : 'merits' }
-          boxSize={ variant === 'hero' ? 6 : 5 }
+          boxSize={ 5 }
           flexShrink={ 0 }
         />
         <chakra.span
@@ -59,7 +59,7 @@ const RewardsButton = ({ variant = 'header', size }: Props) => {
         >
           { isAuth ? (balancesQuery.data?.total || 'N/A') : 'Merits' }
         </chakra.span>
-      </Button>
+      </ButtonComponent>
     </Tooltip>
   );
 };

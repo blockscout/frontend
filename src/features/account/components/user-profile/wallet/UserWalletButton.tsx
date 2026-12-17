@@ -13,14 +13,17 @@ import UserIdenticon from '../UserIdenticon';
 
 interface Props {
   size?: ButtonProps['size'];
-  variant?: ButtonProps['variant'];
+  ButtonComponent?: typeof Button;
   isPending?: boolean;
   isAutoConnectDisabled?: boolean;
   address?: string;
   domain?: string;
 }
 
-const UserWalletButton = ({ size, variant, isPending, isAutoConnectDisabled, address, domain, ...rest }: Props, ref: React.ForwardedRef<HTMLButtonElement>) => {
+const UserWalletButton = (
+  { size, ButtonComponent = Button, isPending, isAutoConnectDisabled, address, domain, ...rest }: Props,
+  ref: React.ForwardedRef<HTMLButtonElement>,
+) => {
 
   const isMobile = useIsMobile();
 
@@ -47,10 +50,10 @@ const UserWalletButton = ({ size, variant, isPending, isAutoConnectDisabled, add
       disableOnMobile
     >
       <span>
-        <Button
+        <ButtonComponent
           ref={ ref }
           size={ size }
-          variant={ variant }
+          variant="header"
           selected={ Boolean(address) }
           highlighted={ isAutoConnectDisabled }
           px={{ base: 2.5, lg: 3 }}
@@ -59,7 +62,7 @@ const UserWalletButton = ({ size, variant, isPending, isAutoConnectDisabled, add
           { ...rest }
         >
           { content }
-        </Button>
+        </ButtonComponent>
       </span>
     </Tooltip>
   );

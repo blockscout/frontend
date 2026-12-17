@@ -13,6 +13,7 @@ import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
 import { useRouter } from 'src/shared/router/useRouter';
 
+import type { Button } from 'src/toolkit/chakra/button';
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
 
@@ -21,14 +22,14 @@ import UserProfileContent from './UserProfileContent';
 
 interface Props {
   buttonSize?: ButtonProps['size'];
-  buttonVariant?: ButtonProps['variant'];
+  ButtonComponent?: typeof Button;
 }
 
 const initialScreen = {
   type: config.features.connectWallet.isEnabled ? 'select_method' as const : 'email' as const,
 };
 
-const UserProfileDesktop = ({ buttonSize, buttonVariant = 'header' }: Props) => {
+const UserProfileDesktop = ({ buttonSize, ButtonComponent }: Props) => {
   const [ authInitialScreen, setAuthInitialScreen ] = React.useState<Screen>(initialScreen);
   const router = useRouter();
 
@@ -85,7 +86,7 @@ const UserProfileDesktop = ({ buttonSize, buttonVariant = 'header' }: Props) => 
           <UserProfileButton
             profileQuery={ profileQuery }
             size={ buttonSize }
-            variant={ buttonVariant }
+            ButtonComponent={ ButtonComponent }
             onClick={ handleProfileButtonClick }
           />
         </PopoverTrigger>

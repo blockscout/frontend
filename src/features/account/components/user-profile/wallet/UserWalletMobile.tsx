@@ -53,7 +53,6 @@ const UserWalletMobile = () => {
     >
       <DrawerTrigger>
         <UserWalletButton
-          variant="header"
           address={ web3AccountWithDomain.address }
           domain={ web3AccountWithDomain.domain }
           isPending={ isPending }

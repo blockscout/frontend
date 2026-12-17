@@ -23,12 +23,15 @@ import UserIdenticon from '../UserIdenticon';
 interface Props {
   profileQuery: UseQueryResult<UserInfo, unknown>;
   size?: ButtonProps['size'];
-  variant?: ButtonProps['variant'];
+  ButtonComponent?: typeof Button;
   onClick: () => void;
   isPending?: boolean;
 }
 
-const UserProfileButton = ({ profileQuery, size, variant, onClick, isPending, ...rest }: Props, ref: React.ForwardedRef<HTMLButtonElement>) => {
+const UserProfileButton = (
+  { profileQuery, size, ButtonComponent = Button, onClick, isPending, ...rest }: Props,
+  ref: React.ForwardedRef<HTMLButtonElement>,
+) => {
   const [ isFetched, setIsFetched ] = useState(false);
   const isMobile = useIsMobile();
 
@@ -81,10 +84,10 @@ const UserProfileButton = ({ profileQuery, size, variant, onClick, isPending, ..
       disableOnMobile
     >
       <span>
-        <Button
+        <ButtonComponent
           ref={ ref }
           size={ size }
-          variant={ variant }
+          variant="header"
           onClick={ onClick }
           onFocus={ handleFocus }
           selected={ dataExists }
@@ -95,7 +98,7 @@ const UserProfileButton = ({ profileQuery, size, variant, onClick, isPending, ..
           { ...rest }
         >
           { content }
-        </Button>
+        </ButtonComponent>
       </span>
     </Tooltip>
   );

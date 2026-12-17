@@ -7,6 +7,7 @@ import useWeb3AccountWithDomain from 'src/features/connect-wallet/hooks/useAccou
 import useWeb3Wallet from 'src/features/connect-wallet/hooks/useWallet';
 import { useMarketplaceContext } from 'src/features/marketplace/context';
 
+import type { Button } from 'src/toolkit/chakra/button';
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'src/toolkit/chakra/popover';
 import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
 
@@ -15,10 +16,10 @@ import UserWalletMenuContent from './UserWalletMenuContent';
 
 interface Props {
   buttonSize?: ButtonProps['size'];
-  buttonVariant?: ButtonProps['variant'];
+  ButtonComponent?: typeof Button;
 }
 
-const UserWalletDesktop = ({ buttonSize, buttonVariant = 'header' }: Props) => {
+const UserWalletDesktop = ({ buttonSize, ButtonComponent }: Props) => {
   const walletMenu = useDisclosure();
 
   const web3Wallet = useWeb3Wallet({ source: 'Header' });
@@ -57,7 +58,7 @@ const UserWalletDesktop = ({ buttonSize, buttonVariant = 'header' }: Props) => {
       <PopoverTrigger>
         <UserWalletButton
           size={ buttonSize }
-          variant={ buttonVariant }
+          ButtonComponent={ ButtonComponent }
           address={ web3AccountWithDomain.address }
           domain={ web3AccountWithDomain.domain }
           isPending={ isPending }

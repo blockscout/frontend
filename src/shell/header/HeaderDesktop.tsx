@@ -33,7 +33,7 @@ const HeaderDesktop = ({ renderSearchBar }: Props) => {
       { config.shell.navigation.layout === 'vertical' && (
         <Box display="flex" gap={ 2 } flexShrink={ 0 }>
           { config.features.rewards.isEnabled && <RewardsButton/> }
-          <UserProfileDesktop buttonVariant="header"/>
+          <UserProfileDesktop/>
         </Box>
       ) }
     </HStack>
