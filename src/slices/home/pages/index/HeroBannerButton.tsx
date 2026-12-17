@@ -3,27 +3,21 @@
 import type { SystemStyleObject } from '@chakra-ui/react';
 import React from 'react';
 
-import type { ColorModeValue } from 'src/config/types';
+import { getColorModeValue } from 'src/slices/home/utils/color-mode-value';
 
 import config from 'src/config';
 
 import type { ButtonProps } from 'src/toolkit/chakra/button';
 import { Button } from 'src/toolkit/chakra/button';
 
-function getColorModeValue(values: ColorModeValue | undefined, fallback: string) {
-  return {
-    _light: values?.[0] || fallback,
-    _dark: values?.[1] || values?.[0] || fallback,
-  };
-}
-
 const buttonConfig = config.slices.home.heroBanner?.button;
 
 // Every value here carries both color modes: a mode condition adds to its selector's specificity,
 // so a plain value in a nested state would lose to a mode-aware value in a shallower one.
 const hoverColor = getColorModeValue(undefined, 'hover');
-const defaultText = getColorModeValue(buttonConfig?._default?.text_color, 'button.solid.text');
+const defaultText = getColorModeValue(buttonConfig?._default?.text_color, 'white');
 const selectedBg = getColorModeValue(buttonConfig?._selected?.background, 'blue.50');
+const spinnerTrack = getColorModeValue(undefined, 'spinner.track');
 
 const HERO_BANNER_BUTTON_STYLES: SystemStyleObject = {
   bg: getColorModeValue(buttonConfig?._default?.background, 'button.solid.bg'),
@@ -35,6 +29,8 @@ const HERO_BANNER_BUTTON_STYLES: SystemStyleObject = {
   _loading: {
     '& .chakra-spinner': {
       borderColor: defaultText,
+      borderBottomColor: spinnerTrack,
+      borderInlineStartColor: spinnerTrack,
     },
   },
   _selected: {

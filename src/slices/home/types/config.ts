@@ -34,14 +34,14 @@ export interface HeroBannerButtonState {
   readonly text_color?: ColorModeValue;
 }
 
-export interface HeroBannerButton {
+export interface HeroBannerButtonConfig {
   readonly _default?: HeroBannerButtonState;
   readonly _hover?: HeroBannerButtonState;
   readonly _selected?: HeroBannerButtonState;
 }
 
 export interface HeroBannerConfig {
-  button?: HeroBannerButton;
+  readonly button?: HeroBannerButtonConfig;
   background?: ColorModeValue;
   text_color?: ColorModeValue;
   border?: ColorModeValue;
