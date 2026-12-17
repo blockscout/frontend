@@ -3,12 +3,11 @@
 import type { ThemingConfig } from '@chakra-ui/react';
 import { defaultsDeep } from 'es-toolkit/compat';
 
-import type { ColorModeValue, HeroBannerThemeConfig } from '../types';
-
-import { getEnvValue, parseEnvJson } from '../../utils/envs';
+import type { ColorModeValue } from '../envsConfig';
+import envsConfig from '../envsConfig';
 import { SEMANTIC_TOKENS_DEFAULT } from './semanticTokensDefault';
 
-const heroBannerButton = parseEnvJson<HeroBannerThemeConfig>(getEnvValue('NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG'))?.button;
+const heroBannerButton = envsConfig.heroBanner?.button;
 
 // A configured pair fills both modes, a single value serves both; anything undefined keeps the default.
 function modePair(values: ColorModeValue | undefined) {

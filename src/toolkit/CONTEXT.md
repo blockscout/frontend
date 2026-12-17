@@ -31,6 +31,8 @@ An application value reaches a toolkit component one of three ways:
   reads `NEXT_PUBLIC_APP_INSTANCE` to stay open for Playwright screenshots, a name the env reader reads
   anyway. The names are part of the package's contract, since other applications set them in their own
   `window.__envs`. The list is in `package/README.md` ("Environment variables"); a new read adds its row.
+  The theme's variables are parsed in `theme/envsConfig.ts`, and the app config takes the same objects
+  from there, so the theme must not mutate them.
 
 ## Types in the public declarations
 

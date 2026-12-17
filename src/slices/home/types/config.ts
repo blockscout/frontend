@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { ColorModeValue } from 'src/config/types';
-import type { HeroBannerButton } from 'src/toolkit/theme/types';
 
-export type { HeroBannerButtonState } from 'src/toolkit/theme/types';
+import type { HeroBannerThemeConfig } from 'src/toolkit/theme/envsConfig';
+
+export type { HeroBannerButtonState } from 'src/toolkit/theme/envsConfig';
 
 export const CHAIN_INDICATOR_IDS = [ 'daily_txs', 'daily_operational_txs', 'coin_price', 'secondary_coin_price', 'market_cap', 'tvl' ] as const;
 export type ChainIndicatorId = typeof CHAIN_INDICATOR_IDS[number];
@@ -32,11 +33,10 @@ export interface HeroBannerSearchBorderColorState {
   _filled?: ColorModeValue;
 }
 
-export interface HeroBannerConfig {
+export interface HeroBannerConfig extends HeroBannerThemeConfig {
   background?: ColorModeValue;
   text_color?: ColorModeValue;
   border?: ColorModeValue;
-  button?: HeroBannerButton;
   search?: {
     background?: ColorModeValue;
     border_width?: ColorModeValue;

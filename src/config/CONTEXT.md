@@ -36,7 +36,9 @@ Three rules. ESLint enforces all of them (`eslint.config.mjs`), so a violation f
 - **The toolkit.** The reader itself lives in `src/toolkit/utils/envs.ts`, re-exported by
   `src/config/utils/envs.ts`, and the packaged toolkit folders read their own theme variables with it, plus
   `NEXT_PUBLIC_APP_INSTANCE` in the tooltip. Why: `src/toolkit/CONTEXT.md`. Which variables:
-  `src/toolkit/package/README.md`.
+  `src/toolkit/package/README.md`. The theme variables are parsed once, in `src/toolkit/theme/envsConfig.ts`;
+  a config module that needs one takes the parsed value from there rather than parsing it again, so the two
+  readings cannot drift.
 
 The Node env-validator constraint on these files (no React, browser APIs, or code from other slices and
 features) lives in `.agents/rules/architecture.md`.

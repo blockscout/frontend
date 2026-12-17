@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { getEnvValue, parseEnvJson } from './utils/envs';
+import type { FontFamily as ToolkitFontFamily } from 'src/toolkit/theme/envsConfig';
+import toolkitEnvsConfig from 'src/toolkit/theme/envsConfig';
 
-export interface FontFamily {
-  name: string;
-  url: string;
+export interface FontFamily extends ToolkitFontFamily {
+  readonly name: string;
+  readonly url: string;
 }
 
 const misc = Object.freeze({
   fonts: {
-    heading: parseEnvJson<FontFamily>(getEnvValue('NEXT_PUBLIC_FONT_FAMILY_HEADING')),
-    body: parseEnvJson<FontFamily>(getEnvValue('NEXT_PUBLIC_FONT_FAMILY_BODY')),
+    heading: toolkitEnvsConfig.fonts.heading as FontFamily | null,
+    body: toolkitEnvsConfig.fonts.body as FontFamily | null,
   },
 });
 
