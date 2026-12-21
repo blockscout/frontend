@@ -28,8 +28,6 @@ Each step names the skill that runs it; the session model — what runs where, a
 
 1. **Grill** — run `grill-the-task` with the issue URL.
 2. **Spec** — `to-spec` writes `spec.md` and `questions.md`, then opens the draft PR.
-   - *Optional* — **Design readout** — the developer runs `design-readout` for the spec's Figma links; it
-     writes `design-readout.md` and the designer questions into `questions.md`.
 3. **Break into tickets** — `to-tickets` runs with the spec and open questions as its input. It writes the
    ticket files and `progress.md`.
 4. **Answers** — when colleagues reply, read the threads and fold each decision into `questions.md`. When an
@@ -37,9 +35,11 @@ Each step names the skill that runs it; the session model — what runs where, a
    affected ticket if it isn't implemented yet, retargeting `Blocked by` edges.
    - **Outer-loop context** — a decision made where no session was listening (the weekly, a thread, a
      document) lands in the task's `inbox.md` as a pending section; `debrief-meeting` writes the weekly's.
-     `process-task-inbox` folds each pending section into questions, spec and tickets. The three
-     implementing skills below refuse to start while a section is pending.
+     `process-task-inbox` folds each pending section into questions, spec and tickets. `to-tickets`
+     and the implementing skills below refuse to start while a section is pending.
 5. **Implement** — run `implement-ticket <NN>` repeatedly, **one ticket per run**.
+   - *Or* — [`implement-task`](../skills/implement-task/SKILL.md) runs steps 5 and 6 from one orchestrator
+     session.
 6. **Land** — [`finalize-task`](../skills/finalize-task/SKILL.md) runs five handoffs in order: 
   - it prunes the task folder down to `spec.md`; 
   - [`create-pr`](../skills/create-pr/SKILL.md) pushes, writes the real description and flips the draft to ready; 

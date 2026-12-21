@@ -27,6 +27,10 @@ test('base view +@dark-mode +@mobile', async({ render, mockEnvs, mockRpcResponse
       Method: 'eth_gasPrice',
       ReturnType: '0x1',
     },
+    {
+      Method: 'eth_maxPriorityFeePerGas',
+      ReturnType: '0x1',
+    },
   ]);
 
   // the widget mounts after the lazy wallet stack and shows a loader in the token input until its

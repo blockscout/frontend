@@ -28,6 +28,7 @@ on:
             - arbitrum_sepolia
             - arc_testnet
             - base
+            - bera_bepolia
             - blackfort_testnet
             - celo
             - celo_sepolia
@@ -42,7 +43,6 @@ on:
             - immutable
             - mega_eth
             - multichain
-            - neon_devnet
             - numine
             - optimism
             - optimism_sepolia
@@ -56,8 +56,7 @@ on:
             - staging_multichain
             - tac
             - tac_spb
-            - zetachain
-            - zetachain_testnet
+            - unichain_sepolia
             - zilliqa
             - zksync
             # presets:end

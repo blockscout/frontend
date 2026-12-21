@@ -29,6 +29,14 @@ const OG_ROOT_PAGE = {
   image: config.metadata.og.imageUrl,
 };
 
+const TX_DESCRIPTION = '%chain_name% detailed transaction info. View transaction status, block confirmation, gas fee, native coin and token transfers.';
+
+const TX_OG_DESCRIPTION: OgTemplateValue = {
+  enhanced: '%tx_status% · %tx_action% · %tx_timestamp%',
+};
+
+const MULTICHAIN_TX_DESCRIPTION = 'View transaction %hash% details across supported chains.';
+
 const DESCRIPTION_DEFAULT = 'Scan %chain_explorer_title% with Blockscout. Search transactions, verify smart contracts, analyze addresses, and access blockchain data through explorer APIs.';
 
 export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
@@ -81,16 +89,30 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
         'default': '%chain_name% transaction %hash%',
       },
       description: {
-        'default': '%chain_name% detailed transaction info. View transaction status, block confirmation, gas fee, native coin and token transfers.',
+        'default': TX_DESCRIPTION,
       },
     },
     og: {
       title: {
         'default': '%chain_name% transaction %hash_short%',
       },
-      description: {
-        enhanced: '%tx_status% · %tx_action% · %tx_timestamp%',
+      description: TX_OG_DESCRIPTION,
+    },
+  },
+  '/tx/[hash]/receipt': {
+    metadata: {
+      title: {
+        'default': '%chain_name% transaction receipt %hash%',
       },
+      description: {
+        'default': TX_DESCRIPTION,
+      },
+    },
+    og: {
+      title: {
+        'default': '%chain_name% transaction receipt %hash_short%',
+      },
+      description: TX_OG_DESCRIPTION,
     },
   },
   '/blocks': {
@@ -619,17 +641,6 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
     },
   },
-  '/interop-messages': {
-    metadata: {
-      title: {
-        'default': '%chain_name% interop messages',
-      },
-      description: {
-        'default': 'Track %chain_name% cross-chain interop messages. Monitor message status and delivery.',
-      },
-    },
-    og: OG_ROOT_PAGE,
-  },
   '/operations': {
     metadata: {
       title: {
@@ -651,16 +662,6 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
     },
   },
-  '/cc/tx/[hash]': {
-    metadata: {
-      title: {
-        'default': '%chain_name% cross-chain transaction %hash% details',
-      },
-      description: {
-        'default': 'View cross-chain transaction %hash%, including source, destination, and status.',
-      },
-    },
-  },
   '/bridge/[bridgeId]/cross-chain-tx/[id]': {
     metadata: {
       title: {
@@ -671,13 +672,13 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
     },
   },
-  '/ictt-users': {
+  '/cross-chain-users': {
     metadata: {
       title: {
-        'default': '%chain_name% ICTT users',
+        'default': '%chain_name% cross-chain users',
       },
       description: {
-        'default': 'Explore Interchain Token Transfer (ICTT) users and track cross-chain token activity.',
+        'default': 'Explore cross-chain users and track cross-chain token activity.',
       },
     },
     og: OG_ROOT_PAGE,
@@ -845,7 +846,17 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
         'default': '%chain_name% transaction %hash% details',
       },
       description: {
-        'default': 'View transaction %hash% details across supported chains.',
+        'default': MULTICHAIN_TX_DESCRIPTION,
+      },
+    },
+  },
+  '/chain/[chain_slug_or_id]/tx/[hash]/receipt': {
+    metadata: {
+      title: {
+        'default': '%chain_name% transaction receipt %hash%',
+      },
+      description: {
+        'default': MULTICHAIN_TX_DESCRIPTION,
       },
     },
   },
@@ -926,16 +937,6 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
     metadata: {
       title: {
         'default': '%chain_name% node API request log',
-      },
-      description: {
-        'default': DESCRIPTION_DEFAULT,
-      },
-    },
-  },
-  '/api/tokens/[hash]/instances/[id]/media-type': {
-    metadata: {
-      title: {
-        'default': '%chain_name% node API token instance media type',
       },
       description: {
         'default': DESCRIPTION_DEFAULT,

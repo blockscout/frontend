@@ -6,11 +6,10 @@ import XmasGarland from 'src/xmas/XmasGarland';
 
 import type { Props } from './types';
 
+import AppErrorBoundary from 'src/shell/errors/AppErrorBoundary';
 import HeaderAlert from 'src/shell/header/HeaderAlert';
 import HeaderMobile from 'src/shell/header/HeaderMobile';
 import { useSettingsContext } from 'src/shell/top-bar/settings/context';
-
-import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 
 import * as Layout from './components';
 

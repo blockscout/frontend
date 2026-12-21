@@ -7,12 +7,12 @@ import type { TransactionsSortingField, TransactionsSortingValue } from 'src/sli
 import type { TxsSocketType } from 'src/slices/tx/types/socket';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
-import { currencyUnits } from 'src/slices/chain/units';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+import { useCurrencyUnits } from 'src/slices/chain/useCurrencyUnits';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 import type { TxsTranslationQuery } from 'src/features/tx-interpretation/noves/hooks/useDescribeTxs';
 
-import config from 'src/config';
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
@@ -64,11 +64,14 @@ const TxsTable = ({
     enabled: !isLoading,
   });
   const multichainContext = useMultichainContext();
+  const currencyUnits = useCurrencyUnits();
   const chainData = multichainContext?.chain;
   const isMobile = useIsMobile();
   const keys = useUniqueKeys(txs, getBaseKey);
 
-  const feeCurrency = config.slices.tx.hiddenFields?.fee_currency || config.chain.hasMultipleGasCurrencies ?
+  const chainConfig = useChainConfig();
+
+  const feeCurrency = chainConfig.slices.tx.hiddenFields?.fee_currency || chainConfig.chain.hasMultipleGasCurrencies ?
     '' :
     ' ' + currencyUnits.ether;
 
@@ -77,8 +80,8 @@ const TxsTable = ({
   const columnNum = [
     showBlockInfo,
     true,
-    !config.slices.tx.hiddenFields?.value,
-    !config.slices.tx.hiddenFields?.tx_fee,
+    !chainConfig.slices.tx.hiddenFields?.value,
+    !chainConfig.slices.tx.hiddenFields?.tx_fee,
   ].filter(Boolean).length;
   const baseWidth = `${ 100 / columnNum }%`;
 
@@ -110,7 +113,7 @@ const TxsTable = ({
               )
             ) }
             <TableColumnHeader width={ columnNum <= 2 ? baseWidth : '224px' }>From/To</TableColumnHeader>
-            { !config.slices.tx.hiddenFields?.value && (
+            { !chainConfig.slices.tx.hiddenFields?.value && (
               onSortToggle ? (
                 <TableColumnHeaderSortable
                   width={ baseWidth }
@@ -125,7 +128,7 @@ const TxsTable = ({
                 <TableColumnHeader width={ baseWidth } isNumeric>Value</TableColumnHeader>
               )
             ) }
-            { !config.slices.tx.hiddenFields?.tx_fee && (
+            { !chainConfig.slices.tx.hiddenFields?.tx_fee && (
               onSortToggle ? (
                 <TableColumnHeaderSortable
                   width={ baseWidth }

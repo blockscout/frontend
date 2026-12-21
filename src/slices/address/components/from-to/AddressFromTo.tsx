@@ -9,15 +9,13 @@ import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import AddressEntityWithTokenFilter from 'src/slices/address/components/entity/AddressEntityWithTokenFilter';
 import { getTxCourseType } from 'src/slices/address/utils/tx';
 
-import AddressEntityZetaChain from 'src/features/chain-variants/zeta-chain/components/AddressEntityZetaChain';
-
 import AddressFromToIcon from './AddressFromToIcon';
 
 type Mode = 'compact' | 'long';
 
 interface Props {
-  from: { hash: string } | { hash: string; chainId: string; chainType: 'zeta' };
-  to: { hash: string } | { hash: string; chainId: string; chainType: 'zeta' } | null;
+  from: { hash: string };
+  to: { hash: string } | null;
   current?: string;
   mode?: Mode | ConditionalValue<Mode>;
   className?: string;
@@ -49,31 +47,10 @@ const AddressFromTo = ({
     },
   ) ?? 'long';
 
-  const EntityFrom = (() => {
-    if ('chainType' in from && from.chainType === 'zeta') {
-      return AddressEntityZetaChain;
-    }
-    if (tokenHash && tokenSymbol) {
-      return AddressEntityWithTokenFilter;
-    }
-    return AddressEntity;
-  })();
-
-  const EntityTo = (() => {
-    if (to && 'chainType' in to && to.chainType === 'zeta') {
-      return AddressEntityZetaChain;
-    }
-    if (tokenHash && tokenSymbol) {
-      return AddressEntityWithTokenFilter;
-    }
-    return AddressEntity;
-  })();
+  const Entity = tokenHash && tokenSymbol ? AddressEntityWithTokenFilter : AddressEntity;
 
   const isOutgoing = current ? current.toLowerCase() === from.hash.toLowerCase() : false;
   const isIncoming = current ? current.toLowerCase() === to?.hash?.toLowerCase() : false;
-
-  const fromChainId = 'chainType' in from && from.chainType === 'zeta' ? from.chainId : undefined;
-  const toChainId = to && 'chainType' in to && to.chainType === 'zeta' ? to.chainId : undefined;
 
   if (mode === 'compact') {
     return (
@@ -84,7 +61,7 @@ const AddressFromTo = ({
             type={ plainArrow ? 'unspecified' : getTxCourseType(from.hash, to?.hash, current) }
             transform="rotate(90deg)"
           />
-          <EntityFrom
+          <Entity
             address={ from }
             isLoading={ isLoading }
             noLink={ isOutgoing }
@@ -95,11 +72,10 @@ const AddressFromTo = ({
             truncation="constant"
             maxW="calc(100% - 28px)"
             w="min-content"
-            chainId={ fromChainId }
           />
         </Flex>
         { to && (
-          <EntityTo
+          <Entity
             address={ to }
             isLoading={ isLoading }
             noLink={ isIncoming }
@@ -111,7 +87,6 @@ const AddressFromTo = ({
             maxW="calc(100% - 28px)"
             w="min-content"
             ml="28px"
-            chainId={ toChainId }
           />
         ) }
       </Flex>
@@ -122,7 +97,7 @@ const AddressFromTo = ({
 
   return (
     <Grid className={ className } alignItems="center" gridTemplateColumns={ `minmax(auto, min-content) ${ iconSize }px minmax(auto, min-content)` }>
-      <EntityFrom
+      <Entity
         address={ from }
         isLoading={ isLoading }
         noLink={ isOutgoing }
@@ -132,7 +107,6 @@ const AddressFromTo = ({
         tokenSymbol={ tokenSymbol }
         truncation="constant"
         mr={ isOutgoing ? 4 : 2 }
-        chainId={ fromChainId }
         w="auto"
       />
       <AddressFromToIcon
@@ -140,7 +114,7 @@ const AddressFromTo = ({
         type={ plainArrow ? 'unspecified' : getTxCourseType(from.hash, to?.hash, current) }
       />
       { to && (
-        <EntityTo
+        <Entity
           address={ to }
           isLoading={ isLoading }
           noLink={ isIncoming }
@@ -150,7 +124,6 @@ const AddressFromTo = ({
           tokenSymbol={ tokenSymbol }
           truncation="constant"
           ml={ 3 }
-          chainId={ toChainId }
           w="auto"
         />
       ) }

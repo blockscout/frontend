@@ -61,13 +61,11 @@ state machine. UI work follows the leaf rule in "Leaves" in `.agents/tasks/conce
 `.agents/rules/tests-visual.md`. A leaf names the skill it runs; its answers live in Skill inputs above,
 not inline here.
 
-The style leaf links the Figma node (and the mobile node, when the spec has one) and, when the task has a
-`design-readout.md`, that node's block in it, right beside the node; a task without a readout links the
-node alone. The ticket then carries the mandatory `(human)` criterion above.
+The style leaf links the Figma node (and the mobile node, when the spec has one). The ticket then carries the mandatory `(human)` criterion above.
 
 A leaf's checkbox is PROGRESS STATE — how far the ticket has got, since it has no commit yet. It is never
 a changelog: one line at most, and durable decisions get folded into the sections above instead. -->
 
 - [ ] 1 `[agent]` <title> — skill: `add-api-resource`
 - [ ] 2 `[agent]` <title> — skill: `add-new-page`
-- [ ] 3 `[agent]` Style <component> to mockup — [Figma](<node URL>) · [readout](../../design-readout.md#<node heading anchor>)
+- [ ] 3 `[agent]` Style <component> to mockup — [Figma](<node URL>)

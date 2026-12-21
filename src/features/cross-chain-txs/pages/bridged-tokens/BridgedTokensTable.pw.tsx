@@ -1,5 +1,6 @@
 import * as bridgedTokensMock from 'src/features/cross-chain-txs/mocks/bridged-tokens';
-import { chainA, chainB } from 'src/features/multichain/mocks/chains';
+
+import { chainA, chainB } from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';

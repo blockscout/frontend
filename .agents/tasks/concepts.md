@@ -21,7 +21,8 @@ this file carries the meaning they act on. Layout and file ownership live in
 - **Inbox** — decisions about the task made in the **outer loop**: the part of the work no session sees,
   where the team meets, chats and writes docs. Each source is one section of `inbox.md`, `pending` until
   `process-task-inbox` folds it into the questions, the spec and the tickets. A pending section blocks
-  `to-tickets`, `implement-ticket` and `finalize-task`: the task does not move on context it has not read.
+  `to-tickets`, `implement-ticket`, `implement-task` and `finalize-task`: the task does not move on context
+  it has not read.
 - **Brief** — the marker of a **deferred** ticket: a ticket folder with a `brief.md` and no `spec.md`,
   because the ticket can't be scoped until something happens first (a prototype, a spike, an answer nobody
   has yet).
@@ -50,7 +51,7 @@ the tag as its state machine.
 
 UI work follows the rule:
 - an optional leaf per project scaffold skill the ticket runs (`add-new-page`), before the style leaf
-- a style leaf per linked Figma node that takes it to the mockup and links the exact node and, when the task has a `design-readout.md`, that node's block beside it.
+- a style leaf per linked Figma node that takes it to the mockup and links the exact node.
 
 A leaf's checkbox is **progress state**: a ticket has no commit until it finishes, so the boxes are the
 only durable record of how far it has got inside the ticket. They mark which leaves are done, never what
@@ -111,7 +112,8 @@ ticket. Not a rewrite of the spec.
 
 A ticket is editable until its **last leaf lands**; then it freezes, mirroring the spec one level down.
 Before it freezes, a change is a plain edit to the ticket. After, a late answer that changes shipped
-behaviour spawns a **new ticket**, never a rewrite.
+behaviour spawns a **new ticket**, never a rewrite. The freeze covers what the ticket says. Ticking its
+acceptance-criteria boxes is not an edit: `implement-ticket` ticks them until the ticket's commit.
 
 ### Functional Requirements are the acceptance contract
 

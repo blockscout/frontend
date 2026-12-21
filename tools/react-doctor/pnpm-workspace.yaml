@@ -3,3 +3,5 @@
 packages: []
 
 minimumReleaseAge: 10080 # 1 week, same policy as the root workspace
+minimumReleaseAgeExclude:
+  - 'cross-spawn@7.1.2' # security fix (GHSA-ghv9-86vm-4v8m) taken before it aged; drop on the next bump

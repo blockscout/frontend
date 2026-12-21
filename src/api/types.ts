@@ -5,7 +5,7 @@ import type { ResourceName } from './resources';
 export type ApiName =
 'core' | 'admin' | 'bens' | 'contractInfo' | 'clusters' | 'external' | 'interchainIndexer' |
 'metadata' | 'multichainAggregator' | 'multichainStats' | 'rewards' | 'stats' | 'tac' |
-'userOps' | 'visualize' | 'zetachain';
+'userOps' | 'visualize';
 
 export interface ApiPropsBase {
   endpoint: string;

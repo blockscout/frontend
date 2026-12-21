@@ -35,18 +35,20 @@ import useCoinBalanceQuery from './hooks/useCoinBalanceQuery';
 const feature = config.features.marketplace;
 const dappConfig = feature.isEnabled ? feature.essentialDapps?.revoke : undefined;
 
-const defaultChainId = (
-  dappConfig?.chains.includes(config.chain.id as string) ?
-    config.chain.id :
-    dappConfig?.chains[0]
-) as string;
+const getDefaultChainId = (): string | undefined => {
+  const chainIds = dappConfig?.chains.filter((chainId) => essentialDappsChainsConfig()?.chains.some((chain) => chain.id === chainId)) ?? [];
+  return config.chain.id && chainIds.includes(config.chain.id) ? config.chain.id : chainIds[0];
+};
 
 const RevokeContent = () => {
   const router = useRouter();
   const { updateQuery } = useQueryParams();
   const chainIdFromQuery: string | undefined = getQueryParamString(router.query.chainId);
   const addressFromQuery = getQueryParamString(router.query.address);
-  const [ selectedChainId, setSelectedChainId ] = useState<Array<string>>([ chainIdFromQuery || defaultChainId ]);
+  const [ selectedChainId, setSelectedChainId ] = useState<Array<string>>(() => {
+    const initialChainId = chainIdFromQuery || getDefaultChainId();
+    return initialChainId ? [ initialChainId ] : [];
+  });
   const { address: connectedAddress } = useAccount();
   const [ searchAddress, setSearchAddress ] = useState(addressFromQuery || '');
   const [ searchInputValue, setSearchInputValue ] = useState('');
@@ -230,9 +232,6 @@ const RevokeContent = () => {
   );
 };
 
-// Revoke reads the connected account and issues approvals reads/writes through wagmi hooks, so it renders
-// inside a wallet island. The essential-dapp page calls `ensureLoaded()` at mount, so the runtime is
-// already loading when this renders; the fallback reuses the shared content loader until it is ready.
 const Revoke = () => (
   <Web3Boundary fallback={ <ContentLoader/> }>
     <RevokeContent/>

@@ -3,6 +3,7 @@
   "arbitrum_sepolia": "https://arbitrum-sepolia.blockscout.com",
   "arc_testnet": "https://testnet.arcscan.app",
   "base": "https://base.blockscout.com",
+  "bera_bepolia": "https://bera-bepolia.blockscout.com",
   "blackfort_testnet": "https://blackfort-testnet.blockscout.com",
   "celo": "https://celo.blockscout.com",
   "celo_sepolia": "https://celo-sepolia.blockscout.com",
@@ -17,7 +18,6 @@
   "immutable": "https://explorer.immutable.com",
   "mega_eth": "https://megaeth.blockscout.com",
   "multichain": "https://explorer.blockscout.com",
-  "neon_devnet": "https://neon-devnet.blockscout.com",
   "numine": "https://numine.blockscout.com",
   "optimism": "https://optimism.blockscout.com",
   "optimism_sepolia": "https://optimism-sepolia.blockscout.com",
@@ -31,8 +31,7 @@
   "staging_multichain": "https://superchain.k8s-dev.blockscout.com",
   "tac": "https://explorer.tac.build",
   "tac_spb": "https://spb.explorer.tac.build",
-  "zetachain": "https://zetascan.com",
-  "zetachain_testnet": "https://testnet.zetascan.com",
+  "unichain_sepolia": "https://unichain-sepolia.blockscout.com",
   "zilliqa": "https://zilliqa.blockscout.com",
   "zksync": "https://zksync.blockscout.com"
 }

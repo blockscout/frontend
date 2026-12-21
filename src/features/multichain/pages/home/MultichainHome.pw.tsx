@@ -3,9 +3,10 @@ import React from 'react';
 import * as chainStatsMock from 'src/slices/chain/stats/mocks';
 import * as txMock from 'src/slices/tx/mocks/list';
 
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
 import * as metricsMock from 'src/features/multichain/mocks/metrics';
 import * as statsMock from 'src/features/multichain/mocks/stats';
+
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';

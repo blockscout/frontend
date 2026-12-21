@@ -5,9 +5,9 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import TxFee from 'src/slices/tx/components/TxFee';
 
-import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import * as DetailedInfoItemBreakdown from 'src/shared/detailed-info/DetailedInfoItemBreakdown';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
@@ -18,13 +18,14 @@ interface Props {
 }
 
 const TxDetailsTxFee = ({ isLoading, data }: Props) => {
+  const chainConfig = useChainConfig();
 
-  if (config.slices.tx.hiddenFields?.tx_fee) {
+  if (chainConfig.slices.tx.hiddenFields?.tx_fee) {
     return null;
   }
 
   const content = (() => {
-    if (!config.slices.tx.groupedFees) {
+    if (!chainConfig.slices.tx.groupedFees) {
       return (
         <TxFee
           tx={ data }

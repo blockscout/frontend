@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import * as viemChains from 'viem/chains';
 
-import type { EssentialDappsConfig, EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import currentChainConfig from 'src/config';
 import type appConfig from 'src/config';
@@ -97,15 +98,35 @@ function getEnabledChainIds(featureConfig: EssentialDappsConfig | null, currentC
   ].filter((chain) => chain !== currentChainId));
 }
 
+const CHAIN_CONFIG_ATTEMPTS = 2;
+
+async function computeChainConfigWithRetry(url: string): Promise<typeof appConfig | undefined> {
+  for (let attempt = 1; attempt <= CHAIN_CONFIG_ATTEMPTS; attempt++) {
+    const chainConfig = await computeChainConfig(url).catch(() => undefined) as typeof appConfig | undefined;
+    if (chainConfig) {
+      return chainConfig;
+    }
+    console.warn(`   ⚠️  Attempt ${ attempt } of ${ CHAIN_CONFIG_ATTEMPTS } failed for: ${ url }`);
+  }
+
+  return undefined;
+}
+
 async function fetchChainConfigs(explorerUrls: Array<string>): Promise<Array<typeof appConfig>> {
   const chainConfigs: Array<typeof appConfig> = [];
+  const skippedUrls: Array<string> = [];
 
   for (const explorerUrl of explorerUrls) {
-    const chainConfig = (await computeChainConfig(explorerUrl)) as typeof appConfig | undefined;
-    if (!chainConfig) {
-      throw new Error(`Failed to fetch chain config for ${ explorerUrl }`);
+    const chainConfig = await computeChainConfigWithRetry(explorerUrl);
+    if (chainConfig) {
+      chainConfigs.push(chainConfig);
+    } else {
+      skippedUrls.push(explorerUrl);
     }
-    chainConfigs.push(chainConfig);
+  }
+
+  if (skippedUrls.length) {
+    console.warn(`⚠️  Skipped ${ skippedUrls.length } of ${ explorerUrls.length } chains, their config is unavailable: ${ skippedUrls.join(', ') }`);
   }
 
   return chainConfigs;

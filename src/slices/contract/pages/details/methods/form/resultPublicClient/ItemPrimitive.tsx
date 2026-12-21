@@ -4,10 +4,7 @@ import { chakra } from '@chakra-ui/react';
 import React from 'react';
 import type { AbiParameter } from 'viem';
 
-import { route } from 'src/shared/router/routes';
-import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
-
-import { Link } from 'src/toolkit/chakra/link';
+import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 
 import ItemLabel from './ItemLabel';
 import { printRowOffset } from './utils';
@@ -39,12 +36,7 @@ const ItemPrimitive = ({ abiParameter, data, level, hideLabel }: Props) => {
 
   const value = (() => {
     if (abiParameter.type === 'address' && typeof data === 'string') {
-      return (
-        <>
-          <Link href={ route({ pathname: '/address/[hash]', query: { hash: data } }) }>{ data }</Link>
-          <CopyToClipboard text={ data } boxSize={ 4 } verticalAlign="sub"/>
-        </>
-      );
+      return <AddressEntity address={{ hash: data }} noIcon display="inline-flex"/>;
     }
 
     return <span>{ castValueToString(data) }</span>;

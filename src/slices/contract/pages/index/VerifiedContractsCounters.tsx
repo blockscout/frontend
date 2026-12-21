@@ -4,11 +4,11 @@ import React from 'react';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import { VERIFIED_CONTRACTS_COUNTERS, VERIFIED_CONTRACTS_COUNTERS_MICROSERVICE } from 'src/slices/contract/stubs';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import StatsContainer from 'src/shared/stats/StatsContainer';
 import StatsWidget from 'src/shared/stats/StatsWidget';
 
@@ -20,7 +20,7 @@ const COLUMNS_NUM = {
 const VerifiedContractsCounters = () => {
   const multichainContext = useMultichainContext();
 
-  const chainConfig = multichainContext?.chain.app_config || config;
+  const chainConfig = useChainConfig();
   const isStatsFeatureEnabled = chainConfig.features.stats.isEnabled;
 
   const countersStatsQuery = useApiQuery('stats:pages_contracts', {
@@ -61,8 +61,6 @@ const VerifiedContractsCounters = () => {
         diff={ newContractsCount }
         diffFormatted={ Number(newContractsCount).toLocaleString() }
         isLoading={ isLoading }
-        // there is no stats for contracts growth for now
-        // href={ config.features.stats.isEnabled ? { pathname: '/stats/[id]', query: { id: 'contractsGrowth' } } : undefined }
       />
       <StatsWidget
         label="Verified contracts"

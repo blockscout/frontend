@@ -2,7 +2,7 @@ import React from 'react';
 
 import * as statsMock from 'src/slices/chain/stats/mocks';
 
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import { test, expect } from 'playwright/lib';
 

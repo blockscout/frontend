@@ -10,8 +10,8 @@ disable-model-invocation: true
 Break a spec into a set of tickets: tracer-bullet vertical slices, each declaring the tickets that block it.
 Its input is the **spec** and **open questions**.
 
-The ticket model is defined in [`../../tasks/concepts.md`](../../tasks/concepts.md). Layout and file ownership 
-are in [`../../tasks/structure.md`](../../tasks/structure.md). This skill carries the steps only.
+The ticket model is defined in `.agents/tasks/concepts.md`. Layout and file ownership 
+are in `.agents/tasks/structure.md`. This skill carries the steps only.
 
 **Feasibility is the forcing function.** Every gap you hit here — a requirement the spec never pinned, an
 executor question the spec can't answer — is a gap that spec should have closed. Ask the developer to fill it
@@ -73,8 +73,7 @@ Per approved ticket, write `tickets/NN-<slug>/spec.md` from [`ticket-template.md
 to build, Acceptance criteria (tagging `(human)` per the ticket model), the Skill inputs from Step 5, the
 Leaf worklist with each leaf tagged `[agent]` / `[human]` per `.agents/delegation.md`, and the header's
 `Blocked by` edges (`T<NN>` / `Q<NN>`). UI leaves follow the rule in "Leaves" in `.agents/tasks/concepts.md`: every linked Figma node gets one
-`[agent]` style leaf, after the scaffold leaf when there is one; it links its Figma node and, when the task
-folder has a `design-readout.md`, that node's block in it, and the ticket carries the criterion
+`[agent]` style leaf, after the scaffold leaf when there is one; it links its Figma node, and the ticket carries the criterion
 `(human) <component> matches the mockup at every breakpoint`. A ticket that can't be scoped gets a
 `brief.md` instead — its goal, the known context, and the blocking unknowns with their owners.
 

@@ -122,7 +122,7 @@ export function alphaCommand(args: ReadonlyArray<string>): number {
   const view = checkoutBranch(steps, branch, dryRun);
   updateReleaseBranch(steps, view, releaseTag);
   const head = view.head();
-  const notes = releaseNotes(tag, releaseSourceAt(head), readNotesTemplate());
+  const notes = releaseNotes(tag, releaseSourceAt(head, pushedHead), readNotesTemplate());
   logReleaseNotes(tag, notes);
   const alpha: Alpha = { tag, branch, head, notes, preRelease };
   if (!checkAlpha(alpha, view)) {

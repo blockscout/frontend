@@ -4,8 +4,9 @@ import type { GetAddressResponse } from '@blockscout/multichain-aggregator-types
 
 import * as indexingStatusMock from 'src/slices/chain/indexing-status/mocks';
 
-import * as chainDataMock from 'src/features/multichain/mocks/chains';
 import * as searchMock from 'src/features/multichain/mocks/search';
+
+import * as chainDataMock from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';

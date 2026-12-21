@@ -20,4 +20,3 @@ export { rollup } from './rollup';
 export { safe } from './safe';
 export { usercentrics } from './usercentrics';
 export { verifiedFetch } from './verified-fetch';
-export { zetachain } from './zetachain';

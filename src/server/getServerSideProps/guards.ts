@@ -214,14 +214,6 @@ export const pools: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
-export const zetaChainCCTX: Guard = (chainConfig: typeof config) => async() => {
-  if (!chainConfig.features.zetachain.isEnabled) {
-    return {
-      notFound: true,
-    };
-  }
-};
-
 // ROLLUPS
 export const rollup: Guard = (chainConfig: typeof config) => async() => {
   if (!chainConfig.features.rollup.isEnabled) {
@@ -312,15 +304,6 @@ export const tac: Guard = (chainConfig: typeof config) => async() => {
 
 export const celo: Guard = (chainConfig: typeof config) => async() => {
   if (!chainConfig.features.celo.isEnabled) {
-    return {
-      notFound: true,
-    };
-  }
-};
-
-export const interopMessages: Guard = (chainConfig: typeof config) => async() => {
-  const rollupFeature = chainConfig.features.rollup;
-  if (!rollupFeature.isEnabled || !rollupFeature.interopEnabled) {
     return {
       notFound: true,
     };

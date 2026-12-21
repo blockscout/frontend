@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { singleChainConfig, txExternalTxsConfig } from './mocks/instance';
+import { singleChainConfig } from './mocks/instance';
 import schema from './schema';
 import { toEnvValue } from './test-utils';
 import { getValidationErrors } from './utils';
@@ -32,6 +32,28 @@ describe('single-chain schema', () => {
     expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_DUCK: 'quack' })).toEqual([
       'Unknown ENV variables were provided: NEXT_PUBLIC_DUCK',
     ]);
+  });
+
+  describe('multichain aggregator API', () => {
+    it('accepts the aggregator host and the cluster', () => {
+      expect(getValidationErrors(schema, {
+        ...REQUIRED,
+        NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST: 'https://example.com',
+        NEXT_PUBLIC_MULTICHAIN_CLUSTER: 'test',
+      })).toEqual([]);
+    });
+
+    it('rejects a malformed aggregator host', () => {
+      expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST: 'not a url' })).toEqual([
+        'NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST: Invalid URL: Received "not a url"',
+      ]);
+    });
+
+    it('treats the Multichain-explorer-only stats host as unknown', () => {
+      expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_MULTICHAIN_STATS_API_HOST: 'https://example.com' })).toEqual([
+        'Unknown ENV variables were provided: NEXT_PUBLIC_MULTICHAIN_STATS_API_HOST',
+      ]);
+    });
   });
 
   describe('cross-schema dependencies', () => {
@@ -93,12 +115,6 @@ describe('single-chain schema', () => {
         NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue({ baseUrl: 'https://example.com' }),
         NEXT_PUBLIC_NETWORK_VERIFICATION_TYPE: 'validation',
       })).toEqual([ 'NEXT_PUBLIC_NETWORK_VERIFICATION_TYPE can not be set for Arbitrum rollups' ]);
-    });
-
-    it('rejects the zetaChain API host without the chains config', () => {
-      expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST: 'https://example.com' })).toEqual([
-        'NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST cannot be used without NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL',
-      ]);
     });
   });
 
@@ -167,19 +183,6 @@ describe('single-chain schema', () => {
     it('rejects a config without an api url template', () => {
       expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_ADDRESS_USERNAME_TAG: toEnvValue({ tag_icon: 'https://example.com/icon.svg' }) })).toEqual([
         'NEXT_PUBLIC_ADDRESS_USERNAME_TAG.api_url_template: Invalid key: Expected "api_url_template" but received undefined',
-      ]);
-    });
-  });
-
-  describe('NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG', () => {
-    it('accepts a full config', () => {
-      expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG: toEnvValue(txExternalTxsConfig) })).toEqual([]);
-    });
-
-    it('rejects a config without the explorer url template', () => {
-      const incomplete = { chain_name: txExternalTxsConfig.chain_name, chain_logo_url: txExternalTxsConfig.chain_logo_url };
-      expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG: toEnvValue(incomplete) })).toEqual([
-        'NEXT_PUBLIC_TX_EXTERNAL_TRANSACTIONS_CONFIG.explorer_url_template: Invalid key: Expected "explorer_url_template" but received undefined',
       ]);
     });
   });

@@ -50,8 +50,7 @@ const disallowedHtmlMessage = (values: Array<string>): string => {
 const isAllowedHtml = (values: Array<string>): boolean => values.every((value) => findDisallowedHtml(value).length === 0);
 
 // The value is rendered as HTML on the app's origin and the app strips what the sanitizer rejects; the operator
-// is told at startup instead of finding quietly reduced markup. Both schemas check the string the app reads,
-// which is the value as set (src/config/utils/envs.ts, getEnvHtmlValue and parseEnvHtmlList).
+// is told at startup instead of finding quietly reduced markup.
 export const envHtml = (): v.GenericSchema<string, string> => v.pipe(
   v.string(),
   v.check((value) => isAllowedHtml([ value ]), (issue) => disallowedHtmlMessage([ issue.input ])),
@@ -62,17 +61,36 @@ export const envHtmlList = (): v.GenericSchema<string, string> => v.pipe(
   v.check((value) => isAllowedHtml(parseEnvHtmlList(value)), (issue) => disallowedHtmlMessage(parseEnvHtmlList(issue.input))),
 );
 
-export const envJson = <TSchema extends v.GenericSchema>(schema: TSchema): v.GenericSchema<string, v.InferOutput<TSchema>> => v.pipe(
+const jsonString = <TSchema extends v.GenericSchema>(
+  schema: TSchema,
+  parse: (value: string) => unknown,
+): v.GenericSchema<string, v.InferOutput<TSchema>> => v.pipe(
   v.string(),
   v.rawTransform(({ dataset, addIssue, NEVER }): unknown => {
     try {
-      return JSON.parse(replaceQuotes(dataset.value) as string);
+      return parse(dataset.value);
     } catch {
       addIssue({ message: `Invalid JSON: Received ${ JSON.stringify(dataset.value) }` });
       return NEVER;
     }
   }),
   schema,
+);
+
+export const envJson = <TSchema extends v.GenericSchema>(schema: TSchema): v.GenericSchema<string, v.InferOutput<TSchema>> =>
+  jsonString(schema, (value) => JSON.parse(replaceQuotes(value) as string));
+
+// For a variable that carries the content of a downloaded JSON config file. The quote rewrite of `envJson`
+// would turn an apostrophe inside a string into a closing quote.
+export const envJsonFile = <TSchema extends v.GenericSchema>(schema: TSchema): v.GenericSchema<string, v.InferOutput<TSchema>> =>
+  jsonString(schema, (value) => JSON.parse(value));
+
+export const isJsonObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+// `v.record` alone accepts a list, reading its indexes as keys.
+export const jsonRecord = <TSchema extends v.GenericSchema>(valueSchema: TSchema): v.GenericSchema<unknown, Record<string, v.InferOutput<TSchema>>> => v.pipe(
+  v.custom<Record<string, unknown>>(isJsonObject, 'Expected a JSON object'),
+  v.record(v.string(), valueSchema),
 );
 
 type EnvRecord = Record<string, unknown>;

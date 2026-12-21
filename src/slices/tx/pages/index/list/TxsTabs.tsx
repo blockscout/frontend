@@ -6,6 +6,7 @@ import React from 'react';
 
 import type { TabItemRegular } from 'src/toolkit/components/AdaptiveTabs/types';
 
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import getChainValidationActionText from 'src/slices/chain/verification-type/utils/get-chain-validation-action-text';
 import { TX_ITEM } from 'src/slices/tx/stubs/tx';
 
@@ -14,7 +15,6 @@ import TxsWatchlist from 'src/features/account/pages/tx-index-watchlist/TxsWatch
 import AdvancedFilterLink from 'src/features/advanced-filter/components/AdvancedFilterLink';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import useIsInitialLoading from 'src/shared/hooks/useIsInitialLoading';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 import Pagination from 'src/shared/pagination/Pagination';
@@ -43,7 +43,7 @@ const TxsTabs = ({ parentTab, tabsHeight, ...rest }: Props) => {
   const multichainContext = useMultichainContext();
   const isAuth = useIsAuth();
 
-  const chainConfig = multichainContext?.chain.app_config ?? config;
+  const chainConfig = useChainConfig();
 
   const isPendingTab = !chainConfig?.slices.tx.hiddenViews?.pending_txs && tab === getTabId('pending', parentTab);
   const isBlobTxsTab = chainConfig?.features.dataAvailability.isEnabled && tab === getTabId('blob_txs', parentTab);

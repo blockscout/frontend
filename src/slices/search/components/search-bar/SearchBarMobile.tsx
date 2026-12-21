@@ -41,7 +41,7 @@ const SearchBarMobile = ({ isHeroBanner, onGoToSearchResults }: Props) => {
   const router = useRouter();
 
   const { open, onOpen, onClose, onOpenChange } = useDisclosure();
-  const { searchTerm, debouncedSearchTerm, handleSearchTermChange, query, zetaChainCCTXQuery, externalSearchItem } = useQuickSearchQuery();
+  const { searchTerm, debouncedSearchTerm, handleSearchTermChange, query } = useQuickSearchQuery();
   const recentSearchKeywords = getRecentSearchKeywords();
 
   const navigateToResults = React.useCallback((redirect: boolean) => {
@@ -160,8 +160,6 @@ const SearchBarMobile = ({ isHeroBanner, onGoToSearchResults }: Props) => {
               query={ query }
               searchTerm={ debouncedSearchTerm }
               onItemClick={ handleItemClick }
-              zetaChainCCTXQuery={ zetaChainCCTXQuery }
-              externalSearchItem={ externalSearchItem }
             />
           ) }
         </DrawerBody>

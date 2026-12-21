@@ -31,8 +31,8 @@ its name.
 | `fetch.ts` (→ `fetch.js`) | Fetches `<url>/node-api/config`, drops `ignoredEnvs` + `deprecatedEnvs`, applies/omits `localEnvs`, writes `.env.tmp`. |
 | `fetch.sh` | Compile-on-run wrapper (`tsc` + `node fetch.js`). Resolves its own path, so callable from any cwd. |
 | `dev.preset.sh` | `pnpm dev:preset <alias> [--port <number>]` — fetch + run `next dev`. |
-| `dev.local.sh` | `pnpm dev:local [--port <number>]` — run against a local backend using `.env.localhost` (no fetch). Skips the multichain config: a local backend serves a single chain. |
-| `prod.preset.sh` | `pnpm prod:preset <alias> [--port <number>] [--skip-build]` — fetch + `next build` + `next start` (production build, e.g. for performance measurements); `--skip-build` restarts from the existing `.next` output. `--profile` builds the React-profileable variant (see `tools/profiling/CONTEXT.md`). |
+| `dev.local.sh` | `pnpm dev:local [--port <number>]` — run against a local backend using `.env.localhost` (no fetch). |
+| `prod.preset.sh` | `pnpm prod:preset <alias> [--port <number>] [--skip-build \| --build-only]` — fetch + `next build` + `next start` (production build, e.g. for performance measurements); `--skip-build` restarts from the existing `.next` output, `--build-only` stops before the start. `--profile` builds the React-profileable variant (see `tools/profiling/CONTEXT.md`). |
 | `docker.build.sh` | `pnpm build:docker` — build the production image locally as `blockscout-frontend:local`. |
 | `docker.preset.sh` | `pnpm start:docker:preset <alias>` — fetch + run that image; the docker counterpart of `dev.preset.sh`. |
 | `docker.local.sh` | `pnpm start:docker:local` — run that image against a local backend using `.env.localhost`; the docker counterpart of `dev.local.sh`. |
@@ -70,8 +70,8 @@ lives here):
   newline doesn't silently drop its last variable (this bit us with `.env.extra`).
 - **dotenv-cli precedence: the FIRST `-e` file wins** (not the last). The run scripts therefore
   list env files **highest-priority-first**.
-- **`dotenv-cli` must stay on a release that bundles `dotenv-expand` ≥ 10.** Instance configs contain
-  values with a bare `$` (regex anchors in `NEXT_PUBLIC_ZETACHAIN_EXTERNAL_SEARCH_CONFIG`, say);
+- **`dotenv-cli` must stay on a release that bundles `dotenv-expand` ≥ 10.** Instance configs can
+  carry values with a bare `$` (a regex anchor in a JSON value, say);
   `dotenv-expand` 8 throws `Cannot read properties of undefined (reading 'split')` on them instead of
   leaving the non-variable `$` alone, which kills every `dotenv` invocation in the run scripts.
 - **`--omit-local-envs` is the dev/container switch.** Dev mode applies `localEnvs` (so APP_HOST

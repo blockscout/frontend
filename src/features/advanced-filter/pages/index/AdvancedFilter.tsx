@@ -5,7 +5,7 @@ import React from 'react';
 
 import type { AdvancedFilterParams } from '../../types/api';
 import { ADVANCED_FILTER_ADDRESS_RELATION, ADVANCED_FILTER_AGES } from '../../types/api';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 import type { PaginationFilters } from 'src/api/resources';
@@ -34,7 +34,7 @@ import getValuesArrayFromQuery from 'src/shared/router/get-values-array-from-que
 import { Tag } from 'src/toolkit/chakra/tag';
 
 import { ADVANCED_FILTER_ITEM } from '../../stubs';
-import { getColumnStates, TABLE_COLUMNS } from '../../utils/consts';
+import { getColumnStates, POPULAR_TOKENS_COUNT, TABLE_COLUMNS } from '../../utils/consts';
 import { getAdvancedFilterTypes, getDurationFromAge, getFilterTags } from '../../utils/lib';
 import AdvancedFilterTable from './AdvancedFilterTable';
 
@@ -106,7 +106,7 @@ const AdvancedFilter = () => {
   });
 
   // maybe don't need to prefetch, but on dev sepolia those requests take several seconds.
-  useApiQuery('core:tokens', { queryParams: { limit: '7', q: '' }, queryOptions: { refetchOnMount: false } });
+  useApiQuery('core:tokens', { queryParams: { items_count: POPULAR_TOKENS_COUNT, q: '' }, queryOptions: { refetchOnMount: false } });
   useApiQuery('core:advanced_filter_methods', { queryParams: { q: '' }, queryOptions: { refetchOnMount: false } });
 
   const latestFilters = React.useRef(filters);

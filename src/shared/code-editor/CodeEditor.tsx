@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { SystemStyleObject } from '@chakra-ui/react';
-import { Box, Flex, useToken, Center } from '@chakra-ui/react';
+import type { FlexProps, SystemStyleObject } from '@chakra-ui/react';
+import { Box, Flex, Center } from '@chakra-ui/react';
 import type { EditorProps } from '@monaco-editor/react';
 import MonacoEditor, { loader as monacoLoader } from '@monaco-editor/react';
 import type * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
@@ -10,25 +10,31 @@ import React from 'react';
 import type { File, Monaco } from './types';
 import type { SmartContractExternalLibrary } from 'src/slices/contract/types/api';
 
-import { useRollbar } from 'src/services/rollbar';
 import ErrorBoundary from 'src/shared/errors/ErrorBoundary';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 import isMetaKey from 'src/shared/utils/is-meta-key';
 
 import { useColorMode } from 'src/toolkit/chakra/color-mode';
-import { useClientRect } from 'src/toolkit/hooks/useClientRect';
 
 import CodeEditorBreadcrumbs from './CodeEditorBreadcrumbs';
 import CodeEditorLoading from './CodeEditorLoading';
-import CodeEditorSideBar, { CONTAINER_WIDTH as SIDE_BAR_WIDTH } from './CodeEditorSideBar';
+import CodeEditorSideBar from './CodeEditorSideBar';
+import CodeEditorSplitLayout from './CodeEditorSplitLayout';
 import CodeEditorTabs from './CodeEditorTabs';
 import addExternalLibraryWarningDecoration from './utils/addExternalLibraryWarningDecoration';
 import addFileImportDecorations from './utils/addFileImportDecorations';
 import addMainContractCodeDecoration from './utils/addMainContractCodeDecoration';
 import { defGeas, configGeas } from './utils/defGeas';
 import { defScilla, configScilla } from './utils/defScilla';
-import getFullPathOfImportedFile from './utils/getFullPathOfImportedFile';
+import { FILE_NAVIGATION_HEIGHT } from './utils/file-navigation-size';
+import { findImportedFileIndex } from './utils/find-imported-file-index';
+import { getImportLinkPath } from './utils/get-import-link-path';
+import { registerSoliditySymbolProvider } from './utils/register-solidity-symbol-provider';
+import { PANE_GAP } from './utils/side-bar-size';
+import { splitFilesByModelKey } from './utils/split-files-by-model-key';
 import * as themes from './utils/themes';
+import { useFullPageMode } from './utils/useFullPageMode';
 import useThemeColors from './utils/useThemeColors';
 
 // Loader defaults to a jsdelivr monaco-editor version bundled in @monaco-editor/loader, not the app dependency.
@@ -40,6 +46,7 @@ monacoLoader.config({
 
 const EDITOR_OPTIONS: EditorProps['options'] = {
   readOnly: true,
+  domReadOnly: true,
   minimap: { enabled: false },
   scrollbar: {
     alwaysConsumeMouseWheel: true,
@@ -47,12 +54,24 @@ const EDITOR_OPTIONS: EditorProps['options'] = {
   dragAndDrop: false,
 };
 
-const TABS_HEIGHT = 35;
-const BREADCRUMBS_HEIGHT = 22;
-const EDITOR_HEIGHT = 500;
+export const EDITOR_HEIGHT = 500;
+export const EDITOR_WITH_FILE_NAVIGATION_HEIGHT = 600;
+
+const FULL_PAGE_LAYOUT: FlexProps = {
+  position: 'fixed',
+  inset: 0,
+  zIndex: 'modal',
+  p: `${ PANE_GAP }px`,
+  bgColor: 'global.body.bg',
+  borderRadius: 'none',
+};
+
+const EMPTY_FILES: Array<File> = [];
 
 interface Props {
   data: Array<File>;
+  hasFileNavigation: boolean;
+  isTreePossible: boolean;
   remappings?: Array<string>;
   libraries?: Array<SmartContractExternalLibrary>;
   language?: string;
@@ -60,23 +79,19 @@ interface Props {
   contractName?: string;
 }
 
-const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractName }: Props) => {
+const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libraries, language, mainFile, contractName }: Props) => {
   const [ instance, setInstance ] = React.useState<Monaco | undefined>();
   const [ editor, setEditor ] = React.useState<monaco.editor.IStandaloneCodeEditor | undefined>();
   const [ index, setIndex ] = React.useState(0);
-  const [ tabs, setTabs ] = React.useState([ data[index].file_path ]);
+  const [ tabs, setTabs ] = React.useState([ data[index].key ]);
   const [ isMetaPressed, setIsMetaPressed ] = React.useState(false);
-  const handleTabCloseRef = React.useRef<(path: string, isActive?: boolean) => void>(() => {});
-
-  const [ containerRect, containerNodeRef ] = useClientRect<HTMLDivElement>();
+  const handleTabCloseRef = React.useRef<(key: string, isActive?: boolean) => void>(() => {});
 
   const { colorMode } = useColorMode();
-  const [ borderRadius ] = useToken('radii', 'md');
   const isMobile = useIsMobile();
   const themeColors = useThemeColors();
-  const rollbar = useRollbar();
-
-  const editorWidth = containerRect ? containerRect.width - (isMobile ? 0 : SIDE_BAR_WIDTH) : 0;
+  const monitoring = useMonitoring();
+  const { isFullPage, toggleFullPage } = useFullPageMode(hasFileNavigation && !isMobile);
 
   const editorLanguage = (() => {
     switch (language) {
@@ -131,17 +146,24 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
     }
 
     const loadedModels = monaco.editor.getModels();
-    const loadedModelsPaths = loadedModels.map((model) => model.uri.path);
-    const newModels = data.slice(1)
-      .filter((file) => !loadedModelsPaths.includes(file.file_path))
-      .map((file) => monaco.editor.createModel(file.source_code, editorLanguage, monaco.Uri.parse(file.file_path)));
+    const { filesToCreate, repeatedKeys } = splitFilesByModelKey(data, loadedModels.map((model) => model.uri.path));
+    const newModels = filesToCreate.map((file) => monaco.editor.createModel(file.source_code, editorLanguage, monaco.Uri.parse(file.key)));
+
+    repeatedKeys.forEach((key) => {
+      monitoring?.warn('Code editor skipped a file with a repeated model key', { key });
+    });
 
     if (language === 'solidity') {
+      registerSoliditySymbolProvider(monaco);
+
+      const displayPathByKey = new Map(data.map((file) => [ file.key, file.display_path ]));
+
       loadedModels.concat(newModels)
         .forEach((model) => {
-          contractName && mainFile === model.uri.path && addMainContractCodeDecoration(model, contractName, editor);
+          const key = model.uri.path;
+          contractName && mainFile === key && addMainContractCodeDecoration(model, contractName, editor);
           addFileImportDecorations(model);
-          libraries?.length && addExternalLibraryWarningDecoration(model, libraries);
+          libraries?.length && addExternalLibraryWarningDecoration(model, displayPathByKey.get(key) ?? key, libraries);
         });
     }
 
@@ -155,9 +177,9 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
       contextMenuOrder: 1.7,
       run: function(editor) {
         const model = editor.getModel();
-        const path = model?.uri.path;
-        if (path) {
-          handleTabCloseRef.current(path, true);
+        const key = model?.uri.path;
+        if (key) {
+          handleTabCloseRef.current(key, true);
         }
       },
     });
@@ -167,7 +189,7 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
 
   const handleSelectFile = React.useCallback((index: number, lineNumber?: number) => {
     setIndex(index);
-    setTabs((prev) => prev.some((item) => item === data[index].file_path) ? prev : ([ ...prev, data[index].file_path ]));
+    setTabs((prev) => prev.some((item) => item === data[index].key) ? prev : ([ ...prev, data[index].key ]));
     if (lineNumber !== undefined && !Object.is(lineNumber, NaN)) {
       window.setTimeout(() => {
         editor?.revealLineInCenter(lineNumber);
@@ -176,28 +198,32 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
     editor?.focus();
   }, [ data, editor ]);
 
-  const handleTabSelect = React.useCallback((path: string) => {
-    const index = data.findIndex((item) => item.file_path === path);
+  const handleTabSelect = React.useCallback((key: string) => {
+    const index = data.findIndex((item) => item.key === key);
     if (index > -1) {
       setIndex(index);
     }
   }, [ data ]);
 
-  const handleTabClose = React.useCallback((path: string, _isActive?: boolean) => {
+  const handleTabClose = React.useCallback((key: string, _isActive?: boolean) => {
     if (tabs.length <= 1) {
       return;
     }
 
-    const tabIndex = tabs.findIndex((item) => item === path);
-    const isActive = _isActive !== undefined ? _isActive : data[index].file_path === path;
+    const tabIndex = tabs.findIndex((item) => item === key);
+    const isActive = _isActive !== undefined ? _isActive : data[index].key === key;
 
     if (isActive) {
-      const nextActiveIndex = data.findIndex((item) => item.file_path === tabs[(tabIndex === 0 ? 1 : tabIndex - 1)]);
+      const nextActiveIndex = data.findIndex((item) => item.key === tabs[(tabIndex === 0 ? 1 : tabIndex - 1)]);
       setIndex(nextActiveIndex);
     }
 
-    setTabs(tabs.filter((item) => item !== path));
+    setTabs(tabs.filter((item) => item !== key));
   }, [ data, index, tabs ]);
+
+  const openFiles = React.useMemo(() => {
+    return tabs.flatMap((key) => data.find((file) => file.key === key) ?? EMPTY_FILES);
+  }, [ data, tabs ]);
 
   React.useEffect(() => {
     handleTabCloseRef.current = handleTabClose;
@@ -208,20 +234,14 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
       return;
     }
 
-    const target = event.target as HTMLSpanElement;
-    const isImportLink = target.classList.contains('import-link');
-    if (isImportLink) {
-      const path = [
-        target.previousElementSibling as HTMLSpanElement,
-        target,
-        target.nextElementSibling as HTMLSpanElement,
-      ]
-        .filter((element) => element?.classList.contains('import-link'))
-        .map((element: HTMLSpanElement) => element.innerText)
-        .join('');
+    // Not `event.target`: Monaco captures the pointer on mousedown, so a click is dispatched to the lines container,
+    // and the text cursor covers the token it stands on.
+    const importLinkToken = document.elementsFromPoint(event.clientX, event.clientY)
+      .find((element) => element.classList.contains('import-link'));
 
-      const fullPath = getFullPathOfImportedFile(data[index].file_path, path, remappings);
-      const fileIndex = data.findIndex((file) => file.file_path === fullPath);
+    if (importLinkToken) {
+      const path = getImportLinkPath(importLinkToken);
+      const fileIndex = findImportedFileIndex(data, data[index], path, remappings);
       if (fileIndex > -1) {
         event.stopPropagation();
         handleSelectFile(fileIndex);
@@ -242,14 +262,8 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
       position: 'absolute',
       top: 0,
       left: 0,
-      width: `${ editorWidth }px`,
+      width: '100%',
       height: '100%',
-    },
-    '& .monaco-editor': {
-      'border-bottom-left-radius': borderRadius,
-    },
-    '& .monaco-editor .overflow-guard': {
-      'border-bottom-left-radius': borderRadius,
     },
     '& .monaco-editor .core-guide': {
       zIndex: 1,
@@ -284,93 +298,83 @@ const CodeEditor = ({ data, remappings, libraries, language, mainFile, contractN
       backgroundSize: '12px',
       cursor: 'pointer',
     },
-  }), [ editorWidth, themeColors, borderRadius ]);
+  }), [ themeColors ]);
 
   const renderErrorScreen = React.useCallback(() => {
-    return <Center bgColor={ themeColors['editor.background'] } w="100%" h="100%" borderRadius="md">Oops! Something went wrong!</Center>;
+    return <Center bgColor={ themeColors['editor.background'] } w="100%" h="100%" borderRadius="base">Oops! Something went wrong!</Center>;
   }, [ themeColors ]);
 
-  // Reported with the error as plain data, not the Error instance: passing the instance makes Rollbar
-  // build a stack trace, and an editor render crash's frames run through the Monaco CDN bundle, so
-  // `isMonacoCdnError` would drop the very report we want to keep. Fires only when the editor subtree
-  // actually crashed in render and the user saw the fallback — the signal worth keeping.
   const handleEditorError = React.useCallback((error: Error) => {
-    rollbar?.error('Code editor failed to render', { cause: error.cause, stack: error.stack });
-  }, [ rollbar ]);
+    monitoring?.error({ message: 'Code editor failed to render', error });
+  }, [ monitoring ]);
 
-  if (data.length === 1) {
-    const css = {
-      ...containerCss,
-      '& .monaco-editor': {
-        'border-radius': borderRadius,
-      },
-      '& .monaco-editor .overflow-guard': {
-        'border-radius': borderRadius,
-      },
-    };
-
-    return (
-      <Box height={ `${ EDITOR_HEIGHT }px` } width="100%" css={ css } ref={ containerNodeRef }>
-        <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
-          <MonacoEditor
-            className="editor-container"
-            language={ editorLanguage }
-            path={ data[index].file_path }
-            defaultValue={ data[index].source_code }
-            options={ EDITOR_OPTIONS }
-            onMount={ handleEditorDidMount }
-            loading={ <CodeEditorLoading borderRadius="md"/> }
-          />
-        </ErrorBoundary>
-      </Box>
-    );
-  }
-
-  return (
-    <Flex
-      className={ isMetaPressed ? 'meta-pressed' : undefined }
-      width="100%"
-      height={ `${ EDITOR_HEIGHT + TABS_HEIGHT + BREADCRUMBS_HEIGHT }px` }
-      position="relative"
-      ref={ containerNodeRef }
-      css={ containerCss }
-      overflow={{ base: 'hidden', lg: 'visible' }}
-      borderRadius="md"
-      onClick={ handleClick }
-      onKeyDown={ handleKeyDown }
-      onKeyUp={ handleKeyUp }
-    >
-      <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
-        <Box flexGrow={ 1 }>
+  const codePane = (
+    <Box flexGrow={ 1 } h="100%" borderRadius="base" overflow="hidden">
+      { hasFileNavigation && (
+        <>
           <CodeEditorTabs
-            tabs={ tabs }
-            activeTab={ data[index].file_path }
+            tabs={ openFiles }
+            activeTab={ data[index].key }
             mainFile={ mainFile }
+            hasRawPaths={ !isTreePossible }
             onTabSelect={ handleTabSelect }
             onTabClose={ handleTabClose }
           />
-          <CodeEditorBreadcrumbs path={ data[index].file_path }/>
-          <MonacoEditor
-            className="editor-container"
-            height={ `${ EDITOR_HEIGHT }px` }
-            language={ editorLanguage }
-            path={ data[index].file_path }
-            defaultValue={ data[index].source_code }
-            options={ EDITOR_OPTIONS }
-            onMount={ handleEditorDidMount }
-            loading={ <CodeEditorLoading borderBottomLeftRadius="md"/> }
-          />
-        </Box>
-        <CodeEditorSideBar
-          data={ data }
-          onFileSelect={ handleSelectFile }
-          monaco={ instance }
-          editor={ editor }
-          selectedFile={ data[index].file_path }
-          mainFile={ mainFile }
-        />
-      </ErrorBoundary>
-    </Flex>
+          <CodeEditorBreadcrumbs path={ data[index].display_path } hasRawPaths={ !isTreePossible }/>
+        </>
+      ) }
+      <MonacoEditor
+        className="editor-container"
+        height={ hasFileNavigation ? `calc(100% - ${ FILE_NAVIGATION_HEIGHT }px)` : '100%' }
+        language={ editorLanguage }
+        path={ data[index].key }
+        defaultValue={ data[index].source_code }
+        options={ EDITOR_OPTIONS }
+        onMount={ handleEditorDidMount }
+        loading={ <CodeEditorLoading/> }
+      />
+    </Box>
+  );
+
+  return (
+    // Holds the editor's place in full-page mode: without it the page gets shorter and the browser clamps its scroll position
+    <Box height={ `${ hasFileNavigation ? EDITOR_WITH_FILE_NAVIGATION_HEIGHT : EDITOR_HEIGHT }px` }>
+      <Flex
+        className={ isMetaPressed ? 'meta-pressed' : undefined }
+        width="100%"
+        height="100%"
+        position="relative"
+        css={ containerCss }
+        overflow={{ base: 'hidden', lg: 'visible' }}
+        borderRadius="base"
+        { ...(isFullPage ? FULL_PAGE_LAYOUT : undefined) }
+        onClick={ handleClick }
+        onKeyDown={ handleKeyDown }
+        onKeyUp={ handleKeyUp }
+      >
+        <ErrorBoundary renderErrorScreen={ renderErrorScreen } onError={ handleEditorError }>
+          { hasFileNavigation ? (
+            <CodeEditorSplitLayout
+              codePane={ codePane }
+              sideBar={ (
+                <CodeEditorSideBar
+                  data={ data }
+                  isTreePossible={ isTreePossible }
+                  hasOutline={ language === 'solidity' }
+                  onFileSelect={ handleSelectFile }
+                  monaco={ instance }
+                  editor={ editor }
+                  selectedFile={ data[index].key }
+                  mainFile={ mainFile }
+                  isFullPage={ isFullPage }
+                  onFullPageToggle={ isMobile ? undefined : toggleFullPage }
+                />
+              ) }
+            />
+          ) : codePane }
+        </ErrorBoundary>
+      </Flex>
+    </Box>
   );
 };
 

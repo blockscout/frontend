@@ -5,7 +5,7 @@ import React from 'react';
 
 import type { TokenTransferColumnId } from '../../types/client';
 import type { schemas } from '@blockscout/api-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
+import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import { getTokenTypeName, isConfidentialTokenType, NFT_TOKEN_TYPE_IDS } from 'src/slices/token/utils/token-types';
 
 import AddressFromTo from 'src/slices/address/components/from-to/AddressFromTo';

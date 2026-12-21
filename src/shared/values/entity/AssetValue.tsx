@@ -25,6 +25,8 @@ export interface Props extends Omit<BoxProps, 'prefix' | 'suffix'>, Omit<Calcula
   tooltipContent?: React.ReactNode;
   historicalExchangeRate?: string | null;
   hasExchangeRateToggle?: boolean;
+  usdProps?: Omit<BoxProps, 'prefix'>;
+  usdColor?: BoxProps['color'];
 }
 
 const AssetValue = ({
@@ -43,6 +45,8 @@ const AssetValue = ({
   layout = 'horizontal',
   tooltipContent,
   multiplier,
+  usdProps,
+  usdColor = 'text.secondary',
   ...rest
 }: Props) => {
   const hasHistorical = Boolean(historicalExchangeRate);
@@ -142,7 +146,8 @@ const AssetValue = ({
       endElement={ layout === 'horizontal' ? <span>)</span> : undefined }
       tooltipContentBefore={ tooltipContentBefore }
       loading={ loading }
-      color="text.secondary"
+      color={ usdColor }
+      { ...usdProps }
     />
   );
 

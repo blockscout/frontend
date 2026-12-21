@@ -6,8 +6,8 @@ import React from 'react';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 
-import { useRollbar } from 'src/services/rollbar';
 import * as analytics from 'src/shared/analytics';
+import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 import { useRouter } from 'src/shared/router/useRouter';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -32,7 +32,7 @@ const AddressQrCode = ({ hash, className, isLoading }: Props) => {
   const { open, onOpen, onOpenChange } = useDisclosure();
 
   const router = useRouter();
-  const rollbar = useRollbar();
+  const monitoring = useMonitoring();
 
   const [ qr, setQr ] = React.useState('');
   const [ error, setError ] = React.useState('');
@@ -44,7 +44,7 @@ const AddressQrCode = ({ hash, className, isLoading }: Props) => {
       QRCode.toString(hash, SVG_OPTIONS, (error: Error | null | undefined, svg: string) => {
         if (error) {
           setError('We were unable to generate QR code.');
-          rollbar?.warn('QR code generation failed');
+          monitoring?.warn('QR code generation failed');
           return;
         }
 
@@ -53,7 +53,7 @@ const AddressQrCode = ({ hash, className, isLoading }: Props) => {
         analytics.logEvent(analytics.EventTypes.QR_CODE, { 'Page type': pageType });
       });
     }
-  }, [ hash, open, pageType, rollbar ]);
+  }, [ hash, open, pageType, monitoring ]);
 
   if (isLoading) {
     return <Skeleton loading className={ className } w="36px" h="32px" borderRadius="base"/>;

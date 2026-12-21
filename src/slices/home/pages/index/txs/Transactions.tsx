@@ -2,11 +2,8 @@
 
 import React from 'react';
 
-import { SocketProvider } from 'src/api/socket/context';
-
 import useAuth from 'src/features/account/hooks/useIsAuth';
 import LatestWatchlistTxs from 'src/features/account/pages/home/LatestWatchlistTxs';
-import LatestZetaChainCCTXs from 'src/features/chain-variants/zeta-chain/pages/home/LatestZetaChainCCTXs';
 import LatestCrossChainTxs from 'src/features/cross-chain-txs/pages/home/LatestCrossChainTxs';
 import LatestArbitrumDeposits from 'src/features/rollup/arbitrum/pages/home/LatestArbitrumDeposits';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
@@ -20,7 +17,6 @@ import AdaptiveTabs from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
 import LatestTxs from './LatestTxs';
 
 const rollupFeature = config.features.rollup;
-const zetachainFeature = config.features.zetachain;
 const crossChainTxsFeature = config.features.crossChainTxs;
 
 const Transactions = () => {
@@ -28,26 +24,9 @@ const Transactions = () => {
   const isAuth = useAuth();
 
   const tabs = [
-    zetachainFeature.isEnabled && {
-      id: 'cctx',
-      title: 'Cross-chain',
-      component: (
-        <SocketProvider url={ config.apis.zetachain?.socketEndpoint } name="zetachain">
-          <LatestZetaChainCCTXs/>
-        </SocketProvider>
-      ),
-    },
     {
       id: 'txn',
-      title: (() => {
-        if (zetachainFeature.isEnabled) {
-          return 'ZetaChain EVM';
-        }
-        if (crossChainTxsFeature.isEnabled) {
-          return 'Txns';
-        }
-        return 'Latest txn';
-      })(),
+      title: crossChainTxsFeature.isEnabled ? 'Txns' : 'Latest txn',
       component: <LatestTxs/>,
     },
     rollupFeature.isEnabled && rollupFeature.type === 'optimistic' && {

@@ -1,8 +1,8 @@
 /* eslint-disable no-console -- CLI subcommand, console output is the interface */
+import { parseArgs } from 'frontend-home/cli';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseArgs } from '../../cli/flags';
 import type { PrLabels } from '../check-tag';
 import { ENV_DOCS, findUpcoming, findVersionedPrs } from '../check-tag';
 import { repoRoot } from '../git';
@@ -26,7 +26,7 @@ export interface TagCheck {
 }
 
 export function parseCheckTagArgs(args: ReadonlyArray<string>): string {
-  const { rest } = parseArgs(args, new Map(), {}, { kind: 'reject', usage: USAGE });
+  const { rest } = parseArgs<object>(args, new Map(), {}, { kind: 'reject', usage: USAGE });
   if (rest.length !== 1) {
     throw new Error(USAGE);
   }

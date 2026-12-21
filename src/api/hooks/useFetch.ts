@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { useRollbar } from 'src/services/rollbar';
+import { useMonitoring } from 'src/shared/monitoring/useMonitoring';
 
 import type { ResourceError, ResourcePath } from '../resources';
 import isBodyAllowed from '../utils/is-body-allowed';
@@ -22,7 +22,7 @@ interface Meta {
 }
 
 export default function useFetch() {
-  const rollbar = useRollbar();
+  const monitoring = useMonitoring();
 
   return React.useCallback(<Success, Error>(path: string, params?: Params, meta?: Meta): Promise<Success | ResourceError<Error>> => {
     const _body = params?.body;
@@ -70,8 +70,8 @@ export default function useFetch() {
           },
         };
 
-        if (meta?.logError && rollbar) {
-          rollbar.warn('Client fetch failed', {
+        if (meta?.logError && monitoring) {
+          monitoring.warn('Client fetch failed', {
             resource: meta?.resource,
             status_code: error.status,
             status_text: error.statusText,
@@ -105,5 +105,5 @@ export default function useFetch() {
         return Promise.resolve() as Promise<Success>;
       }
     });
-  }, [ rollbar ]);
+  }, [ monitoring ]);
 }

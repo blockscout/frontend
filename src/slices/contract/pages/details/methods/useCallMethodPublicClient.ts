@@ -6,10 +6,9 @@ import { usePublicClient } from 'wagmi';
 
 import type { FormSubmitResult, MethodCallStrategy, SmartContractMethod } from './types';
 
-import useAccount from 'src/features/connect-wallet/hooks/useAccount';
-import { useMultichainContext } from 'src/features/multichain/context';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
-import config from 'src/config';
+import useAccount from 'src/features/connect-wallet/hooks/useAccount';
 
 import { estimateTransactionGas, getNativeCoinValue } from './utils';
 
@@ -21,8 +20,7 @@ interface Params {
 }
 
 export default function useCallMethodPublicClient(): (params: Params) => Promise<FormSubmitResult> {
-  const multichainContext = useMultichainContext();
-  const chainId = Number((multichainContext?.chain.app_config ?? config).chain?.id);
+  const chainId = Number(useChainConfig().chain?.id);
   const publicClient = usePublicClient({ chainId });
   const { address: account } = useAccount();
 

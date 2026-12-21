@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { StatsApiResourceNameRefetchInterval } from 'src/features/chain-stats/types/config';
-import type { TxExternalTxsConfig } from 'src/features/external-txs/types/client';
 import type { GasRefuelProviderConfig } from 'src/features/get-gas-button/types/client';
 import type { MultichainProviderConfig } from 'src/features/multichain-button/types/client';
-import type { TokenActionButtonConfig } from 'src/features/token-action-button/types/config';
 import type { HeroBannerConfig } from 'src/slices/home/types/config';
 
 import { toEnvValue } from '../test-utils';
@@ -34,13 +32,6 @@ const multichainHeroBanner: HeroBannerConfig = {
   },
 };
 
-const tokenActionButton: TokenActionButtonConfig = {
-  text: 'Buy on Example Portal',
-  url: 'https://portal.example.com/swap?chainId=1&token={hash}',
-  logo: [ 'https://example.com/logo-light.svg', 'https://example.com/logo-dark.svg' ],
-  colors: { _default: { bg: [ 'rgb(134, 86, 239)' ], text: [ 'white' ] } },
-};
-
 const multichainBalanceProviders: Array<MultichainProviderConfig> = [
   { name: 'zerion', url_template: 'https://app.zerion.io/{address}/overview', logo: 'https://example.com/zerion.svg' },
 ];
@@ -55,12 +46,6 @@ const gasRefuelProvider: GasRefuelProviderConfig = {
 const statsRefetchInterval: Record<StatsApiResourceNameRefetchInterval, number> = {
   'stats:counters': 10_000,
   'stats:pages_main': 10_000,
-};
-
-export const txExternalTxsConfig: TxExternalTxsConfig = {
-  chain_name: 'Ethereum',
-  chain_logo_url: 'https://example.com/logo.png',
-  explorer_url_template: 'https://example.com/tx/{hash}',
 };
 
 export const singleChainConfig: Record<string, string> = {
@@ -80,6 +65,7 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_MIXPANEL_CONFIG_OVERRIDES: toEnvValue({ record_sessions_percent: 0.5, record_heatmap_data: true }),
   NEXT_PUBLIC_POSTHOG_API_KEY: 'xxx',
   NEXT_PUBLIC_POSTHOG_CONFIG_OVERRIDES: toEnvValue({ disable_session_recording: false }),
+  NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED: 'true',
   NEXT_PUBLIC_GROWTH_BOOK_CLIENT_KEY: 'xxx',
   NEXT_PUBLIC_AD_TEXT_PROVIDER: 'sevio',
   NEXT_PUBLIC_AD_BANNER_PROVIDER: 'slise',
@@ -164,8 +150,9 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_VALIDATORS_CHAIN_TYPE: 'stability',
   NEXT_PUBLIC_DEFI_DROPDOWN_ITEMS: toEnvValue(deFiDropdownItems),
   NEXT_PUBLIC_DEFI_DROPDOWN_BUTTON_TEXT: toEnvValue(deFiDropdownButtonText),
+  NEXT_PUBLIC_MULTICHAIN_AGGREGATOR_API_HOST: 'https://example.com',
+  NEXT_PUBLIC_MULTICHAIN_CLUSTER: 'test',
   NEXT_PUBLIC_MULTICHAIN_BALANCE_PROVIDER_CONFIG: toEnvValue(multichainBalanceProviders),
-  NEXT_PUBLIC_TOKEN_ACTION_BUTTON_CONFIG: toEnvValue(tokenActionButton),
   NEXT_PUBLIC_GAS_REFUEL_PROVIDER_CONFIG: toEnvValue(gasRefuelProvider),
   NEXT_PUBLIC_REWARDS_SERVICE_API_HOST: 'https://example.com',
   NEXT_PUBLIC_ADDRESS_3RD_PARTY_WIDGETS: toEnvValue(Object.keys(address3rdPartyWidgetsConfig)),
@@ -193,7 +180,6 @@ export const multichainConfig: Record<string, string> = {
   NEXT_PUBLIC_FOOTER_LINKS: JSON.stringify(footerLinks),
   NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG: toEnvValue(multichainHeroBanner),
   NEXT_PUBLIC_MULTICHAIN_BALANCE_PROVIDER_CONFIG: toEnvValue(multichainBalanceProviders),
-  NEXT_PUBLIC_TOKEN_ACTION_BUTTON_CONFIG: toEnvValue(tokenActionButton),
   NEXT_PUBLIC_NETWORK_ICON: 'http://example.com',
   NEXT_PUBLIC_NETWORK_ICON_DARK: 'http://example.com',
   NEXT_PUBLIC_NETWORK_LOGO: 'http://example.com',

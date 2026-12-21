@@ -3,7 +3,7 @@
 import type { ApiResource } from '../../types';
 import type { paths } from '@blockscout/api-types';
 import type { TxInterpretationResponse } from 'src/features/tx-interpretation/common/types/api';
-import type { InternalTransactionFilters } from 'src/slices/internal-tx/types/api';
+import type { InternalTransactionFilters, ZeroValueFilter } from 'src/slices/internal-tx/types/api';
 import type { TokenTransferFilters } from 'src/slices/token-transfer/types/api';
 import type { TxsFilters } from 'src/slices/tx/types/api';
 
@@ -38,7 +38,7 @@ export const CORE_API_TX_RESOURCES = {
   tx_internal_txs: {
     path: '/api/v2/transactions/:hash/internal-transactions',
     pathParams: [ 'hash' as const ],
-    filterFields: [ ],
+    filterFields: [ 'include_zero_value' as const ],
     paginated: true,
   },
   tx_logs: {
@@ -76,14 +76,10 @@ export const CORE_API_TX_RESOURCES = {
     path: '/api/v2/transactions/:hash/summary',
     pathParams: [ 'hash' as const ],
   },
-  tx_external_transactions: {
-    path: '/api/v2/transactions/:hash/external-transactions',
-    pathParams: [ 'hash' as const ],
-  },
   internal_txs: {
     path: '/api/v2/internal-transactions',
     paginated: true,
-    filterFields: [ 'transaction_hash' as const ],
+    filterFields: [ 'transaction_hash' as const, 'include_zero_value' as const ],
   },
 } satisfies Record<string, ApiResource>;
 
@@ -105,7 +101,6 @@ R extends 'core:tx_raw_trace' ? paths['/api/v2/transactions/{transaction_hash_pa
 R extends 'core:tx_state_changes' ? paths['/api/v2/transactions/{transaction_hash_param}/state-changes']['get'] :
 R extends 'core:tx_blobs' ? paths['/api/v2/transactions/{transaction_hash_param}/blobs']['get'] :
 R extends 'core:tx_interpretation' ? TxInterpretationResponse :
-R extends 'core:tx_external_transactions' ? paths['/api/v2/transactions/{transaction_hash_param}/external-transactions']['get'] :
 R extends 'core:internal_txs' ? paths['/api/v2/internal-transactions']['get'] :
 never;
 /* eslint-enable @stylistic/indent */
@@ -114,6 +109,7 @@ never;
 export type CoreApiTxPaginationFilters<R extends CoreApiTxResourceName> =
 R extends 'core:txs' ? TxsFilters :
 R extends 'core:tx_token_transfers' ? TokenTransferFilters :
+R extends 'core:tx_internal_txs' ? ZeroValueFilter :
 R extends 'core:internal_txs' ? InternalTransactionFilters :
 never;
 /* eslint-enable @stylistic/indent */

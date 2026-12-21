@@ -2,7 +2,7 @@
 
 import type { ApiResource } from '../types';
 import type * as bens from '@blockscout/bens-types';
-import type { EnsAddressLookupFilters, EnsDomainLookupFilters, EnsLookupSorting } from 'src/features/name-services/domains/types/api';
+import type { EnsAddressLookupFilters, EnsDomainEventsSorting, EnsDomainLookupFilters, EnsLookupSorting } from 'src/features/name-services/domains/types/api';
 
 export const BENS_API_RESOURCES = {
   addresses_lookup: {
@@ -24,6 +24,7 @@ export const BENS_API_RESOURCES = {
     path: '/api/v1/domains/:name/events',
     pathParams: [ 'name' as const ],
     filterFields: [ 'protocols' as const ],
+    paginated: true,
   },
   domains_lookup: {
     path: '/api/v1/domains\\:lookup',
@@ -58,6 +59,7 @@ never;
 /* eslint-disable @stylistic/indent */
 export type BensApiPaginationSorting<R extends BensApiResourceName> =
 R extends 'bens:addresses_lookup' ? EnsLookupSorting :
+R extends 'bens:domain_events' ? EnsDomainEventsSorting :
 R extends 'bens:domains_lookup' ? EnsLookupSorting :
 never;
 /* eslint-enable @stylistic/indent */

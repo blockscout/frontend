@@ -42,7 +42,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -87,7 +87,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -124,6 +124,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check the imports of the built declarations resolve
+        run: pnpm lint:toolkit-declarations
+
   vitest_tests:
     name: Unit tests
     needs: [ code_quality ]
@@ -137,7 +140,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -149,8 +152,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Spec files run in random order, so a spec that leans on state another one left behind fails
+      # here rather than in whichever order a later change happens to produce. The run prints its
+      # seed; `--sequence.seed <seed>` replays the order locally.
       - name: Run Vitest
-        run: pnpm test:vitest ${{ github.event_name == 'pull_request' && '--changed=origin/main --coverage --coverage.provider=v8 --coverage.reporter=json' || '' }} --passWithNoTests
+        run: pnpm test:vitest --sequence.shuffle.files ${{ github.event_name == 'pull_request' && '--changed=origin/main --coverage --coverage.provider=v8 --coverage.reporter=json' || '' }} --passWithNoTests
 
       - name: Cognitive complexity & CRAP gate
         if: ${{ github.event_name == 'pull_request' }}
@@ -165,7 +171,7 @@ jobs:
     needs: [ vitest_tests ]
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
-    # Outside the run's own 15-min wall-clock budget (tools/mutation-testing/config.ts), leaving room
+    # Outside the run's own 15-min wall-clock budget (mutation-testing.config.json), leaving room
     # for checkout and install so that expiring the budget still reaches the truncation report rather
     # than being killed mid-write. A normal PR gets nowhere near either bound.
     timeout-minutes: 20
@@ -179,7 +185,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node
@@ -268,7 +274,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
 
       - name: Setup node
         uses: actions/setup-node@v4
@@ -333,7 +339,7 @@ jobs:
         if: steps.check-reports.outputs.has_reports == 'true'
         uses: pnpm/action-setup@v6
         with:
-          version: 12.4.1
+          version: 12.4.2
           cache: true
 
       - name: Setup node

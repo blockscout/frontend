@@ -8,6 +8,7 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/internal-txs': 'Internal transactions',
   '/txs/kettle/[hash]': 'Kettle transactions',
   '/tx/[hash]': 'Transaction details',
+  '/tx/[hash]/receipt': 'Transaction receipt',
   '/blocks': 'Blocks',
   '/block/[height_or_hash]': 'Block details',
   '/block/countdown': 'Block countdown search',
@@ -64,12 +65,10 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/advanced-filter': 'Advanced filter',
   '/pools': 'DEX pools',
   '/pools/[hash]': 'Pool details',
-  '/interop-messages': 'Interop messages',
   '/operations': 'Operations',
   '/operation/[id]': 'Operation details',
-  '/cc/tx/[hash]': 'Cross-chain transaction details',
   '/bridge/[bridgeId]/cross-chain-tx/[id]': 'Cross-chain transaction details',
-  '/ictt-users': 'ICTT users',
+  '/cross-chain-users': 'Cross-chain users',
 
   // multichain routes
   '/chain/[chain_slug_or_id]/accounts/label/[slug]': 'Chain addresses search by label',
@@ -81,6 +80,7 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/chain/[chain_slug_or_id]/token/[hash]': 'Chain token details',
   '/chain/[chain_slug_or_id]/token/[hash]/instance/[id]': 'Chain token NFT instance',
   '/chain/[chain_slug_or_id]/tx/[hash]': 'Chain transaction details',
+  '/chain/[chain_slug_or_id]/tx/[hash]/receipt': 'Chain transaction receipt',
   '/chain/[chain_slug_or_id]/visualize/sol2uml': 'Chain Solidity UML diagram',
   '/ecosystems': 'Ecosystems',
 
@@ -91,7 +91,6 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/api/metrics': 'Node API: Prometheus metrics',
   '/api/monitoring/invalid-api-schema': 'Node API: Prometheus metrics',
   '/api/log': 'Node API: Request log',
-  '/api/tokens/[hash]/instances/[id]/media-type': 'Node API: Token instance media type',
   '/api/proxy': 'Node API: Proxy',
   '/api/csrf': 'Node API: CSRF token',
   '/api/healthz': 'Node API: Health check',

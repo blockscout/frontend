@@ -36,7 +36,7 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
 
   const recentSearchKeywords = getRecentSearchKeywords();
 
-  const { searchTerm, debouncedSearchTerm, handleSearchTermChange, query, zetaChainCCTXQuery, externalSearchItem } = useSearchWithClusters();
+  const { searchTerm, debouncedSearchTerm, handleSearchTermChange, query } = useSearchWithClusters();
 
   const navigateToResults = React.useCallback((redirect: boolean) => {
     if (searchTerm) {
@@ -119,10 +119,7 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ router.asPath?.split('?')?.[0] ]);
 
-  const showAllResultsLink = searchTerm.trim().length > 0 && (
-    (query.data && query.data.length >= 50) ||
-    (zetaChainCCTXQuery.data && zetaChainCCTXQuery.data?.items.length > 10)
-  );
+  const showAllResultsLink = searchTerm.trim().length > 0 && query.data && query.data.length >= 50;
 
   return (
     <>
@@ -174,8 +171,6 @@ const SearchBarDesktop = ({ isHeroBanner }: Props) => {
                 query={ query }
                 searchTerm={ debouncedSearchTerm }
                 onItemClick={ handleItemClick }
-                zetaChainCCTXQuery={ zetaChainCCTXQuery }
-                externalSearchItem={ externalSearchItem }
               />
             ) }
           </PopoverBody>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect } from 'react';
 import type { PublicClient } from 'viem';
 
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 // Cache for block timestamp requests across the session
 const timestampCache = new Map<string, Promise<number>>();

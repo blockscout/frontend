@@ -11,7 +11,7 @@ disable-model-invocation: true
 Land a task whose every `progress.md` box is checked. Five steps, in order, each a handoff: prune the
 disposable working files, finalize the PR, run the review loop, deploy the demos, report. Why only `spec.md`
 survives — the decomposition is preserved in git history, one commit per ticket — is in
-[`../../tasks/concepts.md`](../../tasks/concepts.md). The developer returns to a PR that is reviewed, green
+`.agents/tasks/concepts.md`. The developer returns to a PR that is reviewed, green
 and deployed, with the review history on its threads.
 
 ## Step 1 — Prune
@@ -27,7 +27,6 @@ Then delete the disposable files, keeping only `spec.md` in the task folder:
 - `progress.md`.
 - `questions.md`.
 - `inbox.md`, if any outer-loop context was debriefed into the task.
-- `design-readout.md`, if a design readout was written.
 - `review.md` / `review-<tag>.md`, if a task-level review ran in `md` mode.
 
 Commit the deletions on the feature branch as the task's final commit — a plain descriptive subject, the

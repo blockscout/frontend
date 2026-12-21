@@ -3,7 +3,8 @@ import React from 'react';
 import { ChartResolution } from 'src/toolkit/components/charts/types';
 
 import { CROSS_CHAIN_TXS_CHARTS } from 'src/features/cross-chain-txs/utils/chain-stats';
-import * as chainsMock from 'src/features/multichain/mocks/chains';
+
+import * as chainsMock from 'src/shared/external-chains/mocks';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';

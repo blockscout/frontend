@@ -14,6 +14,7 @@ import { TOKEN_INSTANCE_ITEM } from 'src/slices/token/stubs';
 import ResetFilterButton from 'src/shared/filters/ResetFilterButton';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 import DataList from 'src/shared/lists/DataList';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 import Pagination from 'src/shared/pagination/Pagination';
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
@@ -30,6 +31,8 @@ interface Props {
   token: schemas['Token'] | undefined;
   isLoading?: boolean;
 };
+
+const getBaseKey = (item: schemas['TokenInstanceInTokenInstancesList']): string => item.id;
 
 const TokenInventory = ({ hash, token, isLoading: isLoadingProp }: Props) => {
   const isMobile = useIsMobile();
@@ -51,6 +54,7 @@ const TokenInventory = ({ hash, token, isLoading: isLoadingProp }: Props) => {
     minItemsNum: INITIAL_RENDERED_ITEMS_NUM,
     resetKey: inventoryQuery.queryHash,
   });
+  const keys = useUniqueKeys(inventoryQuery.data?.items, getBaseKey);
 
   const { onFilterChange } = inventoryQuery;
   const resetOwnerFilter = React.useCallback(() => {
@@ -92,7 +96,7 @@ const TokenInventory = ({ hash, token, isLoading: isLoadingProp }: Props) => {
       >
         { items.slice(0, renderedItemsNum).map((item, index) => (
           <TokenInventoryItem
-            key={ item.id + (isLoading ? '_' + index : '') }
+            key={ keys[index] }
             item={ item }
             isLoading={ isLoading }
             token={ token }

@@ -52,7 +52,7 @@ Collect the exact `NEXT_PUBLIC_*` names the block references for these fields.
 
 **Host** — map the instance alias to its base URL via `tools/dev-server/registry.json`.
 Use it rather than guessing: many instances don't follow the `<name>.blockscout.com`
-pattern (e.g. `explorer.immutable.com`, `www.shibariumscan.io`, `zetascan.com`). It lists
+pattern (e.g. `explorer.immutable.com`, `www.shibariumscan.io`, `explorer.tac.build`). It lists
 ~30 common instances, not all of them — if yours is absent, ask for the URL; don't assume
 the hostname.
 

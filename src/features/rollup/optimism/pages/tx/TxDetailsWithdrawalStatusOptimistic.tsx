@@ -7,7 +7,10 @@ import type { schemas } from '@blockscout/api-types';
 
 import { getResourceKey } from 'src/api/hooks/useApiQuery';
 
-import TxEntityL1 from 'src/features/rollup/common/components/TxEntityL1';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+import TxEntity from 'src/slices/tx/components/entity/TxEntity';
+
+import { useParentChainEntity } from 'src/features/rollup/common/hooks/useParentChainEntity';
 import OptimisticL2ClaimButton, { canClaimDirectlyGuard } from 'src/features/rollup/optimism/components/OptimisticL2ClaimButton';
 
 import config from 'src/config';
@@ -43,10 +46,14 @@ const WITHDRAWAL_STATUS_ORDER_GAME: Array<schemas['OptimismWithdrawal']['status'
   'Relayed',
 ];
 
-const rollupFeature = config.features.rollup;
+// the claim flow belongs to the app, so a multichain view, whose app is not a rollup, offers no claim
+const appRollupFeature = config.features.rollup;
+const appWithdrawalUrl = appRollupFeature.isEnabled && appRollupFeature.type === 'optimistic' ? appRollupFeature.L2WithdrawalUrl : undefined;
 
 const TxDetailsWithdrawalStatusOptimistic = ({ data, from, txHash }: Props) => {
   const queryClient = useQueryClient();
+  const rollupFeature = useChainConfig().features.rollup;
+  const parentChain = useParentChainEntity();
 
   const handleClaimSuccess = React.useCallback((l1TxHash: string) => {
     queryClient.setQueryData(
@@ -79,7 +86,7 @@ const TxDetailsWithdrawalStatusOptimistic = ({ data, from, txHash }: Props) => {
   }
 
   const canClaimDirectly = canClaimDirectlyGuard(data);
-  const hasRightSlot = data.status === 'Ready for relay' && (rollupFeature.L2WithdrawalUrl || canClaimDirectly);
+  const hasRightSlot = data.status === 'Ready for relay' && (appWithdrawalUrl || canClaimDirectly);
 
   const rightSlot = hasRightSlot ?
     <OptimisticL2ClaimButton data={ data } from={ from } onSuccess={ handleClaimSuccess } source="tx"/> :
@@ -97,7 +104,7 @@ const TxDetailsWithdrawalStatusOptimistic = ({ data, from, txHash }: Props) => {
         if (data.l1_transaction_hash) {
           return WITHDRAWAL_STATUS_STEPS.map((status) => {
             return status === 'Relayed' && data.l1_transaction_hash ? {
-              content: <TxEntityL1 hash={ data.l1_transaction_hash } truncation="constant" text="Relayed" noIcon noCopy/>,
+              content: <TxEntity hash={ data.l1_transaction_hash } truncation="constant" text="Relayed" noIcon noCopy chain={ parentChain }/>,
               label: status,
             } : status;
           });

@@ -28,6 +28,7 @@ import { recipe as select } from './select.recipe';
 import { recipe as separator } from './separator.recipe';
 import { recipe as skeleton } from './skeleton.recipe';
 import { recipe as spinner } from './spinner.recipe';
+import { recipe as splitter } from './splitter.recipe';
 import { recipe as stat } from './stat.recipe';
 import { recipe as status } from './status.recipe';
 import { recipe as switchRecipe } from './switch.recipe';
@@ -71,6 +72,7 @@ export const slotRecipes = {
   radioGroup,
   ratingGroup,
   select,
+  splitter,
   stat,
   status,
   'switch': switchRecipe,

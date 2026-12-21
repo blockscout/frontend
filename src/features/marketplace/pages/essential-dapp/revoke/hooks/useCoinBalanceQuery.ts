@@ -3,7 +3,7 @@
 import React from 'react';
 import { formatUnits } from 'viem';
 
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 

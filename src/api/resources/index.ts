@@ -43,8 +43,6 @@ import type {
 import { USER_OPS_API_RESOURCES } from './services/user-ops';
 import { VISUALIZE_API_RESOURCES } from './services/visualize';
 import type { VisualizeApiResourceName, VisualizeApiResourcePayload } from './services/visualize';
-import { ZETA_CHAIN_API_RESOURCES } from './services/zeta-chain';
-import type { ZetaChainApiPaginationFilters, ZetaChainApiResourceName, ZetaChainApiResourcePayload } from './services/zeta-chain';
 
 export const RESOURCES = {
   admin: ADMIN_API_RESOURCES,
@@ -61,7 +59,6 @@ export const RESOURCES = {
   tac: TAC_OPERATION_LIFECYCLE_API_RESOURCES,
   userOps: USER_OPS_API_RESOURCES,
   visualize: VISUALIZE_API_RESOURCES,
-  zetachain: ZETA_CHAIN_API_RESOURCES,
   // external API resources
   // there is no type definition for them, use valibot to parse the response
   external: {
@@ -94,7 +91,6 @@ R extends RewardsApiResourceName ? RewardsApiResourcePayload<R> :
 R extends StatsApiResourceName ? StatsApiResourcePayload<R> :
 R extends TacOperationLifecycleApiResourceName ? TacOperationLifecycleApiResourcePayload<R> :
 R extends VisualizeApiResourceName ? VisualizeApiResourcePayload<R> :
-R extends ZetaChainApiResourceName ? ZetaChainApiResourcePayload<R> :
 never;
 /* eslint-enable @stylistic/indent */
 
@@ -129,7 +125,6 @@ R extends ContractInfoApiResourceName ? ContractInfoApiPaginationFilters<R> :
 R extends InterchainIndexerApiResourceName ? InterchainIndexerApiPaginationFilters<R> :
 R extends MultichainAggregatorApiResourceName ? MultichainAggregatorApiPaginationFilters<R> :
 R extends TacOperationLifecycleApiResourceName ? TacOperationLifecycleApiPaginationFilters<R> :
-R extends ZetaChainApiResourceName ? ZetaChainApiPaginationFilters<R> :
 never;
 /* eslint-enable @stylistic/indent */
 

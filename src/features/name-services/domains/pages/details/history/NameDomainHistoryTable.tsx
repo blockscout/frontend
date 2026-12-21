@@ -4,13 +4,15 @@ import React from 'react';
 
 import type * as bens from '@blockscout/bens-types';
 
+import { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
+
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 
 import { TableBody, TableColumnHeader, TableColumnHeaderSortable, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
 import NameDomainHistoryTableItem from './NameDomainHistoryTableItem';
 import type { SortField, Sort } from './utils';
-import { sortFn } from './utils';
 
 interface Props {
   items: Array<bens.DomainEvent>;
@@ -18,14 +20,17 @@ interface Props {
   isLoading?: boolean;
   sort: Sort;
   onSortToggle: (field: SortField) => void;
+  hasActionBar: boolean;
 }
 
-const NameDomainHistoryTable = ({ items, domain, isLoading, sort, onSortToggle }: Props) => {
-  const sortedItems = React.useMemo(() => items.slice().sort(sortFn(sort)), [ items, sort ]);
+const getBaseKey = (item: bens.DomainEvent): string => item.transaction_hash;
+
+const NameDomainHistoryTable = ({ items, domain, isLoading, sort, onSortToggle, hasActionBar }: Props) => {
+  const keys = useUniqueKeys(items, getBaseKey);
 
   return (
     <TableRoot minW="900px">
-      <TableHeaderSticky top={ 0 }>
+      <TableHeaderSticky top={ hasActionBar ? ACTION_BAR_HEIGHT_DESKTOP : 0 }>
         <TableRow>
           <TableColumnHeader width="25%">Txn hash</TableColumnHeader>
           <TableColumnHeaderSortable
@@ -43,8 +48,8 @@ const NameDomainHistoryTable = ({ items, domain, isLoading, sort, onSortToggle }
         </TableRow>
       </TableHeaderSticky>
       <TableBody>
-        { sortedItems.map((item, index) => (
-          <NameDomainHistoryTableItem key={ index } event={ item } domain={ domain } isLoading={ isLoading }/>
+        { items.map((item, index) => (
+          <NameDomainHistoryTableItem key={ keys[index] } event={ item } domain={ domain } isLoading={ isLoading }/>
         )) }
       </TableBody>
     </TableRoot>

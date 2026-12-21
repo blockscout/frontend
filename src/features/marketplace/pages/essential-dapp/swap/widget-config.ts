@@ -3,7 +3,8 @@
 import type { WidgetLightConfig } from '@lifi/widget-light';
 import { zeroAddress } from 'viem';
 
-import type { EssentialDappsChainConfig, EssentialDappsConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 export function getSwapWidgetConfig(
   swap: NonNullable<EssentialDappsConfig['swap']>,

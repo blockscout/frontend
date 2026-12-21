@@ -6,10 +6,10 @@ import { clamp } from 'es-toolkit';
 import React from 'react';
 
 import type * as multichain from '@blockscout/multichain-aggregator-types';
-import type { ClusterChainConfig } from 'src/features/multichain/types/client';
 
-import multichainConfig from 'src/features/multichain/chains-config';
-
+import type { ClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { getClusterChainInfo } from 'src/shared/external-chains/cluster-chain-info';
+import { clusterConfig } from 'src/shared/external-chains/cluster-config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -35,33 +35,27 @@ const MultichainAddressPortfolioCards = ({ isLoading, selectedChainId, onChange,
 
   const [ initialActiveIndex, setInitialActiveIndex ] = React.useState<number | undefined>(undefined);
 
-  const chains = multichainConfig()?.chains;
+  const config = clusterConfig();
 
   const isMobile = useIsMobile();
 
   const items = React.useMemo(() => {
     const totalValueBn = BigNumber(totalValue ?? '0');
-    const result: Array<{ chain: ClusterChainConfig; value: BigNumber; share: number | undefined }> = chainValues ?
+    const result: Array<{ chain: ClusterChainInfo; value: BigNumber; share: number | undefined }> = chainValues && config ?
       Object.entries(chainValues)
         .map(([ chainId, value ]) => {
-          const chain = chains?.find((chain) => chain.id === chainId);
-          if (!chain) {
-            return null;
-          }
-
           const valueBn = BigNumber(value);
           return {
-            chain,
+            chain: getClusterChainInfo(config, chainId),
             value: valueBn,
             share: totalValueBn.gt(0) ? valueBn.div(totalValueBn).toNumber() : undefined,
           };
         })
-        .filter(Boolean)
         .sort((a, b) => b.value.minus(a.value).toNumber()) :
       [];
 
     return result;
-  }, [ chainValues, chains, totalValue ]);
+  }, [ chainValues, config, totalValue ]);
 
   const cutLength = clamp(items.filter(({ share }) => share).length, 0, isMobile ? 6 : 10) || items.length;
 
@@ -110,7 +104,7 @@ const MultichainAddressPortfolioCards = ({ isLoading, selectedChainId, onChange,
       cutLength={ cutLength }
       text={ text }
       triggerProps={ TRIGGER_PROPS }
-      defaultExpanded={ initialActiveIndex !== undefined ? initialActiveIndex > cutLength : undefined }
+      defaultExpanded={ initialActiveIndex !== undefined ? initialActiveIndex >= cutLength : undefined }
       flexDir="row"
       alignItems="center"
       gap={ 2 }

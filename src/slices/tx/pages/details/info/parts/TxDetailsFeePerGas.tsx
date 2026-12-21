@@ -3,7 +3,8 @@
 import BigNumber from 'bignumber.js';
 import React from 'react';
 
-import config from 'src/config';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
+
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoNativeCoinValue from 'src/shared/detailed-info/DetailedInfoNativeCoinValue';
 
@@ -14,7 +15,9 @@ interface Props {
 }
 
 const TxDetailsFeePerGas = ({ txFee, gasUsed, isLoading }: Props) => {
-  if (!config.slices.tx.additionalFields?.fee_per_gas || !gasUsed || txFee === null) {
+  const chainConfig = useChainConfig();
+
+  if (!chainConfig.slices.tx.additionalFields?.fee_per_gas || !gasUsed || txFee === null) {
     return null;
   }
 
@@ -28,7 +31,7 @@ const TxDetailsFeePerGas = ({ txFee, gasUsed, isLoading }: Props) => {
       </DetailedInfo.ItemLabel>
       <DetailedInfoNativeCoinValue
         amount={ BigNumber(txFee).dividedBy(gasUsed).toFixed() }
-        noSymbol={ config.slices.tx.hiddenFields?.fee_currency }
+        noSymbol={ chainConfig.slices.tx.hiddenFields?.fee_currency }
         loading={ isLoading }
       />
     </>

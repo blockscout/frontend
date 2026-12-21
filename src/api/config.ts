@@ -11,6 +11,12 @@ import { getEnvValue, parseEnvJson } from 'src/config/utils/envs';
 
 import { stripTrailingSlash } from 'src/toolkit/utils/url';
 
+const readApiBasePath = (envName: string): string => {
+  const basePath = getEnvValue(envName);
+
+  return basePath ? stripTrailingSlash(basePath) : '';
+};
+
 const coreApi = (() => {
   const apiHost = getEnvValue('NEXT_PUBLIC_API_HOST');
   if (!apiHost) {
@@ -36,7 +42,7 @@ const coreApi = (() => {
 
   return Object.freeze({
     endpoint: apiEndpoint,
-    basePath: stripTrailingSlash(getEnvValue('NEXT_PUBLIC_API_BASE_PATH') || ''),
+    basePath: readApiBasePath('NEXT_PUBLIC_API_BASE_PATH'),
     socketEndpoint: socketEndpoint,
     host: apiHost ?? '',
     protocol: apiSchema ?? 'https',
@@ -159,7 +165,7 @@ const statsApi = (() => {
 
   return Object.freeze({
     endpoint: apiHost,
-    basePath: stripTrailingSlash(getEnvValue('NEXT_PUBLIC_STATS_API_BASE_PATH') || ''),
+    basePath: readApiBasePath('NEXT_PUBLIC_STATS_API_BASE_PATH'),
     refetchInterval,
   });
 })();
@@ -194,7 +200,7 @@ const visualizeApi = (() => {
 
   return Object.freeze({
     endpoint: apiHost,
-    basePath: stripTrailingSlash(getEnvValue('NEXT_PUBLIC_VISUALIZE_API_BASE_PATH') || ''),
+    basePath: readApiBasePath('NEXT_PUBLIC_VISUALIZE_API_BASE_PATH'),
   });
 })();
 
@@ -207,24 +213,6 @@ const clustersApi = (() => {
   return Object.freeze({
     endpoint: apiHost,
   });
-})();
-
-const zetachainApi = (() => {
-  const apiHost = getEnvValue('NEXT_PUBLIC_ZETACHAIN_SERVICE_API_HOST');
-  if (!apiHost) {
-    return;
-  }
-
-  try {
-    const url = new URL(apiHost);
-
-    return Object.freeze({
-      endpoint: apiHost,
-      socketEndpoint: `wss://${ url.host }/socket`,
-    });
-  } catch (error) {
-    return;
-  }
 })();
 
 const apis: Apis = Object.freeze({
@@ -242,7 +230,6 @@ const apis: Apis = Object.freeze({
   tac: tacApi,
   userOps: userOpsApi,
   visualize: visualizeApi,
-  zetachain: zetachainApi,
 });
 
 export default apis;

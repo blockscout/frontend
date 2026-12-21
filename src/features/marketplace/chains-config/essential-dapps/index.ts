@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainsConfig } from 'src/shared/external-chains/types';
 
 import config from 'src/config';
 
@@ -10,7 +10,7 @@ import * as essentialDappsChainsConfigNodejs from './config.nodejs';
 
 const marketplaceFeature = config.features.marketplace;
 
-const essentialDappsChains: () => { chains: Array<EssentialDappsChainConfig> } | undefined = () => {
+const essentialDappsChains: () => EssentialDappsChainsConfig | undefined = () => {
   if (!marketplaceFeature.isEnabled || !marketplaceFeature.essentialDapps) {
     return;
   }

@@ -14,7 +14,7 @@ import getFilterValuesFromQuery from 'src/shared/router/get-filter-values-from-q
 import { FUNGIBLE_TOKEN_TYPES } from './utils';
 
 const getTokenFilterValue: (type: string | Array<string> | undefined) => Array<TokenType> | undefined =
-    (getFilterValuesFromQuery<TokenType>).bind(null, FUNGIBLE_TOKEN_TYPES);
+  (getFilterValuesFromQuery<TokenType>).bind(null, FUNGIBLE_TOKEN_TYPES);
 
 interface Props {
   scrollRef: React.RefObject<HTMLDivElement | null>;

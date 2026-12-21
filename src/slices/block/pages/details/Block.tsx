@@ -17,7 +17,9 @@ import useBlockQuery from 'src/slices/block/hooks/useBlockQuery';
 import useBlockTxsQuery from 'src/slices/block/hooks/useBlockTxsQuery';
 import BlockDetails from 'src/slices/block/pages/details/BlockDetails';
 import BlockInternalTxs from 'src/slices/block/pages/details/BlockInternalTxs';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
+import InternalTxsZeroValueSwitch from 'src/slices/internal-tx/components/InternalTxsZeroValueSwitch';
 import TxsWithFrontendSorting from 'src/slices/tx/pages/index/list/TxsWithFrontendSorting';
 
 import TextAd from 'src/features/ads/text/components/TextAd';
@@ -30,7 +32,6 @@ import BlockCeloEpochTag from 'src/features/chain-variants/celo/pages/block/Bloc
 import useBlockBlobTxsQuery from 'src/features/data-availability/hooks/useBlockBlobTxsQuery';
 import { useMultichainContext } from 'src/features/multichain/context';
 
-import config from 'src/config';
 import ApiDegradationAlert from 'src/shared/api-degradation/ApiDegradationAlert';
 import throwOnAbsentParamError from 'src/shared/errors/throw-on-absent-param-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
@@ -58,7 +59,7 @@ const BlockPageContent = () => {
   const tab = getQueryParamString(router.query.tab);
   const multichainContext = useMultichainContext();
 
-  const chainConfig = multichainContext?.chain.app_config ?? config;
+  const chainConfig = useChainConfig();
   const beaconChainFeature = chainConfig.features.beaconChain;
 
   const blockQuery = useBlockQuery({ heightOrHash });
@@ -153,7 +154,7 @@ const BlockPageContent = () => {
     hasPagination,
   ]);
 
-  let pagination;
+  let pagination: PaginationParams | undefined;
   if (tab === 'txs') {
     pagination = blockTxsQuery.pagination;
   } else if (tab === 'withdrawals') {
@@ -163,6 +164,20 @@ const BlockPageContent = () => {
   } else if (tab === 'internal_txs') {
     pagination = blockInternalTxsQuery.pagination;
   }
+
+  const isInternalTxsTab = tab === 'internal_txs';
+  const tabsRightSlot = !isMobile && (hasPagination || isInternalTxsTab) ? (
+    <Flex alignItems="center" columnGap={ 6 }>
+      { isInternalTxsTab && (
+        <InternalTxsZeroValueSwitch
+          isChecked={ blockInternalTxsQuery.isZeroValueShown }
+          onChange={ blockInternalTxsQuery.onZeroValueToggle }
+          isLoading={ blockInternalTxsQuery.pagination.isLoading }
+        />
+      ) }
+      { pagination && <Pagination { ...pagination }/> }
+    </Flex>
+  ) : null;
 
   throwOnAbsentParamError(heightOrHash);
 
@@ -232,7 +247,7 @@ const BlockPageContent = () => {
         tabs={ tabs }
         isLoading={ blockQuery.isPlaceholderData }
         listProps={ isMobile ? undefined : TAB_LIST_PROPS }
-        rightSlot={ hasPagination ? <Pagination { ...(pagination as PaginationParams) }/> : null }
+        rightSlot={ tabsRightSlot }
         stickyEnabled={ hasPagination }
       />
     </>

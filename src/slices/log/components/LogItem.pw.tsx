@@ -7,12 +7,12 @@ import { test, expect } from 'playwright/lib';
 
 import LogItem from './LogItem';
 
-test('with decoded input data +@mobile +@dark-mode', async({ render }) => {
+test('with a known event +@mobile +@dark-mode', async({ render }) => {
   const component = await render(
     <LogItem
       type="transaction"
       data={{
-        ...logMocks.base,
+        ...logMocks.withTupleArrayAbi,
         address: { ...addressParamMocks.withName, is_verified: true },
       }}
     />,
@@ -31,6 +31,19 @@ test('without decoded input data +@mobile', async({ render }) => {
         block_timestamp: null,
       }}
 
+    />,
+  );
+  await expect(component).toHaveScreenshot();
+});
+
+test('with a call signature only and empty data', async({ render }) => {
+  const component = await render(
+    <LogItem
+      type="transaction"
+      data={{
+        ...logMocks.withEmptyData,
+        address: { ...addressParamMocks.withName, is_verified: true },
+      }}
     />,
   );
   await expect(component).toHaveScreenshot();

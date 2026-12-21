@@ -334,12 +334,6 @@ const ETHERSCAN_URLS = [
     source: '/txsEnqueued',
     destination: '/deposits',
   },
-
-  // CROSS CHAIN TRANSACTIONS
-  {
-    source: '/cc/txs',
-    destination: '/txs?tab=cctx',
-  },
 ];
 
 const DEPRECATED_ROUTES = [
@@ -356,6 +350,11 @@ const DEPRECATED_ROUTES = [
   {
     source: '/name-domains/:name',
     destination: '/name-services/domains/:name',
+    permanent: true,
+  },
+  {
+    source: '/ictt-users',
+    destination: '/cross-chain-users',
     permanent: true,
   },
 ];

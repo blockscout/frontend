@@ -10,7 +10,7 @@ import { usePublicClient } from 'wagmi';
 
 import type { AllowanceType, ApprovalsQueryData, BaseAllowanceType } from '../types';
 import type { schemas } from '@blockscout/api-types';
-import type { EssentialDappsChainConfig } from 'src/features/marketplace/types/client';
+import type { EssentialDappsChainConfig } from 'src/shared/external-chains/types';
 
 import useApiFetch from 'src/api/hooks/useApiFetch';
 

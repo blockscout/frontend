@@ -33,7 +33,7 @@ const MultichainEcosystems = () => {
   const isMobile = useIsMobile();
 
   const [ sort, setSort ] =
-  React.useState<ChainMetricsSortingValue>(getSortValueFromQuery<ChainMetricsSortingValue>(router.query, SORT_OPTIONS) ?? 'default');
+    React.useState<ChainMetricsSortingValue>(getSortValueFromQuery<ChainMetricsSortingValue>(router.query, SORT_OPTIONS) ?? 'default');
 
   const { data, isError, isPlaceholderData } = useApiQuery('multichainAggregator:chain_metrics', {
     queryParams: getSortParamsFromValue<ChainMetricsSortingValue, ChainMetricsSortingField, ChainMetricsSorting['order']>(sort),

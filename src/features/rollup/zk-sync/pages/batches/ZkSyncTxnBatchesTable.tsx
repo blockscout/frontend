@@ -5,6 +5,7 @@ import React from 'react';
 import type { ZkSyncBatchesItem } from 'src/features/rollup/zk-sync/types/api';
 
 import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -18,8 +19,11 @@ type Props = {
   resetKey?: string;
 };
 
+const getBaseKey = (item: ZkSyncBatchesItem): string => String(item.number);
+
 const ZkSyncTxnBatchesTable = ({ items, top, isLoading, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(items, getBaseKey);
 
   return (
     <TableRoot minW="1000px">
@@ -39,7 +43,7 @@ const ZkSyncTxnBatchesTable = ({ items, top, isLoading, resetKey }: Props) => {
       <TableBody>
         { items.slice(0, renderedItemsNum).map((item, index) => (
           <ZkSyncTxnBatchesTableItem
-            key={ item.number + (isLoading ? String(index) : '') }
+            key={ keys[index] }
             item={ item }
             isLoading={ isLoading }
           />

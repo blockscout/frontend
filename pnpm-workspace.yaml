@@ -22,20 +22,30 @@ peerDependencyRules:
   allowedVersions:
     '@lifi/widget-light@4.3.2>wagmi': '2.19.5'
     '@lifi/widget-light@4.3.2>@wagmi/core': '2.22.1'
-    '@lifi/widget-light@4.3.2>viem': '2.41.2'
+    '@lifi/widget-light@4.3.2>viem': '2.58.6'
 
 overrides:
   '@wagmi/connectors': "6.2.0"
-  ws: "8.21.0"
-  axios: "1.12.0"
-  tar-fs: "2.1.4"
-  node-forge: "1.3.2"
-  brace-expansion: "1.1.12"
-  js-yaml: "4.1.1"
   "@noble/hashes@1": "1.8.0"
-  "vite-plugin-dts>brace-expansion": "2.0.2"
-  "minimatch@10>brace-expansion": "5.0.9"
-  protobufjs: "7.5.5"
+  # Security overrides. Each is here because a parent pins a vulnerable version, named on the line; drop
+  # the entry once that parent moves past it. A floor is a range: an exact pin stops receiving patches and
+  # becomes the source of the next alerts. A removal ("-") is for a dependency the parent declares but
+  # never imports.
+  handlebars: "^4.7.10" # eslint-plugin-boundaries and @boundaries/elements pin 4.7.9
+  js-yaml: "^4.3.2" # swagger-ui-react pins 4.1.1
+  'viem>ws': "^8.21.0" # viem pins 8.18.x
+  'engine.io-client>ws': "^8.23.0" # engine.io-client 6.6.8 pins ~8.21.0
+  'typed-rest-client>qs': "^6.16.1" # typed-rest-client 2.3.1 pins 6.15.1, and @stryker-mutator/core holds it at 2.3.x
+  # @walletconnect/utils 2.21.x pins query-string 7.1.3, which holds decode-uri-component 0.2.2, and never
+  # imports it (2.21.9 dropped it as unused: WalletConnect/walletconnect-monorepo#6855)
+  '@walletconnect/utils@2.21>query-string': "-"
+
+# Advisories accepted because no fix can reach them yet, each with its reason on the line. Each is also
+# dismissed on GitHub with the same reason; drop the entry once the fix it waits for ships.
+# cspell:ignore mrhx
+audit:
+  ignore:
+    - GHSA-mrhx-c7xc-m3w5 # zod: no 3.x fix; @reown/appkit-wallet and @coinbase/cdp-sdk hold 3.x at their latest; their zod parses run only in the browser; drop when reown-com/appkit#5830 or #5844, or coinbase/cdp-sdk#867, ships
 
 # pnpm 11+: allowlisted dependency install scripts (required for native addons).
 # Replaces pnpm 10's onlyBuiltDependencies — same policy: only these two packages may run build scripts.
@@ -45,11 +55,13 @@ allowBuilds:
   '@scarf/scarf': false
   '@specify-sh/publisher-sdk': false
   '@tree-sitter-grammars/tree-sitter-yaml': false
-  bigint-buffer: false
   bufferutil: false
   core-js: false
   core-js-pure: false
   esbuild: false
+  # The home repo, whose `prepare` builds its tools. pnpm wants the exact commit here;
+  # change it with `pnpm home:bump`, never by hand (tools/home/CONTEXT.md).
+  'frontend-home@https://codeload.github.com/blockscout/frontend-home/tar.gz/66f0a17cd1c6ff59c2a1b3716d677e493c417a41': true
   iso-constants: false
   keccak: false
   protobufjs: false
@@ -73,7 +85,9 @@ minimumReleaseAgeExclude:
   - '@blockscout/stats-types'
   - '@blockscout/tac-operation-lifecycle-types'
   - '@blockscout/visualizer-types'
-  - '@blockscout/zetachain-cctx-types'
 
 patchedDependencies:
   '@lifi/widget-light@4.3.2': patches/@lifi__widget-light@4.3.2.patch
+  # The splitter Chakra 3.36 pins rewrites its global cursor stylesheet on every pointer move of a drag, and
+  # each rewrite restyles the whole page. 1.47.0 skips the identical write; drop the patch once Chakra brings it.
+  '@zag-js/splitter@1.41.2': patches/@zag-js__splitter@1.41.2.patch

@@ -2,10 +2,10 @@
 
 import React from 'react';
 
+import AppErrorBoundary from 'src/shell/errors/AppErrorBoundary';
+
 import { rpcTx } from 'src/slices/tx/mocks/rpc';
 import { TX_HASH } from 'src/slices/tx/stubs/tx';
-
-import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 
 import { SECOND } from 'src/toolkit/utils/consts';
 

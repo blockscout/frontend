@@ -4,6 +4,7 @@ import React from 'react';
 
 import type { NovesResponseData } from 'src/features/tx-interpretation/noves/types/api';
 
+import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
 import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
@@ -17,8 +18,11 @@ interface Props {
   resetKey?: string;
 }
 
+const getBaseKey = (item: NovesResponseData): string => item.rawTransactionData.transactionHash;
+
 const AddressAccountHistoryTable = ({ items, currentAddress, isLoading, resetKey }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
+  const keys = useUniqueKeys(items, getBaseKey);
 
   return (
     <TableRoot minW="900px">
@@ -36,9 +40,9 @@ const AddressAccountHistoryTable = ({ items, currentAddress, isLoading, resetKey
         </TableRow>
       </TableHeaderSticky>
       <TableBody maxWidth="full">
-        { items.slice(0, renderedItemsNum).map((item, i) => (
+        { items.slice(0, renderedItemsNum).map((item, index) => (
           <AddressAccountHistoryTableItem
-            key={ item.rawTransactionData.transactionHash + (isLoading ? i : '') }
+            key={ keys[index] }
             tx={ item }
             currentAddress={ currentAddress }
             isLoading={ Boolean(isLoading) }
