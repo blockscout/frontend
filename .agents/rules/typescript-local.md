@@ -7,7 +7,7 @@ alwaysApply: false
 ---
 # TypeScript in this repo
 
-The general conventions are in `./typescript.md`. This rule holds what this repo adds to them or does
+The general conventions are in home's `typescript` rule. This rule holds what this repo adds to them or does
 differently, and wins where the two disagree.
 
 ## Default exports
@@ -39,4 +39,4 @@ declare module 'some-untyped-package';
 
 Response types come from the generated `@blockscout/*-types` packages, or from a local `types/api.ts` for the
 exceptions; how to find which is `src/api/CONTEXT.md` ("Where a resource's response types come from").
-Derive from them, as `./typescript.md` ("Schema-derived types") shows.
+Derive from them, as home's `typescript` rule ("Schema-derived types") shows.

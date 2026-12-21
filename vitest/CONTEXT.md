@@ -1,7 +1,7 @@
 # Unit-test setup (Vitest) — context
 
 Which project a spec runs in, what a spec must keep true, and where each part of the setup is described.
-What a good test is and what to mock is in `.agents/rules/tests-unit.md`, which loads on any spec file.
+What a good test is and what to mock is in home's `tests-unit` rule, which loads on any spec file.
 `pnpm test:vitest` is `vitest run`, so every flag is Vitest's own: `pnpm test:vitest --help`.
 
 ## Where to look

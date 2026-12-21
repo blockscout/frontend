@@ -1,5 +1,10 @@
 # Frontend application for Blockscout
 
+This repo is a child of the home repo, [`blockscout/frontend-home`](https://github.com/blockscout/frontend-home).
+Agent sessions start in home, with this repo cloned inside it, and home's rules and skills load there. A
+session started inside this repo has the local rules without the home rules they add to, and none of home's
+skills, hooks or MCP servers. Start the session in home.
+
 ## Domain terminology
 
 Product and feature codenames used throughout the codebase (e.g. `tac`, `bens`, `kettle`, `epoch`) are defined in `.agents/GLOSSARY.md` — consult it whenever you encounter an unfamiliar term.
@@ -14,11 +19,11 @@ See `./rules/design-system.md` for Chakra UI v3 design system configuration and 
 
 ## Code Style & Quality
 
-See `./rules/code-quality.md` for code style and the conventions linters don't catch, and `./rules/code-quality-local.md` for the lint commands, the complexity/CRAP scores and this repo's own conventions.
+See `./rules/code-quality-local.md` for the lint commands, the complexity/CRAP scores and this repo's own conventions. Code style and the conventions linters don't catch are home's `code-quality` rule.
 
 ## TypeScript Conventions
 
-See `./rules/typescript.md` for established rules how to write Typescript code, and `./rules/typescript-local.md` for what this repo adds to them.
+See `./rules/typescript-local.md` for what this repo adds to home's `typescript` rule.
 
 ## Environment Variables
 
@@ -26,7 +31,7 @@ See `./rules/env-vars.md` for where environment variables live, how they're deli
 
 ## Testing
 
-- Vitest unit tests (`*.spec.ts` / `*.spec.tsx`): See `./rules/tests-unit.md` for purpose and conventions, `./rules/tests-unit-local.md` for the run commands, and `vitest/CONTEXT.md` for the setup and utilities.
+- Vitest unit tests (`*.spec.ts` / `*.spec.tsx`): See home's `tests-unit` rule for purpose and conventions, `./rules/tests-unit-local.md` for the run commands, and `vitest/CONTEXT.md` for the setup and utilities.
 - Playwright component visual tests (`*.pw.tsx`): See `./rules/tests-visual.md` for their purpose, when to use them, setup, fixtures, and conventions.
 
 ## Temporary files
@@ -82,12 +87,12 @@ Some directories have a `CONTEXT.md` documenting non-obvious patterns specific t
 - `tools/smoke/` — the smoke set against a production build.
 - `vitest/` — the unit-test setup: the shared and isolated projects, the conventions a spec keeps, and where the setup files and helpers are described.
 
-See `./rules/docs.md` before adding or editing any doc about the code — a `CONTEXT.md`, a file under
+See home's `docs` rule before adding or editing any doc about the code — a `CONTEXT.md`, a file under
 `docs/`, a module `README.md`.
 
 ## Architecture decision records (ADRs)
 
-See `./rules/adr.md` when proposing or adding a new record.
+See home's `adr` rule when proposing or adding a new record.
 
 The repo-wide records index:
 

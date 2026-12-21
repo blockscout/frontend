@@ -7,7 +7,7 @@ alwaysApply: false
 ---
 # Unit tests in this repo
 
-The general conventions are in `./tests-unit.md`. This rule holds how this repo runs them, and wins where
+The general conventions are in home's `tests-unit` rule. This rule holds how this repo runs them, and wins where
 the two disagree. The unit-test runner here is Vitest, and a test that renders in a browser is a Playwright
 one.
 
