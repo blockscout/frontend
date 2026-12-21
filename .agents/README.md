@@ -10,7 +10,7 @@ here; each tool reads it through its own directory via symlinks.
 | `rules/*-local.md` | Local rules: what this repo adds to the home rule of the same name | The same as the other rules |
 | `skills/*/SKILL.md` | Workflows loaded on invocation | `.claude/skills/` → here |
 | `skills/<name>/<file>-local.md` | Local parts: what this repo adds to a file of a home skill | The home skill file that names it |
-| `delegation.md`, `GLOSSARY.md`, `TEAM.md`, `slack-thread.md`, `slack-message.md`, `honk.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
+| `delegation.md`, `GLOSSARY.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
 | `tasks/` | Product-task specs — see `tasks/README.md` | — |
 
 Cross-references between all of these are machine-checked: `pnpm lint:doc-links`.

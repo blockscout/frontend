@@ -80,7 +80,7 @@ Wait for the developer. They answer by row number: edit a row, flip `comment` to
 candidate, rescue an excluded topic. **This is the run's one gate**: the approval covers every write in
 step 5, issue creation and the Slack send included. The Slack message is composed from the approved rows
 through a fixed template, so it is sent without a draft round; this sentence is the explicit exception the
-Slack rule in `AGENTS.md` asks a skill to name.
+Slack rule in home's `AGENTS.md` asks a skill to name.
 
 **Done when:** the developer has approved every row.
 
@@ -103,8 +103,8 @@ In this order, so the Slack message can link what the earlier writes produced:
    title is given, so its Step 2 round and its own title draft are already settled. It writes the rest of
    the body and creates the issue.
 4. **Slack.** Compose the message from [`slack-template.md`](slack-template.md) out of the approved rows,
-   with the links from 2 and 3 and names resolved to IDs through `.agents/TEAM.md`, and send it to the
-   frontend channel with `slack_send_message`. Language and link rules are in `.agents/slack-message.md`.
+   with the links from 2 and 3 and names resolved to IDs through home's `TEAM.md`, and send it to the
+   frontend channel with `slack_send_message`. Language and link rules are in home's `slack-message.md`.
    When the send fails, keep the composed text for the report so the developer can post it by hand.
 
 **Done when:** every row of the plan has its write made, or a named failure.

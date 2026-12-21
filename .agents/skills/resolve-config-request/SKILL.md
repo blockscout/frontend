@@ -36,7 +36,7 @@ Only send a DevOps message we are **sure** of. Every other rule serves that.
 
 ### 1. Read the thread
 
-Follow `.agents/slack-thread.md`. Threads are typically in Russian.
+Follow home's `slack-thread.md`. Threads are typically in Russian.
 
 **Done when:** every message and attachment in the thread is in hand.
 
@@ -72,7 +72,7 @@ Compose it per **The DevOps message** below. Show it to the user and wait (run b
 
 ### 6. Send, then hand over
 
-Post the approved message to `blockscout-devops-requests` — resolve the channel ID from `.agents/TEAM.md`. Then reply in the original thread with a link to that message, saying the request has been handed over and is waiting on DevOps.
+Post the approved message to `blockscout-devops-requests` — resolve the channel ID from home's `TEAM.md`. Then reply in the original thread with a link to that message, saying the request has been handed over and is waiting on DevOps.
 
 **Done when:** both posts exist and the original-thread reply carries the DevOps link.
 
@@ -135,7 +135,7 @@ After merge to `main`, confirm each raw URL returns 200. If the instance already
 
 ## Run by Honk
 
-When the Honk orchestrator runs this skill headless, follow [`honk.md`](../../honk.md). This skill's statuses:
+When the Honk orchestrator runs this skill headless, follow home's `honk.md`. This skill's statuses:
 
 | Status | When | Resumed? |
 | --- | --- | --- |
@@ -149,7 +149,7 @@ A mixed ask and a retired variable are not exits: the run continues on the confi
 
 ## The DevOps message
 
-Informal. Target in the requester's own words — not registry aliases. Sets in one fenced `KEY=value` block; keys to drop as names only. Mention the requester with `<@U…>` from the thread author's `user_id` (`.agents/slack-message.md` → Addressing).
+Informal. Target in the requester's own words — not registry aliases. Sets in one fenced `KEY=value` block; keys to drop as names only. Mention the requester with `<@U…>` from the thread author's `user_id` (home's `slack-message.md` → Addressing).
 
 ````
 Привет! 🐈

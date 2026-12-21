@@ -3,13 +3,13 @@
 Used by the `alpha` phase of the `release` skill to ask the DevOps team to roll up a freshly
 published **frontend** pre-release on the staging instances.
 
-- **Channel:** the DevOps *requests* channel — resolve its ID from `.agents/TEAM.md` (DevOps → Channels,
+- **Channel:** the DevOps *requests* channel — resolve its ID from home's `TEAM.md` (DevOps → Channels,
   `blockscout-devops-requests`).
-- **QA cc:** the QA team user group — resolve its group ID from `.agents/TEAM.md` (QA → Groups) and build the
+- **QA cc:** the QA team user group — resolve its group ID from home's `TEAM.md` (QA → Groups) and build the
   mention token `<!subteam^<group-id>>`.
 - **Always draft first** and get the user's approval before sending.
 
-Slack IDs are **not** duplicated here on purpose — `.agents/TEAM.md` is the single source of truth for every
+Slack IDs are **not** duplicated here on purpose — home's `TEAM.md` is the single source of truth for every
 channel and group ID, so a moved channel or renamed group is fixed in one place.
 
 ## Placeholders
@@ -22,7 +22,7 @@ channel and group ID, so a moved channel or renamed group is fixed in one place.
 | `<new-breaking-env-changes>`       | The same, for the PRs `pnpm release prs <alpha-tag>` lists.             |
 | `<changes>`                        | One `• <pr-url\|#N> <one-liner>` per PR `pnpm release prs <alpha-tag>` lists, in its order, the one-liner the PR title in Russian; or `Отсутствуют.` |
 | `<release-url>`                    | Link to the published GitHub pre-release.                              |
-| `<qa-group-mention>`               | QA team group mention token `<!subteam^<group-id>>`, built from `.agents/TEAM.md`. |
+| `<qa-group-mention>`               | QA team group mention token `<!subteam^<group-id>>`, built from home's `TEAM.md`. |
 
 Which template applies is what `pnpm release prs <alpha-tag>` says: when no alpha precedes the tag, the first
 alpha's; otherwise a later alpha's.

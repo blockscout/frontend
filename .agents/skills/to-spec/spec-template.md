@@ -14,7 +14,7 @@
 <!-- Header is static identity — no status row: task status is derived from `progress.md` (see
 `.agents/tasks/structure.md`). Drop a row that has nothing to say (no designer, no API raise, no feature
 channel) instead of filling it with "—"; readers treat an absent row as "none". `Demo` is the one row that
-always stays, because its value drives the land step's deploys. People default from `.agents/TEAM.md`;
+always stays, because its value drives the land step's deploys. People default from home's `TEAM.md`;
 override here per task. The spec body below is immutable once written; only `progress.md` and
 `questions.md` change as work proceeds. -->
 

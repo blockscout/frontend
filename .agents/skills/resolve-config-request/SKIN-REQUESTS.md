@@ -60,7 +60,7 @@ The requester (designer) is the gatekeeper for phase 2. Do not hand the session 
 1. Produce the assets and JSON configs from the thread and Figma.
 2. Open a PR on `frontend-configs` (target `main` branch). `create-pr` exceptions: parent **Fetched configs**.
 3. Point the demo at the PR-branch raw URLs (see **Demo mechanics**). Deploy it.
-4. Verify on the live demo, then post the demo link to the requester. Post it without asking — the named exception to `AGENTS.md`'s approve-before-sending rule.
+4. Verify on the live demo, then post the demo link to the requester. Post it without asking — the named exception to the approve-before-sending rule of home's `AGENTS.md`.
 5. Subscribe to the designer's replies on the source thread with `slack-subscribe`, then **stop**. This is the run's only stop; the forwarded reply is what resumes it — see **On the designer's reply**. Before stopping, state the branch, the PR link, and the demo URL in the session: a resumed run has only the transcript.
 
 **Done when:** the configs PR is open, the demo is live, the requester has the link, the thread is subscribed, and this run has stopped (run by Honk: `STATUS: awaiting_designer`).
