@@ -80,7 +80,7 @@ Wait for the developer. They answer by row number: edit a row, flip `comment` to
 candidate, rescue an excluded topic. **This is the run's one gate**: the approval covers every write in
 step 5, issue creation and the Slack send included. The Slack message is composed from the approved rows
 through a fixed template, so it is sent without a draft round; this sentence is the explicit exception the
-Slack rule in `AGENTS.md` asks a skill to name.
+Slack rule in home's `AGENTS.md` asks a skill to name.
 
 **Done when:** the developer has approved every row.
 
