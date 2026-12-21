@@ -27,6 +27,10 @@ peerDependencyRules:
 overrides:
   '@wagmi/connectors': "6.2.0"
   "@noble/hashes@1": "1.8.0"
+  # @playwright/experimental-ct-core pins an exact vite. A second vite copy makes the plugin types in
+  # playwright-ct.config.ts fail to type-check, so it shares the root vite. Revisit when Playwright moves
+  # to a new vite major.
+  '@playwright/experimental-ct-core>vite': "$vite"
   # Security overrides. Each is here because a parent pins a vulnerable version, named on the line; drop
   # the entry once that parent moves past it. A floor is a range: an exact pin stops receiving patches and
   # becomes the source of the next alerts. A removal ("-") is for a dependency the parent declares but
