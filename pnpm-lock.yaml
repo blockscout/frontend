@@ -163,6 +163,12 @@ settings:
   excludeLinksFromLockfile: false
   injectWorkspacePackages: true
 
+catalogs:
+  default:
+    vite:
+      specifier: 8.4.3
+      version: 8.4.3
+
 overrides:
   '@wagmi/connectors': 6.2.0
   '@noble/hashes@1': 1.8.0
@@ -690,7 +696,7 @@ importers:
         specifier: 8.59.2
         version: 8.59.2(@typescript/typescript6@6.0.2)(eslint@9.39.5(supports-color@10.2.2))(supports-color@10.2.2)
       vite:
-        specifier: 8.4.3
+        specifier: 'catalog:'
         version: 8.4.3(@types/node@24.19.5)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
       vite-plugin-svgr:
         specifier: 5.2.0

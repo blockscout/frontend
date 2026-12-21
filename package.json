@@ -222,7 +222,7 @@
     "type-fest": "6.0.3",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "8.59.2",
-    "vite": "8.4.3",
+    "vite": "catalog:",
     "vite-plugin-svgr": "5.2.0",
     "vitest": "5.1.2",
     "vitest-fetch-mock": "0.4.5",
