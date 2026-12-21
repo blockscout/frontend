@@ -16,6 +16,10 @@ packages:
 
 verifyDepsBeforeRun: warn
 
+# The root vite, which the @playwright/experimental-ct-core override below also resolves to.
+catalog:
+  vite: 8.4.3
+
 # The widget-light EVM handler is patched for these wagmi v2 / viem versions.
 # Resolve wallet clients per request; explicit chainId supports syncConnectedChain: false.
 peerDependencyRules:
@@ -27,6 +31,10 @@ peerDependencyRules:
 overrides:
   '@wagmi/connectors': "6.2.0"
   "@noble/hashes@1": "1.8.0"
+  # @playwright/experimental-ct-core pins an exact vite. A second vite copy makes the plugin types in
+  # playwright-ct.config.ts fail to type-check, so it shares the root vite through the catalog. Revisit
+  # when Playwright moves to a new vite major.
+  '@playwright/experimental-ct-core>vite': "catalog:"
   # Security overrides. Each is here because a parent pins a vulnerable version, named on the line; drop
   # the entry once that parent moves past it. A floor is a range: an exact pin stops receiving patches and
   # becomes the source of the next alerts. A removal ("-") is for a dependency the parent declares but
