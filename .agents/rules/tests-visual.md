@@ -13,7 +13,7 @@ Playwright tests catch layout and style regressions a Vitest assertion cannot. E
 
 Decide in this order:
 
-1. **Vitest first.** Branching, copy, mapping, and state machines go in `*.spec.ts(x)` (`tests-unit.md`). A screenshot whose job is to prove a string or a condition is the wrong tool.
+1. **Vitest first.** Branching, copy, mapping, and state machines go in `*.spec.ts(x)` (home's `tests-unit` rule). A screenshot whose job is to prove a string or a condition is the wrong tool.
 2. **Extend.** If a `*.pw.tsx` already sits next to the component or page you changed, add the look there. A child, a row, or a field that already appears in a parent screenshot does not need its own file or test case.
 3. **Pack.** One screenshot shows every look that can appear together.
    - A list of token types is one shot with every type in the list, not one shot per type.
