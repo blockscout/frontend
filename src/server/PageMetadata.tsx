@@ -28,7 +28,14 @@ const PageMetadata = <Pathname extends Route['pathname']>(props: Props<Pathname>
       { /* OG TAGS */ }
       <meta property="og:title" content={ opengraph.title }/>
       { opengraph.description && <meta property="og:description" content={ opengraph.description }/> }
-      { opengraph.imageUrl && <meta property="og:image" content={ opengraph.imageUrl }/> }
+      { opengraph.imageUrl && (
+        <>
+          <meta property="og:image" content={ opengraph.imageUrl }/>
+          { /* Size recommended for NEXT_PUBLIC_OG_IMAGE_URL in docs/ENVS.md */ }
+          <meta property="og:image:width" content="1200"/>
+          <meta property="og:image:height" content="600"/>
+        </>
+      ) }
       <meta property="og:type" content="website"/>
 
       { /* Twitter Meta Tags */ }
