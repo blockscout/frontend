@@ -87,8 +87,8 @@ lands with the next release — the one case where a fix PR also mutes.
 
 ### 6b. Fix PR
 
-Work on a fresh branch off `origin/main`: `monitoring-<id>-<kebab-slug>`. Apply the project rules
-(`.agents/rules/code-quality.md`, `.agents/rules/typescript.md`, `.agents/rules/tests-unit.md`): a
+Work on a fresh branch off `origin/main`: `monitoring-<id>-<kebab-slug>`. Apply home's `code-quality`,
+`typescript` and `tests-unit` rules and this repo's local rules beside them: a
 regression unit test where the throw is unit-testable, lint and type-check clean on the changed files.
 
 Then follow the `create-pr` skill, Mode C. The Description names the

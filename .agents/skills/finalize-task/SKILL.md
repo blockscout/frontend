@@ -44,7 +44,7 @@ description, and flips the draft to ready, which starts the Checks workflow.
 
 ## Step 3 — Review loop
 
-Hand off to [`../review-loop/SKILL.md`](../review-loop/SKILL.md) on the PR, with no reviewer or model
+Hand off to home's `review-loop` skill on the PR, with no reviewer or model
 override unless the developer gave one for this run. The loop reviews, resolves, waits for CI and pushes,
 round by round, and pauses only on a `needs-human` finding — that pause is the loop's, not this skill's:
 answer it as the loop says and let the loop continue.

@@ -7,7 +7,7 @@ alwaysApply: false
 ---
 # Code Quality in this repo
 
-The general conventions are in `./code-quality.md`. This rule holds the commands, the gates and what this
+The general conventions are in home's `code-quality` rule. This rule holds the commands, the gates and what this
 repo adds to those conventions or does differently, and wins where the two disagree.
 
 We use ESLint, cSpell, TypeScript to maintain code quality.

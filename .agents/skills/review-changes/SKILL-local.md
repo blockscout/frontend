@@ -1,8 +1,7 @@
 # Review changes — what this repo adds
 
 The local part of home's `review-changes` skill: what its `SKILL.md` leaves to the repository under review.
-A session started in home reads it. A session started inside this repo reads the frozen `SKILL.md` beside
-it and never this file.
+A session started in home reads it.
 
 ## Checks
 

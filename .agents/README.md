@@ -7,38 +7,17 @@ here; each tool reads it through its own directory via symlinks.
 |---|---|---|
 | `AGENTS.md` | Always-loaded project context | `.claude/CLAUDE.md` → here; Cursor reads only a root `AGENTS.md`, so a link there too |
 | `rules/*.md` | Coding rules, scoped to file patterns | `.claude/rules/` and `.cursor/rules/` — see below |
+| `rules/*-local.md` | Local rules: what this repo adds to the home rule of the same name | The same as the other rules |
 | `skills/*/SKILL.md` | Workflows loaded on invocation | `.claude/skills/` → here |
+| `skills/<name>/<file>-local.md` | Local parts: what this repo adds to a file of a home skill | The home skill file that names it |
 | `delegation.md`, `GLOSSARY.md`, `TEAM.md`, `slack-thread.md`, `slack-message.md`, `honk.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
 | `tasks/` | Product-task specs — see `tasks/README.md` | — |
 
 Cross-references between all of these are machine-checked: `pnpm lint:doc-links`.
 
-## Frozen copies
-
-Some skills and rules have moved to the home repo, `blockscout/frontend-home`, which shares them with the
-other frontend repositories. Each one is still here as a **frozen copy**, so a session started inside this
-repo has it under the same name. A frozen copy opens with a `Frozen copy` note naming its home original.
-
-| Kind | Frozen copies |
-|---|---|
-| Skills | `grilling`, `update-glossary`, `review-loop`, `review-changes`, `resolve-review` |
-| Rules | `adr`, `docs`, `typescript`, `code-quality`, `tests-unit` |
-
-- **Edit the home original, never the copy.** A change made only here is lost when the copies are removed,
-  and until then the two versions disagree depending on where the session started.
-- **A home change reaches sessions started here only when it is copied over by hand**, with the note kept.
-  A rule's `description`, `paths` and `globs` and a skill's `name` and `description` stay as they are here.
-- **The review trio differs from home on purpose.** Home's versions take the repository under review as a
-  `--child` parameter. The copies here have none and work on the current checkout, so that part is not
-  copied over.
-- **`typescript`, `code-quality` and `tests-unit` each have a local rule.** What this repo adds to the home
-  rule or does differently is `rules/<rule>-local.md`. The local rules are not copies and are edited here.
-  Local content never goes into the frozen copy, because a home session skips that file. The description
-  of this repo's Vitest setup is `vitest/CONTEXT.md`, also edited here.
-- **`review-changes` and `review-loop` have local parts.** What this repo adds to a file of the home skill
-  is the `<file>-local.md` beside its frozen copy.
-  They are not copies and are edited here. Only a home session reads them. The frozen copies still carry
-  the same content and are not kept in step.
+The home rules and skills are in the home repo, `blockscout/frontend-home`. Its
+[`.agents/README.md`](https://github.com/blockscout/frontend-home/blob/main/.agents/README.md) owns the
+contract for a local rule and a local part: what each holds, and how a home file names it.
 
 ## The rules contract
 

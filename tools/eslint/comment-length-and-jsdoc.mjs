@@ -1,5 +1,5 @@
 const MAX_PROSE_LINES = 8;
-const COMMENTS_RULE = '.agents/rules/code-quality.md → "Comments"';
+const COMMENTS_RULE = 'home\'s code-quality rule → "Comments"';
 
 const EXEMPT_COMMENTS = [
   /^[\s*]*(?:@ts-|\/\s*<(?:reference|amd-))/,
