@@ -25,7 +25,7 @@ Show every command and its output; put `<REDACTED>` in place of any token or key
 
 ### 1. Resolve the input
 
-- A **Slack thread link** — read it per `.agents/slack-thread.md`, attachments included. Keep the
+- A **Slack thread link** — read it per home's `slack-thread.md`, attachments included. Keep the
   thread: the outcome is posted back there (step 9).
 - A **GitHub issue URL** — `gh issue view <N> --comments`. Keep the number: the branch is `issue-<N>`
   and the outcome is posted as a comment.
@@ -157,16 +157,16 @@ verified. Links: the PR, the fixing commit, or the request and payload that clea
 reporter for: exact URL and instance, browser, a screenshot or recording with timestamps, a HAR, the
 console output, wallet or account state.
 
-The **reply** is the report rewritten for the reporter per `.agents/slack-message.md` → Content: the
+The **reply** is the report rewritten for the reporter per home's `slack-message.md` → Content: the
 answer first, in the reader's vocabulary, four sentences, then the ask. **Needs human fix** ends with
-the ask. A decision goes with its options to the team whose "Own:" line in `.agents/TEAM.md` covers
+the ask. A decision goes with its options to the team whose "Own:" line in home's `TEAM.md` covers
 it. A bad pick names the pick for the Frontend team, which cuts the release. **Cannot reproduce** asks
 for the artifacts by what the reporter does to get each: a HAR is the network log saved from the
 browser's Network tab. The hypotheses ruled out, the tokens and the paths stay in the report, the PR or
 the issue comment.
 
-Then post back to the source, without asking — the named exception to `AGENTS.md`'s
-approve-before-sending rule.
+Then post back to the source, without asking — the named exception to the
+approve-before-sending rule of home's `AGENTS.md`.
 
 | Source | Fix PR | Already fixed | Not a frontend bug | Needs human fix | Cannot reproduce |
 | --- | --- | --- | --- | --- | --- |
@@ -178,7 +178,7 @@ approve-before-sending rule.
 
 ## Run by Honk
 
-When the Honk orchestrator runs this skill headless, follow [`honk.md`](../../honk.md). This skill adds
+When the Honk orchestrator runs this skill headless, follow home's `honk.md`. This skill adds
 no statuses of its own; the shared three with their triggers here:
 
 | Status | When | Resumed? |

@@ -103,8 +103,8 @@ In this order, so the Slack message can link what the earlier writes produced:
    title is given, so its Step 2 round and its own title draft are already settled. It writes the rest of
    the body and creates the issue.
 4. **Slack.** Compose the message from [`slack-template.md`](slack-template.md) out of the approved rows,
-   with the links from 2 and 3 and names resolved to IDs through `.agents/TEAM.md`, and send it to the
-   frontend channel with `slack_send_message`. Language and link rules are in `.agents/slack-message.md`.
+   with the links from 2 and 3 and names resolved to IDs through home's `TEAM.md`, and send it to the
+   frontend channel with `slack_send_message`. Language and link rules are in home's `slack-message.md`.
    When the send fails, keep the composed text for the report so the developer can post it by hand.
 
 **Done when:** every row of the plan has its write made, or a named failure.

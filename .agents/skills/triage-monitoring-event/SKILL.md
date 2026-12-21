@@ -19,7 +19,7 @@ muting it — is in [`rollbar.md`](rollbar.md). The steps below name the operati
 ### 1. Resolve the input
 
 - An **event URL or id** — that is the event.
-- A **Slack message or thread link** — read it per `.agents/slack-thread.md`; the event is the first
+- A **Slack message or thread link** — read it per home's `slack-thread.md`; the event is the first
   event link in the thread. Keep the thread: the outcome is posted back there (step 7). Several
   distinct event links, or none, is a stop: ask which one, or for the link.
 - Anything else is a stop: ask for the event link.
@@ -113,14 +113,14 @@ noise, and for an already-fixed event the commit on `main` that fixes it and tha
 until the release carrying it ships.
 
 When the input was a Slack thread, post the same text as a reply in that thread, written per
-`.agents/slack-message.md`. Post it without asking — the named exception to `AGENTS.md`'s
-approve-before-sending rule.
+home's `slack-message.md`. Post it without asking — the named exception to the
+approve-before-sending rule of home's `AGENTS.md`.
 
 **Done when:** the message is shown to the user and, for a Slack-sourced run, posted in the thread.
 
 ## Run by Honk
 
-When the Honk orchestrator runs this skill headless, follow [`honk.md`](../../honk.md). This skill adds
+When the Honk orchestrator runs this skill headless, follow home's `honk.md`. This skill adds
 no statuses of its own; the shared three with their triggers here:
 
 | Status | When | Resumed? |

@@ -54,7 +54,7 @@ Each step names the skill that runs it; the session model — what runs where, a
 - [`../delegation.md`](../delegation.md) — the living capability boundary: what agents are trusted to do in
   this repo today, and what stays with a developer. It decides every `[agent]` / `[human]` tag. Loosen it
   via PR as the repo gets more agent-friendly, never per task.
-- [`../TEAM.md`](../TEAM.md) — the team roster (members + Slack IDs); grilling picks one contact per team for
+- home's `TEAM.md` — the team roster (members + Slack IDs); grilling picks one contact per team for
   the task and records the picks in the spec header.
 - [`../adr/0002-layer-shaped-ticket-leaves.md`](../adr/0002-layer-shaped-ticket-leaves.md) — why a ticket
   cuts vertically while its leaves run along layers.
