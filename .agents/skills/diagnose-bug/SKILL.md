@@ -99,10 +99,10 @@ ranked three; more than one means keep falsifying until one remains.
 
 | Outcome | When |
 | --- | --- |
-| **Fix PR** | Our code is the cause, `origin/main` still has it, and the fix is inside what `.agents/delegation.md` lets an agent do. |
+| **Fix PR** | Our code is the cause, `origin/main` still has it, and the fix is inside what the delegation boundary lets an agent do: home's `delegation.md` with `.agents/reference/delegation-local.md`. |
 | **Already fixed** | A commit on `origin/main` after the reported release fixes it (read the suspected code as of the release rev with `git show <rev>:<path>`; the instance's `/node-api/config` reports its tag or commit). |
 | **Not a frontend bug** | The page renders faithfully what the API, the instance config or the chain gives it; the evidence is the request and its payload. |
-| **Needs human fix** | The cause is found, but the fix is on the human side of `.agents/delegation.md` (styling to a mockup, a visual asset, a design call); or the bug lives only on the release branch (a bad pick; `origin/main` is clean) — name the pick, open no PR. |
+| **Needs human fix** | The cause is found, but the fix is on the human side of that boundary (styling to a mockup, a visual asset, a design call); or the bug lives only on the release branch (a bad pick; `origin/main` is clean) — name the pick, open no PR. |
 | **Cannot reproduce** | The ladder is exhausted with no red loop. |
 
 **Done when:** the outcome and a one-paragraph justification are written down for step 9. **Fix PR**

@@ -17,7 +17,7 @@ one.
 pnpm test:vitest                                    # every spec, both projects
 pnpm test:vitest <path>                             # one file or a directory
 pnpm test:vitest --project isolated                 # one project: shared or isolated
-pnpm test:vitest --changed origin/main              # specs affected by this branch; bare --changed: uncommitted edits only
+pnpm test:vitest --changed <ref>                    # specs affected since a ref, origin/main for this branch; bare --changed: uncommitted edits only
 ```
 
 ## Shared and isolated projects

@@ -45,7 +45,8 @@ Use the template from `./docs/PULL_REQUEST_TEMPLATE.md` as the base. Read it and
 
 ## After the PR is created
 
-**Offer the demo — Mode C only**, when grilling in this session settled demo presets (the `grill-the-task`
-demo question; a small task holds the answer in session, not in a spec). Offer the runs
+**Offer the demo — Mode C only**, when grilling in this session settled demo presets (the question under
+`## Demo` in `.agents/reference/tasks/project-local.md`; a small task holds the answer in session, not in a
+spec). Offer the runs
 [`../deploy-demo/demo-entries.md`](../deploy-demo/demo-entries.md) gives for that answer. An answer of
 `none`, or a session that never grilled, gets no offer.

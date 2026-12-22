@@ -96,15 +96,18 @@ See home's `adr` rule when proposing or adding a new record.
 
 The repo-wide records index:
 
-- `0002-layer-shaped-ticket-leaves.md` — why a product task's tickets cut vertically while the leaves inside them run along layers.
 - `0003-turbopack-for-production-builds.md` — why production builds moved back to Turbopack.
 - `0004-typescript-7-side-by-side.md` — why `tsc` is TypeScript 7 while the `typescript` package is TypeScript 6, and when to collapse them.
 
-## Product task workflow
+## Task workflow
 
-Product tasks (GitHub issues) are worked through a spec-driven workflow — interview, spec, agent
-implementation, code review. Specs accumulate in `.agents/tasks/` as a permanent record. See
-`./tasks/README.md` for the lifecycle, the skills that run it, and the spec conventions.
+Tasks (GitHub issues) go through home's
+[task workflow](https://github.com/blockscout/frontend-home/blob/main/.agents/reference/tasks/README.md):
+interview, spec, tickets, agent implementation, code review. This repo holds:
+
+- `.agents/tasks/` — one folder per specced task. Its `spec.md` stays as a permanent record.
+- `./reference/tasks/project-local.md` — running the app, the demo and where visual assets go.
+- `./reference/delegation-local.md` — what this repo adds to home's boundary between agents and developers.
 
 ## Editing this instruction set
 

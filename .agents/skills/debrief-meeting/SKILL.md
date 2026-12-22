@@ -88,8 +88,8 @@ Slack rule in home's `AGENTS.md` asks a skill to name.
 
 In this order, so the Slack message can link what the earlier writes produced:
 
-1. **Inbox sections.** Per WIP target, append a section from
-   [`inbox-section-template.md`](inbox-section-template.md) to `<checkout>/.agents/tasks/<n>-<slug>/inbox.md`.
+1. **Inbox sections.** Per WIP target, append a section from the `inbox-section-template.md` of home's
+   `process-task-inbox` skill to `<checkout>/.agents/tasks/<n>-<slug>/inbox.md`.
    When the file is absent, create it with the template's file header first. Leave the file uncommitted:
    the session that resumes the task commits it with its folding. A checkout with uncommitted changes is
    mid-ticket; write anyway and name it in the report.
