@@ -42,7 +42,7 @@ Each step names the skill that runs it; the session model — what runs where, a
      session.
 6. **Land** — [`finalize-task`](../skills/finalize-task/SKILL.md) runs five handoffs in order: 
   - it prunes the task folder down to `spec.md`; 
-  - [`create-pr`](../skills/create-pr/SKILL.md) pushes, writes the real description and flips the draft to ready; 
+  - home's `create-pr` skill pushes, writes the real description and flips the draft to ready; 
   - home's `review-loop` skill reviews, resolves and fixes CI round by round until the review 
   is cleared and CI is green, pausing only on a `needs-human` finding; 
   - [`deploy-demo`](../skills/deploy-demo/SKILL.md) deploys the spec header's `Demo` entries.
