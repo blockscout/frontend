@@ -1,8 +1,8 @@
 # Demo entries
 
 The one home for what a task's demo answer means — from the grilling question, through the spec header's
-`Demo` row, to the `deploy-demo` runs that `finalize-task` and `create-pr` Mode C trigger. The skills that
-ask, write and deploy link here; none restates it.
+`Demo` row, to the `deploy-demo` runs that `finalize-task` and `create-pr` Mode C trigger. The task skills
+reach it through `## Demo` in `.agents/reference/tasks/project-local.md`; nothing restates it.
 
 ## The answer
 

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | accepted |
+| Status | superseded by home's `0005-layer-shaped-ticket-leaves.md` |
 | Date | 2026-08-11 |
 | Deciders | @tom2drum |
 | Supersedes | — |
@@ -19,7 +19,7 @@ tickets/01-cross-chain-list/     ← vertical: demoable, one context window, one
   leaf 4 [human] style to mockup
 ```
 
-"The ticket model" in `.agents/tasks/concepts.md` defines both levels and every rule that follows from them;
+"The ticket model" in home's `concepts.md` defines both levels and every rule that follows from them;
 this record holds only the reasoning, which that file should not have to carry.
 
 ## Why

@@ -10,8 +10,9 @@ here; each tool reads it through its own directory via symlinks.
 | `rules/*-local.md` | Local rules: what this repo adds to the home rule of the same name | The same as the other rules |
 | `skills/*/SKILL.md` | Workflows loaded on invocation | `.claude/skills/` → here |
 | `skills/<name>/<file>-local.md` | Local parts: what this repo adds to a file of a home skill | The home skill file that names it |
-| `delegation.md`, `GLOSSARY.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
-| `tasks/` | Product-task specs — see `tasks/README.md` | — |
+| `reference/**/<file>-local.md` | Local parts: what this repo adds to a reference document of home, at the same path | The home skill or document that names it |
+| `GLOSSARY.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
+| `tasks/` | One folder per specced task, worked as home's task-workflow `README.md` describes | Home's task skills |
 
 Cross-references between all of these are machine-checked: `pnpm lint:doc-links`.
 
@@ -46,7 +47,7 @@ Two constraints that are easy to get wrong:
   ln -s "../../.agents/rules/<name>.md" ".cursor/rules/<name>.mdc"
   ```
 
-- **A rule with no `paths` loads at launch, in every session.** That is why `delegation.md` and this file sit
+- **A rule with no `paths` loads at launch, in every session.** That is why `reference/` and this file sit
   outside `rules/`: a document placed in there would silently become permanent context. Anything meant to be
   read on demand belongs outside `rules/`, with a pointer to it from `AGENTS.md` or a skill.
 

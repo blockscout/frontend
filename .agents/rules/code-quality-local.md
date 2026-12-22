@@ -10,22 +10,24 @@ alwaysApply: false
 The general conventions are in home's `code-quality` rule. This rule holds the commands, the gates and what this
 repo adds to those conventions or does differently, and wins where the two disagree.
 
-We use ESLint, cSpell, TypeScript to maintain code quality.
+## Checks
+
+ESLint, TypeScript and cSpell. On a change, lint only what changed since its base (`--changed=<ref>`).
 
 ```bash
 pnpm lint:eslint --fix                       # whole repo
 pnpm lint:eslint path/to/file.tsx            # one file or directory
 pnpm lint:eslint --changed                   # this branch vs origin/main, including uncommitted and untracked files
-pnpm lint:eslint --changed=<ref> --fix       # another base; eslint flags such as --fix pass through
+pnpm lint:eslint --changed=<ref>             # another base; eslint flags such as --fix pass through
 pnpm lint:tsc
 pnpm lint:cspell
 ```
 
+## React Doctor
+
 Pull requests also pass a React Doctor gate for React bugs ESLint misses, on changed code only:
 `pnpm lint:react-doctor --scope changed --base origin/main`. Reading a failure and suppressing a
 finding: `tools/react-doctor/CONTEXT.md`.
-
-The rest of this file covers code complexity scores and the conventions of this repo.
 
 ## Complexity and CRAP
 
