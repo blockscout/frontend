@@ -7,10 +7,10 @@ is for. A session started in home reads it.
 
 Every label and its meaning is in `./docs/ISSUE_LABELS.md`. Apply with `gh pr edit <N> --add-label <label>`.
 
-1. **Category — exactly one, in every mode.** Take it from the issue's labels
-   (`gh issue view <N> --json labels`) when the issue carries one category; when it carries none or more
-   than one, pick the one that fits the work and say which in the output. Several labels of the same
-   category are fine. Do not copy the issue's other labels.
+1. **Category — exactly one, in every mode.** Take it from the labels of the issue the branch names
+   (`gh issue view <ISSUE_NUMBER> --json labels`) when that issue carries one category. When the branch
+   names no issue, or the issue carries none or more than one, pick the one that fits the work and say
+   which in the output. Several labels of the same category are fine. Do not copy the issue's other labels.
 2. **Scope — Modes B and C**, from the real diff: `ENVs` if `./docs/ENVS.md` changed; `breaking changes`
    if the description says something is not backwards compatible. A Mode A draft gets the category only:
    its scope labels wait for Mode B.
@@ -29,11 +29,11 @@ break the category rule.
 
 Use the template from `./docs/PULL_REQUEST_TEMPLATE.md` as the base. Read it and fill in each section.
 
-- **Description:** what the home skill says the description holds. `Resolves #<ISSUE_NUMBER>` starts the
-  section, then the summary of changes and the why.
+- **Description:** the items the home skill gives for the description, in its order. The home skill says
+  when each item applies.
 - **Environment variables:** if any env vars were added, changed, or removed, compare or read
-  `./docs/ENVS.md` (and the validator/ENVS docs if relevant) and fill the **Environment variables** section
-  with each variable change and its **purpose** (write "None" if there are none):
+  `./docs/ENVS.md` and fill the **Environment variables** section with each variable change and its
+  **purpose** (write "None" if there are none):
   - **Bad:** "Added `NEXT_PUBLIC_VIEWS_TX_GROUPED_FEES` environment variable to the documentation."
   - **Good:** "Added `NEXT_PUBLIC_VIEWS_TX_GROUPED_FEES` to group transaction fees into one section on the transaction page."
   - **Good:** "Extended possible values for `NEXT_PUBLIC_VIEWS_TX_ADDITIONAL_FIELDS` with set_max_gas_limit to display the maximum gas price set by the transaction sender."
