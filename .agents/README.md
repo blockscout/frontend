@@ -12,7 +12,7 @@ here; each tool reads it through its own directory via symlinks.
 | `skills/<name>/<file>-local.md` | Local parts: what this repo adds to a file of a home skill | The home skill file that names it |
 | `reference/**/<file>-local.md` | Local parts: what this repo adds to a reference document of home, at the same path | The home skill or document that names it |
 | `GLOSSARY.md` | Read on demand, by pointer from `AGENTS.md` or a skill | — |
-| `tasks/` | One folder per specced task, worked through home's [task workflow](https://github.com/blockscout/frontend-home/blob/main/.agents/reference/tasks/README.md) | Home's task skills |
+| `tasks/` | One folder per specced task, worked as home's task-workflow `README.md` describes | Home's task skills |
 
 Cross-references between all of these are machine-checked: `pnpm lint:doc-links`.
 

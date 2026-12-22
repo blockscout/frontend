@@ -17,4 +17,4 @@ inputs**.
 ## Visual tests
 
 A visual test (`*.pw.tsx`) is not a required layer of a slice, and not a leaf by default. Read the Purpose section
-of `.agents/rules/tests-visual.md` before adding a suite: extend or pack an existing one first.
+of `.agents/rules/tests-visual.md` before adding a suite.

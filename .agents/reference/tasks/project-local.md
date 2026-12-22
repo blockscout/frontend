@@ -26,9 +26,9 @@ What an answer may hold, how the `Demo` row is written and how its entries deplo
 - **The `Demo` row** is always in the spec header, `none` included. The entries are positional, so the order
   rule of that file applies. A small task with no spec keeps the answer in session, for the demo offer of
   `create-pr` Mode C.
-- **The deploy** is one `deploy-demo` run per entry, sequentially, with the inputs that file's table gives. Read
-  a failed first run the way it describes. `none` deploys nothing.
+- **The deploy** follows "The runs" in that file.
 
 ## Visual assets
 
-An icon goes in `src/sprite/icons/`.
+An icon goes in `src/sprite/icons/`. Any other image goes in `public/static/`, in a subfolder for the feature
+when it has several.

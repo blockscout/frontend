@@ -101,9 +101,8 @@ The repo-wide records index:
 
 ## Task workflow
 
-Tasks (GitHub issues) go through home's
-[task workflow](https://github.com/blockscout/frontend-home/blob/main/.agents/reference/tasks/README.md):
-interview, spec, tickets, agent implementation, code review. This repo holds:
+Tasks (GitHub issues) go through home's task workflow: interview, spec, tickets, agent implementation, code
+review. See home's task-workflow `README.md`. This repo holds:
 
 - `.agents/tasks/` — one folder per specced task. Its `spec.md` stays as a permanent record.
 - `./reference/tasks/project-local.md` — running the app, the demo and where visual assets go.
