@@ -206,7 +206,7 @@
     "eslint-plugin-react-hooks": "5.2.0",
     "eslint-plugin-regexp": "2.10.0",
     "eslint-plugin-vitest": "0.5.4",
-    "frontend-home": "github:blockscout/frontend-home#51d8ba3ff95c0228930089f21c77260c20029c6d",
+    "frontend-home": "github:blockscout/frontend-home#7535f252bed2ce2d383abf01abf08be594f511ff",
     "globals": "15.15.0",
     "husky": "^8.0.3",
     "jsdom": "27.4.0",
