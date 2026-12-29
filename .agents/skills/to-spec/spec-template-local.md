@@ -12,4 +12,4 @@ One more row, after `Backend`. Drop it when the task needs no API raise.
 
 ## Data & API
 
-Name a resource as `service:name`. Name the env vars and feature flags the task adds or reads.
+Name a resource as `service:name`.

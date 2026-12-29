@@ -92,4 +92,4 @@ Both slices and features share the same internal shape: `pages/`, `components/`,
 - **Getting data:** pages fetch data via React Query. Query keys and fetcher functions live in `src/api/hooks` and `src/api/utils`.
 - **Global UI state:** React Context providers initialized in `src/pages/_app.tsx` — `AppContextProvider`, `SettingsContextProvider`, `MarketplaceContextProvider`, etc.
 - **Real-time data:** WebSocket via `SocketProvider` in `src/api/socket/`.
-- **App config:** always read via `src/config/`, which reads `window.__envs` (in the browser) or `process.envs` (on the server) at runtime. The toolkit's own reads are the one exception: "The toolkit" in `src/config/CONTEXT.md`.
+- **App config:** always read via `src/config/`. For how a value gets there at runtime, read [Runtime delivery](./env-vars.md#runtime-delivery-not-build-time). The toolkit's own reads are the one exception: the toolkit entry of [Exemptions the rules allow](../../src/config/CONTEXT.md#exemptions-the-rules-allow).

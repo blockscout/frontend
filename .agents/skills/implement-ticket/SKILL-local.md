@@ -4,8 +4,7 @@ The local part of home's `implement-ticket` skill.
 
 ## Style leaf
 
-`.agents/rules/design-conventions.md` holds the layout questions this repo has settled. Read it before mapping
-the mockup to components and theme tokens.
+Before mapping the mockup to components and theme tokens, read `.agents/rules/design-conventions.md`.
 
 ## Checks
 

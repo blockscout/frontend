@@ -7,8 +7,7 @@ alwaysApply: false
 ---
 # Code Quality in this repo
 
-The general conventions are in home's `code-quality` rule. This rule holds the commands, the gates and what this
-repo adds to those conventions or does differently, and wins where the two disagree.
+The local rule of home's `code-quality` rule.
 
 ## Checks
 
@@ -26,20 +25,17 @@ pnpm lint:cspell
 ## React Doctor
 
 Pull requests also pass a React Doctor gate for React bugs ESLint misses, on changed code only:
-`pnpm lint:react-doctor --scope changed --base origin/main`. Reading a failure and suppressing a
-finding: `tools/react-doctor/CONTEXT.md`.
+`pnpm lint:react-doctor --scope changed --base origin/main`. When it fails, and before suppressing a
+finding, read `tools/react-doctor/CONTEXT.md`.
 
 ## Complexity and CRAP
 
-Two independent per-function gates:
+Two per-function gates, COG and CRAP. They come from home (`tools/home/CONTEXT.md`).
 
-- **COG** (cognitive complexity) — readability. A `BROKE` here means decompose the function (flatten nesting, extract, early-return).
-- **CRAP** — under-tested *behavior* (handlers, hooks, utils — not JSX render bodies). A `BROKE` here means add a Vitest spec; simplifying the function does not lower CRAP.
-
-The gate comes from the home repo (`tools/home/CONTEXT.md`). How a score is counted, which functions are gated, and how to read a failure:
-[the gate's context in home](https://github.com/blockscout/frontend-home/blob/main/tools/code-complexity/CONTEXT.md).
-How this repo's scope and caps are derived, and why one is not raised to unblock a PR:
-[the calibration procedure in home](https://github.com/blockscout/frontend-home/blob/main/tools/code-complexity/docs/CALIBRATION.md).
+- When a gate fails, or before asking how a score is counted or which functions are gated, read
+  [the gate's context in home](https://github.com/blockscout/frontend-home/blob/main/tools/code-complexity/CONTEXT.md).
+- Before changing this repo's scope or a cap, read
+  [the calibration procedure in home](https://github.com/blockscout/frontend-home/blob/main/tools/code-complexity/docs/CALIBRATION.md).
 
 How to run:
 
@@ -72,7 +68,7 @@ setTimeout(handleTimeout, 5 * MINUTE);
 
 ## Links
 
-When links to **application pages** are constructed, verify that `route()` from `src/shared/router/routes` is used instead of string concatenation or template literals. The same module is the only import surface for the `Route` / `Query` / `DynamicRoute` types. The full list of application routes is available in `src/shared/router/nextjs-routes.d.ts`.
+When links to **application pages** are constructed, verify that `route()` is used instead of string concatenation or template literals. Import it and the route types as [Key rules](./architecture.md#key-rules) says. The full list of application routes is available in `src/shared/router/nextjs-routes.d.ts`.
 
 ## Date and time
 

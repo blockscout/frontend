@@ -21,13 +21,13 @@ Almost all variables are injected at **runtime**, not baked into the Next.js bui
 
 A variable that isn't documented in `docs/ENVS.md` will never reach the browser, even if it's set in the container's environment.
 
-For the full pipeline (registry generation, container startup order, validation, `window.__envs` emission), see `deploy/scripts/CONTEXT.md`.
+For the full pipeline, from the build to the container's startup, read `deploy/scripts/CONTEXT.md`.
 
 ## Accessing variables in code
 
-- **Read env values via `getEnvValue('NEXT_PUBLIC_...')`** from `src/config/utils/envs.ts` — `process.env` is empty in the browser, and the helper handles SSR/client transparently. (Server-only code may use `process.env` directly. The packaged toolkit folders read through `src/toolkit/utils/envs.ts`: "The toolkit" in `src/config/CONTEXT.md`.)
+- **Read env values via `getEnvValue('NEXT_PUBLIC_...')`** from `src/config/utils/envs.ts` — `process.env` is empty in the browser, and the helper handles SSR/client transparently. (Server-only code may use `process.env` directly. The packaged toolkit folders read through `src/toolkit/utils/envs.ts`: the toolkit entry of [Exemptions the rules allow](../../src/config/CONTEXT.md#exemptions-the-rules-allow).)
 - **Co-locate sub-configs with the code that owns them.** The aggregator at `src/config/index.ts` (sections: `app`, `apis`, `chain`, `shell`, `slices`, `features`, `services`, `metadata`, `misc`) re-exports them; add new values in the owning sub-config (e.g. `src/features/marketplace/config.ts`, `src/slices/tx/config.ts`), not in a central file.
-- **Only a `config.ts` reads envs, and only `src/config` exposes the result.** The convention, its ESLint enforcement and its exemptions: `src/config/CONTEXT.md`.
+- **Before reading an env outside a `config.ts`, or importing a config module, read [The convention](../../src/config/CONTEXT.md#the-convention).**
 
 ## Value types
 
@@ -53,12 +53,12 @@ Read with `getExternalAssetFilePath('NEXT_PUBLIC_…_URL')` — it returns the l
 
 ## Validation
 
-Every `NEXT_PUBLIC_*` variable is validated at container startup against a schema; see `deploy/tools/envs-validator/CONTEXT.md` for how the schemas are organized and where to add new rules.
+Every `NEXT_PUBLIC_*` variable is validated at container startup against a schema. Before adding or changing a validation rule, read `deploy/tools/envs-validator/CONTEXT.md`.
 
 ## How to add a new variable
 
-Use the `add-env-var` skill — it's the step-by-step checklist for documenting, exposing, validating, and (when applicable) CSP-allowing or download-registering a new `NEXT_PUBLIC_*` variable.
+Use the `add-env-var` skill.
 
 ## How to deprecate a variable
 
-Use the `deprecate-env-var` skill — the checklist for immediate removal or a grace-period deprecation.
+Use the `deprecate-env-var` skill, for an immediate removal and for a grace period alike.

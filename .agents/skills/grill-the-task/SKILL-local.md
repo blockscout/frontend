@@ -4,8 +4,6 @@ The local part of home's `grill-the-task` skill.
 
 ## Research
 
-Each entry adds to the research step or the cross-check of the same name.
-
 - **The codebase** — look for the `service:name` resources and the feature configs the task can build on.
 - **The API** — the `resolve-api-url` skill resolves the request URL on an instance. Fetch the sample from that
   URL with `curl`.

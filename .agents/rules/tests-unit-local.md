@@ -7,9 +7,8 @@ alwaysApply: false
 ---
 # Unit tests in this repo
 
-The general conventions are in home's `tests-unit` rule. This rule holds how this repo runs them, and wins where
-the two disagree. The unit-test runner here is Vitest, and a test that renders in a browser is a Playwright
-one.
+The local rule of home's `tests-unit` rule. The unit-test runner here is Vitest, and a test that renders in a
+browser is a Playwright one.
 
 ## Run
 
@@ -22,7 +21,5 @@ pnpm test:vitest --changed <ref>                    # specs affected since a ref
 
 ## Shared and isolated projects
 
-The file name picks the project. A `*.spec.ts(x)` runs in `shared`, where the specs on one worker share a
-module registry. A spec that mocks a module or resets the registry is a `*.isolated.spec.ts(x)` and gets a
-fresh registry. When a spec needs one, and what leaks between shared specs:
-[Isolation](../../vitest/CONTEXT.md#isolation).
+The file name picks the project. Before naming a spec, and before one mocks a module or resets the module
+registry, read [Isolation](../../vitest/CONTEXT.md#isolation).
