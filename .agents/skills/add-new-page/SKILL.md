@@ -9,7 +9,7 @@ This skill scaffolds the **page layout** from a per-type template and wires the 
 must know about it (navigation, metadata, server guard, route types, analytics, sitemap).
 
 **Two phases.** The **scaffold** phase (Steps 0–9) produces layout skeletons with clearly-marked `TODO`s. The
-optional **data-wiring** phase (Step 10, procedure in `wiring.md`) then connects those skeletons to real API
+optional **data-wiring** phase (Step 10) then connects those skeletons to real API
 resources and renders the data plainly — Step 0 decides whether it runs now or is deferred. Filtering,
 sorting, search, socket live-updates, mocks, tests, and design polish are out of scope in both phases. If
 wiring is deferred, the freshly-scaffolded page keeps its intentional `TODO`s and will not fully pass

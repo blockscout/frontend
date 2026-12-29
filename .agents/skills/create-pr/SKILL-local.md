@@ -4,7 +4,7 @@ The local part of home's `create-pr` skill.
 
 ## Labels
 
-For what a label means, read `./docs/ISSUE_LABELS.md`. Apply with `gh pr edit <N> --add-label <label>`.
+Before applying a label, read `./docs/ISSUE_LABELS.md`. Apply with `gh pr edit <N> --add-label <label>`.
 
 1. **Category — exactly one, in every mode.** Take it from the labels of the issue the branch names
    (`gh issue view <ISSUE_NUMBER> --json labels`) when that issue carries one category. When the branch

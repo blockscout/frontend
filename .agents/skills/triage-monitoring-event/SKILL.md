@@ -12,7 +12,7 @@ and the PR are a click to undo, and the third changes nothing, so the run goes e
 The developer reads the final message.
 
 The monitoring provider is Rollbar. The steps below name the operations on the tool. Before the first
-one, read [`rollbar.md`](rollbar.md), the provider doc, for how each is done.
+one, read [`rollbar.md`](rollbar.md), the provider doc.
 
 ## Steps
 
@@ -101,7 +101,7 @@ ships — except when the fix is a filter (step 5), which also runs 6a.
 ### 6c. Already fixed
 
 Nothing to change: no PR, and the event stays active in the monitoring tool. It resolves when the release carrying the fixing commit ships. (Marking it resolved
-against the commit does not work. For why, read [Muting](rollbar.md#muting).)
+against the commit does not work. When that is questioned, read [Muting](rollbar.md#muting).)
 
 **Done when:** the fixing commit on `main` is named for the final message.
 

@@ -8,9 +8,9 @@ argument-hint: prepare <vX.Y.Z> | alpha <vX.Y.Z-alpha.N> | publish <vX.Y.Z>
 
 `/release prepare vX.Y.Z` · `/release alpha vX.Y.Z-alpha.N` · `/release publish vX.Y.Z`
 
-Before picking a phase, read `docs/RELEASING.md`. For what a phase does, run `pnpm release --help`. This
-skill adds only the points where the developer decides. One run is one phase; the developer invokes the next
-phase when they are ready for it.
+Before picking a phase, read `docs/RELEASING.md`. Before running a phase whose steps are not known, run
+`pnpm release --help`. This skill adds only the points where the developer decides. One run is one phase; the
+developer invokes the next phase when they are ready for it.
 
 ## Prerequisites
 

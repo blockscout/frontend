@@ -21,7 +21,7 @@ Almost all variables are injected at **runtime**, not baked into the Next.js bui
 
 A variable that isn't documented in `docs/ENVS.md` will never reach the browser, even if it's set in the container's environment.
 
-For the full pipeline, from the build to the container's startup, read `deploy/scripts/CONTEXT.md`.
+Before changing a step of that delivery, or when a documented variable does not reach the browser, read `deploy/scripts/CONTEXT.md`.
 
 ## Accessing variables in code
 

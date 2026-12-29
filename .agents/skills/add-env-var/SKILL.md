@@ -11,9 +11,8 @@ Read [`env-vars.md`](../../rules/env-vars.md) first.
 
 Three answers drive every step below. Settle them first.
 
-1. **Value type** — one of the three in [Value types](../../rules/env-vars.md#value-types): a
-   primitive, a JSON-encoded string, or a JSON config URL. The name of a JSON config URL
-   variable ends in `_URL`.
+1. **Value type** — one of those in [Value types](../../rules/env-vars.md#value-types). The
+   name of a variable that links to a JSON config file ends in `_URL`.
 
 2. **External URL?** Does the value point to a third-party host (image, JSON
    payload, HTTP endpoint)? If yes → CSP and download-script considerations

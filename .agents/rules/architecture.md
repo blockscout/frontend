@@ -9,7 +9,7 @@ alwaysApply: false
 
 ## What this is
 
-Blockscout frontend — a blockchain explorer UI. Distributed as a Docker image; configured entirely via environment variables at runtime (see `.agents/rules/env-vars.md`).
+Blockscout frontend — a blockchain explorer UI. Distributed as a Docker image; configured entirely via environment variables at runtime. Before reading, adding, changing or deprecating one, read `.agents/rules/env-vars.md`.
 
 ## Tech stack
 
@@ -18,7 +18,7 @@ Blockscout frontend — a blockchain explorer UI. Distributed as a Docker image;
 | Framework | Next.js 16 — **Pages Router only** (not App Router) |
 | Routing | `src/shared/router/` — the framework-neutral facade (`useRouter`, `usePathname`, `route()` and the `Route` types) over a toolkit-owned router context (`src/toolkit/router/`) |
 | UI | React 19 |
-| Component library | Chakra UI v3 (see `.agents/rules/design-system.md`) |
+| Component library | Chakra UI v3. Before writing or styling a component, read `.agents/rules/design-system.md` |
 | Server state | React Query 5 |
 | Web3 | Wagmi 2 / Viem 2 |
 | Schema validation | Valibot |
@@ -92,4 +92,4 @@ Both slices and features share the same internal shape: `pages/`, `components/`,
 - **Getting data:** pages fetch data via React Query. Query keys and fetcher functions live in `src/api/hooks` and `src/api/utils`.
 - **Global UI state:** React Context providers initialized in `src/pages/_app.tsx` — `AppContextProvider`, `SettingsContextProvider`, `MarketplaceContextProvider`, etc.
 - **Real-time data:** WebSocket via `SocketProvider` in `src/api/socket/`.
-- **App config:** always read via `src/config/`. For how a value gets there at runtime, read [Runtime delivery](./env-vars.md#runtime-delivery-not-build-time). The toolkit's own reads are the one exception: the toolkit entry of [Exemptions the rules allow](../../src/config/CONTEXT.md#exemptions-the-rules-allow).
+- **App config:** always read via `src/config/`. When a value is missing there at runtime, or before relying on one at build time, read [Runtime delivery](./env-vars.md#runtime-delivery-not-build-time). The toolkit's own reads are the one exception: the toolkit entry of [Exemptions the rules allow](../../src/config/CONTEXT.md#exemptions-the-rules-allow).

@@ -84,7 +84,7 @@ Every deployed instance exposes `{ envs: { …all NEXT_PUBLIC_* } }` at `<url>/n
 tools/dev-server/fetch.sh <alias> --omit-local-envs --out=/tmp/instance.env
 ```
 
-Step 3 diffs this file. Aliases live in `tools/dev-server/registry.json`. For how the fetch works and how the envs are layered, read `tools/dev-server/CONTEXT.md`.
+Step 3 diffs this file. Aliases live in `tools/dev-server/registry.json`. When the fetch fails, or the file lacks a key the instance serves, read `tools/dev-server/CONTEXT.md`.
 
 Limits: registry alias only (otherwise GET `/node-api/config` yourself); `/node-api/config` is `NEXT_PUBLIC_*` only, so start-time variables like `FAVICON_MASTER_URL` cannot be checked this way; `fetch.sh` drops `ignoredEnvs` and `deprecatedEnvs` — for those, GET `/node-api/config`.
 
@@ -106,7 +106,7 @@ pnpm exec dotenv -e /tmp/change.env -e /tmp/instance.validate.env -- ../../scrip
 pnpm exec dotenv -e /tmp/change.env -e /tmp/instance.validate.env -- pnpm run validate
 ```
 
-For how the schemas are organised, read `deploy/tools/envs-validator/CONTEXT.md`. The validator is what catches missing companion variables, forbidden combinations, and malformed nested JSON — a documentation check cannot.
+When the validator rejects the overlay and the rule behind the message is unclear, read [Layout](../../../deploy/tools/envs-validator/CONTEXT.md#layout). The validator is what catches missing companion variables, forbidden combinations, and malformed nested JSON — a documentation check cannot.
 
 ## Fetched configs
 

@@ -17,7 +17,7 @@ component is `src/toolkit/`, where components are named exports, the Chakra UI c
 ## Naming conventions
 
 Casing is enforced by `@typescript-eslint/naming-convention`. The one convention it does *not* check is the
-`T` prefix of type parameters. For file naming, read [Naming conventions](./architecture.md#naming-conventions).
+`T` prefix of type parameters. Before naming a file, read [Naming conventions](./architecture.md#naming-conventions).
 
 ## Window globals
 
