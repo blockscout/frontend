@@ -17,17 +17,17 @@ This skill declares new resource(s) in an **existing** service.
 `useApiPaginatedQuery`, stubs) is the caller's job; this skill only makes the resource exist and
 be correctly typed.
 
-**Background reading:** *Where a resource's response types come from* in
-`src/api/CONTEXT.md` — read it before Step 3.
+**Before Step 3**, read
+[Where a resource's response types come from](../../../src/api/CONTEXT.md#where-a-resources-response-types-come-from).
 
 **Rule of thumb: never guess.** Whenever information is missing or required to proceed,
-**pause and ask the user, or confirm your findings**, before writing files.
+**pause and ask the developer, or confirm your findings**, before writing files.
 
 ## Step 0 — Interview (REQUIRED before writing anything)
 
-Collect for **each** resource, and confirm with the user:
+Collect for **each** resource, and confirm with the developer:
 
-1. **Service + endpoint path** — must come from the user or the task description. **Never
+1. **Service + endpoint path** — must come from the developer or the task description. **Never
    hunt for endpoints** in specs or type packages yourself; if the path (or the HTTP service
    it belongs to) isn't given, ask. Then propose the `service:name` key — follow the naming
    of the sibling entries in the service's registry file.
@@ -36,10 +36,10 @@ Collect for **each** resource, and confirm with the user:
    only on a staging instance; ask which. This powers Step 1.
 3. **Types-package state** — ask whether the response interface is already available in a
    **published** version of the service's types package. For a brand-new endpoint it often
-   isn't (stable versions are published only on API releases). If yes, the user should provide
-   the exact version of the package. If not — or the user is unsure — collect the 
+   isn't (stable versions are published only on API releases). If yes, the developer should provide
+   the exact version of the package. If not — or the developer is unsure — collect the 
    `publish-beta-types` Step 0 inputs **now** (most importantly the API source-repo branch to 
-   publish from), so the publish can run later without another interview. If the user already
+   publish from), so the publish can run later without another interview. If the developer already
    knows publishing is **impossible**, settle the fallback choice now too — see *Worst case*
    in Step 3.
 4. **Filters / sorting** — note only the filters/sorts the task description explicitly names
@@ -54,10 +54,10 @@ times over:
 - it **proves the endpoint exists** on the chosen instance (a 404 here stops the task);
 - it **settles pagination deterministically** — the resource is paginated **iff** the body
   has a `next_page_params` field (Step 2);
-- it is the **ground truth for typing** (Step 3) and later for stub values in the wiring
-  phase.
+- it is the **ground truth for typing** (Step 3), and later for the stub values of the code
+  that consumes the resource.
 
-If the endpoint needs auth or params you can't supply, show the user the resolved URL and ask
+If the endpoint needs auth or params you can't supply, show the developer the resolved URL and ask
 them for a sample body instead.
 
 ## Step 2 — Add the resource entry
@@ -87,9 +87,9 @@ depends on the API:
 - **Micro-service APIs** — the types package has **no path → response-type map**, so the
   connection can't be derived mechanically. Pick the interface that looks right for the
   endpoint, **check it field-by-field against the Step 1 sample body**, and **confirm the
-  choice with the user** before relying on it.
-- **Local types** — some payloads are hand-typed in a slice/feature `types/api.ts` rather
-  than generated; see *Where a resource's response types come from* in `src/api/CONTEXT.md`.
+  choice with the developer** before relying on it.
+- **Local types** — a payload that no package types is typed as
+  [The exceptions](../../../src/api/CONTEXT.md#the-exceptions-types-not-from-an-npm-package) says.
 
 **Type not published yet?** If Step 0 established the interface isn't in any published
 package version, don't hand-type a stopgap: **invoke the `publish-beta-types` skill** with
@@ -99,19 +99,18 @@ the interview answer) — in that case the publish inputs still need collecting.
 
 **Worst case — no published types *and* no publish possible** (no access to the API repo,
 publish workflow broken, or the API branch doesn't generate types for the endpoint yet, so
-there's nothing to publish). Confirm the blocker, then **the user picks** one of two paths —
+there's nothing to publish). Confirm the blocker, then **the developer picks** one of two paths —
 never pick silently:
 
 - **Temporary local type** — hand-type the payload in the owning slice/feature
-  `types/api.ts` (the usual home for local types — see *Where a resource's response types
-  come from* in `src/api/CONTEXT.md`; some `core:*` payloads already live this way), derived
-  from the Step 1 sample body, and reference it from the payload branch. Mark it
+  `types/api.ts`, where
+  [The exceptions](../../../src/api/CONTEXT.md#the-exceptions-types-not-from-an-npm-package) puts a
+  local type. Derive it from the Step 1 sample body, and reference it from the payload branch. Mark it
   `// TODO (api-types): replace with the generated @blockscout/<pkg> type once published` so
   the swap can be found with a grep later. Caveat: one sample can't reveal **optional/nullable** fields —
-  confirm optionality with the user instead of inferring it from a single body.
+  confirm optionality with the developer instead of inferring it from a single body.
 - **Defer the resource** — stop here, leaving the resource undeclared until types can be
-  published. In a page flow this degrades to layout-only (the page's `TODO (api-data):`
-  markers stay in place).
+  published.
 
 ## Step 4 — Filters / sorting (only when the task names them)
 

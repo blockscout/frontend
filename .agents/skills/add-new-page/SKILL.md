@@ -9,7 +9,7 @@ This skill scaffolds the **page layout** from a per-type template and wires the 
 must know about it (navigation, metadata, server guard, route types, analytics, sitemap).
 
 **Two phases.** The **scaffold** phase (Steps 0–9) produces layout skeletons with clearly-marked `TODO`s. The
-optional **data-wiring** phase (Step 10, procedure in `wiring.md`) then connects those skeletons to real API
+optional **data-wiring** phase (Step 10) then connects those skeletons to real API
 resources and renders the data plainly — Step 0 decides whether it runs now or is deferred. Filtering,
 sorting, search, socket live-updates, mocks, tests, and design polish are out of scope in both phases. If
 wiring is deferred, the freshly-scaffolded page keeps its intentional `TODO`s and will not fully pass
@@ -18,11 +18,11 @@ wiring is deferred, the freshly-scaffolded page keeps its intentional `TODO`s an
 **TODO tag.** Every piece of work deferred to the data-wiring phase is marked **`TODO (api-data):`**, so that
 phase finds its worklist with a grep (`wiring.md`). Keep the tag when scaffolding, and use it for any new
 deferred data work you mark. Nothing is deferred to the style leaf by a marker: a representation decision
-the scaffold cannot make is listed to the user at the end, and a visual item still with the designer is a
+the scaffold cannot make is listed to the developer at the end, and a visual item still with the designer is a
 question on the task, not a comment in the code.
 
 **Rule of thumb: never guess.** Whenever information is missing or required to proceed, **pause and ask the
-user, or confirm your findings**, before writing files.
+developer, or confirm your findings**, before writing files.
 
 ## Templates
 
@@ -84,7 +84,7 @@ exist at all** — never place it after another tab.
 
 ## Step 0 — Agree on the shape (REQUIRED before writing anything)
 
-Propose each of the following and **wait for the user's explicit approval**. Ask whenever an answer is not
+Propose each of the following and **wait for the developer's explicit approval**. Ask whenever an answer is not
 obvious from the conversation or the codebase.
 
 1. **Layout** — does the page have **tabs**? Decide this first; ask if it isn't obvious from the conversation.
@@ -95,21 +95,21 @@ obvious from the conversation or the codebase.
      be the first tab**.
 2. **Route & path params** — the exact path. If it's **dynamic** (`/foo/[param]`), confirm the param
    name(s) and what each represents (`__entityParam__`, `__pathname__`).
-3. **Gated or core?** — apply the architecture rule's test: *"Can this exist on a vanilla EVM chain with no
-   feature flag?"* If yes → **core slice** (`__area__` = `slices`, no feature config/sitemap). If no →
+3. **Gated or core?** — apply the test of [Slice vs feature](../../rules/architecture.md#slice-vs-feature).
+   A slice → **core slice** (`__area__` = `slices`, no feature config/sitemap). A feature →
    **config-gated feature** (`__area__` = `features`).
 4. **Title** and **navigation placement** — the `<PageTitle>` text, the nav label, which nav group it
    belongs to, and the nav icon (the exact sprite name).
-5. **Metadata** — **suggest** a default page title and description; let the user confirm or refine. Default
+5. **Metadata** — **suggest** a default page title and description; let the developer confirm or refine. Default
    only — do **not** add `enhanced` variants.
 6. **Data — wire data now, or layout only?** If now, collect for **each content body** (per tab if tabbed):
-   the API **service + endpoint path** that feeds it — given by the user, **never hunted for** (the
+   the API **service + endpoint path** that feeds it — given by the developer, **never hunted for** (the
    `service:name` key if the resource is already declared) — and the **live instance** to sample data from
    (a `tools/dev-server/registry.json` alias or a full URL; a new endpoint may exist only on staging). If
    the endpoint isn't deployed anywhere yet, wiring is deferred — layout only. For each resource that
    doesn't exist yet, also run the **Step 0 interview of the `add-api-resource` skill** here — after this
    step, no question should remain for the middle of the work.
-7. **Field hints (detail pages)** — Every `DetailedInfo.ItemLabel` on a detail page includes a `hint`: a one-line explanation of the field displayed when users hover over it. Collect the hint text for each field from the available context. If the context does not explicitly specify a hint, draft a suggestion for the user to confirm.
+7. **Field hints (detail pages)** — Every `DetailedInfo.ItemLabel` on a detail page includes a `hint`: a one-line explanation of the field displayed when users hover over it. Collect the hint text for each field from the available context. If the context does not explicitly specify a hint, draft a suggestion for the developer to confirm.
 
 Proceed only once these are settled.
 
@@ -122,10 +122,9 @@ The route's server guard (Step 3) depends on the feature flag, so the feature an
 
 - **Invoke the `add-env-var` skill** to create the guarding env variable(s), the feature
   `src/features/__featureName__/config.ts`, and its registration in `src/config/features.ts`. That skill
-  interviews the user about the new feature and its variable(s) — **all env-var questions happen there, not
+  interviews the developer about the new feature and its variable(s) — **all env-var questions happen there, not
   here.**
-- `add-env-var` covers `docs/ENVS.md`, `config.ts`, `features.ts`, the validator schema, and CSP/assets. It
-  does **not** create the server guard — that lives in Step 3.
+- `add-env-var` does **not** create the server guard — that lives in Step 3.
 
 ## Step 2 — Scaffold the page component(s) (layout only)
 
@@ -219,7 +218,7 @@ insert the item into the appropriate group array.
 
 ## Step 6 — Metadata
 
-In `src/shell/metadata/templates/index.ts` add an entry keyed by `__pathname__`, using the user-approved
+In `src/shell/metadata/templates/index.ts` add an entry keyed by `__pathname__`, using the developer-approved
 title/description (`default` only, no `enhanced`):
 ```ts
 '__pathname__': {
@@ -237,7 +236,7 @@ title/description (`default` only, no `enhanced`):
 ## Step 7 — Page-type analytics
 
 In `src/shared/analytics/get-page-type.ts` add an entry to `PAGE_TYPE_DICT` (a
-`Record<Route['pathname'], string>`). **Suggest** a human-readable name; let the user adjust:
+`Record<Route['pathname'], string>`). **Suggest** a human-readable name; let the developer adjust:
 ```ts
 '__pathname__': '__title__',
 ```

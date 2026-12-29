@@ -32,7 +32,7 @@ the variable above is the one this skill expects.
   environment, `code_version` and the exception message, so page, user agent and telemetry are gone.
   Raise `max_tokens` or lower the limit until the ones to read are `full`.
 - A **group item** answers `group_item_not_supported` instead of a list: its occurrences are on its
-  constituent items, which the response does not name — the skill stops there and asks for one.
+  constituent items, which the response does not name.
 - **Frames name the source only in a trace of a final release.** Source maps are uploaded when a
   `vX.Y.Z` release is published, and Rollbar applies them to `data.body.trace` or
   `data.body.trace_chain`: an uncaught error, or one from the error page. Everywhere else frames are

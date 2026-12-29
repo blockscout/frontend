@@ -1,13 +1,12 @@
 # Demo entries
 
-The one home for what a task's demo answer means — from the grilling question, through the spec header's
-`Demo` row, to the `deploy-demo` runs that `finalize-task` and `create-pr` Mode C trigger. The task skills
-reach it through `## Demo` in `.agents/reference/tasks/project-local.md`; nothing restates it.
+What a task's demo answer means: the answer to the demo question, the `Demo` row of the spec header, and
+the `deploy-demo` runs for it.
 
 ## The answer
 
 `none`, or **up to two** presets from `tools/dev-server/registry.json`. `none` is a decision, not a
-blank: the land step reads it and deploys nothing.
+blank: nothing is deployed for it.
 
 Two is the cap because the workflow has two deployment slots, the `variant` input's `review` and
 `review-2`. `review-2` disables ENVs validation, which is what a `multichain` demo needs. Refuse a third

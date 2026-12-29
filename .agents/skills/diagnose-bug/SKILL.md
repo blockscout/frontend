@@ -75,7 +75,7 @@ Write **three ranked hypotheses** before testing any; a single one anchors on th
 Each must be falsifiable: "if *X* is the cause, then *changing Y* makes the loop go green". One that
 cannot state its prediction is a vibe: sharpen or drop it.
 
-Show the list, then proceed with the ranking straight away — the user interjects if they know better.
+Show the list, then proceed with the ranking straight away — the developer interjects if they know better.
 
 **Done when:** three predictions are in the transcript, ranked.
 
@@ -102,7 +102,7 @@ ranked three; more than one means keep falsifying until one remains.
 | **Fix PR** | Our code is the cause, `origin/main` still has it, and the fix is inside what the delegation boundary lets an agent do: home's `delegation.md` with `.agents/reference/delegation-local.md`. |
 | **Already fixed** | A commit on `origin/main` after the reported release fixes it (read the suspected code as of the release rev with `git show <rev>:<path>`; the instance's `/node-api/config` reports its tag or commit). |
 | **Not a frontend bug** | The page renders faithfully what the API, the instance config or the chain gives it; the evidence is the request and its payload. |
-| **Needs human fix** | The cause is found, but the fix is on the human side of that boundary (styling to a mockup, a visual asset, a design call); or the bug lives only on the release branch (a bad pick; `origin/main` is clean) — name the pick, open no PR. |
+| **Needs human fix** | The cause is found, but the fix is under "Humans only" of home's `delegation.md` or under [Humans only](../../reference/delegation-local.md#humans-only) of its local part; or the bug lives only on the release branch (a bad pick; `origin/main` is clean) — name the pick, open no PR. |
 | **Cannot reproduce** | The ladder is exhausted with no red loop. |
 
 **Done when:** the outcome and a one-paragraph justification are written down for step 9. **Fix PR**
@@ -133,11 +133,13 @@ Branch off `origin/main`: `issue-<N>` for an issue, otherwise `bug-<kebab-slug>`
    loop already is, usually. A seam that is too shallow to catch the chain that triggered the bug gives
    false confidence; then no seam exists, and that absence is a finding for the PR description.
 2. **Red first.** Turn the minimised repro into a failing test at that seam and watch it fail. Skip it 
-   when the test would be expensive, integration-heavy, or unclear. A visual bug gets a DOM assertion 
-   in Vitest, or no test: screenshot baselines are a human's to generate.
+   when the test would be expensive, integration-heavy, or unclear. A visual bug gets a DOM assertion
+   in Vitest, or no test: a screenshot baseline is under
+   [Humans only](../../reference/delegation-local.md#humans-only).
 3. **Fix**, watch it pass, then re-run the step 2 loop on the original, un-minimised scenario.
 4. **Cleanup.** `grep -r "DEBUG-" src/` returns nothing; throwaway files in the tree are deleted, or listed for
-   the step 9 report (AGENTS.md → Temporary files); a registry alias added in step 2 stays.
+   the step 9 report, as [Temporary files](../../AGENTS.md#temporary-files) says; a registry alias added in
+   step 2 stays.
 5. **Verify** per `.agents/rules/code-quality-local.md`, linting the changed files with `--fix`; then
    `pnpm test:vitest --changed`, and `pnpm test:pw <file>` only when the regression test is a `*.pw.tsx`.
 6. **Commit**, then follow the `create-pr` skill, Mode C. The Description carries, in this order:
@@ -157,16 +159,14 @@ verified. Links: the PR, the fixing commit, or the request and payload that clea
 reporter for: exact URL and instance, browser, a screenshot or recording with timestamps, a HAR, the
 console output, wallet or account state.
 
-The **reply** is the report rewritten for the reporter per home's `slack-message.md` → Content: the
-answer first, in the reader's vocabulary, four sentences, then the ask. **Needs human fix** ends with
-the ask. A decision goes with its options to the team whose "Own:" line in home's `TEAM.md` covers
-it. A bad pick names the pick for the Frontend team, which cuts the release. **Cannot reproduce** asks
-for the artifacts by what the reporter does to get each: a HAR is the network log saved from the
-browser's Network tab. The hypotheses ruled out, the tokens and the paths stay in the report, the PR or
-the issue comment.
+The **reply** is the report rewritten for the reporter per home's `slack-message.md` → Content.
+**Needs human fix** ends with the ask. A decision goes with its options to the team whose "Own:" line
+in home's `TEAM.md` covers it. A bad pick names the pick for the Frontend team, which cuts the release.
+**Cannot reproduce** asks for the artifacts by what the reporter does to get each: a HAR is the network
+log saved from the browser's Network tab.
 
 Then post back to the source, without asking — the named exception to the
-approve-before-sending rule of home's `AGENTS.md`.
+approve-before-sending rule of home's `AGENTS.md`, "Slack: messages, people and channels".
 
 | Source | Fix PR | Already fixed | Not a frontend bug | Needs human fix | Cannot reproduce |
 | --- | --- | --- | --- | --- | --- |
@@ -174,7 +174,7 @@ approve-before-sending rule of home's `AGENTS.md`.
 | GitHub issue | nothing — the PR's `Resolves #N` links it | the report as a comment, close | the report as a comment, close | the report as a comment | the artifact request as a comment, label `need info` |
 | Conversation | the report only | | | | |
 
-**Done when:** the report is shown to the user and the table's text is posted where it names a post.
+**Done when:** the report is shown to the developer and the table's text is posted where it names a post.
 
 ## Run by Honk
 

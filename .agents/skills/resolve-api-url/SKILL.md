@@ -5,11 +5,10 @@ description: Resolve the real request URL of an API resource on a live Blockscou
 
 # Resolve a resource's real request URL
 
-A request URL is assembled as `<endpoint><basePath><resource.path>` (+ compiled path params,
-+ query string): the `path` template lives in the repo, while `endpoint` / `basePath` come
-from the **target instance's** runtime config. So resolution means reading the repo to learn
-*which env vars* apply, then reading the instance's config to get their values. Background
-facts: *How a request URL is assembled* in `src/api/CONTEXT.md`.
+**Before Step 1**, read
+[How a request URL is assembled](../../../src/api/CONTEXT.md#how-a-request-url-is-assembled).
+Resolution means reading the repo to learn *which env vars* apply, then reading the **target
+instance's** config to get their values.
 
 **Rule of thumb: never guess.** Don't guess hosts, and don't transcribe `src/api/config.ts` logic
 from memory — read the files each time (they change).

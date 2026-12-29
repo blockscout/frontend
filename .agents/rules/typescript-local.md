@@ -7,36 +7,28 @@ alwaysApply: false
 ---
 # TypeScript in this repo
 
-The general conventions are in home's `typescript` rule. This rule holds what this repo adds to them or does
-differently, and wins where the two disagree.
+The local rule of home's `typescript` rule.
 
 ## Default exports
 
-The default export of React components is the established convention here (the overwhelming majority of
-`.tsx` files in `src/` do this), and Next.js requires it for `src/pages/` files. The only exception is the
-`src/toolkit/` where we follow Chakra UI convention of named exports for components.
+Next.js requires the default export for `src/pages/` files. The one exception to the default export of a
+component is `src/toolkit/`, where components are named exports, the Chakra UI convention.
 
 ## Naming conventions
 
 Casing is enforced by `@typescript-eslint/naming-convention`. The one convention it does *not* check is the
-`T` prefix of type parameters. File naming lives in `./architecture.md`.
+`T` prefix of type parameters. Before naming a file, read [Naming conventions](./architecture.md#naming-conventions).
 
 ## Window globals
 
-The `declare global { interface Window { ... } }` block is in `global.d.ts`. Declare a third-party global
-there.
+The global declaration file is `global.d.ts`.
 
 ## Module type declarations
 
-Use `decs.d.ts` exclusively for untyped third-party module declarations.
-
-```ts
-// decs.d.ts
-declare module 'some-untyped-package';
-```
+The declaration file for untyped third-party modules is `decs.d.ts`.
 
 ## API response types
 
-Response types come from the generated `@blockscout/*-types` packages, or from a local `types/api.ts` for the
-exceptions; how to find which is `src/api/CONTEXT.md` ("Where a resource's response types come from").
-Derive from them, as home's `typescript` rule ("Schema-derived types") shows.
+For where a resource's response type comes from, read
+[Where a resource's response types come from](../../src/api/CONTEXT.md#where-a-resources-response-types-come-from).
+Derive from it, as "Schema-derived types" of home's `typescript` rule shows.

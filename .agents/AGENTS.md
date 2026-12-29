@@ -7,32 +7,38 @@ skills, hooks or MCP servers. Start the session in home.
 
 ## Domain terminology
 
-Product and feature codenames used throughout the codebase (e.g. `tac`, `bens`, `kettle`, `epoch`) are defined in `.agents/GLOSSARY.md` — consult it whenever you encounter an unfamiliar term.
+When a product or feature codename in the codebase is unfamiliar, such as `tac`, `bens`, `kettle` or `epoch`,
+read `.agents/GLOSSARY.md`.
 
 ## Architecture
 
-See `./rules/architecture.md` for project overview, tech stack, and directory layout.
+Before adding, moving or naming a file, or picking a library, read `./rules/architecture.md`.
 
 ## Design System Rules
 
-See `./rules/design-system.md` for Chakra UI v3 design system configuration and styling rules, and `./rules/design-conventions.md` for the layout conventions a mockup does not override.
+Before writing or styling a component, read `./rules/design-system.md`. Before turning a mockup into markup,
+read `./rules/design-conventions.md`.
 
 ## Code Style & Quality
 
-See `./rules/code-quality-local.md` for the lint commands, the complexity/CRAP scores and this repo's own conventions. Code style and the conventions linters don't catch are home's `code-quality` rule.
+Before writing code, read home's `code-quality` rule and its local rule, `./rules/code-quality-local.md`.
+Before running a lint command or a quality gate, read the local rule.
 
 ## TypeScript Conventions
 
-See `./rules/typescript-local.md` for what this repo adds to home's `typescript` rule.
+Before writing TypeScript, read home's `typescript` rule and its local rule, `./rules/typescript-local.md`.
 
 ## Environment Variables
 
-See `./rules/env-vars.md` for where environment variables live, how they're delivered at runtime, validated, and how to add or deprecate them.
+Before reading, adding, changing or deprecating an environment variable, read `./rules/env-vars.md`.
 
 ## Testing
 
-- Vitest unit tests (`*.spec.ts` / `*.spec.tsx`): See home's `tests-unit` rule for purpose and conventions, `./rules/tests-unit-local.md` for the run commands, and `vitest/CONTEXT.md` for the setup and utilities.
-- Playwright component visual tests (`*.pw.tsx`): See `./rules/tests-visual.md` for their purpose, when to use them, setup, fixtures, and conventions.
+- Vitest unit tests (`*.spec.ts` / `*.spec.tsx`): before writing one, read home's `tests-unit` rule. Before
+  naming or running one, read its local rule, `./rules/tests-unit-local.md`. Before using a helper of the
+  setup, read `vitest/CONTEXT.md`.
+- Playwright component visual tests (`*.pw.tsx`): before adding, changing or running one, read
+  `./rules/tests-visual.md`.
 
 ## Temporary files
 
@@ -50,7 +56,7 @@ your report.
 
 Two ways to start the dev server:
 
-- `pnpm dev:preset <alias>` (e.g. `eth`) — the quickest way to a running app. Fetches a live instance's config over HTTP at startup, so it needs outbound internet. Aliases are defined in `tools/dev-server/registry.json`; how the fetch and env layering work is documented in `tools/dev-server/CONTEXT.md`.
+- `pnpm dev:preset <alias>` (e.g. `eth`) — the quickest way to a running app. Fetches a live instance's config over HTTP at startup, so it needs outbound internet. Aliases are defined in `tools/dev-server/registry.json`. Before changing how the config is fetched or how the envs are layered, read `tools/dev-server/CONTEXT.md`.
 - `pnpm dev:local` — runs against a locally running Blockscout backend, using the committed `tools/dev-server/.env.localhost`. A hand-written instance config goes in `.env.local`, which wins over it.
 
 Both accept `--port <number>` to run on a port other than 3000 (it overrides `NEXT_PUBLIC_APP_PORT`, keeping the generated `envs.js` consistent).
@@ -64,35 +70,41 @@ Gotchas:
 
 ## Per-directory context
 
-Some directories have a `CONTEXT.md` documenting non-obvious patterns specific to that area. Read the relevant one before working in (or reaching into) that directory:
+Before working in one of these directories, or reaching into it, read its `CONTEXT.md`. A line adds any other
+time to read it.
 
-- `deploy/scripts/` — how the frontend container is built and starts up (Dockerfile stages, entrypoint).
-- `deploy/tools/envs-validator/` — startup validation of `NEXT_PUBLIC_*` envs against valibot schemas.
-- `src/api/` — how a request URL is assembled (resource registry, runtime config, `/node-api/config`) and where resource response types come from.
-- `src/config/` — the app-config convention (default-only exports, one import surface, envs read only in config modules), its ESLint enforcement and exemptions.
-- `src/features/connect-wallet/` — why the wallet stack is loaded lazily (off the critical path), how account state reaches boot-time consumers before a provider exists.
-- `src/server/primedRequests/` — the early-fetch primer: why it exists, the CSP-driven determinism constraint, its correctness guarantee, and the drift-test contract.
-- `src/shared/entities/` — the entity-link base: the root context and parts, the `defineEntity` contract, the chain rule, and what a definition must tolerate.
-- `src/shared/lists/` — the list helpers shared by tables: the row-key rule and the lazy-render constraint.
+- `deploy/scripts/` — the build of the frontend container and its startup.
+- `deploy/tools/envs-validator/` — the startup validation of `NEXT_PUBLIC_*` envs.
+- `src/api/` — the API layer. Also before assembling a request URL, and before looking for a resource's
+  response type.
+- `src/config/` — the app config. Also before reading an env or importing a config module anywhere in `src/`.
+- `src/features/connect-wallet/` — the wallet stack. Also before reading account state in code that runs at
+  boot.
+- `src/server/primedRequests/` — the early-fetch primer. Also when a `*.primed.spec.tsx` fails.
+- `src/shared/entities/` — the entity-link base. Also before defining an entity.
+- `src/shared/lists/` — the list helpers shared by tables.
 - `src/shared/pagination/` — the paginated-list components and utils.
-- `src/shared/values/` — which value component fits which kind of value (native coin, token, asset, fiat, gas price, plain number).
-- `src/slices/` — slice ownership model (who owns an entity's rendering).
-- `src/sprite/` — SVG sprite build pipeline and which outputs are tracked vs. generated.
-- `src/toolkit/` — the `@blockscout/ui-toolkit` workspace package structure.
-- `tools/dev-server/` — how the dev server and demo deploy get their env vars from a running instance config.
-- `tools/home/` — the home repo dependency: the pin and its bump, and the registry of the tools it supplies.
+- `src/shared/values/` — the value components. Also before picking one for a native coin, a token, an asset,
+  fiat, a gas price or a plain number.
+- `src/slices/` — the slices. Also before rendering an entity outside the slice that owns it.
+- `src/sprite/` — the SVG sprite and its build.
+- `src/toolkit/` — the `@blockscout/ui-toolkit` workspace package.
+- `tools/dev-server/` — the dev server, and the env vars of a demo deploy. Also before adding or removing a
+  preset.
+- `tools/home/` — the dependency on home. Also before the pin moves.
 - `tools/playwright/` — the runner for Playwright component tests.
-- `tools/profiling/` — React render profiling: production profiling build and DevTools trace aggregation.
-- `tools/react-doctor/` — the React Doctor PR gate: reading a failure, suppressing a finding, changing the rule allowlist.
+- `tools/profiling/` — React render profiling.
+- `tools/react-doctor/` — the React Doctor PR gate. Also when the gate fails, and before suppressing a
+  finding.
 - `tools/smoke/` — the smoke set against a production build.
-- `vitest/` — the unit-test setup: the shared and isolated projects, the conventions a spec keeps, and where the setup files and helpers are described.
+- `vitest/` — the unit-test setup.
 
 See home's `docs` rule before adding or editing any doc about the code — a `CONTEXT.md`, a file under
 `docs/`, a module `README.md`.
 
 ## Architecture decision records (ADRs)
 
-See home's `adr` rule when proposing or adding a new record.
+Read a record before changing what it decided. See home's `adr` rule when proposing or adding a new record.
 
 The repo-wide records index:
 
@@ -101,14 +113,8 @@ The repo-wide records index:
 
 ## Task workflow
 
-Tasks (GitHub issues) go through home's task workflow: interview, spec, tickets, agent implementation, code
-review. See home's task-workflow `README.md`. This repo holds:
-
-- `.agents/tasks/` — one folder per specced task. Its `spec.md` stays as a permanent record.
-- `./reference/tasks/project-local.md` — running the app, the demo and where visual assets go.
-- `./reference/delegation-local.md` — what this repo adds to home's boundary between agents and developers.
+Before the first step of a task, read home's task-workflow `README.md`.
 
 ## Editing this instruction set
 
-Before changing anything under `.agents/`, read `./README.md` — it owns the layout, the dual-frontmatter
-rules contract, the per-file symlink Cursor needs, and how references here are checked.
+Before changing anything under `.agents/`, read `./README.md`.

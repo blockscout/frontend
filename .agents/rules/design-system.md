@@ -11,7 +11,7 @@ alwaysApply: false
 
 The app uses **Chakra UI v3** as its component and styling foundation.
 
-**Documentation:** https://chakra-ui.com/llms.txt — consult this to understand what components Chakra provides and how its styling system works.
+**Documentation:** before using a Chakra component or a style prop for the first time, read https://chakra-ui.com/llms.txt.
 
 ## Project configuration
 

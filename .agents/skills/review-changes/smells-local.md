@@ -1,5 +1,6 @@
 # Smell baseline — what this repo adds
 
-The local part of home's `smells.md`. Each entry adds to the smell of the same name.
+The local part of home's `smells.md`.
 
-- **Feature Envy** — see `src/slices/CONTEXT.md` on slice ownership.
+- **Feature Envy** — before reporting it, read
+  [Child-slice ownership](../../../src/slices/CONTEXT.md#child-slice-ownership).

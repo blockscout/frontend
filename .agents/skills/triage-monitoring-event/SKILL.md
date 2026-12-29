@@ -9,10 +9,10 @@ argument-hint: <event URL or id, or a Slack message/thread link carrying one>
 One event in, one of three outcomes out: the event is **muted** in the monitoring tool, a **PR** with
 the fix is open, or the event is reported as **already fixed** on `main`, with the commit named. The mute
 and the PR are a click to undo, and the third changes nothing, so the run goes end-to-end without asking.
-The user reads the final message.
+The developer reads the final message.
 
-The monitoring provider is Rollbar; everything provider-specific — reaching the tool, reading an event,
-muting it — is in [`rollbar.md`](rollbar.md). The steps below name the operations; that file says how.
+The monitoring provider is Rollbar. The steps below name the operations on the tool. Before the first
+one, read [`rollbar.md`](rollbar.md), the provider doc.
 
 ## Steps
 
@@ -28,14 +28,14 @@ muting it — is in [`rollbar.md`](rollbar.md). The steps below name the operati
 
 ### 2. Check the tool
 
-Run the provider's **precheck**. A missing tool or a rejected token is a stop: tell the user what to
+Run the provider's [precheck](rollbar.md#precheck). A missing tool or a rejected token is a stop: tell the developer what to
 configure, from the provider doc, and end there.
 
 **Done when:** the precheck returned data.
 
 ### 3. Read the event
 
-**Fetch the event** and a handful of its occurrences, so the sample is not one visitor. Collect: the
+[Fetch the event](rollbar.md#reading-an-event) and a handful of its occurrences, so the sample is not one visitor. Collect: the
 title and exception class, the occurrence count, first and last timestamps, the release version, and
 per occurrence the page URL, the user agent and the telemetry leading up to the error.
 
@@ -46,8 +46,8 @@ the link of one of its constituent items.
 
 ### 4. Locate the code
 
-Find the throw site by the signals that survive a production build (see the provider doc for what
-the frames do and do not give):
+Find the throw site by the signals that survive a production build. For what the frames do and do not
+give, read [Reading an event](rollbar.md#reading-an-event).
 
 - the **message text**: `grep` it in `src/`, including the templates it may have been built from;
 - the **page**: the page URL maps to a route under `src/pages`; the error is on that route's render path;
@@ -81,7 +81,7 @@ lands with the next release — the one case where a fix PR also mutes.
 
 ### 6a. Mute
 
-**Mute the event** per the provider doc.
+Mute the event as [Muting](rollbar.md#muting) says.
 
 **Done when:** the tool reports the new status.
 
@@ -101,7 +101,7 @@ ships — except when the fix is a filter (step 5), which also runs 6a.
 ### 6c. Already fixed
 
 Nothing to change: no PR, and the event stays active in the monitoring tool. It resolves when the release carrying the fixing commit ships. (Marking it resolved
-against the commit does not work. See explanation in provider doc.)
+against the commit does not work. When that is questioned, read [Muting](rollbar.md#muting).)
 
 **Done when:** the fixing commit on `main` is named for the final message.
 
@@ -114,9 +114,9 @@ until the release carrying it ships.
 
 When the input was a Slack thread, post the same text as a reply in that thread, written per
 home's `slack-message.md`. Post it without asking — the named exception to the
-approve-before-sending rule of home's `AGENTS.md`.
+approve-before-sending rule of home's `AGENTS.md`, "Slack: messages, people and channels".
 
-**Done when:** the message is shown to the user and, for a Slack-sourced run, posted in the thread.
+**Done when:** the message is shown to the developer and, for a Slack-sourced run, posted in the thread.
 
 ## Run by Honk
 

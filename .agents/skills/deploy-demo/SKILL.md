@@ -8,15 +8,14 @@ disable-model-invocation: true
 
 ## Prerequisites: GitHub CLI
 
-This workflow uses `gh` to trigger and monitor the deployment workflow. **Follow the check-github-cli skill** first (ensure `gh auth status` succeeds; if not, guide the user to install/configure `gh` and do not proceed). The account needs permission to trigger workflows and read the repository.
+This workflow uses `gh` to trigger and monitor the deployment workflow. **Follow the `check-github-cli` skill** first. The account needs permission to trigger workflows and read the repository.
 
 ## Overview
 
 Create a GitHub deployment for the current branch using `.github/workflows/deploy-review.yml` (workflow name: "Deploy review environment").
 
-One run deploys one demo. Deploying the one or two entries a task's `Demo` row lists — slots, image reuse,
-sequencing, how a failed run is read — is [`demo-entries.md`](demo-entries.md), which `finalize-task` and
-`create-pr` follow.
+One run deploys one demo. Before deploying the entries of a task's `Demo` row, read
+[`demo-entries.md`](demo-entries.md).
 
 ## Inputs
 
@@ -48,7 +47,7 @@ _Note:_ In the command output, format all URLs as clickable Markdown links: `[Li
 
 ### 1. Ensure all changes are pushed to remote
 
-- Check status: `git status`. If there are uncommitted changes, ask the user to commit and push, or run `git add` / `git commit` and then push.
+- Check status: `git status`. If there are uncommitted changes, ask the developer to commit and push, or run `git add` / `git commit` and then push.
 - Push the current branch: `git push origin $(git branch --show-current)` (or `git push` if upstream is set). Abort if push fails.
 
 ### 2. Check for an already running deployment for the current branch
@@ -57,7 +56,7 @@ _Note:_ In the command output, format all URLs as clickable Markdown links: `[Li
 - List runs for the deploy-review workflow on this branch that are in progress or queued:
   - `gh run list --workflow=deploy-review.yml --branch <BRANCH> --status in_progress`
   - `gh run list --workflow=deploy-review.yml --branch <BRANCH> --status queued`
-- If any run is returned, **abort the command** and tell the user a deployment is already running for this branch (include a link to the run).
+- If any run is returned, **abort the command** and tell the developer a deployment is already running for this branch (include a link to the run).
 
 ### 3. Validate the inputs
 
@@ -79,6 +78,6 @@ so the workflow default applies.
 
 ### 6. Send system notifications with results
 
-- **When the workflow is triggered:** Notify the user that the deployment has been started (include a link to the run).
+- **When the workflow is triggered:** Notify the developer that the deployment has been started (include a link to the run).
 - **When the workflow completes:** Notify with the final status (success, failure, or cancelled), the deployment URL if available, and any other relevant outputs.
 - **On failure:** Notify with the error and details (e.g. failed job/step from `gh run view <RUN_ID>` or `gh run view <RUN_ID> --log-failed`).
