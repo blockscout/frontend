@@ -32,6 +32,5 @@
   "tac": "https://explorer.tac.build",
   "tac_spb": "https://spb.explorer.tac.build",
   "unichain_sepolia": "https://unichain-sepolia.blockscout.com",
-  "zilliqa": "https://zilliqa.blockscout.com",
   "zksync": "https://zksync.blockscout.com"
 }

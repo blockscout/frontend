@@ -17,7 +17,6 @@ import { TableCell } from 'src/toolkit/chakra/table';
 import { ADDRESS_REGEXP } from 'src/toolkit/utils/regexp';
 
 import SearchResultMetadataTag from '../SearchResultMetadataTag';
-import { getDisplayedAddressHash } from './displayed-address-hash';
 import { getEnsNamesCountLabel } from './ens-names-count';
 
 type AddressItem = SearchResultRowItemOfType<'address' | 'contract' | 'metadata_tag'>;
@@ -50,7 +49,7 @@ const SearchResultAddressNameCell = ({ data, name, searchTerm, shouldHighlightHa
   );
 };
 
-const SearchResultAddressCells = ({ data, searchTerm, addressFormat, onLinkClick }: SearchResultCellsProps<'address' | 'contract' | 'metadata_tag'>) => {
+const SearchResultAddressCells = ({ data, searchTerm, onLinkClick }: SearchResultCellsProps<'address' | 'contract' | 'metadata_tag'>) => {
   const shouldHighlightHash = ADDRESS_REGEXP.test(searchTerm);
   const addressName = data.name || data.ens_info?.name;
   const isMetadataTag = data.type === 'metadata_tag';
@@ -64,7 +63,6 @@ const SearchResultAddressCells = ({ data, searchTerm, addressFormat, onLinkClick
     is_contract: data.type === 'contract' || data.is_smart_contract_address,
     is_verified: data.is_smart_contract_verified,
   });
-  const hash = getDisplayedAddressHash({ hash: data.address_hash, filecoinRobustAddress: undefined, addressFormat });
 
   return (
     <>
@@ -86,7 +84,7 @@ const SearchResultAddressCells = ({ data, searchTerm, addressFormat, onLinkClick
       ) }
       { data.type === 'metadata_tag' && (
         <TableCell colSpan={ addressName ? 1 : 2 } verticalAlign="middle" textAlign="right">
-          <SearchResultMetadataTag metadata={ data.metadata } addressHash={ hash } searchTerm={ searchTerm }/>
+          <SearchResultMetadataTag metadata={ data.metadata } addressHash={ data.address_hash } searchTerm={ searchTerm }/>
         </TableCell>
       ) }
     </>

@@ -42,7 +42,6 @@ describe('getEditorData', () => {
     [ 'solidity', '/index.sol' ],
     [ 'vyper', '/index.vy' ],
     [ 'yul', '/index.yul' ],
-    [ 'scilla', '/index.scilla' ],
     [ 'stylus_rust', '/index.rs' ],
     [ 'geas', '/index.eas' ],
     [ null, '/index.sol' ],

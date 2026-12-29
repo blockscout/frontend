@@ -4,8 +4,6 @@ import React from 'react';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
-import { isBech32Address, fromBech32Address } from 'src/slices/address/utils/bech32';
-
 import multichainConfig from 'src/features/multichain/chains-config';
 import useQuickSearchQueryMultichain from 'src/features/multichain/hooks/useQuickSearchQueryMultichain';
 
@@ -21,7 +19,7 @@ export default function useQuickSearchQuery() {
   }, []);
 
   const mainQuery = useApiQuery('core:quick_search', {
-    queryParams: { q: isBech32Address(debouncedSearchTerm) ? fromBech32Address(debouncedSearchTerm) : debouncedSearchTerm },
+    queryParams: { q: debouncedSearchTerm },
     queryOptions: {
       enabled: debouncedSearchTerm.trim().length > 0 && !isMultichain,
     },

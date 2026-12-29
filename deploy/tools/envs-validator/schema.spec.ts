@@ -229,7 +229,7 @@ describe('single-chain schema', () => {
 
     it('rejects an unsupported validators chain type', () => {
       expect(getValidationErrors(schema, { ...REQUIRED, NEXT_PUBLIC_VALIDATORS_CHAIN_TYPE: 'duck' })).toEqual([
-        'NEXT_PUBLIC_VALIDATORS_CHAIN_TYPE: Invalid type: Expected ("stability" | "blackfort" | "zilliqa") but received "duck"',
+        'NEXT_PUBLIC_VALIDATORS_CHAIN_TYPE: Invalid type: Expected ("stability" | "blackfort") but received "duck"',
       ]);
     });
 

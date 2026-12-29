@@ -102,7 +102,7 @@ function getValidatorsItem(pathname: Route['pathname']): NavItem | null {
     text: 'Validators',
     nextRoute: { pathname: '/validators' as const },
     icon: 'navigation/validator',
-    isActive: pathname === '/validators' || pathname === '/validators/[id]',
+    isActive: pathname === '/validators',
   };
 }
 

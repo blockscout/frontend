@@ -397,11 +397,9 @@ describe('viewsSchema', () => {
       NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS: toEnvValue([ 'reorgs', 'uncles' ]),
       NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED: 'false',
       NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: 'gradient_avatar',
-      NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: toEnvValue([ 'base16' ]),
       NEXT_PUBLIC_VIEWS_ADDRESS_NATIVE_TOKEN_ADDRESS: '0x471EcE3750Da237f93B8E339c536989b8978a438',
       NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS: toEnvValue([ 'top_accounts' ]),
       NEXT_PUBLIC_VIEWS_CONTRACT_SOLIDITYSCAN_ENABLED: 'true',
-      NEXT_PUBLIC_VIEWS_CONTRACT_DECODED_BYTECODE_ENABLED: 'true',
       NEXT_PUBLIC_VIEWS_CONTRACT_EXTRA_VERIFICATION_METHODS: toEnvValue([ 'solidity-hardhat', 'solidity-foundry' ]),
       NEXT_PUBLIC_VIEWS_TX_HIDDEN_FIELDS: toEnvValue([ 'value', 'fee_currency', 'gas_price', 'tx_fee', 'gas_fees', 'burnt_fees' ]),
       NEXT_PUBLIC_VIEWS_TX_ADDITIONAL_FIELDS: toEnvValue([ 'fee_per_gas', 'set_max_gas_limit' ]),
@@ -420,7 +418,6 @@ describe('viewsSchema', () => {
   it.each([
     'NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED',
     'NEXT_PUBLIC_VIEWS_CONTRACT_SOLIDITYSCAN_ENABLED',
-    'NEXT_PUBLIC_VIEWS_CONTRACT_DECODED_BYTECODE_ENABLED',
     'NEXT_PUBLIC_VIEWS_TX_GROUPED_FEES',
     'NEXT_PUBLIC_INTERNAL_TXS_ENABLED',
     'NEXT_PUBLIC_VIEWS_TOKEN_SCAM_TOGGLE_ENABLED',
@@ -433,7 +430,6 @@ describe('viewsSchema', () => {
   it.each([
     [ 'NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS', '("base_fee" | "burnt_fees" | "total_reward" | "nonce" | "miner" | "L1_status" | "batch")' ],
     [ 'NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS', '("reorgs" | "uncles")' ],
-    [ 'NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT', '("base16" | "bech32")' ],
     [ 'NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS', '"top_accounts"' ],
     [
       'NEXT_PUBLIC_VIEWS_TX_HIDDEN_FIELDS',
@@ -452,27 +448,6 @@ describe('viewsSchema', () => {
     expect(getValidationErrors(viewsSchema, { NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: 'robohash' })).toEqual([
       picklistMessage('NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE', [ 'github', 'jazzicon', 'gradient_avatar', 'blockie', 'nouns' ], 'robohash'),
     ]);
-  });
-
-  describe('bech32 prefix', () => {
-    it('is accepted together with the bech32 address format', () => {
-      expect(getValidationErrors(viewsSchema, {
-        NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: toEnvValue([ 'base16', 'bech32' ]),
-        NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX: 'foo',
-      })).toEqual([]);
-    });
-
-    it('is required when the bech32 address format is enabled', () => {
-      expect(getValidationErrors(viewsSchema, { NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: toEnvValue([ 'base16', 'bech32' ]) })).toEqual([
-        'NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX is required when NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT contains "bech32"',
-      ]);
-    });
-
-    it('is rejected without the bech32 address format', () => {
-      expect(getValidationErrors(viewsSchema, { NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX: 'foo' })).toEqual([
-        'NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX is required if NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT contains "bech32"',
-      ]);
-    });
   });
 
   describe('native token address', () => {

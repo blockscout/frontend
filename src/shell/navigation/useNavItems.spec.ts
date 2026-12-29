@@ -326,7 +326,6 @@ describe('useNavItems', () => {
       [ '/epochs/[number]', [ 'Blockchain', 'Epochs' ], ALL_OPTIONAL_ITEMS ],
       [ '/accounts', [ 'Blockchain', 'Top accounts' ] ],
       [ '/validators', [ 'Blockchain', 'Validators' ], ALL_OPTIONAL_ITEMS ],
-      [ '/validators/[id]', [ 'Blockchain', 'Validators' ], ALL_OPTIONAL_ITEMS ],
       [ '/verified-contracts', [ 'Blockchain', 'Verified contracts' ] ],
       [ '/name-services', [ 'Blockchain', 'Name services lookup' ] ],
       [ '/name-services/domains/[name]', [ 'Blockchain', 'Name services lookup' ] ],

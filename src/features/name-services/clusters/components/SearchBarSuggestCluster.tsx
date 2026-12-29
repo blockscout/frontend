@@ -6,7 +6,6 @@ import React from 'react';
 import type { SearchResultCluster } from 'src/features/name-services/clusters/types/api';
 import type { ItemsProps } from 'src/slices/search/components/search-bar/SearchBarSuggest/types';
 
-import { toBech32Address } from 'src/slices/address/utils/bech32';
 import { isEvmAddress } from 'src/slices/address/utils/is-evm-address';
 
 import highlightText from 'src/shared/texts/highlight-text';
@@ -15,8 +14,8 @@ import { Truncate } from 'src/toolkit/components/truncation/Truncate';
 
 import ClusterIcon from './ClusterIcon';
 
-const SearchBarSuggestCluster = ({ data, searchTerm, addressFormat }: ItemsProps<SearchResultCluster>) => {
-  const hash = data.filecoin_robust_address || (addressFormat === 'bech32' ? toBech32Address(data.address_hash) : data.address_hash);
+const SearchBarSuggestCluster = ({ data, searchTerm }: ItemsProps<SearchResultCluster>) => {
+  const hash = data.filecoin_robust_address || data.address_hash;
   const isClickable = isEvmAddress(data.address_hash);
 
   const shouldShowTrailingSlash = searchTerm.trim().endsWith('/');

@@ -556,16 +556,6 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
     },
     og: OG_ROOT_PAGE,
   },
-  '/validators/[id]': {
-    metadata: {
-      title: {
-        'default': '%chain_name% validator %id% details',
-      },
-      description: {
-        'default': 'View %chain_name% validator %id% details, including blocks produced and performance.',
-      },
-    },
-  },
   '/epochs': {
     metadata: {
       title: {

@@ -158,16 +158,6 @@ export const CORE_API_MISC_RESOURCES = {
   validators_blackfort_counters: {
     path: '/api/v2/validators/blackfort/counters',
   },
-  validators_zilliqa: {
-    path: '/api/v2/validators/zilliqa',
-    filterFields: [],
-    paginated: true,
-  },
-  validator_zilliqa: {
-    path: '/api/v2/validators/zilliqa/:bls_public_key',
-    pathParams: [ 'bls_public_key' as const ],
-    filterFields: [],
-  },
 
   // BLOBS
   blob: {
@@ -288,8 +278,6 @@ R extends 'core:validators_stability' ? ValidatorsStabilityResponse :
 R extends 'core:validators_stability_counters' ? ValidatorsStabilityCountersResponse :
 R extends 'core:validators_blackfort' ? ValidatorsBlackfortResponse :
 R extends 'core:validators_blackfort_counters' ? ValidatorsBlackfortCountersResponse :
-R extends 'core:validators_zilliqa' ? paths['/api/v2/validators/zilliqa']['get'] :
-R extends 'core:validator_zilliqa' ? paths['/api/v2/validators/zilliqa/{bls_public_key}']['get'] :
 R extends 'core:epochs_celo' ? paths['/api/v2/celo/epochs']['get'] :
 R extends 'core:epoch_celo' ? paths['/api/v2/celo/epochs/{number}']['get'] :
 R extends 'core:epoch_celo_election_rewards' ? paths['/api/v2/celo/epochs/{number}/election-rewards/{type}']['get'] :

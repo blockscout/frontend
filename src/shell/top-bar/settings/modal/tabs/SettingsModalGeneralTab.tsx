@@ -7,7 +7,6 @@ import { useIsMobile } from 'src/toolkit/hooks/useIsMobile';
 
 import SettingsColorTheme from '../../fields/color-theme/SettingsColorTheme';
 import SettingsIdentIcon from '../../fields/ident-icon/SettingsIdentIcon';
-import SettingsAddressFormat from '../../fields/SettingsAddressFormat';
 import SettingsPoorReputationTokens from '../../fields/SettingsPoorReputationTokens';
 import SettingsScamTokens from '../../fields/SettingsScamTokens';
 import SettingsLocalTime from '../../fields/time-format/SettingsLocalTime';
@@ -22,7 +21,6 @@ const SettingsModalGeneralTab = () => {
       <VStack gap={ 6 } alignItems="stretch">
         <SettingsColorTheme variant="modal"/>
         <SettingsIdentIcon variant="modal"/>
-        <SettingsAddressFormat variant="modal"/>
         <SettingsScamTokens/>
         <SettingsPoorReputationTokens/>
         <SettingsLocalTime/>

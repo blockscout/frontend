@@ -1,5 +1,4 @@
 import { Box } from '@chakra-ui/react';
-import type { BrowserContext } from '@playwright/test';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -10,10 +9,6 @@ import * as implementationsMock from 'src/slices/address/mocks/implementations';
 
 import * as metadataMock from 'src/features/address-metadata/mocks/tags';
 
-import config from 'src/config';
-import * as cookies from 'src/shared/storage/cookies';
-
-import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
 import { test, expect } from 'playwright/lib';
 
 import AddressEntity from './AddressEntity';
@@ -302,22 +297,4 @@ test('hover', async({ page, render }) => {
   await expect(component.locator(`[data-hash="${ addressParamMock.hash }"]`)).toHaveClass(/address-entity_highlighted/);
 
   await expect(page).toHaveScreenshot();
-});
-
-const bech32test = test.extend<{ context: BrowserContext }>({
-  context: async({ context }, use) => {
-    context.addCookies([ { name: cookies.NAMES.ADDRESS_FORMAT, value: 'bech32', domain: config.app.host, path: '/' } ]);
-    use(context);
-  },
-});
-
-bech32test('bech32 format', async({ render, mockEnvs }) => {
-  await mockEnvs(ENVS_MAP.addressBech32Format);
-  const component = await render(
-    <AddressEntity
-      address={ addressParamMock.withoutName }
-    />,
-  );
-
-  await expect(component).toHaveScreenshot();
 });

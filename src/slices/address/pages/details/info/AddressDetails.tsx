@@ -21,7 +21,6 @@ import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
 
-import AddressAlternativeFormat from './AddressAlternativeFormat';
 import AddressBalance from './AddressBalance';
 import AddressCreator from './AddressCreator';
 import AddressDetailsCounterRow from './AddressDetailsCounterRow';
@@ -66,8 +65,6 @@ const AddressDetails = ({ addressQuery, countersQuery, isLoading }: Props) => {
         { data.celo?.account && (
           <AddressCeloAccount data={ data.celo.account } isLoading={ isLoading }/>
         ) }
-
-        <AddressAlternativeFormat isLoading={ isLoading } addressHash={ addressHash }/>
 
         <AddressDetailsFilecoin data={ data }/>
 

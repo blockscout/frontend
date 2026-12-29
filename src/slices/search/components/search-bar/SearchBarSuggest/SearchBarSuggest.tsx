@@ -9,8 +9,6 @@ import type { QuickSearchResultItem } from 'src/slices/search/types/client';
 
 import type { ResourceError } from 'src/api/resources';
 
-import { useSettingsContext } from 'src/shell/top-bar/settings/context';
-
 import { getScrolledCategoryId } from 'src/slices/search/utils/scrolled-category';
 import type { ApiCategory, Category, ItemsCategoriesMap } from 'src/slices/search/utils/search-categories';
 import { getItemCategory, getSearchCategories } from 'src/slices/search/utils/search-categories';
@@ -41,7 +39,6 @@ const SearchBarSuggest = ({ query, searchTerm, onItemClick }: Props) => {
 
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
   const marketplaceApps = useMarketplaceApps(searchTerm);
-  const settingsContext = useSettingsContext();
 
   const categoriesRefs = React.useRef<Array<HTMLParagraphElement>>([]);
 
@@ -214,7 +211,6 @@ const SearchBarSuggest = ({ query, searchTerm, onItemClick }: Props) => {
                     isMobile={ isMobile }
                     searchTerm={ searchTerm }
                     onClick={ onItemClick }
-                    addressFormat={ settingsContext?.addressFormat }
                   />
                 )) }
                 { cat.id === 'app' && itemsGroups[cat.id]?.map((item, index) =>

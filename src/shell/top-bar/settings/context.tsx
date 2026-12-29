@@ -2,8 +2,6 @@
 
 import React from 'react';
 
-import { ADDRESS_FORMATS, type AddressFormat } from 'src/slices/address/types/config';
-
 import { useAppContext } from 'src/shell/app/context';
 
 import * as cookies from 'src/shared/storage/cookies';
@@ -16,8 +14,6 @@ interface SettingsProviderProps {
 }
 
 interface TSettingsContext {
-  addressFormat: AddressFormat;
-  toggleAddressFormat: () => void;
   timeFormat: TimeFormat;
   toggleTimeFormat: () => void;
   isLocalTime: boolean;
@@ -30,11 +26,6 @@ export const SettingsContext = React.createContext<TSettingsContext | null>(null
 
 export function SettingsContextProvider({ children }: SettingsProviderProps) {
   const { cookies: appCookies } = useAppContext();
-  const initialAddressFormat = cookies.get(cookies.NAMES.ADDRESS_FORMAT, appCookies);
-
-  const [ addressFormat, setAddressFormat ] = React.useState<AddressFormat>(
-    initialAddressFormat && ADDRESS_FORMATS.includes(initialAddressFormat as AddressFormat) ? initialAddressFormat as AddressFormat : 'base16',
-  );
 
   const [ timeFormat, setTimeFormat ] = React.useState<TimeFormat>(
     cookies.get(cookies.NAMES.TIME_FORMAT, appCookies) as TimeFormat || 'relative',
@@ -45,12 +36,6 @@ export function SettingsContextProvider({ children }: SettingsProviderProps) {
   );
 
   const [ colorTheme, setColorTheme ] = React.useState<ColorThemeId>();
-
-  const toggleAddressFormat = React.useCallback(() => {
-    const nextValue = addressFormat === 'base16' ? 'bech32' : 'base16';
-    cookies.set(cookies.NAMES.ADDRESS_FORMAT, nextValue);
-    setAddressFormat(nextValue);
-  }, [ addressFormat ]);
 
   const toggleTimeFormat = React.useCallback(() => {
     const nextValue = timeFormat === 'relative' ? 'absolute' : 'relative';
@@ -66,8 +51,6 @@ export function SettingsContextProvider({ children }: SettingsProviderProps) {
 
   const value = React.useMemo(() => {
     return {
-      addressFormat,
-      toggleAddressFormat,
       timeFormat,
       toggleTimeFormat,
       isLocalTime,
@@ -75,7 +58,7 @@ export function SettingsContextProvider({ children }: SettingsProviderProps) {
       colorTheme,
       setColorTheme,
     };
-  }, [ addressFormat, toggleAddressFormat, timeFormat, toggleTimeFormat, isLocalTime, toggleIsLocalTime, colorTheme ]);
+  }, [ timeFormat, toggleTimeFormat, isLocalTime, toggleIsLocalTime, colorTheme ]);
 
   return (
     <SettingsContext.Provider value={ value }>

@@ -3,8 +3,6 @@
 
 import React from 'react';
 
-import type { AddressFormat } from 'src/slices/address/types/config';
-
 import * as addressParamMock from 'src/slices/address/mocks/address-param';
 import * as implementationsMock from 'src/slices/address/mocks/implementations';
 
@@ -73,61 +71,10 @@ describe('AddressEntity', () => {
       expect(queryCopy()).not.toBeNull();
     });
 
-    describe('with the bech32 address format', () => {
-      const renderBech32 = async(build: (parts: typeof AddressEntityParts) => React.ReactElement, addressFormat: AddressFormat = 'bech32') => {
-        await withEnvs(ENVS_MAP.addressBech32Format, async() => {
-          const { render } = await import('vitest/lib');
-          const { SettingsContext } = await import('src/shell/top-bar/settings/context');
-          const element = build(await import('./AddressEntity'));
-          const settings = {
-            addressFormat,
-            toggleAddressFormat: () => {},
-            timeFormat: 'relative' as const,
-            toggleTimeFormat: () => {},
-            isLocalTime: true,
-            toggleIsLocalTime: () => {},
-            colorTheme: undefined,
-            setColorTheme: () => {},
-          };
+    it('renders a container without an address', () => {
+      render(<AddressEntityParts.Container>x</AddressEntityParts.Container>);
 
-          render(<SettingsContext.Provider value={ settings }>{ element }</SettingsContext.Provider>);
-        });
-      };
-
-      it('shows and copies the bech32 form of the hash', async() => {
-        await renderBech32(({ 'default': Entity }) => <Entity address={ HASH } truncation="none"/>);
-
-        expect(screen.getByText(/^tom1/)).toBeTruthy();
-        expect(screen.queryByText(HASH)).toBeNull();
-      });
-
-      it('keeps the base16 hash while the base16 format is selected', async() => {
-        await renderBech32(({ 'default': Entity }) => <Entity address={ HASH } truncation="none"/>, 'base16');
-
-        expect(screen.getByText(HASH)).toBeTruthy();
-      });
-
-      it('keeps the base16 hash when noAltHash is set', async() => {
-        await renderBech32(({ 'default': Entity }) => <Entity address={ HASH } truncation="none" noAltHash/>);
-
-        expect(screen.getByText(HASH)).toBeTruthy();
-      });
-
-      it('shows a part-level address as given', async() => {
-        await renderBech32(({ Container, Content }) => (
-          <Container address={ HASH }>
-            <Content address={ HASH } truncation="none"/>
-          </Container>
-        ));
-
-        expect(screen.getByText(HASH)).toBeTruthy();
-      });
-
-      it('renders a container without an address', async() => {
-        await renderBech32(({ Container }) => <Container>x</Container>);
-
-        expect(screen.getByText('x')).toBeTruthy();
-      });
+      expect(screen.getByText('x')).toBeTruthy();
     });
 
     it('shows the filecoin robust address instead of the hash', () => {

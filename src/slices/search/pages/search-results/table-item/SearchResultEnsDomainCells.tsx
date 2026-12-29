@@ -15,13 +15,12 @@ import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { TableCell } from 'src/toolkit/chakra/table';
 
-import { getDisplayedAddressHash } from './displayed-address-hash';
 import { getEnsNamesCountLabel } from './ens-names-count';
 import SearchResultHashCell from './SearchResultHashCell';
 
-const SearchResultEnsDomainCells = ({ data, searchTerm, isLoading, addressFormat, onLinkClick }: SearchResultCellsProps<'ens_domain'>) => {
+const SearchResultEnsDomainCells = ({ data, searchTerm, isLoading, onLinkClick }: SearchResultCellsProps<'ens_domain'>) => {
   const expiresText = data.ens_info?.expiry_date ? ` expires ${ dayjs(data.ens_info.expiry_date).fromNow() }` : '';
-  const hash = getDisplayedAddressHash({ hash: data.address_hash, filecoinRobustAddress: data.filecoin_robust_address, addressFormat });
+  const hash = data.filecoin_robust_address || data.address_hash;
   const href = data.address_hash ?
     route({ pathname: '/address/[hash]', query: { hash: data.address_hash } }) :
     route({ pathname: '/name-services/domains/[name]', query: { name: data.ens_info.name } });

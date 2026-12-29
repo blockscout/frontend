@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import type { AddressFormat, AddressViewId, IdenticonType } from 'src/slices/address/types/config';
-import { ADDRESS_FORMATS, ADDRESS_VIEWS_IDS, IDENTICON_TYPES } from 'src/slices/address/types/config';
+import type { AddressViewId, IdenticonType } from 'src/slices/address/types/config';
+import { ADDRESS_VIEWS_IDS, IDENTICON_TYPES } from 'src/slices/address/types/config';
 
 import { getEnvValue, parseEnvJson } from 'src/config/utils/envs';
 
@@ -9,28 +9,6 @@ const identiconType: IdenticonType = (() => {
   const value = getEnvValue('NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE');
 
   return IDENTICON_TYPES.find((type) => value === type) || 'blockie';
-})();
-
-const formats: Array<AddressFormat> = (() => {
-  const value = (parseEnvJson<Array<AddressFormat>>(getEnvValue('NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT')) || [])
-    .filter((format) => ADDRESS_FORMATS.includes(format));
-
-  if (value.length === 0) {
-    return [ 'base16' ];
-  }
-
-  return value;
-})();
-
-const bech32Prefix = (() => {
-  const value = getEnvValue('NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX');
-
-  if (!value || !formats.includes('bech32')) {
-    return undefined;
-  }
-
-  // these are the limits of the bech32 prefix - https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki#bech32
-  return value.length >= 1 && value.length <= 83 ? value : undefined;
 })();
 
 const hiddenViews = (() => {
@@ -50,10 +28,6 @@ const hiddenViews = (() => {
 
 const config = Object.freeze({
   identiconType,
-  hashFormat: {
-    availableFormats: formats,
-    bech32Prefix,
-  },
   hiddenViews,
   nativeTokenAddress: getEnvValue('NEXT_PUBLIC_VIEWS_ADDRESS_NATIVE_TOKEN_ADDRESS'),
 });

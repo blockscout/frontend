@@ -17,12 +17,11 @@ import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { TableCell } from 'src/toolkit/chakra/table';
 
-import { getDisplayedAddressHash } from './displayed-address-hash';
 import SearchResultHashCell from './SearchResultHashCell';
 
-const SearchResultTokenCells = ({ data, searchTerm, isLoading, addressFormat, onLinkClick }: SearchResultCellsProps<'token'>) => {
+const SearchResultTokenCells = ({ data, searchTerm, isLoading, onLinkClick }: SearchResultCellsProps<'token'>) => {
   const name = data.name + (data.symbol ? ` (${ data.symbol })` : '');
-  const hash = getDisplayedAddressHash({ hash: data.address_hash, filecoinRobustAddress: data.filecoin_robust_address, addressFormat });
+  const hash = data.filecoin_robust_address || data.address_hash;
   const isFungible = isFungibleTokenType(data.token_type);
 
   return (

@@ -284,22 +284,6 @@ function shibariumChainSection(): string | undefined {
     ` : undefined;
 }
 
-function zilliqaChainSection(): string | undefined {
-  return validatorsFeature.isEnabled && validatorsFeature.chainType === 'zilliqa' ? `
-        ### Validators list:
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/validators/zilliqa'
-        \`\`\`
-
-        ### Validator Info:
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/validators/zilliqa/{validator_public_key}'
-        \`\`\`
-    ` : undefined;
-}
-
 function stabilityChainSection(): string | undefined {
   return validatorsFeature.isEnabled && validatorsFeature.chainType === 'stability' ? `
         ### Validators list:
@@ -319,7 +303,6 @@ function chainSpecificSection(): string {
     zksyncChainSection(),
     tacChainSection(),
     scrollChainSection(),
-    zilliqaChainSection(),
     stabilityChainSection(),
     shibariumChainSection(),
   ].filter(Boolean);

@@ -13,7 +13,6 @@ import PageTitle from 'src/shell/page/title/PageTitle';
 
 import useAddressCountersQuery from 'src/slices/address/hooks/useAddressCountersQuery';
 import useAddressQuery from 'src/slices/address/hooks/useAddressQuery';
-import useCheckAddressFormat from 'src/slices/address/hooks/useCheckAddressFormat';
 import AddressPageTitleSecondRow from 'src/slices/address/pages/details/AddressPageTitleSecondRow';
 import AddressBlocksValidated from 'src/slices/address/pages/details/blocks-validated/AddressBlocksValidated';
 import AddressCoinBalance from 'src/slices/address/pages/details/coin-balance/AddressCoinBalance';
@@ -70,11 +69,10 @@ const AddressPageContent = () => {
   const hash = getQueryParamString(router.query.hash);
 
   const checkDomainName = useCheckDomainNameParam(hash);
-  const checkAddressFormat = useCheckAddressFormat(hash);
 
   useEtherscanRedirects();
 
-  const areQueriesEnabled = !checkDomainName && !checkAddressFormat;
+  const areQueriesEnabled = !checkDomainName;
   const addressQuery = useAddressQuery({ hash, isEnabled: areQueriesEnabled });
 
   const addressTabsCountersQuery = useApiQuery('core:address_tabs_counters', {

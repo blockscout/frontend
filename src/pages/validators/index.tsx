@@ -19,10 +19,6 @@ const Validators = dynamic(() => {
     return import('src/features/chain-variants/blackfort/pages/validator-index/ValidatorsBlackfort');
   }
 
-  if (validatorsFeature.isEnabled && validatorsFeature.chainType === 'zilliqa') {
-    return import('src/features/chain-variants/zilliqa/pages/validator-index/ValidatorsZilliqa');
-  }
-
   throw new Error('Validators feature is not enabled.');
 }, { ssr: false });
 

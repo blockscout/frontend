@@ -9,7 +9,6 @@ import type { schemas } from '@blockscout/api-types';
 import type * as multichain from 'src/features/multichain/types/client';
 import { isFungibleTokenType } from 'src/slices/token/utils/token-types';
 
-import { toBech32Address } from 'src/slices/address/utils/bech32';
 import ContractCertifiedLabel from 'src/slices/contract/components/ContractCertifiedLabel';
 import * as TokenEntity from 'src/slices/token/components/entity/TokenEntity';
 
@@ -21,16 +20,11 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
 
 const SearchBarSuggestToken =
-  ({ data, isMobile, searchTerm, addressFormat, chainInfo }: ItemsProps<schemas['SearchResultToken'] | multichain.QuickSearchResultToken>) => {
+  ({ data, isMobile, searchTerm, chainInfo }: ItemsProps<schemas['SearchResultToken'] | multichain.QuickSearchResultToken>) => {
     const icon = <TokenEntity.Icon token={{ ...data, type: data.token_type }} chain={ chainInfo }/>;
     const verifiedIcon = <SpriteIcon name="certified" boxSize={ 4 } color="green.500" ml={ 1 } flexShrink={ 0 }/>;
     const certifiedIcon = <ContractCertifiedLabel iconSize={ 4 } boxSize={ 4 } ml={ 1 } flexShrink={ 0 }/>;
-    const hash = (() => {
-      if ('filecoin_robust_address' in data && data.filecoin_robust_address) {
-        return data.filecoin_robust_address;
-      }
-      return addressFormat === 'bech32' ? toBech32Address(data.address_hash) : data.address_hash;
-    })();
+    const hash = ('filecoin_robust_address' in data && data.filecoin_robust_address) || data.address_hash;
 
     const isVerified = (() => {
       if ('chain_infos' in data) {

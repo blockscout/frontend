@@ -7,7 +7,6 @@ import React, { useCallback } from 'react';
 import type { schemas } from '@blockscout/api-types';
 import { isConfidentialTokenType, isFungibleTokenType } from 'src/slices/token/utils/token-types';
 
-import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import type { TokenTabs } from 'src/slices/token/pages/details/Token';
 import { formatUiMultiplier, getUiMultiplier } from 'src/slices/token/utils/ui-multiplier';
 
@@ -82,7 +81,6 @@ const TokenDetails = ({ data, counters, isLoading, isLoadingCounters, address3rd
     decimals,
     symbol,
     type,
-    zilliqa,
   } = data || {};
 
   const multiplier = getUiMultiplier(data, multichainContext?.chain?.app_config);
@@ -90,22 +88,6 @@ const TokenDetails = ({ data, counters, isLoading, isLoadingCounters, address3rd
 
   return (
     <DetailedInfo.Container>
-      { zilliqa?.zrc2_address_hash && (
-        <>
-          <DetailedInfo.ItemLabel
-            hint="ZRC-2 address of the token"
-            isLoading={ isLoading }
-          >
-            ZRC-2 Address
-          </DetailedInfo.ItemLabel>
-          <DetailedInfo.ItemValue>
-            <Skeleton loading={ isLoading } display="inline-block">
-              <AddressEntity address={{ hash: zilliqa.zrc2_address_hash }} isLoading={ isLoading }/>
-            </Skeleton>
-          </DetailedInfo.ItemValue>
-        </>
-      ) }
-
       { exchangeRate && (
         <>
           <DetailedInfo.ItemLabel

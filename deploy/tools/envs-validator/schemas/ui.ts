@@ -6,8 +6,7 @@ import type { AlternativeExplorer } from 'src/features/alternative-explorers/typ
 import type { CustomLink, CustomLinksGroup } from 'src/shell/footer/types';
 import { NETWORK_GROUPS } from 'src/shell/top-bar/chain-menu/types';
 import type { FeaturedNetwork } from 'src/shell/top-bar/chain-menu/types';
-import type { AddressFormat } from 'src/slices/address/types/config';
-import { ADDRESS_FORMATS, ADDRESS_VIEWS_IDS, IDENTICON_TYPES } from 'src/slices/address/types/config';
+import { ADDRESS_VIEWS_IDS, IDENTICON_TYPES } from 'src/slices/address/types/config';
 import { BLOCK_FIELDS_IDS, BLOCK_VIEWS_IDS } from 'src/slices/block/types/config';
 import type { ContractCodeIde } from 'src/slices/contract/types/config';
 import { SMART_CONTRACT_EXTRA_VERIFICATION_METHODS } from 'src/slices/contract/types/config';
@@ -21,7 +20,7 @@ import { COLOR_THEME_IDS, COLOR_THEMES, SYSTEM_COLOR_THEME_ID, coversBothColorMo
 
 import * as regexp from 'src/toolkit/utils/regexp';
 
-import { companionRule, envBoolean, envHtmlList, envJson, envJsonFile, envUrl, requiredIf, requires } from '../utils';
+import { companionRule, envBoolean, envHtmlList, envJson, envJsonFile, envUrl, requires } from '../utils';
 import { colorThemeOverridesSchema } from './colorThemeOverrides';
 
 const requiredString = () => v.pipe(v.string(), v.nonEmpty());
@@ -231,45 +230,29 @@ const nftMarketplaceSchema: v.GenericSchema<NftMarketplaceItem> = v.object({
   logo_url: requiredUrl(),
 });
 
-const BECH32_PREFIX_MAX_LENGTH = 83;
 const ADDRESS_LENGTH = 42;
 
-const hasBech32Format = (value: unknown) => Array.isArray(value) && (value as Array<AddressFormat>).includes('bech32');
-
-export const viewsSchema = v.pipe(
-  v.object({
-    NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS: v.optional(envJson(v.array(v.picklist(BLOCK_FIELDS_IDS)))),
-    NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(BLOCK_VIEWS_IDS)))),
-    NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED: v.optional(envBoolean()),
-    NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: v.optional(v.picklist(IDENTICON_TYPES)),
-    NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: v.optional(envJson(v.array(v.picklist(ADDRESS_FORMATS)))),
-    NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX: v.optional(v.pipe(v.string(), v.nonEmpty(), v.maxLength(BECH32_PREFIX_MAX_LENGTH))),
-    NEXT_PUBLIC_VIEWS_ADDRESS_NATIVE_TOKEN_ADDRESS: v.optional(v.pipe(v.string(), v.length(ADDRESS_LENGTH), v.regex(regexp.HEX_REGEXP_WITH_0X))),
-    NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(ADDRESS_VIEWS_IDS)))),
-    NEXT_PUBLIC_VIEWS_CONTRACT_SOLIDITYSCAN_ENABLED: v.optional(envBoolean()),
-    NEXT_PUBLIC_VIEWS_CONTRACT_DECODED_BYTECODE_ENABLED: v.optional(envBoolean()),
-    NEXT_PUBLIC_VIEWS_CONTRACT_EXTRA_VERIFICATION_METHODS: v.optional(v.union([
-      v.literal('none'),
-      envJson(v.array(v.picklist(SMART_CONTRACT_EXTRA_VERIFICATION_METHODS))),
-    ])),
-    NEXT_PUBLIC_VIEWS_TX_HIDDEN_FIELDS: v.optional(envJson(v.array(v.picklist(TX_FIELDS_IDS)))),
-    NEXT_PUBLIC_VIEWS_TX_ADDITIONAL_FIELDS: v.optional(envJson(v.array(v.picklist(TX_ADDITIONAL_FIELDS_IDS)))),
-    NEXT_PUBLIC_VIEWS_TX_GROUPED_FEES: v.optional(envBoolean()),
-    NEXT_PUBLIC_VIEWS_TX_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(TX_VIEWS_IDS)))),
-    NEXT_PUBLIC_INTERNAL_TXS_ENABLED: v.optional(envBoolean()),
-    NEXT_PUBLIC_VIEWS_NFT_MARKETPLACES: v.optional(envJson(v.array(nftMarketplaceSchema))),
-    NEXT_PUBLIC_VIEWS_TOKEN_SCAM_TOGGLE_ENABLED: v.optional(envBoolean()),
-    NEXT_PUBLIC_HELIA_VERIFIED_FETCH_ENABLED: v.optional(envBoolean()),
-    NEXT_PUBLIC_NETWORK_EXPLORERS: v.optional(envJson(v.array(networkExplorerSchema))),
-    NEXT_PUBLIC_CONTRACT_CODE_IDES: v.optional(envJson(v.array(contractCodeIdeSchema))),
-    NEXT_PUBLIC_HAS_CONTRACT_AUDIT_REPORTS: v.optional(envBoolean()),
-  }),
-  requires('NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX', 'NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT', {
-    when: hasBech32Format,
-    message: 'NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX is required if NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT contains "bech32"',
-  }),
-  requiredIf('NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX', 'NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT', {
-    when: hasBech32Format,
-    message: 'NEXT_PUBLIC_VIEWS_ADDRESS_BECH_32_PREFIX is required when NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT contains "bech32"',
-  }),
-);
+export const viewsSchema = v.object({
+  NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_FIELDS: v.optional(envJson(v.array(v.picklist(BLOCK_FIELDS_IDS)))),
+  NEXT_PUBLIC_VIEWS_BLOCK_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(BLOCK_VIEWS_IDS)))),
+  NEXT_PUBLIC_VIEWS_BLOCK_PENDING_UPDATE_ALERT_ENABLED: v.optional(envBoolean()),
+  NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: v.optional(v.picklist(IDENTICON_TYPES)),
+  NEXT_PUBLIC_VIEWS_ADDRESS_NATIVE_TOKEN_ADDRESS: v.optional(v.pipe(v.string(), v.length(ADDRESS_LENGTH), v.regex(regexp.HEX_REGEXP_WITH_0X))),
+  NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(ADDRESS_VIEWS_IDS)))),
+  NEXT_PUBLIC_VIEWS_CONTRACT_SOLIDITYSCAN_ENABLED: v.optional(envBoolean()),
+  NEXT_PUBLIC_VIEWS_CONTRACT_EXTRA_VERIFICATION_METHODS: v.optional(v.union([
+    v.literal('none'),
+    envJson(v.array(v.picklist(SMART_CONTRACT_EXTRA_VERIFICATION_METHODS))),
+  ])),
+  NEXT_PUBLIC_VIEWS_TX_HIDDEN_FIELDS: v.optional(envJson(v.array(v.picklist(TX_FIELDS_IDS)))),
+  NEXT_PUBLIC_VIEWS_TX_ADDITIONAL_FIELDS: v.optional(envJson(v.array(v.picklist(TX_ADDITIONAL_FIELDS_IDS)))),
+  NEXT_PUBLIC_VIEWS_TX_GROUPED_FEES: v.optional(envBoolean()),
+  NEXT_PUBLIC_VIEWS_TX_HIDDEN_VIEWS: v.optional(envJson(v.array(v.picklist(TX_VIEWS_IDS)))),
+  NEXT_PUBLIC_INTERNAL_TXS_ENABLED: v.optional(envBoolean()),
+  NEXT_PUBLIC_VIEWS_NFT_MARKETPLACES: v.optional(envJson(v.array(nftMarketplaceSchema))),
+  NEXT_PUBLIC_VIEWS_TOKEN_SCAM_TOGGLE_ENABLED: v.optional(envBoolean()),
+  NEXT_PUBLIC_HELIA_VERIFIED_FETCH_ENABLED: v.optional(envBoolean()),
+  NEXT_PUBLIC_NETWORK_EXPLORERS: v.optional(envJson(v.array(networkExplorerSchema))),
+  NEXT_PUBLIC_CONTRACT_CODE_IDES: v.optional(envJson(v.array(contractCodeIdeSchema))),
+  NEXT_PUBLIC_HAS_CONTRACT_AUDIT_REPORTS: v.optional(envBoolean()),
+});

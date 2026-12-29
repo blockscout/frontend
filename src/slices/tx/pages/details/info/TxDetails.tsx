@@ -208,7 +208,7 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
           Raw input
         </DetailedInfo.ItemLabel>
         <DetailedInfo.ItemValue>
-          <RawInputData hex={ data.raw_input } defaultDataType={ data.zilliqa?.is_scilla ? 'UTF-8' : 'Hex' }/>
+          <RawInputData hex={ data.raw_input }/>
         </DetailedInfo.ItemValue>
 
         { data.decoded_input && (

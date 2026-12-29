@@ -141,15 +141,6 @@ export const validators: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
-export const validatorDetails: Guard = (chainConfig: typeof config) => async() => {
-  const feature = chainConfig.features.validators;
-  if (!feature.isEnabled || feature.chainType !== 'zilliqa') {
-    return {
-      notFound: true,
-    };
-  }
-};
-
 export const gasTracker: Guard = (chainConfig: typeof config) => async() => {
   if (!chainConfig.features.gasTracker.isEnabled) {
     return {

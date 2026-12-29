@@ -26,7 +26,6 @@ import addExternalLibraryWarningDecoration from './utils/addExternalLibraryWarni
 import addFileImportDecorations from './utils/addFileImportDecorations';
 import addMainContractCodeDecoration from './utils/addMainContractCodeDecoration';
 import { defGeas, configGeas } from './utils/defGeas';
-import { defScilla, configScilla } from './utils/defScilla';
 import { FILE_NAVIGATION_HEIGHT } from './utils/file-navigation-size';
 import { findImportedFileIndex } from './utils/find-imported-file-index';
 import { getImportLinkPath } from './utils/get-import-link-path';
@@ -101,8 +100,6 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
         return 'json';
       case 'solidity':
         return 'sol';
-      case 'scilla':
-        return 'scilla';
       case 'stylus_rust':
         return 'rust';
       case 'geas':
@@ -132,12 +129,6 @@ const CodeEditor = ({ data, hasFileNavigation, isTreePossible, remappings, libra
     monaco.editor.defineTheme('blockscout-light', themes.light);
     monaco.editor.defineTheme('blockscout-dark', themes.dark);
     monaco.editor.setTheme(colorMode === 'light' ? 'blockscout-light' : 'blockscout-dark');
-
-    if (editorLanguage === 'scilla') {
-      monaco.languages.register({ id: editorLanguage });
-      monaco.languages.setMonarchTokensProvider(editorLanguage, defScilla);
-      monaco.languages.setLanguageConfiguration(editorLanguage, configScilla);
-    }
 
     if (editorLanguage === 'geas') {
       monaco.languages.register({ id: editorLanguage });

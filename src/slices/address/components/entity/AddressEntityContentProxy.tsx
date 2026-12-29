@@ -13,13 +13,12 @@ import AddressEntity from './AddressEntity';
 
 interface Props extends Omit<ContentBaseProps, 'text'> {
   address: AddressProp;
-  altHash: string | undefined;
 }
 
 const MAX_IMPLEMENTATION_COLUMNS = 3;
 const TOOLTIP_MAX_WIDTH = { base: 'calc(100vw - 8px)', lg: '410px' };
 
-const AddressEntityContentProxy = ({ address, altHash, tooltipContentAfter, tooltipInteractive, ...props }: Props) => {
+const AddressEntityContentProxy = ({ address, tooltipContentAfter, tooltipInteractive, ...props }: Props) => {
   const implementations = address.implementations;
 
   if (!implementations || implementations.length === 0) {
@@ -76,7 +75,7 @@ const AddressEntityContentProxy = ({ address, altHash, tooltipContentAfter, tool
         <EntityBase.Content
           { ...props }
           truncation={ displayedName ? 'tail' : props.truncation }
-          text={ displayedName || altHash || address.hash }
+          text={ displayedName || address.hash }
           noTooltip
         />
       </Box>

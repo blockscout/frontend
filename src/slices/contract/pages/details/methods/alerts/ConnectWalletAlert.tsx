@@ -52,7 +52,6 @@ const ConnectWalletAlert = ({ isLoading }: Props) => {
           address={{ hash: web3Wallet.address || '' }}
           truncation={ isMobile ? 'constant' : 'dynamic' }
           fontWeight={ 600 }
-          noAltHash
           noLink
           noCopy
         />

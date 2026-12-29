@@ -57,7 +57,6 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/name-services/domains/[name]': 'Domain details',
   '/name-services/clusters/[name]': 'Cluster details',
   '/validators': 'Validators list',
-  '/validators/[id]': 'Validator details',
   '/epochs': 'Epochs',
   '/epochs/[number]': 'Epoch details',
   '/gas-tracker': 'Gas tracker',

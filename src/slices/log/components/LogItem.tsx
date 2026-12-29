@@ -10,7 +10,6 @@ import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 
-import type { DataType } from 'src/shared/data/RawInputData';
 import DetailedInfoTimestamp from 'src/shared/detailed-info/DetailedInfoTimestamp';
 import { route } from 'src/shared/router/routes';
 
@@ -31,7 +30,6 @@ const EMPTY_HEX = '0x';
 interface Props {
   data: schemas['Log'];
   isLoading?: boolean;
-  defaultDataType?: DataType;
   chainData?: ClusterChainConfig;
   type: 'address' | 'transaction';
 }
@@ -50,7 +48,6 @@ const LogItem = ({
   data,
   type,
   isLoading,
-  defaultDataType,
   chainData,
 }: Props) => {
 
@@ -147,7 +144,7 @@ const LogItem = ({
       { hasData && (
         <>
           <RowHeader isLoading={ isLoading }>Data</RowHeader>
-          <LogItemData hex={ data.data } abiInputs={ abiInputs } isLoading={ isLoading } defaultDataType={ defaultDataType }/>
+          <LogItemData hex={ data.data } abiInputs={ abiInputs } isLoading={ isLoading }/>
         </>
       ) }
     </Grid>

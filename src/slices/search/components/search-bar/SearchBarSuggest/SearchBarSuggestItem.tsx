@@ -2,7 +2,6 @@
 
 import React from 'react';
 
-import type { AddressFormat } from 'src/slices/address/types/config';
 import type { QuickSearchResultItem } from 'src/slices/search/types/client';
 
 import { isEvmAddress } from 'src/slices/address/utils/is-evm-address';
@@ -29,10 +28,9 @@ interface Props {
   isMobile: boolean | undefined;
   searchTerm: string;
   onClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
-  addressFormat?: AddressFormat;
 }
 
-const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressFormat }: Props) => {
+const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick }: Props) => {
 
   const chainInfo = React.useMemo(() => {
     const clusterConfig = multichainConfig();
@@ -49,7 +47,6 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
             data={ data }
             searchTerm={ searchTerm }
             isMobile={ isMobile }
-            addressFormat={ addressFormat }
             chainInfo={ chainInfo }
           />
         );
@@ -62,7 +59,6 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
             data={ data }
             searchTerm={ searchTerm }
             isMobile={ isMobile }
-            addressFormat={ addressFormat }
             chainInfo={ chainInfo }
           />
         );
@@ -73,7 +69,6 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
             data={ data }
             searchTerm={ searchTerm }
             isMobile={ isMobile }
-            addressFormat={ addressFormat }
           />
         );
       }
@@ -90,13 +85,13 @@ const SearchBarSuggestItem = ({ data, isMobile, searchTerm, onClick, addressForm
         return <SearchBarSuggestBlob data={ data } searchTerm={ searchTerm }/>;
       }
       case 'ens_domain': {
-        return <SearchBarSuggestDomain data={ data } searchTerm={ searchTerm } isMobile={ isMobile } addressFormat={ addressFormat }/>;
+        return <SearchBarSuggestDomain data={ data } searchTerm={ searchTerm } isMobile={ isMobile }/>;
       }
       case 'cluster': {
-        return <SearchBarSuggestCluster data={ data } searchTerm={ searchTerm } isMobile={ isMobile } addressFormat={ addressFormat }/>;
+        return <SearchBarSuggestCluster data={ data } searchTerm={ searchTerm } isMobile={ isMobile }/>;
       }
       case 'tac_operation': {
-        return <SearchBarSuggestTacOperation data={ data } searchTerm={ searchTerm } isMobile={ isMobile } addressFormat={ addressFormat }/>;
+        return <SearchBarSuggestTacOperation data={ data } searchTerm={ searchTerm } isMobile={ isMobile }/>;
       }
     }
   })();

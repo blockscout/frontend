@@ -134,7 +134,6 @@ export const singleChainConfig: Record<string, string> = {
   NEXT_PUBLIC_PRO_API_SUPPORTED: 'true',
   NEXT_PUBLIC_USE_NEXT_JS_PROXY: 'false',
   NEXT_PUBLIC_VIEWS_ADDRESS_IDENTICON_TYPE: 'gradient_avatar',
-  NEXT_PUBLIC_VIEWS_ADDRESS_FORMAT: toEnvValue([ 'base16' ]),
   NEXT_PUBLIC_VIEWS_ADDRESS_HIDDEN_VIEWS: toEnvValue([ 'top_accounts' ]),
   NEXT_PUBLIC_VIEWS_ADDRESS_NATIVE_TOKEN_ADDRESS: '0x471EcE3750Da237f93B8E339c536989b8978a438',
   NEXT_PUBLIC_VIEWS_CONTRACT_EXTRA_VERIFICATION_METHODS: toEnvValue([ 'solidity-hardhat', 'solidity-foundry' ]),
