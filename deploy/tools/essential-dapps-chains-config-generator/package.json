@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "es-toolkit": "1.54.0",
-    "viem": "2.58.13"
+    "viem": "2.58.15"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
