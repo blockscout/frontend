@@ -292,7 +292,6 @@ export function getBlockchainNavItems(pathname: Route['pathname']): Array<NavIte
   switch (getFeaturePayload(config.features.rollup)?.type) {
     case 'optimistic':
     case 'arbitrum':
-    case 'scroll':
       return getOptimisticStackColumns(pathname);
     case 'shibarium':
       return getShibariumColumns(pathname);

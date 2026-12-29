@@ -25,8 +25,6 @@ import TxDetailsWithdrawalStatusArbitrum from 'src/features/rollup/arbitrum/page
 import TxDetailsOptimismL1Fees from 'src/features/rollup/optimism/pages/tx/TxDetailsOptimismL1Fees';
 import TxDetailsOptimismOperatorFee from 'src/features/rollup/optimism/pages/tx/TxDetailsOptimismOperatorFee';
 import TxDetailsOptimismWithdrawals from 'src/features/rollup/optimism/pages/tx/TxDetailsOptimismWithdrawals';
-import TxDetailsScrollL1GasUsed from 'src/features/rollup/scroll/pages/tx/TxDetailsScrollL1GasUsed';
-import TxInfoScrollFees from 'src/features/rollup/scroll/pages/tx/TxInfoScrollFees';
 import ZkSyncL2TxnBatchHashesInfo from 'src/features/rollup/zk-sync/pages/batch-details/ZkSyncL2TxnBatchHashesInfo';
 import TxDetailsZkSyncBatch from 'src/features/rollup/zk-sync/pages/tx/TxDetailsZkSyncBatch';
 import TxDetailsZkSyncStatus from 'src/features/rollup/zk-sync/pages/tx/TxDetailsZkSyncStatus';
@@ -171,15 +169,11 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
       <TxDetailsArbitrumGasUsed data={ data } isLoading={ isLoading }/>
 
-      <TxDetailsScrollL1GasUsed data={ data } isLoading={ isLoading }/>
-
       <TxDetailsGasFees data={ data } isLoading={ isLoading }/>
 
       <TxDetailsBurntFees data={ data } isLoading={ isLoading }/>
 
       <TxDetailsOptimismL1Fees data={ data } isLoading={ isLoading }/>
-
-      <TxInfoScrollFees data={ data } isLoading={ isLoading }/>
 
       <CollapsibleDetails
         id="CollapsibleDetails__tx-details"
@@ -197,7 +191,7 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
         <TxDetailsBlobFees data={ data } isLoading={ isLoading }/>
 
-        <TxDetailsOther nonce={ data.nonce } type={ data.type } position={ data.position } queueIndex={ data.scroll?.queue_index }/>
+        <TxDetailsOther nonce={ data.nonce } type={ data.type } position={ data.position }/>
 
         <TxDetailsEden data={ data } isLoading={ isLoading }/>
 

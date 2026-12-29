@@ -166,11 +166,6 @@ describe('useNavItems', () => {
         [ 'Blocks', 'Txn batches' ],
         ROLLUP_ACCOUNTS_COLUMN,
       ] ],
-      [ 'a scroll rollup', ENVS_MAP.scrollRollup, [
-        ROLLUP_TXS_COLUMN,
-        [ 'Blocks', 'Txn batches' ],
-        ROLLUP_ACCOUNTS_COLUMN,
-      ] ],
       [ 'a shibarium rollup', ENVS_MAP.shibariumRollup, [
         ROLLUP_TXS_COLUMN,
         [ 'Blocks', 'Top accounts', 'Verified contracts', 'Name services lookup' ],

@@ -24,10 +24,6 @@ const Withdrawals = dynamic(() => {
     return import('src/features/rollup/shibarium/pages/withdrawals/ShibariumWithdrawals');
   }
 
-  if (rollupFeature.isEnabled && rollupFeature.type === 'scroll') {
-    return import('src/features/rollup/scroll/pages/withdrawals/ScrollL2Withdrawals');
-  }
-
   if (beaconChainFeature.isEnabled) {
     return import('src/features/chain-variants/beacon-chain/pages/withdrawals/BeaconChainWithdrawals');
   }

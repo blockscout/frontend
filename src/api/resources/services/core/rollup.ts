@@ -154,48 +154,6 @@ export const CORE_API_ROLLUP_RESOURCES = {
   shibarium_withdrawals_count: {
     path: '/api/v2/shibarium/withdrawals/count',
   },
-
-  // SCROLL
-  scroll_l2_deposits: {
-    path: '/api/v2/scroll/deposits',
-    filterFields: [],
-    paginated: true,
-  },
-  scroll_l2_deposits_count: {
-    path: '/api/v2/scroll/deposits/count',
-  },
-  scroll_l2_withdrawals: {
-    path: '/api/v2/scroll/withdrawals',
-    filterFields: [],
-    paginated: true,
-  },
-  scroll_l2_withdrawals_count: {
-    path: '/api/v2/scroll/withdrawals/count',
-  },
-  scroll_l2_txn_batches: {
-    path: '/api/v2/scroll/batches',
-    filterFields: [],
-    paginated: true,
-  },
-  scroll_l2_txn_batches_count: {
-    path: '/api/v2/scroll/batches/count',
-  },
-  scroll_l2_txn_batch: {
-    path: '/api/v2/scroll/batches/:number',
-    pathParams: [ 'number' as const ],
-  },
-  scroll_l2_txn_batch_txs: {
-    path: '/api/v2/transactions/scroll-batch/:number',
-    pathParams: [ 'number' as const ],
-    filterFields: [],
-    paginated: true,
-  },
-  scroll_l2_txn_batch_blocks: {
-    path: '/api/v2/blocks/scroll-batch/:number',
-    pathParams: [ 'number' as const ],
-    filterFields: [],
-    paginated: true,
-  },
 } satisfies Record<string, ApiResource>;
 
 export type CoreApiRollupResourceName = `core:${ keyof typeof CORE_API_ROLLUP_RESOURCES }`;
@@ -234,15 +192,6 @@ R extends 'core:zksync_l2_txn_batches' ? ZkSyncBatchesResponse :
 R extends 'core:zksync_l2_txn_batches_count' ? number :
 R extends 'core:zksync_l2_txn_batch' ? ZkSyncBatch :
 R extends 'core:zksync_l2_txn_batch_txs' ? paths['/api/v2/transactions/zksync-batch/{batch_number_param}']['get'] :
-R extends 'core:scroll_l2_txn_batch_txs' ? paths['/api/v2/transactions/scroll-batch/{batch_number_param}']['get'] :
-R extends 'core:scroll_l2_txn_batch_blocks' ? paths['/api/v2/blocks/scroll-batch/{batch_number_param}']['get'] :
-R extends 'core:scroll_l2_txn_batches' ? paths['/api/v2/scroll/batches']['get'] :
-R extends 'core:scroll_l2_txn_batches_count' ? paths['/api/v2/scroll/batches/count']['get'] :
-R extends 'core:scroll_l2_txn_batch' ? paths['/api/v2/scroll/batches/{number}']['get'] :
-R extends 'core:scroll_l2_deposits' ? paths['/api/v2/scroll/deposits']['get'] :
-R extends 'core:scroll_l2_deposits_count' ? paths['/api/v2/scroll/deposits/count']['get'] :
-R extends 'core:scroll_l2_withdrawals' ? paths['/api/v2/scroll/withdrawals']['get'] :
-R extends 'core:scroll_l2_withdrawals_count' ? paths['/api/v2/scroll/withdrawals/count']['get'] :
 never;
 /* eslint-enable @stylistic/indent */
 

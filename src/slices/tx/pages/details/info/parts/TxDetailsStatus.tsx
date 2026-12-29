@@ -47,7 +47,7 @@ const TxDetailsStatus = ({ data, isLoading, onShowDetailsClick }: Props) => {
       >
         {
           rollupFeature.isEnabled &&
-          (rollupFeature.type === 'zkSync' || rollupFeature.type === 'arbitrum' || rollupFeature.type === 'scroll') ?
+          (rollupFeature.type === 'zkSync' || rollupFeature.type === 'arbitrum') ?
             `${ layerLabels.current } status and method` :
             'Status and method'
         }

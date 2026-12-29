@@ -22,8 +22,6 @@ const Batches = dynamic(() => {
       return import('src/features/rollup/optimism/pages/batches/OptimisticL2TxnBatches');
     case 'arbitrum':
       return import('src/features/rollup/arbitrum/pages/batches/ArbitrumL2TxnBatches');
-    case 'scroll':
-      return import('src/features/rollup/scroll/pages/batches/ScrollL2TxnBatches');
   }
   throw new Error('Txn batches feature is not enabled.');
 }, { ssr: false });

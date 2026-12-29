@@ -24,10 +24,6 @@ const Deposits = dynamic(() => {
     return import('src/features/rollup/shibarium/pages/deposits/ShibariumDeposits');
   }
 
-  if (rollupFeature.isEnabled && rollupFeature.type === 'scroll') {
-    return import('src/features/rollup/scroll/pages/deposits/ScrollL2Deposits');
-  }
-
   if (beaconChainFeature.isEnabled && !beaconChainFeature.withdrawalsOnly) {
     return import('src/features/chain-variants/beacon-chain/pages/deposits/BeaconChainDeposits');
   }
