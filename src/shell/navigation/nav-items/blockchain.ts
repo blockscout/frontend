@@ -102,7 +102,7 @@ function getValidatorsItem(pathname: Route['pathname']): NavItem | null {
     text: 'Validators',
     nextRoute: { pathname: '/validators' as const },
     icon: 'navigation/validator',
-    isActive: pathname === '/validators' || pathname === '/validators/[id]',
+    isActive: pathname === '/validators',
   };
 }
 
@@ -292,7 +292,6 @@ export function getBlockchainNavItems(pathname: Route['pathname']): Array<NavIte
   switch (getFeaturePayload(config.features.rollup)?.type) {
     case 'optimistic':
     case 'arbitrum':
-    case 'scroll':
       return getOptimisticStackColumns(pathname);
     case 'shibarium':
       return getShibariumColumns(pathname);

@@ -8,9 +8,9 @@ import type { schemas } from '@blockscout/api-types';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import TextSeparator from 'src/shared/texts/TextSeparator';
 
-type Props = Pick<schemas['TransactionResponse'], 'nonce' | 'type' | 'position'> & { queueIndex?: number };
+type Props = Pick<schemas['TransactionResponse'], 'nonce' | 'type' | 'position'>;
 
-const TxDetailsOther = ({ nonce, type, position, queueIndex }: Props) => {
+const TxDetailsOther = ({ nonce, type, position }: Props) => {
   return (
     <>
       <DetailedInfo.ItemLabel
@@ -30,17 +30,10 @@ const TxDetailsOther = ({ nonce, type, position, queueIndex }: Props) => {
                 { type === 4 && <Text as="span" ml={ 1 } color="text.secondary">(EIP-7702)</Text> }
               </Box>
             ),
-            queueIndex !== undefined ? (
-              <Box key="queueIndex">
-                <span>Queue index: </span>
-                <span>{ queueIndex }</span>
-              </Box>
-            ) : (
-              <Box key="nonce">
-                <span>Nonce: </span>
-                <span>{ nonce }</span>
-              </Box>
-            ),
+            <Box key="nonce">
+              <span>Nonce: </span>
+              <span>{ nonce }</span>
+            </Box>,
             position !== null && position !== undefined && (
               <Box key="position">
                 <span>Position: </span>

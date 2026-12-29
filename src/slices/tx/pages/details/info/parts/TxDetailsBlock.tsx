@@ -4,18 +4,16 @@ import { Text } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
-import { SCROLL_L2_BLOCK_STATUSES } from 'src/features/rollup/scroll/types/api';
 
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
-import VerificationSteps from 'src/shared/lifecycle/steps/VerificationSteps';
 import TextSeparator from 'src/shared/texts/TextSeparator';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
 interface Props {
-  data: Pick<schemas['TransactionResponse'], 'block_number' | 'confirmations' | 'scroll'>;
+  data: Pick<schemas['TransactionResponse'], 'block_number' | 'confirmations'>;
   isLoading: boolean;
 }
 
@@ -28,7 +26,7 @@ const TxDetailsBlock = ({ data, isLoading }: Props) => {
       >
         Block
       </DetailedInfo.ItemLabel>
-      <DetailedInfo.ItemValue multiRow={ Boolean(data.scroll?.l2_block_status) }>
+      <DetailedInfo.ItemValue>
         { data.block_number === null ?
           <Text>Pending</Text> : (
             <BlockEntity
@@ -43,12 +41,6 @@ const TxDetailsBlock = ({ data, isLoading }: Props) => {
             <Skeleton loading={ isLoading } color="text.secondary">
               <span>{ data.confirmations } Block confirmations</span>
             </Skeleton>
-          </>
-        ) }
-        { data.scroll?.l2_block_status && (
-          <>
-            <TextSeparator/>
-            <VerificationSteps steps={ SCROLL_L2_BLOCK_STATUSES } currentStep={ data.scroll.l2_block_status } isLoading={ isLoading }/>
           </>
         ) }
       </DetailedInfo.ItemValue>

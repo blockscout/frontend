@@ -6,7 +6,6 @@ import { suaveTxn } from 'src/features/chain-variants/suave/mocks/tx';
 import { withBlob } from 'src/features/data-availability/mocks/tx';
 import { arbitrumTxn } from 'src/features/rollup/arbitrum/mocks/tx';
 import { l2tx } from 'src/features/rollup/common/mocks/tx';
-import { scrollTxn } from 'src/features/rollup/scroll/mocks/tx';
 import { zkSyncTxn } from 'src/features/rollup/zk-sync/mocks/tx';
 
 import { ENVS_MAP } from 'playwright/fixtures/mockEnvs';
@@ -130,18 +129,6 @@ test('arbitrum', async({ render, page, mockEnvs }) => {
 test('zkSync', async({ render, page, mockEnvs }) => {
   await mockEnvs(ENVS_MAP.zkSyncRollup);
   const component = await render(<TxDetails data={ zkSyncTxn } isLoading={ false }/>);
-
-  await page.getByText('View details').click();
-
-  await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
-    maskColor: pwConfig.maskColor,
-  });
-});
-
-test('scroll', async({ render, page, mockEnvs }) => {
-  await mockEnvs(ENVS_MAP.scrollRollup);
-  const component = await render(<TxDetails data={ scrollTxn } isLoading={ false }/>);
 
   await page.getByText('View details').click();
 

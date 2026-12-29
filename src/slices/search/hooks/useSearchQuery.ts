@@ -4,7 +4,6 @@ import React from 'react';
 
 import useApiQuery from 'src/api/hooks/useApiQuery';
 
-import { fromBech32Address, isBech32Address } from 'src/slices/address/utils/bech32';
 import { SEARCH_RESULT_ITEM } from 'src/slices/search/stubs';
 
 import useApiPaginatedQuery from 'src/shared/pagination/useApiPaginatedQuery';
@@ -24,7 +23,6 @@ export default function useSearchQuery(withRedirectCheck?: boolean) {
 
   const query = useApiPaginatedQuery({
     resourceName: 'core:search',
-    queryParams: isBech32Address(appliedSearchTerm) ? { q: fromBech32Address(appliedSearchTerm) } : undefined,
     options: {
       enabled: appliedSearchTerm.trim().length > 0,
       placeholderData: generateListStub<'core:search'>(SEARCH_RESULT_ITEM, 50, { next_page_params: {} }),

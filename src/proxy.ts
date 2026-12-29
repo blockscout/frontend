@@ -38,7 +38,6 @@ export async function proxy(req: NextRequest) {
 
   middlewares.appProfile(req, res);
   middlewares.colorTheme(req, res);
-  middlewares.addressFormat(req, res);
   middlewares.scamTokens(req, res);
   middlewares.poorReputationTokens(req, res);
 

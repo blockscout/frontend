@@ -8,8 +8,7 @@ import { shortenString } from 'src/toolkit/utils/texts';
 // What `truncation="constant"` resolves to in `AddressEntity`.
 const HASH_CHAR_NUMBER = 8;
 
-// How an address reads on the page, minus the display concerns that need a client: the proxy-implementation
-// tooltip and the bech32/Filecoin alt-hash, both driven by user settings unavailable server-side.
+// How an address reads on the page, minus the proxy-implementation tooltip and the Filecoin alt-hash.
 export default function addressToPlainText(address: AddressNameSource) {
   return getAddressName(address) ?? shortenString(address.hash, HASH_CHAR_NUMBER);
 }

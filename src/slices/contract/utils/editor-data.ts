@@ -11,8 +11,6 @@ function getMainFileExtension(language: SmartContract['language']): string {
       return 'vy';
     case 'yul':
       return 'yul';
-    case 'scilla':
-      return 'scilla';
     case 'stylus_rust':
       return 'rs';
     case 'geas':

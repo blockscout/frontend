@@ -234,40 +234,6 @@ function tacChainSection(): string | undefined {
     ` : undefined;
 }
 
-function scrollChainSection(): string | undefined {
-  return rollupFeature.isEnabled && rollupFeature.type === 'scroll' ? `
-        ### Latest Committed Batch Number (top of)
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/scroll/batches'
-        \`\`\`
-
-        ### Batch Info
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/scroll/batches/{batch_number}'
-        \`\`\`
-
-        ### Blocks By Batch
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/blocks/scroll-batch/{batch_number}'
-        \`\`\`
-
-        ### Deposits (${ parentToCurrentLayerLabel })
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/scroll/deposits'
-        \`\`\`
-
-        ### Withdrawals (${ currentToParentLayerLabel })
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/scroll/withdrawals'
-        \`\`\`
-    ` : undefined;
-}
-
 function shibariumChainSection(): string | undefined {
   return rollupFeature.isEnabled && rollupFeature.type === 'shibarium' ? `
         ### Deposits (${ parentToCurrentLayerLabel })
@@ -280,22 +246,6 @@ function shibariumChainSection(): string | undefined {
 
         \`\`\`bash
         curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/shibarium/withdrawals'
-        \`\`\`
-    ` : undefined;
-}
-
-function zilliqaChainSection(): string | undefined {
-  return validatorsFeature.isEnabled && validatorsFeature.chainType === 'zilliqa' ? `
-        ### Validators list:
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/validators/zilliqa'
-        \`\`\`
-
-        ### Validator Info:
-
-        \`\`\`bash
-        curl --request GET --url '${ PRO_API_URL }/${ chainId }/api/v2/validators/zilliqa/{validator_public_key}'
         \`\`\`
     ` : undefined;
 }
@@ -318,8 +268,6 @@ function chainSpecificSection(): string {
     celoChainSection(),
     zksyncChainSection(),
     tacChainSection(),
-    scrollChainSection(),
-    zilliqaChainSection(),
     stabilityChainSection(),
     shibariumChainSection(),
   ].filter(Boolean);

@@ -95,7 +95,6 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/txs/kettle/[hash]", { "hash": string }>
     | StaticRoute<"/uptime">
     | StaticRoute<"/validators">
-    | DynamicRoute<"/validators/[id]", { "id": string }>
     | StaticRoute<"/verified-contracts">
     | StaticRoute<"/visualize/sol2uml">
     | StaticRoute<"/withdrawals">;

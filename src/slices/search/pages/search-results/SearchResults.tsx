@@ -13,7 +13,6 @@ import HeaderMobile from 'src/shell/header/HeaderMobile';
 import * as Layout from 'src/shell/layout/components';
 import ActionBar, { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
 import PageTitle from 'src/shell/page/title/PageTitle';
-import { useSettingsContext } from 'src/shell/top-bar/settings/context';
 
 import SearchBarSuggestBlockCountdown from 'src/slices/search/components/search-bar/SearchBarSuggest/SearchBarSuggestBlockCountdown';
 import useSearchQuery from 'src/slices/search/hooks/useSearchQuery';
@@ -52,7 +51,6 @@ const SearchResultsPageContent = () => {
   const [ showContent, setShowContent ] = React.useState(!withRedirectCheck);
 
   const marketplaceApps = useMarketplaceApps(appliedSearchTerm);
-  const settingsContext = useSettingsContext();
 
   const handleNavigateToResults = React.useCallback((searchTerm: string) => {
     handleSearchTermChange(searchTerm);
@@ -127,7 +125,6 @@ const SearchResultsPageContent = () => {
           items={ displayedItems }
           searchTerm={ appliedSearchTerm }
           isLoading={ isLoading }
-          addressFormat={ settingsContext?.addressFormat }
           top={ pagination.isVisible ? ACTION_BAR_HEIGHT_DESKTOP : 0 }
           resetKey={ `${ query.queryHash }:${ appliedSearchTerm }` }
         />

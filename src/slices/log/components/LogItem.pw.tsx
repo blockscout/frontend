@@ -49,7 +49,7 @@ test('with a call signature only and empty data', async({ render }) => {
   await expect(component).toHaveScreenshot();
 });
 
-test('with default data type', async({ render }) => {
+test('on the address page', async({ render }) => {
   const component = await render(
     <LogItem
       type="address"
@@ -61,7 +61,6 @@ test('with default data type', async({ render }) => {
         block_timestamp: '2022-02-02T12:00:00Z',
         transaction_hash: '0x404bd417203769f968aacb1d66211510db86b81303b0c68283b4eb4572e6845c',
       }}
-      defaultDataType="UTF-8"
     />,
   );
   await expect(component).toHaveScreenshot();

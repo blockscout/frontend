@@ -15,6 +15,3 @@ export const ADDRESS_VIEWS_IDS = [
 ] as const;
 
 export type AddressViewId = typeof ADDRESS_VIEWS_IDS[number];
-
-export const ADDRESS_FORMATS = [ 'base16', 'bech32' ] as const;
-export type AddressFormat = typeof ADDRESS_FORMATS[ number ];

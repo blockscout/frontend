@@ -4,7 +4,6 @@ import React from 'react';
 
 import ActionBar from 'src/shell/page/action-bar/ActionBar';
 
-import useAddressQuery from 'src/slices/address/hooks/useAddressQuery';
 import LogItem from 'src/slices/log/components/LogItem';
 import { LOG } from 'src/slices/log/stubs/log';
 
@@ -53,8 +52,6 @@ const AddressLogs = ({ shouldRender = true, isQueryEnabled = true }: Props) => {
     resetKey: queryHash,
   });
 
-  const addressQuery = useAddressQuery({ hash });
-
   const actionBar = (
     <ActionBar mt={ -6 } showShadow justifyContent={{ base: 'space-between', lg: 'end' }}>
       <CsvExport
@@ -77,7 +74,6 @@ const AddressLogs = ({ shouldRender = true, isQueryEnabled = true }: Props) => {
       data={ item }
       type="address"
       isLoading={ isInitialLoading }
-      defaultDataType={ addressQuery.data?.zilliqa?.is_scilla_contract ? 'UTF-8' : undefined }
     />
   ));
 

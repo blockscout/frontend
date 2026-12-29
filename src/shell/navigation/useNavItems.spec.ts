@@ -166,11 +166,6 @@ describe('useNavItems', () => {
         [ 'Blocks', 'Txn batches' ],
         ROLLUP_ACCOUNTS_COLUMN,
       ] ],
-      [ 'a scroll rollup', ENVS_MAP.scrollRollup, [
-        ROLLUP_TXS_COLUMN,
-        [ 'Blocks', 'Txn batches' ],
-        ROLLUP_ACCOUNTS_COLUMN,
-      ] ],
       [ 'a shibarium rollup', ENVS_MAP.shibariumRollup, [
         ROLLUP_TXS_COLUMN,
         [ 'Blocks', 'Top accounts', 'Verified contracts', 'Name services lookup' ],
@@ -326,7 +321,6 @@ describe('useNavItems', () => {
       [ '/epochs/[number]', [ 'Blockchain', 'Epochs' ], ALL_OPTIONAL_ITEMS ],
       [ '/accounts', [ 'Blockchain', 'Top accounts' ] ],
       [ '/validators', [ 'Blockchain', 'Validators' ], ALL_OPTIONAL_ITEMS ],
-      [ '/validators/[id]', [ 'Blockchain', 'Validators' ], ALL_OPTIONAL_ITEMS ],
       [ '/verified-contracts', [ 'Blockchain', 'Verified contracts' ] ],
       [ '/name-services', [ 'Blockchain', 'Name services lookup' ] ],
       [ '/name-services/domains/[name]', [ 'Blockchain', 'Name services lookup' ] ],

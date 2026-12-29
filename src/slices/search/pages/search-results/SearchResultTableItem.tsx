@@ -3,7 +3,6 @@
 import React from 'react';
 
 import type { SearchResultRowItem } from './table-item/types';
-import type { AddressFormat } from 'src/slices/address/types/config';
 
 import { saveToRecentKeywords } from 'src/slices/search/utils/recent-search-keywords';
 import { getItemCategory, getSearchCategories } from 'src/slices/search/utils/search-categories';
@@ -28,10 +27,9 @@ interface Props {
   data: SearchResultRowItem;
   searchTerm: string;
   isLoading?: boolean;
-  addressFormat?: AddressFormat;
 }
 
-const SearchResultTableItem = ({ data, searchTerm, isLoading, addressFormat }: Props) => {
+const SearchResultTableItem = ({ data, searchTerm, isLoading }: Props) => {
 
   const handleLinkClick = React.useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
     saveToRecentKeywords(searchTerm);
@@ -42,7 +40,7 @@ const SearchResultTableItem = ({ data, searchTerm, isLoading, addressFormat }: P
     });
   }, [ searchTerm ]);
 
-  const cellsProps = { searchTerm, isLoading, addressFormat, onLinkClick: handleLinkClick };
+  const cellsProps = { searchTerm, isLoading, onLinkClick: handleLinkClick };
 
   const content = (() => {
     switch (data.type) {

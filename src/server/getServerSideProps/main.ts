@@ -24,7 +24,6 @@ export const nameServices = factory([ [ guards.nameServiceEns, guards.nameServic
 export const accounts = factory([ guards.accounts ]);
 export const accountsLabelSearch = factory([ guards.accountsLabelSearch ]);
 export const validators = factory([ guards.validators ]);
-export const validatorDetails = factory([ guards.validatorDetails ]);
 export const gasTracker = factory([ guards.gasTracker ]);
 export const hotContracts = factory([ guards.hotContracts ]);
 export const advancedFilter = factory([ guards.advancedFilter ]);

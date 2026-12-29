@@ -15,8 +15,6 @@ import GasUsed from 'src/slices/gas/components/GasUsed';
 
 import BlockDetailsBaseFeeCelo from 'src/features/chain-variants/celo/pages/block/BlockDetailsBaseFeeCelo';
 import BlockDetailsMergedMiningRootstock from 'src/features/chain-variants/rootstock/pages/block/BlockDetailsMergedMiningRootstock';
-import BlockDetailsZilliqaQuorumCertificates from 'src/features/chain-variants/zilliqa/pages/block/BlockDetailsZilliqaQuorumCertificates';
-import BlockDetailsZilliqaView from 'src/features/chain-variants/zilliqa/pages/block/BlockDetailsZilliqaView';
 import BlockDetailsBlobInfo from 'src/features/data-availability/pages/block/BlockDetailsBlobInfo';
 import { useMultichainContext } from 'src/features/multichain/context';
 import BlockDetailsArbitrumBatch from 'src/features/rollup/arbitrum/pages/block/BlockDetailsArbitrumBatch';
@@ -243,8 +241,6 @@ const BlockDetails = ({ query }: Props) => {
         ))
       }
 
-      <BlockDetailsZilliqaView data={ data } isLoading={ isPlaceholderData }/>
-
       <DetailedInfo.ItemDivider/>
 
       { data.celo?.base_fee && <BlockDetailsBaseFeeCelo data={ data.celo.base_fee }/> }
@@ -443,8 +439,6 @@ const BlockDetails = ({ query }: Props) => {
             </DetailedInfo.ItemValue>
           </>
         ) }
-
-        <BlockDetailsZilliqaQuorumCertificates data={ data }/>
       </CollapsibleDetails>
 
     </DetailedInfo.Container>

@@ -8,7 +8,6 @@ import type { schemas } from '@blockscout/api-types';
 import type * as multichain from 'src/features/multichain/types/client';
 
 import * as AddressEntity from 'src/slices/address/components/entity/AddressEntity';
-import { toBech32Address } from 'src/slices/address/utils/bech32';
 import { toAddressModel } from 'src/slices/address/utils/model';
 import ContractCertifiedLabel from 'src/slices/contract/components/ContractCertifiedLabel';
 import SearchResultMetadataTag from 'src/slices/search/pages/search-results/SearchResultMetadataTag';
@@ -23,10 +22,9 @@ import { ADDRESS_REGEXP } from 'src/toolkit/utils/regexp';
 
 type Props = ItemsProps<schemas['SearchResultAddressOrContract'] | schemas['SearchResultMetadataTag'] | multichain.QuickSearchResultAddress>;
 
-const SearchBarSuggestAddress = ({ data, isMobile, searchTerm, addressFormat }: Props) => {
+const SearchBarSuggestAddress = ({ data, isMobile, searchTerm }: Props) => {
   const shouldHighlightHash = ADDRESS_REGEXP.test(searchTerm);
-  const hash = 'filecoin_robust_address' in data ? data.filecoin_robust_address ||
-    (addressFormat === 'bech32' ? toBech32Address(data.address_hash) : data.address_hash) : data.address_hash;
+  const hash = ('filecoin_robust_address' in data && data.filecoin_robust_address) || data.address_hash;
 
   const isContract = (() => {
     if ('chain_infos' in data) {

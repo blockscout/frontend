@@ -36,7 +36,7 @@ substitute the placeholders and delete any optional blocks you don't need:
 | `__featureName__` | folder name + `config.features` key | `validators` |
 | `__pageDir__` | `index` (root page) or `details` (detail page) | `index` |
 | `__route__` | the route path | `/validators` |
-| `__pathname__` | the typed pathname (route, or with `[param]`) | `/validators/[id]` |
+| `__pathname__` | the typed pathname (route, or with `[param]`) | `/epochs/[number]` |
 | `__title__` | `<PageTitle>` text | `Validators` |
 | `__entityParam__` | dynamic-route param name (detail pages) | `id`, `hash` |
 | `__gsspName__` | `getServerSideProps` export name in `main.ts` | `validators` |

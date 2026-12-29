@@ -19,6 +19,7 @@ import AddressTokens from './AddressTokens';
 
 const ADDRESS_HASH = addressMock.validator.hash;
 const PLATE_LABEL = 'Total net worth';
+const CUSTOM_TOKEN_TYPE: string = 'CUSTOM-1';
 
 const nextPageParams = {
   items_count: 50,
@@ -322,11 +323,11 @@ test.describe('update balances via socket', () => {
     await expect(component).toHaveScreenshot();
   });
 
-  test('custom token ZRC-2', async({ render, page, createSocket, mockApiResponse, mockEnvs, mockAssetResponse }) => {
+  test('custom token type', async({ render, page, createSocket, mockApiResponse, mockEnvs, mockAssetResponse }) => {
     test.slow();
 
     await mockEnvs([
-      [ 'NEXT_PUBLIC_NETWORK_ADDITIONAL_TOKEN_TYPES', '[{"id":"ZRC-2","name":"ZRC-2"}]' ],
+      [ 'NEXT_PUBLIC_NETWORK_ADDITIONAL_TOKEN_TYPES', `[{"id":"${ CUSTOM_TOKEN_TYPE }","name":"${ CUSTOM_TOKEN_TYPE }"}]` ],
     ]);
     await mockAddressTokens(mockApiResponse, mockAssetResponse);
 
@@ -336,24 +337,24 @@ test.describe('update balances via socket', () => {
       },
     };
 
-    const responseErc20AndZrc2 = {
+    const responseErc20AndCustom = {
       items: [ tokensMock.erc20a ],
       next_page_params: null,
     };
-    const responseZrc2 = {
+    const responseCustom = {
       items: [],
       next_page_params: null,
     };
 
-    const erc20AndZrc2ApiUrl = await mockApiResponse(
+    const erc20AndCustomApiUrl = await mockApiResponse(
       'core:address_tokens',
-      responseErc20AndZrc2,
-      { pathParams: { hash: ADDRESS_HASH }, queryParams: { type: [ 'ERC-20', 'ZRC-2' ] } },
+      responseErc20AndCustom,
+      { pathParams: { hash: ADDRESS_HASH }, queryParams: { type: [ 'ERC-20', CUSTOM_TOKEN_TYPE ] } },
     );
-    const zrc2ApiUrl = await mockApiResponse(
+    const customApiUrl = await mockApiResponse(
       'core:address_tokens',
-      responseZrc2,
-      { pathParams: { hash: ADDRESS_HASH }, queryParams: { type: 'ZRC-2' } },
+      responseCustom,
+      { pathParams: { hash: ADDRESS_HASH }, queryParams: { type: CUSTOM_TOKEN_TYPE } },
     );
 
     const component = await render(
@@ -364,20 +365,20 @@ test.describe('update balances via socket', () => {
       { withSocket: true },
     );
 
-    await page.waitForResponse(erc20AndZrc2ApiUrl);
-    await page.waitForResponse(zrc2ApiUrl);
+    await page.waitForResponse(erc20AndCustomApiUrl);
+    await page.waitForResponse(customApiUrl);
 
     await expect(component).toHaveScreenshot();
 
-    const zrc2TokenBalance: schemas['TokenBalance'] = {
+    const customTokenBalance: schemas['TokenBalance'] = {
       ...tokensMock.erc20a,
       token: toTokenModel({
         ...tokensMock.erc20a.token,
-        // custom token type enabled via NEXT_PUBLIC_NETWORK_ADDITIONAL_TOKEN_TYPES
-        type: 'ZRC-2',
+        // the API types list only the built-in token types, not the ones an instance adds with NEXT_PUBLIC_NETWORK_ADDITIONAL_TOKEN_TYPES
+        type: CUSTOM_TOKEN_TYPE as schemas['Token']['type'],
         address_hash: '0x00000000000000000000000000000000000000f2',
-        name: 'ZRC-2 Token',
-        symbol: 'ZRC2',
+        name: 'Custom Token',
+        symbol: 'CUSTOM',
         exchange_rate: '0.02',
       }),
       value: '1234500000000000000',
@@ -385,9 +386,9 @@ test.describe('update balances via socket', () => {
 
     const socket = await createSocket();
     const channel = await socketServer.joinChannel(socket, `addresses:${ ADDRESS_HASH.toLowerCase() }`);
-    socketServer.sendMessage(socket, channel, 'updated_token_balances_zrc_2', {
+    socketServer.sendMessage(socket, channel, 'updated_token_balances_custom_1', {
       overflow: false,
-      token_balances: [ zrc2TokenBalance ],
+      token_balances: [ customTokenBalance ],
     });
 
     await expect(component).toHaveScreenshot();

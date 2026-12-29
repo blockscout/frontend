@@ -18,18 +18,19 @@ const collection = createListCollection<SelectOption>({
   items: OPTIONS,
 });
 
-export type DataType = (typeof OPTIONS)[number]['value'];
+type DataType = (typeof OPTIONS)[number]['value'];
+
+const DEFAULT_DATA_TYPE: DataType = 'Hex';
 
 interface Props {
   hex: string;
   rightSlot?: React.ReactNode;
-  defaultDataType?: DataType;
   isLoading?: boolean;
   minHeight?: string;
 }
 
-const RawInputData = ({ hex, rightSlot: rightSlotProp, defaultDataType = 'Hex', isLoading, minHeight }: Props) => {
-  const [ selectedDataType, setSelectedDataType ] = React.useState<DataType>(defaultDataType);
+const RawInputData = ({ hex, rightSlot: rightSlotProp, isLoading, minHeight }: Props) => {
+  const [ selectedDataType, setSelectedDataType ] = React.useState<DataType>(DEFAULT_DATA_TYPE);
 
   const handleValueChange = React.useCallback(({ value }: { value: Array<string> }) => {
     setSelectedDataType(value[0] as DataType);
@@ -40,7 +41,7 @@ const RawInputData = ({ hex, rightSlot: rightSlotProp, defaultDataType = 'Hex', 
       <Select
         collection={ collection }
         placeholder="Select type"
-        defaultValue={ [ defaultDataType ] }
+        defaultValue={ [ DEFAULT_DATA_TYPE ] }
         onValueChange={ handleValueChange }
         w="100px"
         mr="auto"

@@ -5,10 +5,7 @@ import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
-import { useSettingsContext } from 'src/shell/top-bar/settings/context';
-
 import { useAddressHighlightContext } from 'src/slices/address/contexts/address-highlight';
-import { toBech32Address } from 'src/slices/address/utils/bech32';
 import getAddressName from 'src/slices/address/utils/get-address-name';
 
 import type { ContainerBaseProps, ContentBaseProps, CopyBaseProps, IconBaseProps, LinkBaseProps } from 'src/shared/entities/components';
@@ -40,7 +37,6 @@ export interface AddressEntityData {
   address: AddressProp;
   isSafeAddress?: boolean;
   noHighlight?: boolean;
-  noAltHash?: boolean;
 }
 
 type AddressInput = AddressProp | string;
@@ -59,7 +55,6 @@ export type CopyProps = Omit<CopyBaseProps, 'text'> & WithAddressInput<Partial<A
 interface AddressRootData {
   readonly address: AddressProp;
   readonly isSafeAddress: boolean | undefined;
-  readonly altHash: string | undefined;
   readonly highlight: ReturnType<typeof useAddressHighlightContext>;
 }
 
@@ -68,7 +63,7 @@ interface AddressPartData extends Omit<AddressRootData, 'highlight'> {
   readonly rootLink: EntityLinkResolution | undefined;
 }
 
-const DATA_KEYS = keysOf<AddressEntityData>()([ 'address', 'isSafeAddress', 'noHighlight', 'noAltHash' ]);
+const DATA_KEYS = keysOf<AddressEntityData>()([ 'address', 'isSafeAddress', 'noHighlight' ]);
 const ROOT_KEYS = [ ...ENTITY_OPTION_KEY_LIST, ...DATA_KEYS ] as Array<keyof RootProps>;
 const CHAIN_HINT_PREFIX = ' on ';
 const EMPTY_ADDRESS: AddressProp = { hash: '' };
@@ -77,8 +72,8 @@ const toAddressProp = (address: AddressInput | undefined): AddressProp | undefin
   return typeof address === 'string' ? { hash: address } : address;
 };
 
-const getDisplayedAddress = (address: AddressProp, altHash?: string) => {
-  return address.filecoin?.robust ?? address.filecoin?.id ?? altHash ?? address.hash;
+const getDisplayedAddress = (address: AddressProp) => {
+  return address.filecoin?.robust ?? address.filecoin?.id ?? address.hash;
 };
 
 const isDelegated = (address: AddressProp) => address.proxy_type === 'eip7702';
@@ -108,26 +103,18 @@ const useAddressLink = (address: AddressProp | undefined, query: EntityOptions['
   });
 };
 
-const useAltHash = (address: AddressProp | undefined, noAltHash: boolean | undefined): string | undefined => {
-  const settingsContext = useSettingsContext();
-  const isBech32 = !noAltHash && settingsContext?.addressFormat === 'bech32';
-
-  return address && isBech32 ? toBech32Address(address.hash) : undefined;
-};
-
 const Root = ({ children, ...props }: RootProps) => {
   const [ input, rest ] = splitByKeys<WithAddressInput<AddressEntityData>, EntityOptions>(props, DATA_KEYS);
   const options = resolveEntityOptions(undefined, rest);
   const address = toAddressProp(input?.address);
   const highlight = useAddressHighlightContext(input?.noHighlight);
-  const altHash = useAltHash(address, input?.noAltHash);
   const link = useAddressLink(address, options.query, {
     chain: options.chain,
     shield: toShieldInput(options.icon),
   });
 
   const value: EntityRootValue<AddressRootData> = {
-    data: address ? { address, isSafeAddress: input?.isSafeAddress, altHash, highlight } : undefined,
+    data: address ? { address, isSafeAddress: input?.isSafeAddress, highlight } : undefined,
     options,
     link: address ? link : undefined,
   };
@@ -143,7 +130,6 @@ const usePartData = <TOwn extends object>(props: object): [ AddressPartData, TOw
   const data: AddressPartData = {
     address: ownAddress ?? root?.data?.address ?? EMPTY_ADDRESS,
     isSafeAddress: override?.isSafeAddress ?? root?.data?.isSafeAddress,
-    altHash: ownAddress ? undefined : root?.data?.altHash,
     highlight: root?.data?.highlight,
     // Stryker disable next-line ConditionalExpression: a part that falls back to resolving its own link yields the same value as the root's
     rootLink: ownAddress ? undefined : root?.link,
@@ -337,12 +323,12 @@ const Content = (props: ContentProps) => {
   const options = useEntityOptions();
   const [ data, rest ] = usePartData<Omit<ContentBaseProps, 'text'>>(props);
   const [ css, own ] = useSplitCssProps(rest);
-  const { address, altHash } = data;
+  const { address } = data;
   const tooltipInteractive = data.highlight ? true : own.tooltipInteractive;
   const nameText = getAddressName(address);
 
   if (isProxy(address)) {
-    return <AddressEntityContentProxy { ...css } { ...own } address={ address } altHash={ altHash } tooltipInteractive={ tooltipInteractive }/>;
+    return <AddressEntityContentProxy { ...css } { ...own } address={ address } tooltipInteractive={ tooltipInteractive }/>;
   }
 
   if (nameText) {
@@ -351,7 +337,7 @@ const Content = (props: ContentProps) => {
       <>
         <VStack gap={ 0 } py={ 1 } color="inherit">
           <Box fontWeight={ 600 } whiteSpace="pre-wrap" wordBreak="break-word">{ nameText }</Box>
-          <Box whiteSpace="pre-wrap" wordBreak="break-word">{ getDisplayedAddress(address, altHash) }</Box>
+          <Box whiteSpace="pre-wrap" wordBreak="break-word">{ getDisplayedAddress(address) }</Box>
         </VStack>
         { own.tooltipContentAfter }
       </>
@@ -375,7 +361,7 @@ const Content = (props: ContentProps) => {
     );
   }
 
-  return <EntityBase.Content { ...css } { ...own } tooltipInteractive={ tooltipInteractive } text={ getDisplayedAddress(address, altHash) }/>;
+  return <EntityBase.Content { ...css } { ...own } tooltipInteractive={ tooltipInteractive } text={ getDisplayedAddress(address) }/>;
 };
 
 const Copy = (props: CopyProps) => {
@@ -385,7 +371,7 @@ const Copy = (props: CopyProps) => {
     <EntityBase.Copy
       { ...own }
       tooltipInteractive={ data.highlight ? true : own.tooltipInteractive }
-      text={ getDisplayedAddress(data.address, data.altHash) }
+      text={ getDisplayedAddress(data.address) }
     />
   );
 };

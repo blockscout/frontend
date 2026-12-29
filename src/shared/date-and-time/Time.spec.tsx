@@ -20,8 +20,6 @@ const LOCAL_UTC_OFFSET = 4 * HOUR;
 type Settings = NonNullable<React.ContextType<typeof SettingsContext>>;
 
 const buildSettings = (isLocalTime: boolean): Settings => ({
-  addressFormat: 'base16',
-  toggleAddressFormat: () => {},
   timeFormat: 'absolute',
   toggleTimeFormat: () => {},
   isLocalTime,

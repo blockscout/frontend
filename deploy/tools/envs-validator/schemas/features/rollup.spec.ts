@@ -10,7 +10,7 @@ import { rollupSchema } from './rollup';
 const PARENT_CHAIN = { NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue(parentChainMinimal) };
 const OPTIMISTIC = { NEXT_PUBLIC_ROLLUP_TYPE: 'optimistic', ...PARENT_CHAIN };
 const ARBITRUM = { NEXT_PUBLIC_ROLLUP_TYPE: 'arbitrum', ...PARENT_CHAIN };
-const SCROLL = { NEXT_PUBLIC_ROLLUP_TYPE: 'scroll', ...PARENT_CHAIN };
+const SHIBARIUM = { NEXT_PUBLIC_ROLLUP_TYPE: 'shibarium', ...PARENT_CHAIN };
 
 describe('rollupSchema', () => {
   it('accepts the optimistic rollup setup', () => {
@@ -36,14 +36,14 @@ describe('rollupSchema', () => {
   });
 
   it('requires the parent chain once a rollup type is set', () => {
-    expect(getValidationErrors(rollupSchema, { NEXT_PUBLIC_ROLLUP_TYPE: 'scroll' })).toEqual([
+    expect(getValidationErrors(rollupSchema, { NEXT_PUBLIC_ROLLUP_TYPE: 'shibarium' })).toEqual([
       'NEXT_PUBLIC_ROLLUP_PARENT_CHAIN is required when NEXT_PUBLIC_ROLLUP_TYPE is set',
     ]);
   });
 
   it('rejects an unsupported rollup type', () => {
     expect(getValidationErrors(rollupSchema, { NEXT_PUBLIC_ROLLUP_TYPE: 'duck', ...PARENT_CHAIN })).toEqual([
-      'NEXT_PUBLIC_ROLLUP_TYPE: Invalid type: Expected ("optimistic" | "arbitrum" | "shibarium" | "zkSync" | "scroll") but received "duck"',
+      'NEXT_PUBLIC_ROLLUP_TYPE: Invalid type: Expected ("optimistic" | "arbitrum" | "shibarium" | "zkSync") but received "duck"',
     ]);
   });
 
@@ -56,28 +56,28 @@ describe('rollupSchema', () => {
 
     it('rejects a chain without a base URL', () => {
       const { baseUrl, ...chain } = parentChainFull;
-      expect(getValidationErrors(rollupSchema, { ...SCROLL, NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue(chain) })).toEqual([
+      expect(getValidationErrors(rollupSchema, { ...SHIBARIUM, NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue(chain) })).toEqual([
         'NEXT_PUBLIC_ROLLUP_PARENT_CHAIN.baseUrl: Invalid key: Expected "baseUrl" but received undefined',
       ]);
     });
 
     it('rejects a chain with a malformed RPC URL', () => {
       expect(getValidationErrors(rollupSchema, {
-        ...SCROLL,
+        ...SHIBARIUM,
         NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue({ ...parentChainFull, rpcUrls: [ 'not a url' ] }),
       })).toEqual([ 'NEXT_PUBLIC_ROLLUP_PARENT_CHAIN.rpcUrls.0: Invalid URL: Received "not a url"' ]);
     });
 
     it('rejects a chain with a non-numeric id', () => {
       expect(getValidationErrors(rollupSchema, {
-        ...SCROLL,
+        ...SHIBARIUM,
         NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue({ ...parentChainFull, id: 'duck' }),
       })).toEqual([ 'NEXT_PUBLIC_ROLLUP_PARENT_CHAIN.id: Invalid type: Expected number but received "duck"' ]);
     });
 
     it('rejects a currency without a symbol', () => {
       expect(getValidationErrors(rollupSchema, {
-        ...SCROLL,
+        ...SHIBARIUM,
         NEXT_PUBLIC_ROLLUP_PARENT_CHAIN: toEnvValue({ ...parentChainFull, currency: { name: 'Quack', decimals: 18 } }),
       })).toEqual([ 'NEXT_PUBLIC_ROLLUP_PARENT_CHAIN.currency.symbol: Invalid key: Expected "symbol" but received undefined' ]);
     });
@@ -115,7 +115,7 @@ describe('rollupSchema', () => {
     [ 'NEXT_PUBLIC_ROLLUP_LAYER_NUMBER', '3', 'NEXT_PUBLIC_ROLLUP_LAYER_NUMBER can only be used with NEXT_PUBLIC_ROLLUP_TYPE' ],
   ])('%s', (name, value, message) => {
     it('is accepted for any rollup type', () => {
-      expect(getValidationErrors(rollupSchema, { ...SCROLL, [name]: value })).toEqual([]);
+      expect(getValidationErrors(rollupSchema, { ...SHIBARIUM, [name]: value })).toEqual([]);
     });
 
     it('is rejected without a rollup type', () => {
@@ -170,8 +170,8 @@ describe('rollupSchema', () => {
       })).toEqual([]);
     });
 
-    it('is rejected for the scroll rollup', () => {
-      expect(getValidationErrors(rollupSchema, { ...SCROLL, NEXT_PUBLIC_ROLLUP_DA_CELESTIA_CELENIUM_URL: 'https://mocha.celenium.io/blob' })).toEqual([
+    it('is rejected for the shibarium rollup', () => {
+      expect(getValidationErrors(rollupSchema, { ...SHIBARIUM, NEXT_PUBLIC_ROLLUP_DA_CELESTIA_CELENIUM_URL: 'https://mocha.celenium.io/blob' })).toEqual([
         'NEXT_PUBLIC_ROLLUP_DA_CELESTIA_CELENIUM_URL can only be used if NEXT_PUBLIC_ROLLUP_TYPE is set to \'arbitrum\' or \'optimistic\'',
       ]);
     });

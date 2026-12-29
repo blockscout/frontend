@@ -59,7 +59,6 @@ const UserProfileContentWallet = ({ onClose, className }: Props) => {
             truncation="dynamic"
             fontSize="sm"
             fontWeight={ 500 }
-            noAltHash
             onClick={ handleAddressClick }
           />
           { web3Wallet.isReconnecting ? <Spinner size="sm" m="2px" flexShrink={ 0 }/> : (

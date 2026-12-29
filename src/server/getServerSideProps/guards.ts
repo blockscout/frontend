@@ -141,15 +141,6 @@ export const validators: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
-export const validatorDetails: Guard = (chainConfig: typeof config) => async() => {
-  const feature = chainConfig.features.validators;
-  if (!feature.isEnabled || feature.chainType !== 'zilliqa') {
-    return {
-      notFound: true,
-    };
-  }
-};
-
 export const gasTracker: Guard = (chainConfig: typeof config) => async() => {
   if (!chainConfig.features.gasTracker.isEnabled) {
     return {
@@ -223,7 +214,7 @@ export const rollup: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
-const DEPOSITS_ROLLUP_TYPES: Array<RollupType> = [ 'optimistic', 'shibarium', 'arbitrum', 'scroll' ];
+const DEPOSITS_ROLLUP_TYPES: Array<RollupType> = [ 'optimistic', 'shibarium', 'arbitrum' ];
 export const deposits: Guard = (chainConfig: typeof config) => async() => {
   const rollupFeature = chainConfig.features.rollup;
   const beaconChainFeature = chainConfig.features.beaconChain;
@@ -236,7 +227,7 @@ export const deposits: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
-const WITHDRAWALS_ROLLUP_TYPES: Array<RollupType> = [ 'optimistic', 'shibarium', 'arbitrum', 'scroll' ];
+const WITHDRAWALS_ROLLUP_TYPES: Array<RollupType> = [ 'optimistic', 'shibarium', 'arbitrum' ];
 export const withdrawals: Guard = (chainConfig: typeof config) => async() => {
   const rollupFeature = chainConfig.features.rollup;
   if (
@@ -249,7 +240,7 @@ export const withdrawals: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
-const BATCH_ROLLUP_TYPES: Array<RollupType> = [ 'zkSync', 'arbitrum', 'optimistic', 'scroll' ];
+const BATCH_ROLLUP_TYPES: Array<RollupType> = [ 'zkSync', 'arbitrum', 'optimistic' ];
 export const batch: Guard = (chainConfig: typeof config) => async() => {
   const rollupFeature = chainConfig.features.rollup;
   if (!(rollupFeature.isEnabled && BATCH_ROLLUP_TYPES.includes(rollupFeature.type))) {

@@ -78,7 +78,6 @@ const TxLogs = ({ txQuery, logsFilter }: Props) => {
           data={ item }
           type="transaction"
           isLoading={ isInitialLoading }
-          defaultDataType={ txQuery.data?.zilliqa?.is_scilla ? 'UTF-8' : undefined }
         />
       )) }
       <Box ref={ cutRef } h={ 0 }/>

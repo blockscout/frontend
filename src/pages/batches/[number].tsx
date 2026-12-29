@@ -23,8 +23,6 @@ const Batch = dynamic(() => {
       return import('src/features/rollup/optimism/pages/batch-details/OptimisticL2TxnBatch');
     case 'zkSync':
       return import('src/features/rollup/zk-sync/pages/batch-details/ZkSyncL2TxnBatch');
-    case 'scroll':
-      return import('src/features/rollup/scroll/pages/batch-details/ScrollL2TxnBatch');
   }
   throw new Error('Txn batches feature is not enabled.');
 }, { ssr: false });

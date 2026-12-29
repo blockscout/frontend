@@ -7,8 +7,6 @@ import type { SearchResultDomain } from '../types/api';
 import type * as multichain from 'src/features/multichain/types/client';
 import type { ItemsProps } from 'src/slices/search/components/search-bar/SearchBarSuggest/types';
 
-import { toBech32Address } from 'src/slices/address/utils/bech32';
-
 import * as EnsEntity from 'src/features/name-services/domains/components/EnsEntity';
 
 import dayjs from 'src/shared/date-and-time/dayjs';
@@ -18,7 +16,7 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
 
 const SearchBarSuggestDomain =
-  ({ data, isMobile, searchTerm, addressFormat }: ItemsProps<SearchResultDomain | multichain.QuickSearchResultDomain>) => {
+  ({ data, isMobile, searchTerm }: ItemsProps<SearchResultDomain | multichain.QuickSearchResultDomain>) => {
 
     const protocolDapp = React.useMemo(() => {
       return {
@@ -28,12 +26,7 @@ const SearchBarSuggestDomain =
     }, [ data.ens_info.protocol_dapp_url, data.ens_info.protocol_dapp_logo ]);
 
     const icon = <EnsEntity.Icon protocol={ 'protocol' in data.ens_info ? data.ens_info.protocol : undefined } protocolDapp={ protocolDapp }/>;
-    const hash = (() => {
-      if ('filecoin_robust_address' in data && data.filecoin_robust_address) {
-        return data.filecoin_robust_address;
-      }
-      return addressFormat === 'bech32' && data.address_hash ? toBech32Address(data.address_hash) : data.address_hash;
-    })();
+    const hash = ('filecoin_robust_address' in data && data.filecoin_robust_address) || data.address_hash;
 
     const name = (
       <Text

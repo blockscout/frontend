@@ -12,11 +12,10 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 import { Link } from 'src/toolkit/chakra/link';
 import { TableCell } from 'src/toolkit/chakra/table';
 
-import { getDisplayedAddressHash } from './displayed-address-hash';
 import SearchResultHashCell from './SearchResultHashCell';
 
-const SearchResultLabelCells = ({ data, searchTerm, isLoading, addressFormat, onLinkClick }: SearchResultCellsProps<'label'>) => {
-  const hash = getDisplayedAddressHash({ hash: data.address_hash, filecoinRobustAddress: data.filecoin_robust_address, addressFormat });
+const SearchResultLabelCells = ({ data, searchTerm, isLoading, onLinkClick }: SearchResultCellsProps<'label'>) => {
+  const hash = data.filecoin_robust_address || data.address_hash;
 
   return (
     <>

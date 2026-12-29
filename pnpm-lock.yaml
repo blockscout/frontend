@@ -307,9 +307,6 @@ importers:
       '@reown/appkit-adapter-wagmi':
         specifier: 1.7.20
         version: 1.7.20(9ae7add99571cad86e3b5605c5f6c042)
-      '@scure/base':
-        specifier: 1.2.6
-        version: 1.2.6
       '@slise/embed-react':
         specifier: ^2.2.0
         version: 2.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
