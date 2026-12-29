@@ -5,9 +5,8 @@ description: Checklist for deprecating a NEXT_PUBLIC_* environment variable — 
 
 # Deprecate an env variable
 
-This is the reverse of the `add-env-var` skill. Read `.agents/rules/env-vars.md`
-first for background: how runtime delivery works, how the config object is
-structured, the three value types, and where validation lives.
+This is the reverse of the `add-env-var` skill. Read
+[`env-vars.md`](../../rules/env-vars.md) first.
 
 ## How removal is enforced
 
@@ -36,11 +35,11 @@ release: look for its entry in `DEPRECATED_ENVS` in
 `docs/ENVS.md` row for a "Deprecated…" annotation.
 
 - **Already in a grace period** — a request to "remove it" *is* the removal
-  phase. Go straight to **Branch B → Phase 2**; do **not** ask the user which
+  phase. Go straight to **Branch B → Phase 2**; do **not** ask the developer which
   branch.
 
 - **Not yet deprecated** — run the deployment-values check below; it names the
-  branch. Put that recommendation to the user and **have them confirm it** — do
+  branch. Put that recommendation to the developer and **have them confirm it** — do
   not pick a branch silently:
 
   - **Immediate removal** — the variable is deleted in this release. Operators
@@ -64,8 +63,8 @@ recipe and the `Comment` you write in the docs.
 
 What is safe is decided by where hosted instances get the variable from, not by
 how dead the feature looks — so read the DevOps config repo
-`blockscout/deployment-values` rather than reasoning about it (private repo;
-`gh` must be authenticated for it — see the `check-github-cli` skill):
+`blockscout/deployment-values` rather than reasoning about it. The repo is private, so
+follow the `check-github-cli` skill first:
 
 ```bash
 gh api "search/code?q=repo:blockscout/deployment-values+NEXT_PUBLIC_FOO" --jq '.total_count, (.items[].path)'
@@ -143,11 +142,8 @@ Check each and clean up if the variable/feature touched it:
 ### A5 — Stop the demo deploy from re-supplying it
 
 Add the removed variable to the `deprecatedEnvs` array in
-`tools/dev-server/envs-rules.json`. The local dev server and the demo (review)
-deploy fetch a **live instance's** config over HTTP, and that instance still
-serves the old variable; `deprecatedEnvs` drops it before validation. Without
-this, the demo deploy fails on a variable that no longer exists in the schema.
-See `tools/dev-server/CONTEXT.md` § "Dropped envs" for the full why.
+`tools/dev-server/envs-rules.json`. For why, read
+[Dropped envs](../../../tools/dev-server/CONTEXT.md#dropped-envs-ignoredenvs-vs-deprecatedenvs).
 
 ### A6 — (Optional) friendlier error for a replaced variable
 
@@ -187,12 +183,11 @@ rule, with a spec case asserting the message.
    - Always add an entry to `DEPRECATED_ENVS` in `deprecations.ts`: a non-fatal
      `… will be removed in the next release …` warning printed when the old
      variable is present.
-   - **If there is a replacement:** also make the old variable's schema rule
-     reject it when set *without* the new one (a `.when` on the new name with a
-     `not-exist` test in the otherwise-branch, see the tool's `CONTEXT.md`) —
-     forces operators onto the new name while still accepting both. (This is the
-     `NEXT_PUBLIC_RE_CAPTCHA_*` pattern from #2384.) Add a spec case for both
-     paths.
+   - **If there is a replacement:** also make the old variable's schema reject
+     it when set *without* the new one, with a companion rule as the tool's
+     `CONTEXT.md` says. This forces operators onto the new name while still
+     accepting both. (This is the `NEXT_PUBLIC_RE_CAPTCHA_*` pattern from #2384.)
+     Add a spec case for both paths.
    - **If there is no replacement:** warn only; do not reject.
 
 ### Phase 2 — Removal release (a later PR)
@@ -212,6 +207,5 @@ the `DEPRECATED_ENVS` entry and the rejection rule you added in Phase 1.
   the notes, so this description is how
   DevOps learns what to drop from deployment-values, and for which release. It is
   the only place that list needs to live.
-- **Run the validator suite** — the command and the spec conventions (including
-  the grace-period guard's rejection case) are in
-  `deploy/tools/envs-validator/CONTEXT.md`.
+- **Run the validator suite**, with the command and the spec conventions of
+  [Adding a new variable](../../../deploy/tools/envs-validator/CONTEXT.md#adding-a-new-variable).

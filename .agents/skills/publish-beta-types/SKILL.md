@@ -5,24 +5,22 @@ description: Publish a beta version of a `@blockscout/*-types` npm package and p
 
 # Publish a beta types package
 
-The `@blockscout/*-types` packages are generated from each API's OpenAPI spec or Protobuf **in the API's
-own source repo** and published to npm; this repo only pins versions in `package.json`.
-Stable versions are published automatically on API releases — so when work here depends on a
-**not-yet-released** API (e.g. one deployed only to staging), its types must be published as
-a **beta** first, manually, and pinned by exact version.
+When work here depends on a **not-yet-released** API (e.g. one deployed only to staging), the types
+of its `@blockscout/*-types` package must be published as a **beta** first, manually, and pinned by
+exact version.
 
-**Background reading:** *Where a resource's response types come from* in `src/api/CONTEXT.md`
-(provenance, stable vs. beta channels, why `@beta` must never be used).
+**Before Step 0**, read
+[Where a resource's response types come from](../../../src/api/CONTEXT.md#where-a-resources-response-types-come-from).
 
 **Rule of thumb: never guess.** Whenever information is missing or required to proceed,
-**pause and ask the user, or confirm your findings**, before acting.
+**pause and ask the developer, or confirm your findings**, before acting.
 
 ## Step 0 — Interview + prerequisites
 
 1. **Which API service** the types are for — maps to a package/repo/workflow in the table
    below.
 2. **Which branch of the API source repo to publish from** — the beta is built from that
-   branch's HEAD, so this identifies the API version you'll get. It must come from the user
+   branch's HEAD, so this identifies the API version you'll get. It must come from the developer
    or the task (typically the API feature branch deployed to staging); **never assume** a
    branch, and never publish from the default branch (that's what stable releases are for).
 3. **`gh` access** — invoke the `check-github-cli` skill: authenticated, `workflow` token
@@ -62,8 +60,8 @@ gh workflow run <workflow> --repo <repo> --ref <branch> [-f <input>=<value>]
 published version out of the logs (or check the package's versions on npm).
 
 **Copy the exact published version string — don't construct it** (the `0.0.1-beta.<hash>`
-template varies per workflow), and **never pin `@beta`** (in-progress API branches collide
-on that dist-tag) — full rationale in the background reading.
+template varies per workflow), and **never pin `@beta`**. For why, read
+[Stable vs. beta package versions](../../../src/api/CONTEXT.md#stable-vs-beta-package-versions).
 
 ## Step 4 — Pin and verify
 

@@ -1,14 +1,12 @@
-# Data-wiring phase (Step 10 of `add-new-page`)
+# Data-wiring phase of `add-new-page`
 
 Wires the scaffolded page components to real API data and displays it **plainly** — this is a
-data pass, not a design pass. Entered from Step 10 of `SKILL.md`, or directly for a page that
-was scaffolded earlier (its `TODO (api-data):` markers are still in place); on direct entry
-run the *Data* item of the Step 0 interview first.
+data pass, not a design pass.
 
 **The worklist is the tag.** Grep the page's directories for `TODO (api-data):` — every hit
 (page shell, `Content`, `Table`/`TableItem`, `Details`, `GeneralInfo`) is
 a spot this phase must resolve (the done-condition is checked in Step W5). A representation
-decision this phase defers is listed to the user at the end (Step W4), never marked in the code.
+decision this phase defers is listed to the developer at the end (Step W4), never marked in the code.
 
 **In scope:** resource declaration (via the `add-api-resource` skill), minimal loading stubs,
 `useApiQuery` / `useApiPaginatedQuery` wiring, pagination controls, plain rendering of every
@@ -21,7 +19,8 @@ polish — unless the task explicitly names them.
 For each content body's resource that doesn't exist yet in `src/api/resources/services/**`,
 **invoke the `add-api-resource` skill** — its Step 0 answers were already collected in the
 page interview, so don't re-ask. It hands back the `service:name` key, payload type,
-paginated flag, and a sample response body.
+paginated flag, and a sample response body. A resource it defers leaves its content body
+layout-only: the body's `TODO (api-data):` markers stay in place.
 
 For resources that already exist, still fetch a sample body (via the `resolve-api-url`
 skill) if you don't have one — Steps W2 and W4 need it for stub values and the field
@@ -76,7 +75,7 @@ general:
   timestamp → the shared time-format helpers.
 - Everything else is **plain text**: numbers/strings as-is; nested objects either split into
   sub-fields or JSON-stringified. **Never invent formatting** (no rounding, units, or
-  truncation decisions) — leave the field plain and **list every such field to the user at
+  truncation decisions) — leave the field plain and **list every such field to the developer at
   the end**, so the style leaf has a worklist. No marker goes in the code.
 - On a detail page, set every `ItemLabel`'s `hint` to the confirmed text from Step 0 item 7. A field with no confirmed hint keeps the template's
   `TODO (api-data):` hint placeholder and joins the list above.
@@ -87,6 +86,6 @@ general:
 
 No `TODO (api-data):` marker may remain in the page's directories (grep to confirm). 
 Both `pnpm run lint:tsc` **and** ESLint must now pass — the scaffold's intentional lint 
-failures are resolved by wiring; don't leave suppressions behind. Then suggest the user 
-run the dev server against the instance chosen in the interview (see `tools/dev-server/`) 
-to eyeball the page with real data.
+failures are resolved by wiring; don't leave suppressions behind. Then suggest the developer
+run the dev server against the instance chosen in the interview, as
+[Running locally](../../AGENTS.md#running-locally) says, to eyeball the page with real data.

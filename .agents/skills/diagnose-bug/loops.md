@@ -1,6 +1,6 @@
 # Feedback-loop ladder
 
-The rungs of step 2 of the `diagnose-bug` skill, cheapest first. Stop at the first one that goes red;
+The rungs of [step 2](SKILL.md#2-build-a-red-loop) of the `diagnose-bug` skill, cheapest first. Stop at the first one that goes red;
 climb when a rung cannot reach the bug. A rung's agent-runnable command is what later steps re-run.
 
 | Rung | Reaches | The loop |
@@ -13,6 +13,7 @@ climb when a rung cannot reach the bug. A rung's agent-runnable command is what 
 | **Differential** | one instance or version against another | The same page or the same request on two instances (`registry.json` has production and staging aliases), or two revs; diff the outputs. |
 
 A loop you expect to keep as the regression test goes beside the code, as the table says; a throwaway probe
-goes where `AGENTS.md` → Temporary files puts it.
+goes where [Temporary files](../../AGENTS.md#temporary-files) puts it.
 
-A rung that needs a human to click is not a loop: the artifacts to ask for are in step 9.
+A rung that needs a human to click is not a loop: the artifacts to ask for are in
+[step 9](SKILL.md#9-report).

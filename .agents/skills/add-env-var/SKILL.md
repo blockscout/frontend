@@ -5,19 +5,15 @@ description: Step-by-step checklist for adding a new NEXT_PUBLIC_* environment v
 
 # Add a new env variable
 
-Read `.agents/rules/env-vars.md` first for background: how runtime delivery
-works, how the config object is structured, the three value types
-(primitive / JSON-encoded / JSON config URL), and where validation lives. This
-skill is the checklist; the rule is the concept doc.
+Read [`env-vars.md`](../../rules/env-vars.md) first.
 
 ## Step 0 — Decide the variable's shape
 
 Three answers drive every step below. Settle them first.
 
-1. **Value type** (see env-vars.md § "Value types"):
-   - **Primitive** — string, boolean, number.
-   - **JSON-encoded string** — small synchronous structured config.
-   - **JSON config URL** — large async-loaded payload. Variable name ends in `_URL`.
+1. **Value type** — one of the three in [Value types](../../rules/env-vars.md#value-types): a
+   primitive, a JSON-encoded string, or a JSON config URL. The name of a JSON config URL
+   variable ends in `_URL`.
 
 2. **External URL?** Does the value point to a third-party host (image, JSON
    payload, HTTP endpoint)? If yes → CSP and download-script considerations
@@ -39,10 +35,8 @@ be extremely concise.
 Set the **Version** column to `upcoming`. The release process replaces this
 with the actual version number when the change ships.
 
-Why this is mandatory: `collect_envs.sh` scans `docs/ENVS.md` for
-`NEXT_PUBLIC_*` names to emit `.env.registry`, which gates what
-`make_envs_script.sh` writes into `window.__envs`. An undocumented variable
-never reaches the browser.
+For why the row is mandatory, read
+[Runtime delivery](../../rules/env-vars.md#runtime-delivery-not-build-time).
 
 ## Step 2 — Expose through the config object
 
@@ -53,15 +47,8 @@ Find the matching sub-config:
 - Slices / features / services / shell areas: `src/<area>/<name>/config.ts`.
 - Cross-cutting sections (`app`, `apis`, `chain`, `misc`, `metadata`): `src/config/<area>.ts`.
 
-Read the value with the helper that matches its type:
-
-- Primitive — `getEnvValue('NEXT_PUBLIC_…')`; cast at the call site
-  (`=== 'true'`, `Number(…)`, …).
-- JSON-encoded — `parseEnvJson<T>(getEnvValue('NEXT_PUBLIC_…'))` with a
-  fallback (returns `null` on parse failure).
-- JSON config URL — `getExternalAssetFilePath('NEXT_PUBLIC_…_URL')`.
-
-Never read `process.env.NEXT_PUBLIC_*` in client code.
+Read the value with the helper that [Value types](../../rules/env-vars.md#value-types) gives
+for its type.
 
 ### New feature
 
@@ -142,11 +129,9 @@ URL of a same-origin asset, etc.), this section doesn't apply.
 
 ## Step 3 — Validator schema and tests
 
-Add the rule and its spec cases. The full procedure (which schema file,
-where in the schema, JSON shape conventions, JSON-URL fixtures,
-companion-variable rules, running the tests)
-lives in `deploy/tools/envs-validator/CONTEXT.md` — follow the "Adding a new
-variable" section there.
+Add the rule and its spec cases as
+[Adding a new variable](../../../deploy/tools/envs-validator/CONTEXT.md#adding-a-new-variable)
+says.
 
 ## Step 4 — Only if the variable holds an external non-asset URL
 

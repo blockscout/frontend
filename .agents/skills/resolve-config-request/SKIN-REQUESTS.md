@@ -4,7 +4,7 @@ A live **demo** is the review surface — screenshots miss dark-mode variants an
 
 Variables: `NEXT_PUBLIC_NETWORK_LOGO` / `_DARK`, `NEXT_PUBLIC_NETWORK_ICON` / `_DARK`, `FAVICON_MASTER_URL`, `NEXT_PUBLIC_OG_IMAGE_URL`, `NEXT_PUBLIC_COLOR_THEME_OVERRIDES`, `NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG`, `NEXT_PUBLIC_HOMEPAGE_HIGHLIGHTS_CONFIG`, `NEXT_PUBLIC_NAVIGATION_PROMO_BANNER_CONFIG`.
 
-Checkout and commit/PR rules: parent **Fetched configs**, except its confirmation — see **Phase 1**. Follow the `check-github-cli` skill before any `gh` step.
+Checkout and commit/PR rules: [Fetched configs](SKILL.md#fetched-configs), except its confirmation — see [Phase 1](#phase-1--demo). Follow the `check-github-cli` skill before any `gh` step.
 
 Non-skin variables on the same request wait and ride in the phase-2 DevOps message. Non-skin `frontend-configs` files on the same request go in this PR.
 
@@ -45,7 +45,7 @@ While the configs PR is open, asset URLs are the **PR branch's** raw GitHub URLs
 
 ## Demo mechanics
 
-The **repo-root** `.env.extra` is committed and is the **only** channel that carries env overrides into a review deploy. An instance not in the registry: add it to `tools/dev-server/registry.json`, run `pnpm presets:sync` (writes `.github/workflows/deploy-review.yml` and `.vscode/tasks.json`), commit all four **on the demo branch**. They die with that branch. Procedure: `tools/dev-server/CONTEXT.md`.
+The **repo-root** `.env.extra` is committed and is the **only** channel that carries env overrides into a review deploy. An instance not in the registry: add it as `tools/dev-server/CONTEXT.md` says for a new preset, then commit `.env.extra` and the three files that step changes **on the demo branch**. They die with that branch.
 
 Hostname: `review-<branch-slug>.k8s-dev.blockscout.com`. Follow the `deploy-demo` skill.
 
@@ -53,15 +53,15 @@ Verify the theme by **computed values** — read the resolved CSS custom propert
 
 ## Phase 1 — demo
 
-**Phase 1 runs to the demo link without stopping.** No gate — designer's or user's — on the branch, the commits, the configs PR, the demo deploy, or the demo-link post. The PR is open but unmerged and the demo dies with its branch, so nothing here can touch a production instance. The demo *is* the review surface, and a confirmation asked before it exists is asked of someone who cannot yet see what they are confirming.
+**Phase 1 runs to the demo link without stopping.** No gate — designer's or developer's — on the branch, the commits, the configs PR, the demo deploy, or the demo-link post. The PR is open but unmerged and the demo dies with its branch, so nothing here can touch a production instance. The demo *is* the review surface, and a confirmation asked before it exists is asked of someone who cannot yet see what they are confirming.
 
-The requester (designer) is the gatekeeper for phase 2. Do not hand the session back to the user to monitor: **subscribe to the designer's replies on the source thread with the `slack-subscribe` skill** as the last action of phase 1, then stop.
+The requester (designer) is the gatekeeper for phase 2. Do not hand the session back to the developer to monitor: **subscribe to the designer's replies on the source thread with the `slack-subscribe` skill** as the last action of phase 1, then stop.
 
 1. Produce the assets and JSON configs from the thread and Figma.
-2. Open a PR on `frontend-configs` (target `main` branch). `create-pr` exceptions: parent **Fetched configs**.
-3. Point the demo at the PR-branch raw URLs (see **Demo mechanics**). Deploy it.
-4. Verify on the live demo, then post the demo link to the requester. Post it without asking — the named exception to the approve-before-sending rule of home's `AGENTS.md`.
-5. Subscribe to the designer's replies on the source thread with `slack-subscribe`, then **stop**. This is the run's only stop; the forwarded reply is what resumes it — see **On the designer's reply**. Before stopping, state the branch, the PR link, and the demo URL in the session: a resumed run has only the transcript.
+2. Open a PR on `frontend-configs` (target `main` branch). `create-pr` exceptions: [Fetched configs](SKILL.md#fetched-configs).
+3. Point the demo at the PR-branch raw URLs (see [Demo mechanics](#demo-mechanics)). Deploy it.
+4. Verify on the live demo, then post the demo link to the requester. Post it without asking — the named exception to the approve-before-sending rule of home's `AGENTS.md`, "Slack: messages, people and channels".
+5. Subscribe to the designer's replies on the source thread with `slack-subscribe`, then **stop**. This is the run's only stop; the forwarded reply is what resumes it — see [On the designer's reply](#on-the-designers-reply). Before stopping, state the branch, the PR link, and the demo URL in the session: a resumed run has only the transcript.
 
 **Done when:** the configs PR is open, the demo is live, the requester has the link, the thread is subscribed, and this run has stopped (run by Honk: `STATUS: awaiting_designer`).
 
@@ -69,9 +69,9 @@ The requester (designer) is the gatekeeper for phase 2. Do not hand the session 
 
 The reply arrives as a cross-session message from Honk. Read it and act on it directly:
 
-- **Approval** (the designer signs off) → go to **Phase 2**.
+- **Approval** (the designer signs off) → go to [Phase 2](#phase-2--ship).
 - **Change request** → stay in phase 1: apply the asked changes using the same technique as for the initial request; redeploy the demo and re-post the refreshed demo link; then stop exactly as step 5 did — restate branch, PR, demo URL, `STATUS: awaiting_designer` under Honk, end the turn. The subscription stays; the next reply is a new turn.
-- **A question, or anything turning on intent you cannot pin** → stop and ask the user (the *Sure* principle: intent questions go to the user, not the designer).
+- **A question, or anything turning on intent you cannot pin** → stop and ask the developer, not the designer, as [Sure](SKILL.md#sure) says.
 
 Each reply is one turn; repeat until approval. The subscription is removed in phase 2.
 
@@ -85,7 +85,7 @@ Starts when the designer approves.
    ```
 2. Swap every branch URL to `main` and confirm each returns 200 — that is when instances can fetch them.
 3. For inlined vars (hero banner, colour theme), regenerate the strings from the merged files (the converter above). URL vars (homepage highlights, asset URLs): the env value is the `main` raw URL. Navigation promo: the inlined string produced in phase 1.
-4. Run the parent skill from **Read current state** through **Send, then hand over**.
+4. Run the parent skill from [Read current state](SKILL.md#3-read-current-state-nameable-instance) through [Send, then hand over](SKILL.md#6-send-then-hand-over).
 5. **Teardown** — checkable, they fail silently when skipped:
    - demo destroyed: `gh workflow run cleanup.yml --ref <branch>`; hostname returns 404
    - temporary frontend branch deleted, local and remote
