@@ -18,7 +18,7 @@ verifyDepsBeforeRun: warn
 
 # The root vite, which the @playwright/experimental-ct-core override below also resolves to.
 catalog:
-  vite: 8.4.3
+  vite: 8.4.4
 
 # The widget-light EVM handler is patched for these wagmi v2 / viem versions.
 # Resolve wallet clients per request; explicit chainId supports syncConnectedChain: false.
