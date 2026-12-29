@@ -72,10 +72,10 @@ const MultichainAddressInternalTxs = ({ addressData, isLoading }: Props) => {
         type="address_internal_txs"
         resourceName="core:address_csv_export_internal_txs"
         pathParams={{ hash }}
-        queryParams={ filterValue ? {
-          filter_type: 'address',
-          filter_value: filterValue,
-        } : undefined }
+        queryParams={{
+          include_zero_value: String(isZeroValueShown),
+          ...(filterValue && { filter_type: 'address', filter_value: filterValue }),
+        }}
         loadingInitial={ pagination.isLoading }
         chainData={ chainData }
         ml={ 2 }
