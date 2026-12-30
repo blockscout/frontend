@@ -230,5 +230,5 @@
   "lint-staged": {
     "*.{js,jsx,mjs,ts,mts,tsx}": "eslint --cache --fix"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.14.0"
 }
